@@ -17,19 +17,19 @@
       "matchPackageNames": [
         "net.fabricmc.fabric-api:fabric-api"
       ],
-      "versionCompatibility": "^(?<version>.*)\\+(?<compatibility>.*)$"
+      "versioning": "regex:^(?<major>\\d+)(\\.(?<minor>\\d+))?(\\.(?<patch>\\d+))?(?:\\+(?<compatibility>.*))?$"
     },
     {
       "matchPackageNames": [
         "net.neoforged:neoforge"
       ],
-      "versionCompatibility": "^(?<compatibility>.*)\\.(?<version>.*)$"
+      "versioning": "regex:^(?<compatibility>(?:\\d+\\.){3})(?<minor>\\d+)(?:-beta)?$"
     },
     {
       "matchPackageNames": [
         "net.neoforged:neoform"
       ],
-      "versionCompatibility": "^(?<compatibility>.*)-(?<version>.*)$"
+      "versioning": "regex:^(?<compatibility>(?:(?:\\d+\\.){2,3}|(?:\\d{2}w\\d{2}[a-z]+)))-(?<minor>\\d{8}\\.\\d{6})$"
     },
     {
       "matchPackageNames": [
