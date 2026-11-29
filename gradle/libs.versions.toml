@@ -84,6 +84,12 @@ towny = { module = "com.palmergames.bukkit.towny:towny", version.ref = "towny" }
 traincarts = { module = "com.bergerkiller.bukkit:TrainCarts", version.ref = "traincarts" }
 worldguard = { module = "com.sk89q.worldguard:worldguard-bukkit", version.ref = "worldguard" }
 
+# Needed to make Renovate detect the version
+#noinspection UnusedVersionCatalogEntry
+neoforge = { module = "net.neoforged:neoforge", version.ref = "neoforge" }
+#noinspection UnusedVersionCatalogEntry
+neoform = { module = "net.neoforged:neoform", version.ref = "neoform" }
+
 [plugins]
 fabric-loom = { id = "net.fabricmc.fabric-loom", version.ref = "fabric-loom" }
 hangar-publish = { id = "io.papermc.hangar-publish-plugin", version.ref = "hangar-publish-plugin" }
