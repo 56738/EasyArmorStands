@@ -195,7 +195,7 @@ paperPluginYaml {
 }
 
 val supportedGameVersions = listOf(
-    "26.3",
+    "26.4",
 )
 
 modrinth {

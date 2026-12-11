@@ -30,7 +30,7 @@ public class ModdedContainerMenu extends ChestMenu {
     @Override
     protected Slot addSlot(Slot slot) {
         if (slot.container == getContainer()) {
-            slot = new ReadOnlySlot(getContainer(), slot.getContainerSlot(), slot.x, slot.y);
+            slot = new ReadOnlySlot(getContainer(), slot.getContainerSlot(), slot.x, slot.y, slot.getSection());
         }
         return super.addSlot(slot);
     }
@@ -134,8 +134,8 @@ public class ModdedContainerMenu extends ChestMenu {
     }
 
     private static class ReadOnlySlot extends Slot {
-        public ReadOnlySlot(Container container, int slot, int x, int y) {
-            super(container, slot, x, y);
+        public ReadOnlySlot(Container container, int slot, int x, int y, Section section) {
+            super(container, slot, x, y, section);
         }
 
         @Override

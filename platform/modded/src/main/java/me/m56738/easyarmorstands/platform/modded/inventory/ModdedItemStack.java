@@ -110,7 +110,7 @@ public interface ModdedItemStack extends ItemStack, ModdedPlatformHolder {
 
     @Override
     default ItemStack withHideTooltip(boolean hideTooltip) {
-        return withData(DataComponents.TOOLTIP_DISPLAY, new TooltipDisplay(hideTooltip, ReferenceSortedSets.emptySet()));
+        return withData(DataComponents.TOOLTIP_DISPLAY, new TooltipDisplay(true, hideTooltip, ReferenceSortedSets.emptySet()));
     }
 
     @Override
@@ -146,6 +146,6 @@ public interface ModdedItemStack extends ItemStack, ModdedPlatformHolder {
         SequencedSet<DataComponentType<?>> hiddenComponents = new ReferenceLinkedOpenHashSet<>(getNative().getComponents().keySet());
         hiddenComponents.remove(DataComponents.CUSTOM_NAME);
         hiddenComponents.remove(DataComponents.LORE);
-        return withData(DataComponents.TOOLTIP_DISPLAY, new TooltipDisplay(false, hiddenComponents));
+        return withData(DataComponents.TOOLTIP_DISPLAY, new TooltipDisplay(true, false, hiddenComponents));
     }
 }
