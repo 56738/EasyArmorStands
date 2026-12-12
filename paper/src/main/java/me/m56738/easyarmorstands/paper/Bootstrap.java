@@ -6,14 +6,17 @@ import io.papermc.paper.command.brigadier.argument.ArgumentTypes;
 import io.papermc.paper.plugin.bootstrap.BootstrapContext;
 import io.papermc.paper.plugin.bootstrap.PluginBootstrap;
 import io.papermc.paper.plugin.bootstrap.PluginProviderContext;
+import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import me.m56738.easyarmorstands.EasyArmorStandsCommon;
-import me.m56738.easyarmorstands.EasyArmorStandsHolder;
 import me.m56738.easyarmorstands.command.parser.BlockDataArgumentParser;
 import me.m56738.easyarmorstands.command.sender.CommandSenderMapper;
 import me.m56738.easyarmorstands.command.sender.EasCommandSender;
 import me.m56738.easyarmorstands.message.TranslationManager;
 import me.m56738.easyarmorstands.paper.command.CommandSourceStackMapper;
 import me.m56738.easyarmorstands.paper.command.PaperArgumentParserProvider;
+import me.m56738.easyarmorstands.platform.paper.command.PaperCommandAdapter;
+import me.m56738.easyarmorstands.platform.paper.command.PaperCommandRegistrar;
+import me.m56738.easyarmorstands.platform.reference.Holder;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.incendo.cloud.execution.ExecutionCoordinator;
 import org.incendo.cloud.minecraft.extras.parser.TextColorParser;
@@ -28,7 +31,7 @@ public class Bootstrap implements PluginBootstrap {
 
     @Override
     public void bootstrap(BootstrapContext context) {
-        EasyArmorStandsHolder holder = new EasyArmorStandsHolder();
+        Holder<EasyArmorStandsCommon> holder = new Holder<>();
 
         TranslationManager translationManager = new TranslationManager();
         translationManager.load(context.getDataDirectory(), context.getLogger());
@@ -45,6 +48,12 @@ public class Bootstrap implements PluginBootstrap {
 
         EasyArmorStandsCommon.registerCommands(commandManager, new PaperArgumentParserProvider(), getClass().getClassLoader(), holder);
 
+        context.getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event -> {
+            PaperCommandRegistrar registrar = new PaperCommandRegistrar(event.registrar());
+            PaperCommandAdapter mapper = new PaperCommandAdapter();
+            EasyArmorStandsCommon.registerCommands(registrar, mapper, holder);
+        });
+
         result = new BootstrapResult(holder, executor, translationManager, commandManager);
     }
 
@@ -58,7 +67,7 @@ public class Bootstrap implements PluginBootstrap {
     }
 
     private record BootstrapResult(
-            EasyArmorStandsHolder holder,
+            Holder<EasyArmorStandsCommon> holder,
             MainThreadExecutor executor,
             TranslationManager translationManager,
             PaperCommandManager.Bootstrapped<EasCommandSender> commandManager) {

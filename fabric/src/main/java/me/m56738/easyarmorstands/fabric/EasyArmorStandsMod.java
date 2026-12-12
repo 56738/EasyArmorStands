@@ -1,7 +1,6 @@
 package me.m56738.easyarmorstands.fabric;
 
 import me.m56738.easyarmorstands.EasyArmorStandsCommon;
-import me.m56738.easyarmorstands.EasyArmorStandsHolder;
 import me.m56738.easyarmorstands.command.parser.ArgumentParserProvider;
 import me.m56738.easyarmorstands.command.sender.CommandSenderMapper;
 import me.m56738.easyarmorstands.command.sender.EasCommandSender;
@@ -12,6 +11,7 @@ import me.m56738.easyarmorstands.modded.command.ModdedArgumentParserProvider;
 import me.m56738.easyarmorstands.modded.command.ModdedCommandSourceStackMapper;
 import me.m56738.easyarmorstands.modded.util.MainThreadExecutor;
 import me.m56738.easyarmorstands.platform.fabric.FabricPlatform;
+import me.m56738.easyarmorstands.platform.reference.Holder;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -21,7 +21,7 @@ import org.incendo.cloud.fabric.FabricServerCommandManager;
 
 public class EasyArmorStandsMod implements ModInitializer {
     private final MainThreadExecutor executor = new MainThreadExecutor(null);
-    private final EasyArmorStandsHolder holder = new EasyArmorStandsHolder();
+    private final Holder<EasyArmorStandsCommon> holder = new Holder<>();
 
     @Override
     public void onInitialize() {
@@ -42,7 +42,7 @@ public class EasyArmorStandsMod implements ModInitializer {
             translationManager.load(null, EasyArmorStandsModdedImpl.LOGGER);
 
             EasyArmorStandsFabricImpl eas = new EasyArmorStandsFabricImpl(translationManager, platform, commandManager);
-            holder.initialize(eas);
+            holder.set(eas);
             EasyArmorStandsFabricHolder.setInstance(eas);
             eas.onLoad();
         });
@@ -53,12 +53,12 @@ public class EasyArmorStandsMod implements ModInitializer {
                 instance.onDisable();
             }
             EasyArmorStandsFabricHolder.setInstance(null);
-            holder.initialize(null);
+            holder.clear();
             executor.setServer(null);
         });
 
         ServerTickEvents.END_SERVER_TICK.register(_ -> {
-            if (holder.isInitialized()) {
+            if (holder.isValid()) {
                 holder.get().update();
             }
         });

@@ -2,7 +2,6 @@ package me.m56738.easyarmorstands.neoforge;
 
 
 import me.m56738.easyarmorstands.EasyArmorStandsCommon;
-import me.m56738.easyarmorstands.EasyArmorStandsHolder;
 import me.m56738.easyarmorstands.api.EasyArmorStands;
 import me.m56738.easyarmorstands.command.parser.ArgumentParserProvider;
 import me.m56738.easyarmorstands.command.sender.CommandSenderMapper;
@@ -16,6 +15,7 @@ import me.m56738.easyarmorstands.neoforge.api.EasyArmorStandsNeoForgeHolder;
 import me.m56738.easyarmorstands.neoforge.permission.NeoForgePermissionRegistrar;
 import me.m56738.easyarmorstands.permission.Permissions;
 import me.m56738.easyarmorstands.platform.neoforge.NeoForgePlatform;
+import me.m56738.easyarmorstands.platform.reference.Holder;
 import net.kyori.adventure.text.logger.slf4j.ComponentLogger;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.server.MinecraftServer;
@@ -36,7 +36,7 @@ public class EasyArmorStandsMod {
     public static final ComponentLogger LOGGER = ComponentLogger.logger("EasyArmorStands");
     public static final String MOD_ID = EasyArmorStands.NAMESPACE;
     private final MainThreadExecutor executor = new MainThreadExecutor(null);
-    private final EasyArmorStandsHolder holder = new EasyArmorStandsHolder();
+    private final Holder<EasyArmorStandsCommon> holder = new Holder<>();
     private final NeoForgePlatform platform;
     private final NeoForgeServerCommandManager<EasCommandSender> commandManager;
     private final ModContainer modContainer;
@@ -68,7 +68,7 @@ public class EasyArmorStandsMod {
         translationManager.load(null, EasyArmorStandsModdedImpl.LOGGER);
 
         EasyArmorStandsNeoForgeImpl eas = new EasyArmorStandsNeoForgeImpl(translationManager, platform, commandManager, modContainer);
-        holder.initialize(eas);
+        holder.set(eas);
         EasyArmorStandsNeoForgeHolder.setInstance(eas);
         eas.onLoad();
     }
@@ -86,12 +86,12 @@ public class EasyArmorStandsMod {
         if (instance != null) {
             instance.onDisable();
         }
-        holder.initialize(null);
+        holder.clear();
         executor.setServer(null);
     }
 
     private void onServerTickPost(ServerTickEvent.Post event) {
-        if (holder.isInitialized()) {
+        if (holder.isValid()) {
             holder.get().update();
         }
     }

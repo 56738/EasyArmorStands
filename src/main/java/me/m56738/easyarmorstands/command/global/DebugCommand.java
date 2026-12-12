@@ -1,46 +1,72 @@
 package me.m56738.easyarmorstands.command.global;
 
+import com.mojang.brigadier.Command;
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import com.mojang.brigadier.context.CommandContext;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.editor.layer.Layer;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.type.PropertyType;
-import me.m56738.easyarmorstands.command.sender.EasCommandSender;
-import me.m56738.easyarmorstands.command.sender.EasPlayer;
+import me.m56738.easyarmorstands.command.CommandDefinition;
 import me.m56738.easyarmorstands.permission.Permissions;
 import me.m56738.easyarmorstands.platform.Platform;
+import me.m56738.easyarmorstands.platform.command.CommandAdapter;
+import me.m56738.easyarmorstands.platform.command.CommandSource;
+import me.m56738.easyarmorstands.platform.entity.Player;
+import me.m56738.easyarmorstands.platform.reference.Reference;
 import me.m56738.easyarmorstands.session.SessionImpl;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.TextComponent;
 import net.kyori.adventure.text.event.ClickEvent;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
-import org.incendo.cloud.annotations.Command;
-import org.incendo.cloud.annotations.CommandDescription;
-import org.incendo.cloud.annotations.Permission;
-import org.incendo.cloud.annotations.processing.CommandContainer;
 
 import java.util.Objects;
 
-@CommandContainer
-public class DebugCommand {
-    @Command("eas debug")
-    @Permission(Permissions.DEBUG)
-    @CommandDescription("easyarmorstands.command.description.debug")
-    public void debug(EasCommandSender sender, EasyArmorStandsCommon common, Platform platform) {
-        String version = common.getVersion();
-        sender.sendMessage(Component.text("EasyArmorStands v" + version, NamedTextColor.GOLD, TextDecoration.UNDERLINED));
-        sender.sendMessage(debugLine(Component.text(platform.getName()), Component.text(platform.getVersion())));
-        sender.sendMessage(debugLine(Component.text("Game"), Component.text(platform.getGameVersion())));
+public class DebugCommand<S> implements CommandDefinition<S> {
+    private final CommandAdapter<S> adapter;
+    private final Reference<EasyArmorStandsCommon> common;
 
-        if (sender instanceof EasPlayer) {
-            SessionImpl session = ((EasPlayer) sender).session();
+    public DebugCommand(CommandAdapter<S> adapter, Reference<EasyArmorStandsCommon> common) {
+        this.adapter = adapter;
+        this.common = common;
+    }
+
+    @Override
+    public LiteralArgumentBuilder<S> create() {
+        return LiteralArgumentBuilder.<S>literal("debug")
+                .requires(adapter.permission(Permissions.DEBUG))
+                .executes(this::run);
+    }
+
+    @Override
+    public Component description() {
+        return Component.translatable("easyarmorstands.command.description.debug");
+    }
+
+    private int run(CommandContext<S> context) throws CommandSyntaxException {
+        EasyArmorStandsCommon common = adapter.require(this.common);
+
+        CommandSource source = adapter.mapSource(context.getSource());
+
+        String version = common.getVersion();
+        Platform platform = common.platform();
+
+        source.sendMessage(Component.text("EasyArmorStands v" + version, NamedTextColor.GOLD, TextDecoration.UNDERLINED));
+        source.sendMessage(debugLine(Component.text(platform.getName()), Component.text(platform.getVersion())));
+        source.sendMessage(debugLine(Component.text("Game"), Component.text(platform.getGameVersion())));
+
+        Player player = source.executorPlayer();
+        if (player != null) {
+            SessionImpl session = common.sessionManager().getSession(player);
             Element element = null;
             if (session != null) {
-                sender.sendMessage(Component.text("Current session:", NamedTextColor.GOLD));
+                source.sendMessage(Component.text("Current session:", NamedTextColor.GOLD));
                 boolean first = true;
                 for (Layer layer : session.getLayerStack()) {
-                    sender.sendMessage(
+                    source.sendMessage(
                             Component.text("* ", first ? NamedTextColor.GREEN : NamedTextColor.GRAY)
                                     .append(Component.text(layer.getClass().getSimpleName())
                                             .hoverEvent(Component.text(layer.getClass().getName()))));
@@ -49,7 +75,7 @@ public class DebugCommand {
                 element = session.getElement();
             }
             if (element != null) {
-                sender.sendMessage(Component.text("Selected element: ", NamedTextColor.GOLD)
+                source.sendMessage(Component.text("Selected element: ", NamedTextColor.GOLD)
                         .append(Component.text(element.getClass().getSimpleName(), NamedTextColor.GREEN)
                                 .hoverEvent(Component.text()
                                         .append(Component.text(element.getType().key().asString()))
@@ -65,9 +91,10 @@ public class DebugCommand {
                         throw new RuntimeException("Failed to process property: " + property.getType().key(), e);
                     }
                 });
-                sender.sendMessage(builder);
+                source.sendMessage(builder);
             }
         }
+        return Command.SINGLE_SUCCESS;
     }
 
     private <T> void appendPropertyDebug(TextComponent.Builder builder, Property<T> property) {

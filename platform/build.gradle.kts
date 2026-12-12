@@ -12,4 +12,5 @@ dependencies {
     compileOnlyApi(libs.joml)
     compileOnlyApi(libs.jspecify)
     compileOnlyApi(libs.slf4j.api)
+    compileOnlyApi(libs.brigadier)
 }

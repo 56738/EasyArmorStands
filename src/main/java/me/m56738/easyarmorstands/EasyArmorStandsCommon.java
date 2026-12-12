@@ -16,11 +16,13 @@ import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.clipboard.Clipboard;
 import me.m56738.easyarmorstands.clipboard.ClipboardManager;
 import me.m56738.easyarmorstands.command.ClipboardCommands;
+import me.m56738.easyarmorstands.command.CommandBuilder;
 import me.m56738.easyarmorstands.command.DisplayCommands;
 import me.m56738.easyarmorstands.command.HistoryCommands;
 import me.m56738.easyarmorstands.command.PropertyCommands;
 import me.m56738.easyarmorstands.command.SessionCommands;
 import me.m56738.easyarmorstands.command.annotation.PropertyPermission;
+import me.m56738.easyarmorstands.command.global.DebugCommand;
 import me.m56738.easyarmorstands.command.parser.ArgumentParserProvider;
 import me.m56738.easyarmorstands.command.parser.BlockDataArgumentParser;
 import me.m56738.easyarmorstands.command.parser.LayerValueArgumentParser;
@@ -91,6 +93,8 @@ import me.m56738.easyarmorstands.particle.ParticleProviderFactory;
 import me.m56738.easyarmorstands.platform.Platform;
 import me.m56738.easyarmorstands.platform.block.Block;
 import me.m56738.easyarmorstands.platform.block.BlockData;
+import me.m56738.easyarmorstands.platform.command.CommandAdapter;
+import me.m56738.easyarmorstands.platform.command.CommandRegistrar;
 import me.m56738.easyarmorstands.platform.entity.BlockDisplay;
 import me.m56738.easyarmorstands.platform.entity.Entity;
 import me.m56738.easyarmorstands.platform.entity.EntityType;
@@ -100,6 +104,7 @@ import me.m56738.easyarmorstands.platform.entity.TextDisplay;
 import me.m56738.easyarmorstands.platform.event.EventType;
 import me.m56738.easyarmorstands.platform.inventory.EquipmentSlot;
 import me.m56738.easyarmorstands.platform.inventory.ItemStack;
+import me.m56738.easyarmorstands.platform.reference.Holder;
 import me.m56738.easyarmorstands.property.TrackedPropertyContainer;
 import me.m56738.easyarmorstands.property.type.DefaultPropertyTypes;
 import me.m56738.easyarmorstands.property.type.PropertyTypeRegistryImpl;
@@ -194,7 +199,7 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
         platform.getEventBus().subscribe(EventType.PLAYER_SWITCH_SELECTED_SLOT, sessionListener);
     }
 
-    public static void registerCommands(CommandManager<EasCommandSender> commandManager, ArgumentParserProvider parserProvider, ClassLoader classLoader, EasyArmorStandsHolder holder) {
+    public static void registerCommands(CommandManager<EasCommandSender> commandManager, ArgumentParserProvider parserProvider, ClassLoader classLoader, Holder<EasyArmorStandsCommon> holder) {
         commandManager.parserRegistry().registerSuggestionProvider("help_queries",
                 SuggestionProvider.blocking((ctx, _) -> commandManager.createHelpHandler()
                         .queryRootIndex(ctx.sender())
@@ -235,7 +240,7 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
         PropertyCommands.register(commandManager, parserProvider);
 
         commandManager.registerCommandPreProcessor(context -> {
-            if (!holder.isInitialized()) {
+            if (!holder.isValid()) {
                 context.commandContext().sender().sendMessage(Component.text("EasyArmorStands failed to load", NamedTextColor.RED));
                 ConsumerService.interrupt();
             }
@@ -254,6 +259,12 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
             return Suggestion.suggestion(syntax);
         }
         return ComponentTooltipSuggestion.suggestion(syntax, tooltip);
+    }
+
+    public static <S> void registerCommands(CommandRegistrar<S> registrar, CommandAdapter<S> adapter, Holder<EasyArmorStandsCommon> holder) {
+        CommandBuilder<S> builder = new CommandBuilder<>();
+        builder.register(new DebugCommand<>(adapter, holder));
+        registrar.register(builder.build());
     }
 
     public abstract String getVersion();
