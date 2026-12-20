@@ -197,7 +197,9 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
                 holder.map(EasyArmorStandsCommon::sessionManager),
                 holder.map(EasyArmorStandsCommon::propertyContainerFactory));
 
-        GiveCommand<S> giveCommand = new GiveCommand<>(adapter, holder);
+        GiveCommand<S> giveCommand = new GiveCommand<>(adapter,
+                holder.map(EasyArmorStandsCommon::sessionManager),
+                holder.map(EasyArmorStandsCommon::sessionToolProvider));
         builder.register(giveCommand);
         root.executes(giveCommand::giveSelf);
 
@@ -208,7 +210,7 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
         builder.register(new AlignCommand<>(adapter, resolver));
         builder.register(new RegisterCommand<>(adapter, holder.map(EasyArmorStandsCommon::entityElementProviderRegistry)));
         builder.register(new UnregisterCommand<>(adapter, holder));
-        builder.register(new ClipboardCommand<>(adapter, holder));
+        builder.register(new ClipboardCommand<>(adapter, holder.map(EasyArmorStandsCommon::clipboardManager)));
         builder.register(new HistoryCommand<>(adapter, holder.map(EasyArmorStandsCommon::historyManager)));
         builder.register(new UndoCommand<>(adapter, holder.map(EasyArmorStandsCommon::historyManager)));
         builder.register(new RedoCommand<>(adapter, holder.map(EasyArmorStandsCommon::historyManager)));
@@ -229,8 +231,8 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
         builder.register(new DestroyCommand<>(adapter, resolver, holder));
         builder.register(new SnapCommand<>(adapter, resolver));
         builder.register(new SetCommand<>(adapter, resolver));
-        builder.register(new CopyCommand<>(adapter, resolver, holder));
-        builder.register(new PasteCommand<>(adapter, resolver, holder));
+        builder.register(new CopyCommand<>(adapter, resolver, holder.map(EasyArmorStandsCommon::clipboardManager)));
+        builder.register(new PasteCommand<>(adapter, resolver, holder.map(EasyArmorStandsCommon::clipboardManager)));
         builder.register(new BrightnessCommand<>(adapter, resolver));
         builder.register(new BoxCommand<>(adapter, resolver));
         builder.register(new TextCommand<>(adapter, resolver));

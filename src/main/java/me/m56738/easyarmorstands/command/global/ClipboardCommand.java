@@ -4,10 +4,10 @@ import com.mojang.brigadier.Command;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
-import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.type.PropertyType;
 import me.m56738.easyarmorstands.clipboard.Clipboard;
+import me.m56738.easyarmorstands.clipboard.ClipboardManager;
 import me.m56738.easyarmorstands.command.CommandDefinition;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.permission.Permissions;
@@ -20,11 +20,11 @@ import net.kyori.adventure.text.format.NamedTextColor;
 
 public class ClipboardCommand<S> implements CommandDefinition<S> {
     private final CommandAdapter<S> adapter;
-    private final Reference<EasyArmorStandsCommon> common;
+    private final Reference<ClipboardManager> clipboardManager;
 
-    public ClipboardCommand(CommandAdapter<S> adapter, Reference<EasyArmorStandsCommon> common) {
+    public ClipboardCommand(CommandAdapter<S> adapter, Reference<ClipboardManager> clipboardManager) {
         this.adapter = adapter;
-        this.common = common;
+        this.clipboardManager = clipboardManager;
     }
 
     @Override
@@ -72,7 +72,7 @@ public class ClipboardCommand<S> implements CommandDefinition<S> {
 
     private Clipboard getClipboard(CommandSource source) throws CommandSyntaxException {
         Player player = adapter.requireExecutorPlayer(source);
-        return adapter.require(common).getClipboard(player);
+        return adapter.require(clipboardManager).getClipboard(player);
     }
 
     private <T> Component describeProperty(Property<T> property) {
