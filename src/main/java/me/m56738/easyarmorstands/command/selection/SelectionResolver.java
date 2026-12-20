@@ -1,6 +1,5 @@
 package me.m56738.easyarmorstands.command.selection;
 
-import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.element.Element;
@@ -33,8 +32,7 @@ public class SelectionResolver<S> {
         this.propertyContainerFactory = propertyContainerFactory;
     }
 
-    public SessionImpl session(CommandContext<S> context) throws CommandSyntaxException {
-        CommandSource source = adapter.mapSource(context.getSource());
+    public SessionImpl session(CommandSource source) throws CommandSyntaxException {
         Player player = adapter.requireExecutorPlayer(source);
         SessionImpl session = adapter.require(sessionManager).getSession(player);
         if (session == null) {
@@ -43,8 +41,8 @@ public class SelectionResolver<S> {
         return session;
     }
 
-    public ElementSelection selection(CommandContext<S> context) throws CommandSyntaxException {
-        Session session = session(context);
+    public ElementSelection selection(CommandSource source) throws CommandSyntaxException {
+        Session session = session(source);
         Collection<Element> elements = session.getElements();
         if (elements.isEmpty()) {
             throw adapter.createException(Component.translatable("easyarmorstands.error.nothing-selected"));
@@ -52,30 +50,26 @@ public class SelectionResolver<S> {
         return new ElementSelection(elements);
     }
 
-    public Element element(CommandContext<S> context) throws CommandSyntaxException {
-        ElementSelection selection = selection(context);
+    public Element element(CommandSource source) throws CommandSyntaxException {
+        ElementSelection selection = selection(source);
         if (selection.elements().size() != 1) {
             throw adapter.createException(Component.translatable("easyarmorstands.error.group-selected"));
         }
         return selection.elements().iterator().next();
     }
 
-    public PropertyContainer properties(CommandContext<S> context, Element element) throws CommandSyntaxException {
-        Player player = adapter.requireExecutorPlayer(adapter.mapSource(context.getSource()));
+    public PropertyContainer properties(CommandSource source, Element element) throws CommandSyntaxException {
+        Player player = adapter.requireExecutorPlayer(source);
         return adapter.require(propertyContainerFactory).create(element, player);
     }
 
-    public PropertyContainer properties(CommandContext<S> context, ElementSelection selection) throws CommandSyntaxException {
-        Player player = adapter.requireExecutorPlayer(adapter.mapSource(context.getSource()));
+    public PropertyContainer properties(CommandSource source, ElementSelection selection) throws CommandSyntaxException {
+        Player player = adapter.requireExecutorPlayer(source);
         return adapter.require(propertyContainerFactory).create(selection.elements(), player);
     }
 
     public Predicate<S> propertyPermission(PropertyType<?> type) {
-        Predicate<S> predicate = adapter.permission(Permissions.EDIT);
         String permission = type.getPermission();
-        if (permission != null) {
-            predicate = predicate.and(adapter.permission(permission));
-        }
-        return predicate;
+        return adapter.permission(permission != null ? permission : Permissions.EDIT);
     }
 }

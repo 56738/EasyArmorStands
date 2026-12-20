@@ -1,9 +1,7 @@
 package me.m56738.easyarmorstands.command.session;
 
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.FloatArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import me.m56738.easyarmorstands.api.property.Property;
@@ -29,10 +27,10 @@ public class YawCommand<S> implements CommandDefinition<S> {
 
     @Override
     public LiteralArgumentBuilder<S> create() {
-        return LiteralArgumentBuilder.<S>literal("yaw")
+        return adapter.literal("yaw")
                 .requires(selectionResolver.propertyPermission(EntityPropertyTypes.LOCATION))
                 .executes(this::show)
-                .then(RequiredArgumentBuilder.<S, Float>argument("value", FloatArgumentType.floatArg())
+                .then(adapter.floatArgument("value")
                         .executes(this::set));
     }
 
@@ -42,8 +40,8 @@ public class YawCommand<S> implements CommandDefinition<S> {
     }
 
     private int show(CommandContext<S> context) throws CommandSyntaxException {
-        CommandSource source = adapter.mapSource(context.getSource());
-        PropertyContainer properties = selectionResolver.properties(context, selectionResolver.element(context));
+        CommandSource source = adapter.getSource(context);
+        PropertyContainer properties = selectionResolver.properties(source, selectionResolver.element(source));
         Property<Location> property = properties.getOrNull(EntityPropertyTypes.LOCATION);
         if (property == null) {
             source.sendMessage(Message.error("easyarmorstands.error.property-not-supported"));
@@ -58,9 +56,9 @@ public class YawCommand<S> implements CommandDefinition<S> {
     }
 
     private int set(CommandContext<S> context) throws CommandSyntaxException {
-        CommandSource source = adapter.mapSource(context.getSource());
-        float value = FloatArgumentType.getFloat(context, "value");
-        PropertyContainer properties = selectionResolver.properties(context, selectionResolver.element(context));
+        CommandSource source = adapter.getSource(context);
+        float value = adapter.getFloat(context, "value");
+        PropertyContainer properties = selectionResolver.properties(source, selectionResolver.element(source));
         Property<Location> property = properties.getOrNull(EntityPropertyTypes.LOCATION);
         if (property == null) {
             source.sendMessage(Message.error("easyarmorstands.error.property-not-supported"));

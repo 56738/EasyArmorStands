@@ -26,7 +26,7 @@ public class ResetCommand<S> implements CommandDefinition<S> {
 
     @Override
     public LiteralArgumentBuilder<S> create() {
-        return LiteralArgumentBuilder.<S>literal("reset")
+        return adapter.literal("reset")
                 .requires(adapter.permission(Permissions.EDIT))
                 .executes(this::run);
     }
@@ -37,8 +37,8 @@ public class ResetCommand<S> implements CommandDefinition<S> {
     }
 
     private int run(CommandContext<S> context) throws CommandSyntaxException {
-        CommandSource source = adapter.mapSource(context.getSource());
-        Session session = selectionResolver.session(context);
+        CommandSource source = adapter.getSource(context);
+        Session session = selectionResolver.session(source);
         Layer layer = session.getLayer();
         if (!(layer instanceof ResettableLayer resettableLayer)) {
             source.sendMessage(Message.error("easyarmorstands.error.reset-unsupported"));

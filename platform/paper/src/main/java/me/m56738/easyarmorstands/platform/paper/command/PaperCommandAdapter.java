@@ -1,9 +1,15 @@
 package me.m56738.easyarmorstands.platform.paper.command;
 
 import com.mojang.brigadier.Message;
+import com.mojang.brigadier.arguments.BoolArgumentType;
+import com.mojang.brigadier.arguments.DoubleArgumentType;
+import com.mojang.brigadier.arguments.FloatArgumentType;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
+import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import com.mojang.brigadier.suggestion.SuggestionProvider;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.MessageComponentSerializer;
 import io.papermc.paper.command.brigadier.argument.ArgumentTypes;
@@ -14,6 +20,7 @@ import io.papermc.paper.math.FinePosition;
 import me.m56738.easyarmorstands.platform.block.BlockData;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
 import me.m56738.easyarmorstands.platform.command.CommandSource;
+import me.m56738.easyarmorstands.platform.command.CommandSuggestionProvider;
 import me.m56738.easyarmorstands.platform.entity.Entity;
 import me.m56738.easyarmorstands.platform.entity.Player;
 import me.m56738.easyarmorstands.platform.paper.block.PaperBlockData;
@@ -38,6 +45,66 @@ public record PaperCommandAdapter() implements CommandAdapter<CommandSourceStack
     @Override
     public ComponentSerializer<Component, Component, Message> messageSerializer() {
         return MessageComponentSerializer.message();
+    }
+
+    @Override
+    public SuggestionProvider<CommandSourceStack> suggestions(CommandSuggestionProvider provider) {
+        return (context, builder) -> provider.getSuggestions(getSource(context), context, builder);
+    }
+
+    @Override
+    public RequiredArgumentBuilder<CommandSourceStack, ?> booleanArgument(String name) {
+        return RequiredArgumentBuilder.argument(name, BoolArgumentType.bool());
+    }
+
+    @Override
+    public boolean getBoolean(CommandContext<CommandSourceStack> context, String name) {
+        return BoolArgumentType.getBool(context, name);
+    }
+
+    @Override
+    public RequiredArgumentBuilder<CommandSourceStack, ?> integerArgument(String name, int min, int max) {
+        return RequiredArgumentBuilder.argument(name, IntegerArgumentType.integer(min, max));
+    }
+
+    @Override
+    public int getInteger(CommandContext<CommandSourceStack> context, String name) {
+        return IntegerArgumentType.getInteger(context, name);
+    }
+
+    @Override
+    public RequiredArgumentBuilder<CommandSourceStack, ?> floatArgument(String name, float min, float max) {
+        return RequiredArgumentBuilder.argument(name, FloatArgumentType.floatArg(min, max));
+    }
+
+    @Override
+    public float getFloat(CommandContext<CommandSourceStack> context, String name) {
+        return FloatArgumentType.getFloat(context, name);
+    }
+
+    @Override
+    public RequiredArgumentBuilder<CommandSourceStack, ?> doubleArgument(String name, double min, double max) {
+        return RequiredArgumentBuilder.argument(name, DoubleArgumentType.doubleArg(min, max));
+    }
+
+    @Override
+    public double getDouble(CommandContext<CommandSourceStack> context, String name) {
+        return DoubleArgumentType.getDouble(context, name);
+    }
+
+    @Override
+    public RequiredArgumentBuilder<CommandSourceStack, ?> wordArgument(String name) {
+        return RequiredArgumentBuilder.argument(name, StringArgumentType.word());
+    }
+
+    @Override
+    public RequiredArgumentBuilder<CommandSourceStack, ?> greedyStringArgument(String name) {
+        return RequiredArgumentBuilder.argument(name, StringArgumentType.greedyString());
+    }
+
+    @Override
+    public String getString(CommandContext<CommandSourceStack> context, String name) {
+        return StringArgumentType.getString(context, name);
     }
 
     @Override

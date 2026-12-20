@@ -29,9 +29,8 @@ public class PositionCommand<S> implements CommandDefinition<S> {
 
     @Override
     public LiteralArgumentBuilder<S> create() {
-        return LiteralArgumentBuilder.<S>literal("position")
-                .requires(selectionResolver.propertyPermission(EntityPropertyTypes.LOCATION)
-                        .and(adapter.permission(Permissions.POSITION)))
+        return adapter.literal("position")
+                .requires(adapter.permission(Permissions.POSITION))
                 .executes(this::show)
                 .then(adapter.positionArgument("value")
                         .executes(this::set));
@@ -43,8 +42,8 @@ public class PositionCommand<S> implements CommandDefinition<S> {
     }
 
     private int show(CommandContext<S> context) throws CommandSyntaxException {
-        CommandSource source = adapter.mapSource(context.getSource());
-        PropertyContainer properties = selectionResolver.properties(context, selectionResolver.element(context));
+        CommandSource source = adapter.getSource(context);
+        PropertyContainer properties = selectionResolver.properties(source, selectionResolver.element(source));
         Property<Location> property = properties.getOrNull(EntityPropertyTypes.LOCATION);
         if (property == null) {
             source.sendMessage(Message.error("easyarmorstands.error.property-not-supported"));
@@ -60,9 +59,9 @@ public class PositionCommand<S> implements CommandDefinition<S> {
     }
 
     private int set(CommandContext<S> context) throws CommandSyntaxException {
-        CommandSource source = adapter.mapSource(context.getSource());
+        CommandSource source = adapter.getSource(context);
         Vector3dc position = adapter.getPosition(context, "value");
-        PropertyContainer properties = selectionResolver.properties(context, selectionResolver.element(context));
+        PropertyContainer properties = selectionResolver.properties(source, selectionResolver.element(source));
         Property<Location> property = properties.getOrNull(EntityPropertyTypes.LOCATION);
         if (property == null) {
             source.sendMessage(Message.error("easyarmorstands.error.property-not-supported"));

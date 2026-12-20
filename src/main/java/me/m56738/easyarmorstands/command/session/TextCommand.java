@@ -1,10 +1,7 @@
 package me.m56738.easyarmorstands.command.session;
 
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import me.m56738.easyarmorstands.EasyArmorStandsCommon;
@@ -34,29 +31,29 @@ public class TextCommand<S> implements CommandDefinition<S> {
 
     @Override
     public LiteralArgumentBuilder<S> create() {
-        return LiteralArgumentBuilder.<S>literal("text")
+        return adapter.literal("text")
                 .requires(selectionResolver.propertyPermission(TextDisplayPropertyTypes.TEXT))
                 .executes(this::show)
-                .then(LiteralArgumentBuilder.<S>literal("set")
-                        .then(RequiredArgumentBuilder.<S, String>argument("value", StringArgumentType.greedyString())
+                .then(adapter.literal("set")
+                        .then(adapter.greedyStringArgument("value")
                                 .executes(this::set)))
-                .then(LiteralArgumentBuilder.<S>literal("width")
+                .then(adapter.literal("width")
                         .requires(selectionResolver.propertyPermission(TextDisplayPropertyTypes.LINE_WIDTH))
-                        .then(RequiredArgumentBuilder.<S, Integer>argument("value", IntegerArgumentType.integer())
+                        .then(adapter.integerArgument("value")
                                 .executes(this::setWidth)))
-                .then(LiteralArgumentBuilder.<S>literal("background")
+                .then(adapter.literal("background")
                         .requires(selectionResolver.propertyPermission(TextDisplayPropertyTypes.BACKGROUND))
-                        .then(LiteralArgumentBuilder.<S>literal("reset")
+                        .then(adapter.literal("reset")
                                 .executes(this::resetBackground))
-                        .then(LiteralArgumentBuilder.<S>literal("none")
+                        .then(adapter.literal("none")
                                 .executes(this::hideBackground))
-                        .then(LiteralArgumentBuilder.<S>literal("color")
+                        .then(adapter.literal("color")
                                 .then(adapter.namedColorArgument("name")
                                         .executes(context -> setBackgroundColor(context, adapter.getNamedColor(context, "name"))))
                                 .then(adapter.hexColorArgument("hex")
                                         .executes(context -> setBackgroundColor(context, adapter.getHexColor(context, "hex")))))
-                        .then(LiteralArgumentBuilder.<S>literal("alpha")
-                                .then(RequiredArgumentBuilder.<S, Integer>argument("value", IntegerArgumentType.integer(0, 255))
+                        .then(adapter.literal("alpha")
+                                .then(adapter.integerArgument("value", 0, 255)
                                         .executes(this::setBackgroundAlpha))));
     }
 
@@ -66,8 +63,8 @@ public class TextCommand<S> implements CommandDefinition<S> {
     }
 
     private int show(CommandContext<S> context) throws CommandSyntaxException {
-        CommandSource source = adapter.mapSource(context.getSource());
-        Element element = selectionResolver.element(context);
+        CommandSource source = adapter.getSource(context);
+        Element element = selectionResolver.element(source);
         Property<Component> property = element.getProperties().getOrNull(TextDisplayPropertyTypes.TEXT);
         if (property == null) {
             source.sendMessage(Message.error("easyarmorstands.error.text-unsupported"));
@@ -78,9 +75,9 @@ public class TextCommand<S> implements CommandDefinition<S> {
     }
 
     private int set(CommandContext<S> context) throws CommandSyntaxException {
-        CommandSource source = adapter.mapSource(context.getSource());
-        Component value = EasyArmorStandsCommon.miniMessage().deserialize(StringArgumentType.getString(context, "value"));
-        PropertyContainer properties = selectionResolver.properties(context, selectionResolver.selection(context));
+        CommandSource source = adapter.getSource(context);
+        Component value = EasyArmorStandsCommon.miniMessage().deserialize(adapter.getString(context, "value"));
+        PropertyContainer properties = selectionResolver.properties(source, selectionResolver.selection(source));
         Property<Component> property = properties.getOrNull(TextDisplayPropertyTypes.TEXT);
         if (property == null) {
             source.sendMessage(Message.error("easyarmorstands.error.text-unsupported"));
@@ -97,9 +94,9 @@ public class TextCommand<S> implements CommandDefinition<S> {
     }
 
     private int setWidth(CommandContext<S> context) throws CommandSyntaxException {
-        CommandSource source = adapter.mapSource(context.getSource());
-        int value = IntegerArgumentType.getInteger(context, "value");
-        PropertyContainer properties = selectionResolver.properties(context, selectionResolver.selection(context));
+        CommandSource source = adapter.getSource(context);
+        int value = adapter.getInteger(context, "value");
+        PropertyContainer properties = selectionResolver.properties(source, selectionResolver.selection(source));
         Property<Integer> property = properties.getOrNull(TextDisplayPropertyTypes.LINE_WIDTH);
         if (property == null) {
             source.sendMessage(Message.error("easyarmorstands.error.text-line-width-unsupported"));
@@ -116,8 +113,8 @@ public class TextCommand<S> implements CommandDefinition<S> {
     }
 
     private int resetBackground(CommandContext<S> context) throws CommandSyntaxException {
-        CommandSource source = adapter.mapSource(context.getSource());
-        PropertyContainer properties = selectionResolver.properties(context, selectionResolver.selection(context));
+        CommandSource source = adapter.getSource(context);
+        PropertyContainer properties = selectionResolver.properties(source, selectionResolver.selection(source));
         Property<Optional<ARGBColor>> property = properties.getOrNull(TextDisplayPropertyTypes.BACKGROUND);
         if (property == null) {
             source.sendMessage(Message.error("easyarmorstands.error.text-background-unsupported"));
@@ -135,8 +132,8 @@ public class TextCommand<S> implements CommandDefinition<S> {
     }
 
     private int hideBackground(CommandContext<S> context) throws CommandSyntaxException {
-        CommandSource source = adapter.mapSource(context.getSource());
-        PropertyContainer properties = selectionResolver.properties(context, selectionResolver.selection(context));
+        CommandSource source = adapter.getSource(context);
+        PropertyContainer properties = selectionResolver.properties(source, selectionResolver.selection(source));
         Property<Optional<ARGBColor>> property = properties.getOrNull(TextDisplayPropertyTypes.BACKGROUND);
         if (property == null) {
             source.sendMessage(Message.error("easyarmorstands.error.text-background-unsupported"));
@@ -154,8 +151,8 @@ public class TextCommand<S> implements CommandDefinition<S> {
     }
 
     private int setBackgroundColor(CommandContext<S> context, TextColor color) throws CommandSyntaxException {
-        CommandSource source = adapter.mapSource(context.getSource());
-        PropertyContainer properties = selectionResolver.properties(context, selectionResolver.selection(context));
+        CommandSource source = adapter.getSource(context);
+        PropertyContainer properties = selectionResolver.properties(source, selectionResolver.selection(source));
         Property<Optional<ARGBColor>> property = properties.getOrNull(TextDisplayPropertyTypes.BACKGROUND);
         if (property == null) {
             source.sendMessage(Message.error("easyarmorstands.error.text-background-unsupported"));
@@ -173,9 +170,9 @@ public class TextCommand<S> implements CommandDefinition<S> {
     }
 
     private int setBackgroundAlpha(CommandContext<S> context) throws CommandSyntaxException {
-        CommandSource source = adapter.mapSource(context.getSource());
-        int alpha = IntegerArgumentType.getInteger(context, "value");
-        PropertyContainer properties = selectionResolver.properties(context, selectionResolver.selection(context));
+        CommandSource source = adapter.getSource(context);
+        int alpha = adapter.getInteger(context, "value");
+        PropertyContainer properties = selectionResolver.properties(source, selectionResolver.selection(source));
         Property<Optional<ARGBColor>> property = properties.getOrNull(TextDisplayPropertyTypes.BACKGROUND);
         if (property == null) {
             source.sendMessage(Message.error("easyarmorstands.error.text-background-unsupported"));

@@ -19,7 +19,7 @@ public class SelectCommand<S> implements CommandDefinition<S> {
 
     @Override
     public LiteralArgumentBuilder<S> create() {
-        return LiteralArgumentBuilder.<S>literal("select")
+        return adapter.literal("select")
                 .requires(adapter.permission(Permissions.SELECT))
                 .then(adapter.entitiesArgument("entities")
                         .executes(this::run));

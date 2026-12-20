@@ -36,7 +36,7 @@ public class DebugCommand<S> implements CommandDefinition<S> {
 
     @Override
     public LiteralArgumentBuilder<S> create() {
-        return LiteralArgumentBuilder.<S>literal("debug")
+        return adapter.literal("debug")
                 .requires(adapter.permission(Permissions.DEBUG))
                 .executes(this::run);
     }
@@ -49,7 +49,7 @@ public class DebugCommand<S> implements CommandDefinition<S> {
     private int run(CommandContext<S> context) throws CommandSyntaxException {
         EasyArmorStandsCommon common = adapter.require(this.common);
 
-        CommandSource source = adapter.mapSource(context.getSource());
+        CommandSource source = adapter.getSource(context);
 
         String version = common.getVersion();
         Platform platform = common.platform();

@@ -33,7 +33,7 @@ public class GiveCommand<S> implements CommandDefinition<S> {
 
     @Override
     public LiteralArgumentBuilder<S> create() {
-        return LiteralArgumentBuilder.<S>literal("give")
+        return adapter.literal("give")
                 .requires(adapter.permission(Permissions.GIVE))
                 .executes(this::legacyGiveSelf)
                 .then(adapter.playersArgument("player")
@@ -47,7 +47,7 @@ public class GiveCommand<S> implements CommandDefinition<S> {
     }
 
     public int giveSelf(CommandContext<S> context) throws CommandSyntaxException {
-        CommandSource source = adapter.mapSource(context.getSource());
+        CommandSource source = adapter.getSource(context);
         if (!source.hasPermission(Permissions.GIVE)) {
             // also called by "/eas", which doesn't check the permission itself
             throw CommandSyntaxException.BUILT_IN_EXCEPTIONS.dispatcherUnknownCommand().create();
@@ -59,14 +59,14 @@ public class GiveCommand<S> implements CommandDefinition<S> {
 
     private int legacyGiveSelf(CommandContext<S> context) throws CommandSyntaxException {
         int result = giveSelf(context);
-        adapter.mapSource(context.getSource())
+        adapter.getSource(context)
                 .sendMessage(Message.hint("easyarmorstands.hint.give-tool", Message.command("/eas")));
         return result;
     }
 
     private int giveOther(CommandContext<S> context) throws CommandSyntaxException {
         SessionToolProvider toolProvider = adapter.require(this.toolProvider);
-        CommandSource source = adapter.mapSource(context.getSource());
+        CommandSource source = adapter.getSource(context);
         int count = 0;
         for (Player player : adapter.getPlayers(context, "player")) {
             HashMap<Integer, ItemStack> failed = player.getInventory().addItem(toolProvider.createTool(player.locale()));

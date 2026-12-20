@@ -4,9 +4,11 @@ import com.mojang.brigadier.Message;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import com.mojang.brigadier.suggestion.SuggestionProvider;
 import me.m56738.easyarmorstands.platform.block.BlockData;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
 import me.m56738.easyarmorstands.platform.command.CommandSource;
+import me.m56738.easyarmorstands.platform.command.CommandSuggestionProvider;
 import me.m56738.easyarmorstands.platform.entity.Entity;
 import me.m56738.easyarmorstands.platform.entity.Player;
 import me.m56738.easyarmorstands.platform.modded.ModdedPlatform;
@@ -19,16 +21,24 @@ import net.kyori.adventure.text.format.TextColor;
 import net.kyori.adventure.text.serializer.ComponentSerializer;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.arguments.BooleanArgument;
+import net.minecraft.commands.arguments.DoubleArgument;
 import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.commands.arguments.FloatArgument;
 import net.minecraft.commands.arguments.HexColorArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.commands.arguments.TeamColorArgument;
 import net.minecraft.commands.arguments.blocks.BlockStateArgument;
 import net.minecraft.commands.arguments.coordinates.Vec3Argument;
+import net.minecraft.commands.suggestions.SuggestionProviders;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3d;
 import org.joml.Vector3dc;
 
 import java.util.Collection;
+import java.util.function.Predicate;
 
 public record ModdedCommandAdapter(ModdedPlatform platform,
                                    CommandBuildContext buildContext) implements CommandAdapter<CommandSourceStack> {
@@ -54,6 +64,71 @@ public record ModdedCommandAdapter(ModdedPlatform platform,
                 return serializer.serialize(component);
             }
         };
+    }
+
+    @Override
+    public SuggestionProvider<CommandSourceStack> suggestions(CommandSuggestionProvider provider) {
+        return SuggestionProviders.serverOnly((_, context, builder) -> {
+            if (!(context.getSource().entity() instanceof ServerPlayer player)) {
+                return builder.buildFuture();
+            }
+            return provider.getSuggestions(mapSource(player.createCommandSourceStack()), context, builder);
+        });
+    }
+
+    @Override
+    public RequiredArgumentBuilder<CommandSourceStack, ?> booleanArgument(String name) {
+        return RequiredArgumentBuilder.argument(name, BooleanArgument.bool());
+    }
+
+    @Override
+    public boolean getBoolean(CommandContext<CommandSourceStack> context, String name) {
+        return BooleanArgument.getBool(context, name);
+    }
+
+    @Override
+    public RequiredArgumentBuilder<CommandSourceStack, ?> integerArgument(String name, int min, int max) {
+        return RequiredArgumentBuilder.argument(name, IntegerArgument.integer(min, max));
+    }
+
+    @Override
+    public int getInteger(CommandContext<CommandSourceStack> context, String name) {
+        return IntegerArgument.getInteger(context, name);
+    }
+
+    @Override
+    public RequiredArgumentBuilder<CommandSourceStack, ?> floatArgument(String name, float min, float max) {
+        return RequiredArgumentBuilder.argument(name, FloatArgument.floatArg(min, max));
+    }
+
+    @Override
+    public float getFloat(CommandContext<CommandSourceStack> context, String name) {
+        return FloatArgument.getFloat(context, name);
+    }
+
+    @Override
+    public RequiredArgumentBuilder<CommandSourceStack, ?> doubleArgument(String name, double min, double max) {
+        return RequiredArgumentBuilder.argument(name, DoubleArgument.doubleArg(min, max));
+    }
+
+    @Override
+    public double getDouble(CommandContext<CommandSourceStack> context, String name) {
+        return DoubleArgument.getDouble(context, name);
+    }
+
+    @Override
+    public RequiredArgumentBuilder<CommandSourceStack, ?> wordArgument(String name) {
+        return RequiredArgumentBuilder.argument(name, StringArgument.word());
+    }
+
+    @Override
+    public RequiredArgumentBuilder<CommandSourceStack, ?> greedyStringArgument(String name) {
+        return RequiredArgumentBuilder.argument(name, StringArgument.greedyString());
+    }
+
+    @Override
+    public String getString(CommandContext<CommandSourceStack> context, String name) {
+        return StringArgument.getString(context, name);
     }
 
     @Override
@@ -131,5 +206,10 @@ public record ModdedCommandAdapter(ModdedPlatform platform,
     @Override
     public TextColor getHexColor(CommandContext<CommandSourceStack> context, String name) {
         return TextColor.color(HexColorArgument.getHexColor(context, name));
+    }
+
+    @Override
+    public Predicate<CommandSourceStack> permission(String permission) {
+        return platform.createPermissionRequirement(permission);
     }
 }

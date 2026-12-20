@@ -31,7 +31,7 @@ public class CopyCommand<S> implements CommandDefinition<S> {
 
     @Override
     public LiteralArgumentBuilder<S> create() {
-        return LiteralArgumentBuilder.<S>literal("copy")
+        return adapter.literal("copy")
                 .requires(adapter.permission(Permissions.CLIPBOARD))
                 .executes(this::run);
     }
@@ -42,9 +42,9 @@ public class CopyCommand<S> implements CommandDefinition<S> {
     }
 
     private int run(CommandContext<S> context) throws CommandSyntaxException {
-        CommandSource source = adapter.mapSource(context.getSource());
+        CommandSource source = adapter.getSource(context);
         Player player = adapter.requireExecutorPlayer(source);
-        Element element = selectionResolver.element(context);
+        Element element = selectionResolver.element(source);
         Clipboard clipboard = adapter.require(clipboardManager).getClipboard(player);
         element.getProperties().forEach(property -> {
             if (property.getType().canCopy(player)) {

@@ -29,14 +29,14 @@ public class GlowCommand<S> implements CommandDefinition<S> {
 
     @Override
     public LiteralArgumentBuilder<S> create() {
-        return LiteralArgumentBuilder.<S>literal("glow")
+        return adapter.literal("glow")
                 .requires(selectionResolver.propertyPermission(DisplayPropertyTypes.GLOW_COLOR))
-                .then(LiteralArgumentBuilder.<S>literal("color")
+                .then(adapter.literal("color")
                         .then(adapter.namedColorArgument("name")
                                 .executes(context -> setColor(context, adapter.getNamedColor(context, "name"))))
                         .then(adapter.hexColorArgument("hex")
                                 .executes(context -> setColor(context, adapter.getHexColor(context, "hex")))))
-                .then(LiteralArgumentBuilder.<S>literal("reset")
+                .then(adapter.literal("reset")
                         .executes(this::reset));
     }
 
@@ -46,8 +46,8 @@ public class GlowCommand<S> implements CommandDefinition<S> {
     }
 
     private int setColor(CommandContext<S> context, TextColor color) throws CommandSyntaxException {
-        CommandSource source = adapter.mapSource(context.getSource());
-        PropertyContainer properties = selectionResolver.properties(context, selectionResolver.selection(context));
+        CommandSource source = adapter.getSource(context);
+        PropertyContainer properties = selectionResolver.properties(source, selectionResolver.selection(source));
         Property<Optional<RGBColor>> property = properties.getOrNull(DisplayPropertyTypes.GLOW_COLOR);
         if (property == null) {
             source.sendMessage(Message.error("easyarmorstands.error.glow-color-unsupported"));
@@ -65,8 +65,8 @@ public class GlowCommand<S> implements CommandDefinition<S> {
     }
 
     private int reset(CommandContext<S> context) throws CommandSyntaxException {
-        CommandSource source = adapter.mapSource(context.getSource());
-        PropertyContainer properties = selectionResolver.properties(context, selectionResolver.selection(context));
+        CommandSource source = adapter.getSource(context);
+        PropertyContainer properties = selectionResolver.properties(source, selectionResolver.selection(source));
         Property<Optional<RGBColor>> property = properties.getOrNull(DisplayPropertyTypes.GLOW_COLOR);
         if (property == null) {
             source.sendMessage(Message.error("easyarmorstands.error.glow-color-unsupported"));

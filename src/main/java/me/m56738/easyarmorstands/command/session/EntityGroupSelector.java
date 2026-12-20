@@ -39,9 +39,9 @@ public class EntityGroupSelector<S> {
     }
 
     public int select(CommandContext<S> context, Iterable<Entity> entities) throws CommandSyntaxException {
-        CommandSource source = adapter.mapSource(context.getSource());
+        CommandSource source = adapter.getSource(context);
         Player player = adapter.requireExecutorPlayer(source);
-        Session session = selectionResolver.session(context);
+        Session session = selectionResolver.session(source);
         ElementAccessChecker accessChecker = adapter.require(this.accessChecker);
         EntityElementResolver entityElementResolver = adapter.require(this.entityElementResolver);
         int limit = adapter.require(config).editor.selection.group.limit;

@@ -1,10 +1,7 @@
 package me.m56738.easyarmorstands.command.session;
 
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.BoolArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import me.m56738.easyarmorstands.EasyArmorStandsCommon;
@@ -32,17 +29,17 @@ public class NameCommand<S> implements CommandDefinition<S> {
 
     @Override
     public LiteralArgumentBuilder<S> create() {
-        return LiteralArgumentBuilder.<S>literal("name")
+        return adapter.literal("name")
                 .requires(selectionResolver.propertyPermission(EntityPropertyTypes.CUSTOM_NAME))
                 .executes(this::show)
-                .then(LiteralArgumentBuilder.<S>literal("set")
-                        .then(RequiredArgumentBuilder.<S, String>argument("value", StringArgumentType.greedyString())
+                .then(adapter.literal("set")
+                        .then(adapter.greedyStringArgument("value")
                                 .executes(this::set)))
-                .then(LiteralArgumentBuilder.<S>literal("clear")
+                .then(adapter.literal("clear")
                         .executes(this::clear))
-                .then(LiteralArgumentBuilder.<S>literal("visible")
+                .then(adapter.literal("visible")
                         .requires(selectionResolver.propertyPermission(EntityPropertyTypes.CUSTOM_NAME_VISIBLE))
-                        .then(RequiredArgumentBuilder.<S, Boolean>argument("value", BoolArgumentType.bool())
+                        .then(adapter.booleanArgument("value")
                                 .executes(this::setVisible)));
     }
 
@@ -52,8 +49,8 @@ public class NameCommand<S> implements CommandDefinition<S> {
     }
 
     private int show(CommandContext<S> context) throws CommandSyntaxException {
-        CommandSource source = adapter.mapSource(context.getSource());
-        PropertyContainer properties = selectionResolver.properties(context, selectionResolver.selection(context));
+        CommandSource source = adapter.getSource(context);
+        PropertyContainer properties = selectionResolver.properties(source, selectionResolver.selection(source));
         Property<Optional<Component>> property = properties.getOrNull(EntityPropertyTypes.CUSTOM_NAME);
         if (property == null) {
             source.sendMessage(Message.error("easyarmorstands.error.name-unsupported"));
@@ -65,9 +62,9 @@ public class NameCommand<S> implements CommandDefinition<S> {
     }
 
     private int set(CommandContext<S> context) throws CommandSyntaxException {
-        CommandSource source = adapter.mapSource(context.getSource());
-        Component name = EasyArmorStandsCommon.miniMessage().deserialize(StringArgumentType.getString(context, "value"));
-        PropertyContainer properties = selectionResolver.properties(context, selectionResolver.selection(context));
+        CommandSource source = adapter.getSource(context);
+        Component name = EasyArmorStandsCommon.miniMessage().deserialize(adapter.getString(context, "value"));
+        PropertyContainer properties = selectionResolver.properties(source, selectionResolver.selection(source));
         Property<Optional<Component>> nameProperty = properties.getOrNull(EntityPropertyTypes.CUSTOM_NAME);
         if (nameProperty == null) {
             source.sendMessage(Message.error("easyarmorstands.error.name-unsupported"));
@@ -88,8 +85,8 @@ public class NameCommand<S> implements CommandDefinition<S> {
     }
 
     private int clear(CommandContext<S> context) throws CommandSyntaxException {
-        CommandSource source = adapter.mapSource(context.getSource());
-        PropertyContainer properties = selectionResolver.properties(context, selectionResolver.selection(context));
+        CommandSource source = adapter.getSource(context);
+        PropertyContainer properties = selectionResolver.properties(source, selectionResolver.selection(source));
         Property<Optional<Component>> nameProperty = properties.getOrNull(EntityPropertyTypes.CUSTOM_NAME);
         if (nameProperty == null) {
             source.sendMessage(Message.error("easyarmorstands.error.name-unsupported"));
@@ -109,9 +106,9 @@ public class NameCommand<S> implements CommandDefinition<S> {
     }
 
     private int setVisible(CommandContext<S> context) throws CommandSyntaxException {
-        CommandSource source = adapter.mapSource(context.getSource());
-        boolean visible = BoolArgumentType.getBool(context, "value");
-        PropertyContainer properties = selectionResolver.properties(context, selectionResolver.selection(context));
+        CommandSource source = adapter.getSource(context);
+        boolean visible = adapter.getBoolean(context, "value");
+        PropertyContainer properties = selectionResolver.properties(source, selectionResolver.selection(source));
         Property<Boolean> property = properties.getOrNull(EntityPropertyTypes.CUSTOM_NAME_VISIBLE);
         if (property == null) {
             source.sendMessage(Message.error("easyarmorstands.error.name-unsupported"));

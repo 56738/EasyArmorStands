@@ -29,7 +29,7 @@ public class HistoryCommand<S> implements CommandDefinition<S> {
 
     @Override
     public LiteralArgumentBuilder<S> create() {
-        return LiteralArgumentBuilder.<S>literal("history")
+        return adapter.literal("history")
                 .requires(adapter.permission(Permissions.HISTORY))
                 .executes(this::run);
     }
@@ -40,7 +40,7 @@ public class HistoryCommand<S> implements CommandDefinition<S> {
     }
 
     private int run(CommandContext<S> context) throws CommandSyntaxException {
-        CommandSource source = adapter.mapSource(context.getSource());
+        CommandSource source = adapter.getSource(context);
         Player player = adapter.requireExecutorPlayer(source);
         History history = adapter.require(historyManager).getHistory(player);
         if (history.getPast().isEmpty()) {

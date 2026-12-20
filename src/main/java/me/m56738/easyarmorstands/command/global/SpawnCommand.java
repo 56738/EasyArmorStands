@@ -24,7 +24,7 @@ public class SpawnCommand<S> implements CommandDefinition<S> {
 
     @Override
     public LiteralArgumentBuilder<S> create() {
-        return LiteralArgumentBuilder.<S>literal("spawn")
+        return adapter.literal("spawn")
                 .requires(adapter.permission(Permissions.SPAWN))
                 .executes(this::run);
     }
@@ -35,7 +35,7 @@ public class SpawnCommand<S> implements CommandDefinition<S> {
     }
 
     private int run(CommandContext<S> context) throws CommandSyntaxException {
-        CommandSource source = adapter.mapSource(context.getSource());
+        CommandSource source = adapter.getSource(context);
         Player player = adapter.requireExecutorPlayer(source);
         EasyArmorStandsCommon common = adapter.require(this.common);
         common.openSpawnMenu(player);

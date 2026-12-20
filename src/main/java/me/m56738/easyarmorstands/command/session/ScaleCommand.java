@@ -1,10 +1,7 @@
 package me.m56738.easyarmorstands.command.session;
 
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.DoubleArgumentType;
-import com.mojang.brigadier.arguments.FloatArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import me.m56738.easyarmorstands.api.Axis;
@@ -42,15 +39,15 @@ public class ScaleCommand<S> implements CommandDefinition<S> {
 
     @Override
     public LiteralArgumentBuilder<S> create() {
-        LiteralArgumentBuilder<S> builder = LiteralArgumentBuilder.<S>literal("scale")
-                .then(RequiredArgumentBuilder.<S, Double>argument("value", DoubleArgumentType.doubleArg())
+        LiteralArgumentBuilder<S> builder = adapter.literal("scale")
+                .then(adapter.doubleArgument("value")
                         .requires(selectionResolver.propertyPermission(EntityPropertyTypes.SCALE))
                         .executes(this::run));
         for (Axis axis : Axis.values()) {
-            builder.then(LiteralArgumentBuilder.<S>literal(axis.getName().toLowerCase(Locale.ROOT))
+            builder.then(adapter.literal(axis.getName().toLowerCase(Locale.ROOT))
                     .requires(selectionResolver.propertyPermission(DisplayPropertyTypes.SCALE))
                     .executes(context -> showAxis(context, axis))
-                    .then(RequiredArgumentBuilder.<S, Float>argument("value", FloatArgumentType.floatArg(0))
+                    .then(adapter.floatArgument("value", 0)
                             .executes(context -> setAxis(context, axis))));
         }
         return builder;
@@ -62,12 +59,12 @@ public class ScaleCommand<S> implements CommandDefinition<S> {
     }
 
     private int run(CommandContext<S> context) throws CommandSyntaxException {
-        CommandSource source = adapter.mapSource(context.getSource());
-        double value = DoubleArgumentType.getDouble(context, "value");
-        Element element = selectionResolver.element(context);
+        CommandSource source = adapter.getSource(context);
+        double value = adapter.getDouble(context, "value");
+        Element element = selectionResolver.element(source);
         ScaleTool scaleTool = null;
         if (element instanceof EditableElement editableElement) {
-            PropertyContainer properties = selectionResolver.properties(context, element);
+            PropertyContainer properties = selectionResolver.properties(source, element);
             ToolProvider tools = editableElement.getTools(properties);
             scaleTool = tools.scale(ToolContext.of(tools.position(), tools.rotation()));
         }
@@ -83,8 +80,8 @@ public class ScaleCommand<S> implements CommandDefinition<S> {
     }
 
     private int showAxis(CommandContext<S> context, Axis axis) throws CommandSyntaxException {
-        CommandSource source = adapter.mapSource(context.getSource());
-        PropertyContainer properties = selectionResolver.properties(context, selectionResolver.selection(context));
+        CommandSource source = adapter.getSource(context);
+        PropertyContainer properties = selectionResolver.properties(source, selectionResolver.selection(source));
         Property<Vector3fc> property = properties.getOrNull(DisplayPropertyTypes.SCALE);
         if (property == null) {
             source.sendMessage(Message.error("easyarmorstands.error.scale-unsupported"));
@@ -101,9 +98,9 @@ public class ScaleCommand<S> implements CommandDefinition<S> {
     }
 
     private int setAxis(CommandContext<S> context, Axis axis) throws CommandSyntaxException {
-        CommandSource source = adapter.mapSource(context.getSource());
-        float value = FloatArgumentType.getFloat(context, "value");
-        PropertyContainer properties = selectionResolver.properties(context, selectionResolver.selection(context));
+        CommandSource source = adapter.getSource(context);
+        float value = adapter.getFloat(context, "value");
+        PropertyContainer properties = selectionResolver.properties(source, selectionResolver.selection(source));
         Property<Vector3fc> property = properties.getOrNull(DisplayPropertyTypes.SCALE);
         if (property == null) {
             source.sendMessage(Message.error("easyarmorstands.error.scale-unsupported"));

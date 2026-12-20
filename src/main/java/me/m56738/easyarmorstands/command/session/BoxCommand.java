@@ -1,9 +1,7 @@
 package me.m56738.easyarmorstands.command.session;
 
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.FloatArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import me.m56738.easyarmorstands.api.editor.Session;
@@ -31,18 +29,18 @@ public class BoxCommand<S> implements CommandDefinition<S> {
 
     @Override
     public LiteralArgumentBuilder<S> create() {
-        return LiteralArgumentBuilder.<S>literal("box")
+        return adapter.literal("box")
                 .requires(selectionResolver.propertyPermission(DisplayPropertyTypes.TRANSLATION))
                 .executes(this::edit)
-                .then(LiteralArgumentBuilder.<S>literal("width")
+                .then(adapter.literal("width")
                         .requires(selectionResolver.propertyPermission(DisplayPropertyTypes.BOX_WIDTH))
-                        .then(RequiredArgumentBuilder.<S, Float>argument("width", FloatArgumentType.floatArg())
+                        .then(adapter.floatArgument("width")
                                 .executes(this::setWidth)))
-                .then(LiteralArgumentBuilder.<S>literal("height")
+                .then(adapter.literal("height")
                         .requires(selectionResolver.propertyPermission(DisplayPropertyTypes.BOX_HEIGHT))
-                        .then(RequiredArgumentBuilder.<S, Float>argument("height", FloatArgumentType.floatArg())
+                        .then(adapter.floatArgument("height")
                                 .executes(this::setHeight)))
-                .then(LiteralArgumentBuilder.<S>literal("remove")
+                .then(adapter.literal("remove")
                         .requires(selectionResolver.propertyPermission(DisplayPropertyTypes.BOX_HEIGHT))
                         .executes(this::remove));
     }
@@ -53,22 +51,22 @@ public class BoxCommand<S> implements CommandDefinition<S> {
     }
 
     private int edit(CommandContext<S> context) throws CommandSyntaxException {
-        CommandSource source = adapter.mapSource(context.getSource());
-        Session session = selectionResolver.session(context);
-        Element element = selectionResolver.element(context);
+        CommandSource source = adapter.getSource(context);
+        Session session = selectionResolver.session(source);
+        Element element = selectionResolver.element(source);
         if (!(element instanceof DisplayElement<?>)) {
             source.sendMessage(Message.error("easyarmorstands.error.box-unsupported"));
             return 0;
         }
-        PropertyContainer properties = selectionResolver.properties(context, element);
+        PropertyContainer properties = selectionResolver.properties(source, element);
         session.pushLayer(new DisplayBoxLayer(session, properties));
         return Command.SINGLE_SUCCESS;
     }
 
     private int setWidth(CommandContext<S> context) throws CommandSyntaxException {
-        CommandSource source = adapter.mapSource(context.getSource());
-        float value = FloatArgumentType.getFloat(context, "width");
-        PropertyContainer properties = selectionResolver.properties(context, selectionResolver.selection(context));
+        CommandSource source = adapter.getSource(context);
+        float value = adapter.getFloat(context, "width");
+        PropertyContainer properties = selectionResolver.properties(source, selectionResolver.selection(source));
         Property<Float> widthProperty = properties.getOrNull(DisplayPropertyTypes.BOX_WIDTH);
         if (widthProperty == null) {
             source.sendMessage(Message.error("easyarmorstands.error.box-unsupported"));
@@ -89,9 +87,9 @@ public class BoxCommand<S> implements CommandDefinition<S> {
     }
 
     private int setHeight(CommandContext<S> context) throws CommandSyntaxException {
-        CommandSource source = adapter.mapSource(context.getSource());
-        float value = FloatArgumentType.getFloat(context, "height");
-        PropertyContainer properties = selectionResolver.properties(context, selectionResolver.selection(context));
+        CommandSource source = adapter.getSource(context);
+        float value = adapter.getFloat(context, "height");
+        PropertyContainer properties = selectionResolver.properties(source, selectionResolver.selection(source));
         Property<Float> heightProperty = properties.getOrNull(DisplayPropertyTypes.BOX_HEIGHT);
         if (heightProperty == null) {
             source.sendMessage(Message.error("easyarmorstands.error.box-unsupported"));
@@ -112,8 +110,8 @@ public class BoxCommand<S> implements CommandDefinition<S> {
     }
 
     private int remove(CommandContext<S> context) throws CommandSyntaxException {
-        CommandSource source = adapter.mapSource(context.getSource());
-        PropertyContainer properties = selectionResolver.properties(context, selectionResolver.selection(context));
+        CommandSource source = adapter.getSource(context);
+        PropertyContainer properties = selectionResolver.properties(source, selectionResolver.selection(source));
 
         int success = 0;
         Property<Float> widthProperty = properties.getOrNull(DisplayPropertyTypes.BOX_WIDTH);

@@ -2,9 +2,7 @@ package me.m56738.easyarmorstands.command.session;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.StringReader;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.suggestion.Suggestions;
@@ -32,10 +30,10 @@ public class SetCommand<S> implements CommandDefinition<S> {
 
     @Override
     public LiteralArgumentBuilder<S> create() {
-        return LiteralArgumentBuilder.<S>literal("set")
+        return adapter.literal("set")
                 .requires(adapter.permission(Permissions.EDIT))
-                .then(RequiredArgumentBuilder.<S, String>argument("value", StringArgumentType.greedyString())
-                        .suggests(this::suggest)
+                .then(adapter.greedyStringArgument("value")
+                        .suggests(adapter.suggestions(this::suggest))
                         .executes(this::run));
     }
 
@@ -45,9 +43,9 @@ public class SetCommand<S> implements CommandDefinition<S> {
     }
 
     private int run(CommandContext<S> context) throws CommandSyntaxException {
-        CommandSource source = adapter.mapSource(context.getSource());
-        ValueLayer<?> layer = valueLayer(context);
-        return set(source, layer, StringArgumentType.getString(context, "value"));
+        CommandSource source = adapter.getSource(context);
+        ValueLayer<?> layer = valueLayer(source);
+        return set(source, layer, adapter.getString(context, "value"));
     }
 
     private <T> int set(CommandSource source, ValueLayer<T> layer, String input) throws CommandSyntaxException {
@@ -63,18 +61,18 @@ public class SetCommand<S> implements CommandDefinition<S> {
         return Command.SINGLE_SUCCESS;
     }
 
-    private CompletableFuture<Suggestions> suggest(CommandContext<S> context, SuggestionsBuilder builder) {
+    private CompletableFuture<Suggestions> suggest(CommandSource source, CommandContext<?> context, SuggestionsBuilder builder) {
         ValueLayer<?> layer;
         try {
-            layer = valueLayer(context);
+            layer = valueLayer(source);
         } catch (CommandSyntaxException e) {
             return builder.buildFuture();
         }
         return layer.getArgumentType().listSuggestions(context, builder);
     }
 
-    private ValueLayer<?> valueLayer(CommandContext<S> context) throws CommandSyntaxException {
-        Layer layer = selectionResolver.session(context).getLayer();
+    private ValueLayer<?> valueLayer(CommandSource source) throws CommandSyntaxException {
+        Layer layer = selectionResolver.session(source).getLayer();
         if (!(layer instanceof ValueLayer<?> valueLayer) || !valueLayer.canSetValue()) {
             throw adapter.createException(Message.component("easyarmorstands.error.set-unsupported"));
         }

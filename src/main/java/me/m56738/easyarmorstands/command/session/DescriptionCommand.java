@@ -1,9 +1,7 @@
 package me.m56738.easyarmorstands.command.session;
 
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import me.m56738.easyarmorstands.EasyArmorStandsCommon;
@@ -31,13 +29,13 @@ public class DescriptionCommand<S> implements CommandDefinition<S> {
 
     @Override
     public LiteralArgumentBuilder<S> create() {
-        return LiteralArgumentBuilder.<S>literal("description")
+        return adapter.literal("description")
                 .requires(selectionResolver.propertyPermission(MannequinPropertyTypes.DESCRIPTION))
                 .executes(this::show)
-                .then(LiteralArgumentBuilder.<S>literal("set")
-                        .then(RequiredArgumentBuilder.<S, String>argument("value", StringArgumentType.greedyString())
+                .then(adapter.literal("set")
+                        .then(adapter.greedyStringArgument("value")
                                 .executes(this::set)))
-                .then(LiteralArgumentBuilder.<S>literal("clear")
+                .then(adapter.literal("clear")
                         .executes(this::clear));
     }
 
@@ -47,8 +45,8 @@ public class DescriptionCommand<S> implements CommandDefinition<S> {
     }
 
     private int show(CommandContext<S> context) throws CommandSyntaxException {
-        CommandSource source = adapter.mapSource(context.getSource());
-        PropertyContainer properties = selectionResolver.properties(context, selectionResolver.selection(context));
+        CommandSource source = adapter.getSource(context);
+        PropertyContainer properties = selectionResolver.properties(source, selectionResolver.selection(source));
         Property<Optional<Component>> property = properties.getOrNull(MannequinPropertyTypes.DESCRIPTION);
         if (property == null) {
             source.sendMessage(Message.error("easyarmorstands.error.description-unsupported"));
@@ -60,9 +58,9 @@ public class DescriptionCommand<S> implements CommandDefinition<S> {
     }
 
     private int set(CommandContext<S> context) throws CommandSyntaxException {
-        CommandSource source = adapter.mapSource(context.getSource());
-        Component description = EasyArmorStandsCommon.miniMessage().deserialize(StringArgumentType.getString(context, "value"));
-        PropertyContainer properties = selectionResolver.properties(context, selectionResolver.selection(context));
+        CommandSource source = adapter.getSource(context);
+        Component description = EasyArmorStandsCommon.miniMessage().deserialize(adapter.getString(context, "value"));
+        PropertyContainer properties = selectionResolver.properties(source, selectionResolver.selection(source));
         Property<Optional<Component>> property = properties.getOrNull(MannequinPropertyTypes.DESCRIPTION);
         if (property == null) {
             source.sendMessage(Message.error("easyarmorstands.error.description-unsupported"));
@@ -75,8 +73,8 @@ public class DescriptionCommand<S> implements CommandDefinition<S> {
     }
 
     private int clear(CommandContext<S> context) throws CommandSyntaxException {
-        CommandSource source = adapter.mapSource(context.getSource());
-        PropertyContainer properties = selectionResolver.properties(context, selectionResolver.selection(context));
+        CommandSource source = adapter.getSource(context);
+        PropertyContainer properties = selectionResolver.properties(source, selectionResolver.selection(source));
         Property<Optional<Component>> property = properties.getOrNull(MannequinPropertyTypes.DESCRIPTION);
         if (property == null) {
             source.sendMessage(Message.error("easyarmorstands.error.description-unsupported"));

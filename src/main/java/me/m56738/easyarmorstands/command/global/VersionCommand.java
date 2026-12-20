@@ -27,7 +27,7 @@ public class VersionCommand<S> implements CommandDefinition<S> {
 
     @Override
     public LiteralArgumentBuilder<S> create() {
-        return LiteralArgumentBuilder.<S>literal("version")
+        return adapter.literal("version")
                 .requires(adapter.permission(Permissions.VERSION))
                 .executes(this::run);
     }
@@ -39,7 +39,7 @@ public class VersionCommand<S> implements CommandDefinition<S> {
 
     private int run(CommandContext<S> context) throws CommandSyntaxException {
         EasyArmorStandsCommon common = adapter.require(this.common);
-        CommandSource source = adapter.mapSource(context.getSource());
+        CommandSource source = adapter.getSource(context);
         source.sendMessage(Component.text("EasyArmorStands v" + common.getVersion(), NamedTextColor.GOLD));
         source.sendMessage(Component.text(URL).clickEvent(ClickEvent.openUrl(URL)));
         return Command.SINGLE_SUCCESS;

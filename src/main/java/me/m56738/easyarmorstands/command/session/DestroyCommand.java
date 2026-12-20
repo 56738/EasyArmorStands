@@ -40,7 +40,7 @@ public class DestroyCommand<S> implements CommandDefinition<S> {
 
     @Override
     public LiteralArgumentBuilder<S> create() {
-        return LiteralArgumentBuilder.<S>literal("destroy")
+        return adapter.literal("destroy")
                 .requires(adapter.permission(Permissions.DESTROY))
                 .executes(this::run);
     }
@@ -51,9 +51,9 @@ public class DestroyCommand<S> implements CommandDefinition<S> {
     }
 
     private int run(CommandContext<S> context) throws CommandSyntaxException {
-        CommandSource source = adapter.mapSource(context.getSource());
+        CommandSource source = adapter.getSource(context);
         Player player = adapter.requireExecutorPlayer(source);
-        ElementSelection selection = selectionResolver.selection(context);
+        ElementSelection selection = selectionResolver.selection(source);
         ElementAccessChecker accessChecker = adapter.require(this.accessChecker);
         ActionFactory actionFactory = adapter.require(this.actionFactory);
 

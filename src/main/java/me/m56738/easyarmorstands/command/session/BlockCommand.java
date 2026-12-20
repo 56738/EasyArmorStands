@@ -27,7 +27,7 @@ public class BlockCommand<S> implements CommandDefinition<S> {
 
     @Override
     public LiteralArgumentBuilder<S> create() {
-        return LiteralArgumentBuilder.<S>literal("block")
+        return adapter.literal("block")
                 .requires(selectionResolver.propertyPermission(BlockDisplayPropertyTypes.BLOCK))
                 .executes(this::show)
                 .then(adapter.blockDataArgument("value")
@@ -40,8 +40,8 @@ public class BlockCommand<S> implements CommandDefinition<S> {
     }
 
     private int show(CommandContext<S> context) throws CommandSyntaxException {
-        CommandSource source = adapter.mapSource(context.getSource());
-        PropertyContainer properties = selectionResolver.properties(context, selectionResolver.selection(context));
+        CommandSource source = adapter.getSource(context);
+        PropertyContainer properties = selectionResolver.properties(source, selectionResolver.selection(source));
         Property<BlockData> property = properties.getOrNull(BlockDisplayPropertyTypes.BLOCK);
         if (property == null) {
             source.sendMessage(Message.error("easyarmorstands.error.property-not-supported"));
@@ -57,9 +57,9 @@ public class BlockCommand<S> implements CommandDefinition<S> {
     }
 
     private int set(CommandContext<S> context) throws CommandSyntaxException {
-        CommandSource source = adapter.mapSource(context.getSource());
+        CommandSource source = adapter.getSource(context);
         BlockData value = adapter.getBlockData(context, "value");
-        PropertyContainer properties = selectionResolver.properties(context, selectionResolver.selection(context));
+        PropertyContainer properties = selectionResolver.properties(source, selectionResolver.selection(source));
         Property<BlockData> property = properties.getOrNull(BlockDisplayPropertyTypes.BLOCK);
         if (property == null) {
             source.sendMessage(Message.error("easyarmorstands.error.property-not-supported"));

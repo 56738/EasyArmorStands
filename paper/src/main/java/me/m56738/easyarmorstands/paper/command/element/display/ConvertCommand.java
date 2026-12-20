@@ -79,7 +79,7 @@ public class ConvertCommand implements CommandDefinition<CommandSourceStack> {
 
     @Override
     public LiteralArgumentBuilder<CommandSourceStack> create() {
-        return LiteralArgumentBuilder.<CommandSourceStack>literal("convert")
+        return adapter.literal("convert")
                 .requires(adapter.permission(Permissions.CONVERT))
                 .executes(this::run);
     }
@@ -90,10 +90,10 @@ public class ConvertCommand implements CommandDefinition<CommandSourceStack> {
     }
 
     private int run(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        CommandSource source = adapter.mapSource(context.getSource());
+        CommandSource source = adapter.getSource(context);
         Player player = adapter.requireExecutorPlayer(source);
-        Session session = selectionResolver.session(context);
-        ElementSelection selection = selectionResolver.selection(context);
+        Session session = selectionResolver.session(source);
+        ElementSelection selection = selectionResolver.selection(source);
         ElementAccessChecker accessChecker = adapter.require(this.accessChecker);
         ActionFactory actionFactory = adapter.require(this.actionFactory);
         ElementType itemDisplayType = adapter.require(elementTypeRegistry).get(EntityTypeKeys.ITEM_DISPLAY);

@@ -31,7 +31,7 @@ public class OpenCommand<S> implements CommandDefinition<S> {
 
     @Override
     public LiteralArgumentBuilder<S> create() {
-        return LiteralArgumentBuilder.<S>literal("open")
+        return adapter.literal("open")
                 .requires(adapter.permission(Permissions.OPEN))
                 .executes(this::openSelected)
                 .then(adapter.entityArgument("entity")
@@ -44,9 +44,9 @@ public class OpenCommand<S> implements CommandDefinition<S> {
     }
 
     private int openSelected(CommandContext<S> context) throws CommandSyntaxException {
-        CommandSource source = adapter.mapSource(context.getSource());
+        CommandSource source = adapter.getSource(context);
         Player player = adapter.requireExecutorPlayer(source);
-        Element element = selectionResolver.element(context);
+        Element element = selectionResolver.element(source);
         if (!(element instanceof MenuElement menuElement)) {
             source.sendMessage(Message.error("easyarmorstands.error.menu-unsupported"));
             return 0;
@@ -56,7 +56,7 @@ public class OpenCommand<S> implements CommandDefinition<S> {
     }
 
     private int openEntity(CommandContext<S> context) throws CommandSyntaxException {
-        CommandSource source = adapter.mapSource(context.getSource());
+        CommandSource source = adapter.getSource(context);
         Player player = adapter.requireExecutorPlayer(source);
         Entity entity = adapter.getEntity(context, "entity");
         Element element = adapter.require(entityElementResolver).resolve(entity);

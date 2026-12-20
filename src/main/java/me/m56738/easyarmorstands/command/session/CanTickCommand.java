@@ -1,9 +1,7 @@
 package me.m56738.easyarmorstands.command.session;
 
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import me.m56738.easyarmorstands.api.property.Property;
@@ -27,9 +25,9 @@ public class CanTickCommand<S> implements CommandDefinition<S> {
 
     @Override
     public LiteralArgumentBuilder<S> create() {
-        return LiteralArgumentBuilder.<S>literal("cantick")
+        return adapter.literal("cantick")
                 .requires(selectionResolver.propertyPermission(ArmorStandPropertyTypes.CAN_TICK))
-                .then(RequiredArgumentBuilder.<S, Boolean>argument("value", BoolArgumentType.bool())
+                .then(adapter.booleanArgument("value")
                         .executes(this::run));
     }
 
@@ -39,9 +37,9 @@ public class CanTickCommand<S> implements CommandDefinition<S> {
     }
 
     private int run(CommandContext<S> context) throws CommandSyntaxException {
-        CommandSource source = adapter.mapSource(context.getSource());
-        boolean canTick = BoolArgumentType.getBool(context, "value");
-        PropertyContainer properties = selectionResolver.properties(context, selectionResolver.selection(context));
+        CommandSource source = adapter.getSource(context);
+        boolean canTick = adapter.getBoolean(context, "value");
+        PropertyContainer properties = selectionResolver.properties(source, selectionResolver.selection(source));
         Property<Boolean> property = properties.getOrNull(ArmorStandPropertyTypes.CAN_TICK);
         if (property == null) {
             source.sendMessage(Message.error("easyarmorstands.error.can-tick-unsupported-entity"));

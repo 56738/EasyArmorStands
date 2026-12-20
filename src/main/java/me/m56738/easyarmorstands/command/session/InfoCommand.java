@@ -28,7 +28,7 @@ public class InfoCommand<S> implements CommandDefinition<S> {
 
     @Override
     public LiteralArgumentBuilder<S> create() {
-        return LiteralArgumentBuilder.<S>literal("info")
+        return adapter.literal("info")
                 .requires(adapter.permission(Permissions.INFO))
                 .executes(this::run);
     }
@@ -39,8 +39,8 @@ public class InfoCommand<S> implements CommandDefinition<S> {
     }
 
     private int run(CommandContext<S> context) throws CommandSyntaxException {
-        CommandSource source = adapter.mapSource(context.getSource());
-        Element element = selectionResolver.element(context);
+        CommandSource source = adapter.getSource(context);
+        Element element = selectionResolver.element(source);
         source.sendMessage(Message.title("easyarmorstands.info.title"));
         source.sendMessage(Message.hint("easyarmorstands.info.type", element.getType().getDisplayName().colorIfAbsent(NamedTextColor.WHITE)
                 .hoverEvent(Component.text(element.getType().key().asString()))));

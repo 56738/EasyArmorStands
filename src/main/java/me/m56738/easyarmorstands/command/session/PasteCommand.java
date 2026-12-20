@@ -31,7 +31,7 @@ public class PasteCommand<S> implements CommandDefinition<S> {
 
     @Override
     public LiteralArgumentBuilder<S> create() {
-        return LiteralArgumentBuilder.<S>literal("paste")
+        return adapter.literal("paste")
                 .requires(adapter.permission(Permissions.CLIPBOARD))
                 .executes(this::run);
     }
@@ -42,9 +42,9 @@ public class PasteCommand<S> implements CommandDefinition<S> {
     }
 
     private int run(CommandContext<S> context) throws CommandSyntaxException {
-        CommandSource source = adapter.mapSource(context.getSource());
+        CommandSource source = adapter.getSource(context);
         Player player = adapter.requireExecutorPlayer(source);
-        ElementSelection selection = selectionResolver.selection(context);
+        ElementSelection selection = selectionResolver.selection(source);
         Clipboard clipboard = adapter.require(clipboardManager).getClipboard(player);
         if (clipboard.getProperties().isEmpty()) {
             source.sendMessage(Message.error("easyarmorstands.error.clipboard-empty"));
@@ -54,7 +54,7 @@ public class PasteCommand<S> implements CommandDefinition<S> {
         }
 
         PropertyCopier copier = new PropertyCopier();
-        PropertyContainer properties = selectionResolver.properties(context, selection);
+        PropertyContainer properties = selectionResolver.properties(source, selection);
         copier.copyProperties(properties, clipboard.getProperties());
         properties.commit(Message.component("easyarmorstands.history.clipboard-pasted"));
 

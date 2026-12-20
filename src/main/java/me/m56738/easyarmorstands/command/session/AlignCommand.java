@@ -2,7 +2,6 @@ package me.m56738.easyarmorstands.command.session;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import me.m56738.easyarmorstands.api.element.Element;
@@ -25,8 +24,6 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.Locale;
 
-import static com.mojang.brigadier.arguments.DoubleArgumentType.doubleArg;
-import static com.mojang.brigadier.arguments.DoubleArgumentType.getDouble;
 
 public class AlignCommand<S> implements CommandDefinition<S> {
     private final CommandAdapter<S> adapter;
@@ -39,16 +36,16 @@ public class AlignCommand<S> implements CommandDefinition<S> {
 
     @Override
     public LiteralArgumentBuilder<S> create() {
-        LiteralArgumentBuilder<S> root = LiteralArgumentBuilder.<S>literal("align")
+        LiteralArgumentBuilder<S> root = adapter.literal("align")
                 .requires(adapter.permission(Permissions.ALIGN))
                 .executes(context -> run(context, AlignAxis.ALL, null, null));
         for (AlignAxis axis : AlignAxis.values()) {
-            root.then(LiteralArgumentBuilder.<S>literal(axis.name().toLowerCase(Locale.ROOT))
+            root.then(adapter.literal(axis.name().toLowerCase(Locale.ROOT))
                     .executes(context -> run(context, axis, null, null))
-                    .then(RequiredArgumentBuilder.<S, Double>argument("value", doubleArg(0.001, 1))
-                            .executes(context -> run(context, axis, getDouble(context, "value"), null))
-                            .then(RequiredArgumentBuilder.<S, Double>argument("offset", doubleArg(-1, 1))
-                                    .executes(context -> run(context, axis, getDouble(context, "value"), getDouble(context, "offset"))))));
+                    .then(adapter.doubleArgument("value", 0.001, 1)
+                            .executes(context -> run(context, axis, adapter.getDouble(context, "value"), null))
+                            .then(adapter.doubleArgument("offset", -1, 1)
+                                    .executes(context -> run(context, axis, adapter.getDouble(context, "value"), adapter.getDouble(context, "offset"))))));
         }
         return root;
     }
@@ -59,9 +56,9 @@ public class AlignCommand<S> implements CommandDefinition<S> {
     }
 
     private int run(CommandContext<S> context, AlignAxis axis, @Nullable Double value, @Nullable Double offset) throws CommandSyntaxException {
-        CommandSource source = adapter.mapSource(context.getSource());
-        Element element = selectionResolver.element(context);
-        PropertyContainer properties = selectionResolver.properties(context, element);
+        CommandSource source = adapter.getSource(context);
+        Element element = selectionResolver.element(source);
+        PropertyContainer properties = selectionResolver.properties(source, element);
 
         Property<Location> property = properties.get(EntityPropertyTypes.LOCATION);
         Vector3d offsetVector = new Vector3d();

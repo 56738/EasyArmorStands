@@ -1,8 +1,6 @@
 package me.m56738.easyarmorstands.command.global;
 
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import me.m56738.easyarmorstands.command.CommandDefinition;
@@ -28,11 +26,11 @@ public class UndoCommand<S> implements CommandDefinition<S> {
 
     @Override
     public LiteralArgumentBuilder<S> create() {
-        return LiteralArgumentBuilder.<S>literal("undo")
+        return adapter.literal("undo")
                 .requires(adapter.permission(Permissions.UNDO))
                 .executes(context -> run(context, 1))
-                .then(RequiredArgumentBuilder.<S, Integer>argument("count", IntegerArgumentType.integer(1, 10))
-                        .executes(context -> run(context, IntegerArgumentType.getInteger(context, "count"))));
+                .then(adapter.integerArgument("count", 1, 10)
+                        .executes(context -> run(context, adapter.getInteger(context, "count"))));
     }
 
     @Override
@@ -41,7 +39,7 @@ public class UndoCommand<S> implements CommandDefinition<S> {
     }
 
     private int run(CommandContext<S> context, int count) throws CommandSyntaxException {
-        CommandSource source = adapter.mapSource(context.getSource());
+        CommandSource source = adapter.getSource(context);
         Player player = adapter.requireExecutorPlayer(source);
         History history = adapter.require(historyManager).getHistory(player);
         int done = 0;

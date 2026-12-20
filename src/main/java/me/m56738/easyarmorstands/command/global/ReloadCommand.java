@@ -24,7 +24,7 @@ public class ReloadCommand<S> implements CommandDefinition<S> {
 
     @Override
     public LiteralArgumentBuilder<S> create() {
-        return LiteralArgumentBuilder.<S>literal("reload")
+        return adapter.literal("reload")
                 .requires(adapter.permission(Permissions.RELOAD))
                 .executes(this::run);
     }
@@ -36,7 +36,7 @@ public class ReloadCommand<S> implements CommandDefinition<S> {
 
     private int run(CommandContext<S> context) throws CommandSyntaxException {
         EasyArmorStandsCommon common = adapter.require(this.common);
-        CommandSource source = adapter.mapSource(context.getSource());
+        CommandSource source = adapter.getSource(context);
         common.reload();
         source.sendMessage(Message.success("easyarmorstands.success.reloaded-config"));
         return Command.SINGLE_SUCCESS;

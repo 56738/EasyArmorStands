@@ -1,9 +1,7 @@
 package me.m56738.easyarmorstands.command.session;
 
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.FloatArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import me.m56738.easyarmorstands.api.property.Property;
@@ -27,9 +25,9 @@ public class ViewRangeCommand<S> implements CommandDefinition<S> {
 
     @Override
     public LiteralArgumentBuilder<S> create() {
-        return LiteralArgumentBuilder.<S>literal("viewrange")
+        return adapter.literal("viewrange")
                 .requires(selectionResolver.propertyPermission(DisplayPropertyTypes.VIEW_RANGE))
-                .then(RequiredArgumentBuilder.<S, Float>argument("value", FloatArgumentType.floatArg())
+                .then(adapter.floatArgument("value")
                         .executes(this::run));
     }
 
@@ -39,9 +37,9 @@ public class ViewRangeCommand<S> implements CommandDefinition<S> {
     }
 
     private int run(CommandContext<S> context) throws CommandSyntaxException {
-        CommandSource source = adapter.mapSource(context.getSource());
-        float value = FloatArgumentType.getFloat(context, "value");
-        PropertyContainer properties = selectionResolver.properties(context, selectionResolver.selection(context));
+        CommandSource source = adapter.getSource(context);
+        float value = adapter.getFloat(context, "value");
+        PropertyContainer properties = selectionResolver.properties(source, selectionResolver.selection(source));
         Property<Float> property = properties.getOrNull(DisplayPropertyTypes.VIEW_RANGE);
         if (property == null) {
             source.sendMessage(Message.error("easyarmorstands.error.view-range-unsupported"));

@@ -1,8 +1,6 @@
 package me.m56738.easyarmorstands.command.session;
 
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.suggestion.Suggestions;
@@ -50,23 +48,23 @@ public class TagCommand<S> implements CommandDefinition<S> {
 
     @Override
     public LiteralArgumentBuilder<S> create() {
-        return LiteralArgumentBuilder.<S>literal("tag")
-                .then(LiteralArgumentBuilder.<S>literal("add")
+        return adapter.literal("tag")
+                .then(adapter.literal("add")
                         .requires(selectionResolver.propertyPermission(EntityPropertyTypes.TAGS))
-                        .then(RequiredArgumentBuilder.<S, String>argument("value", StringArgumentType.word())
+                        .then(adapter.wordArgument("value")
                                 .executes(this::add)))
-                .then(LiteralArgumentBuilder.<S>literal("remove")
+                .then(adapter.literal("remove")
                         .requires(selectionResolver.propertyPermission(EntityPropertyTypes.TAGS))
-                        .then(RequiredArgumentBuilder.<S, String>argument("value", StringArgumentType.word())
-                                .suggests(this::suggestSelectionTags)
+                        .then(adapter.wordArgument("value")
+                                .suggests(adapter.suggestions(this::suggestSelectionTags))
                                 .executes(this::remove)))
-                .then(LiteralArgumentBuilder.<S>literal("list")
+                .then(adapter.literal("list")
                         .requires(selectionResolver.propertyPermission(EntityPropertyTypes.TAGS))
                         .executes(this::list))
-                .then(LiteralArgumentBuilder.<S>literal("select")
+                .then(adapter.literal("select")
                         .requires(adapter.permission(Permissions.SELECT_TAG))
-                        .then(RequiredArgumentBuilder.<S, String>argument("value", StringArgumentType.word())
-                                .suggests(this::suggestDiscoverableTags)
+                        .then(adapter.wordArgument("value")
+                                .suggests(adapter.suggestions(this::suggestDiscoverableTags))
                                 .executes(this::select)));
     }
 
@@ -76,12 +74,12 @@ public class TagCommand<S> implements CommandDefinition<S> {
     }
 
     private int add(CommandContext<S> context) throws CommandSyntaxException {
-        CommandSource source = adapter.mapSource(context.getSource());
-        String tag = StringArgumentType.getString(context, "value");
-        ElementSelection selection = selectionResolver.selection(context);
+        CommandSource source = adapter.getSource(context);
+        String tag = adapter.getString(context, "value");
+        ElementSelection selection = selectionResolver.selection(source);
         List<PropertyContainer> changed = new ArrayList<>();
         for (Element element : selection.elements()) {
-            PropertyContainer properties = selectionResolver.properties(context, element);
+            PropertyContainer properties = selectionResolver.properties(source, element);
             Property<Set<String>> property = properties.getOrNull(EntityPropertyTypes.TAGS);
             if (property != null) {
                 Set<String> tags = new TreeSet<>(property.getValue());
@@ -107,12 +105,12 @@ public class TagCommand<S> implements CommandDefinition<S> {
     }
 
     private int remove(CommandContext<S> context) throws CommandSyntaxException {
-        CommandSource source = adapter.mapSource(context.getSource());
-        String tag = StringArgumentType.getString(context, "value");
-        ElementSelection selection = selectionResolver.selection(context);
+        CommandSource source = adapter.getSource(context);
+        String tag = adapter.getString(context, "value");
+        ElementSelection selection = selectionResolver.selection(source);
         List<PropertyContainer> changed = new ArrayList<>();
         for (Element element : selection.elements()) {
-            PropertyContainer properties = selectionResolver.properties(context, element);
+            PropertyContainer properties = selectionResolver.properties(source, element);
             Property<Set<String>> property = properties.getOrNull(EntityPropertyTypes.TAGS);
             if (property != null) {
                 Set<String> tags = new TreeSet<>(property.getValue());
@@ -138,8 +136,8 @@ public class TagCommand<S> implements CommandDefinition<S> {
     }
 
     private int list(CommandContext<S> context) throws CommandSyntaxException {
-        CommandSource source = adapter.mapSource(context.getSource());
-        Set<String> tags = getSelectionTags(selectionResolver.selection(context));
+        CommandSource source = adapter.getSource(context);
+        Set<String> tags = getSelectionTags(selectionResolver.selection(source));
         if (tags.isEmpty()) {
             source.sendMessage(Message.warning("easyarmorstands.warning.tags-empty"));
             return 0;
@@ -156,8 +154,8 @@ public class TagCommand<S> implements CommandDefinition<S> {
     }
 
     private int select(CommandContext<S> context) throws CommandSyntaxException {
-        Player player = adapter.requireExecutorPlayer(adapter.mapSource(context.getSource()));
-        String tag = StringArgumentType.getString(context, "value");
+        Player player = adapter.requireExecutorPlayer(adapter.getSource(context));
+        String tag = adapter.getString(context, "value");
         List<Entity> entities = new ArrayList<>();
         for (Entity entity : player.world().getEntities()) {
             if (entity.getScoreboardTags().contains(tag)) {
@@ -167,8 +165,8 @@ public class TagCommand<S> implements CommandDefinition<S> {
         return groupSelector.select(context, entities);
     }
 
-    private CompletableFuture<Suggestions> suggestDiscoverableTags(CommandContext<S> context, SuggestionsBuilder builder) {
-        Player player = adapter.mapSource(context.getSource()).executorPlayer();
+    private CompletableFuture<Suggestions> suggestDiscoverableTags(CommandSource source, CommandContext<?> context, SuggestionsBuilder builder) {
+        Player player = source.executorPlayer();
         if (player == null || !accessChecker.isValid() || !entityElementResolver.isValid()) {
             return builder.buildFuture();
         }
@@ -194,10 +192,10 @@ public class TagCommand<S> implements CommandDefinition<S> {
         return builder.buildFuture();
     }
 
-    private CompletableFuture<Suggestions> suggestSelectionTags(CommandContext<S> context, SuggestionsBuilder builder) {
+    private CompletableFuture<Suggestions> suggestSelectionTags(CommandSource source, CommandContext<?> context, SuggestionsBuilder builder) {
         ElementSelection selection;
         try {
-            selection = selectionResolver.selection(context);
+            selection = selectionResolver.selection(source);
         } catch (CommandSyntaxException e) {
             return builder.buildFuture();
         }

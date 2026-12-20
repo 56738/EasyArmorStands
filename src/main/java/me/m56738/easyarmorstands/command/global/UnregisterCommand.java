@@ -26,14 +26,14 @@ public class UnregisterCommand<S> implements CommandDefinition<S> {
 
     @Override
     public LiteralArgumentBuilder<S> create() {
-        return LiteralArgumentBuilder.<S>literal("unregister")
+        return adapter.literal("unregister")
                 .requires(adapter.permission(Permissions.REGISTER))
                 .then(adapter.entitiesArgument("entity")
                         .executes(this::run));
     }
 
     private int run(CommandContext<S> context) throws CommandSyntaxException {
-        CommandSource source = adapter.mapSource(context.getSource());
+        CommandSource source = adapter.getSource(context);
         EntityElementResolver entityElementResolver = adapter.require(this.entityElementResolver);
         Collection<Entity> entities = adapter.getEntities(context, "entity");
         int count = 0;

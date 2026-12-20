@@ -28,7 +28,7 @@ public class ShearCommand<S> implements CommandDefinition<S> {
 
     @Override
     public LiteralArgumentBuilder<S> create() {
-        return LiteralArgumentBuilder.<S>literal("shear")
+        return adapter.literal("shear")
                 .requires(selectionResolver.propertyPermission(DisplayPropertyTypes.RIGHT_ROTATION))
                 .executes(this::run);
     }
@@ -39,14 +39,14 @@ public class ShearCommand<S> implements CommandDefinition<S> {
     }
 
     private int run(CommandContext<S> context) throws CommandSyntaxException {
-        CommandSource source = adapter.mapSource(context.getSource());
-        Session session = selectionResolver.session(context);
-        Element element = selectionResolver.element(context);
+        CommandSource source = adapter.getSource(context);
+        Session session = selectionResolver.session(source);
+        Element element = selectionResolver.element(source);
         if (!(element instanceof DisplayElement<?> displayElement)) {
             source.sendMessage(Message.error("easyarmorstands.error.shearing-unsupported"));
             return 0;
         }
-        PropertyContainer properties = selectionResolver.properties(context, element);
+        PropertyContainer properties = selectionResolver.properties(source, element);
         session.pushLayer(new DisplayShearLayer(session, properties, displayElement));
         return Command.SINGLE_SUCCESS;
     }

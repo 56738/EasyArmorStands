@@ -32,7 +32,6 @@ import net.kyori.adventure.text.logger.slf4j.ComponentLogger;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.arguments.blocks.BlockStateParser;
 import net.minecraft.core.RegistryAccess;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
@@ -52,6 +51,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
+import java.util.function.Predicate;
 
 public abstract class ModdedPlatform implements Platform {
     private @Nullable MinecraftServer server;
@@ -219,4 +219,6 @@ public abstract class ModdedPlatform implements Platform {
     public abstract boolean hasPermission(ServerPlayer player, String permission);
 
     public abstract boolean hasPermission(CommandSourceStack stack, String permission);
+
+    public abstract Predicate<CommandSourceStack> createPermissionRequirement(String permission);
 }

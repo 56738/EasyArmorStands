@@ -2,10 +2,12 @@ package me.m56738.easyarmorstands.platform.command;
 
 import com.mojang.brigadier.LiteralMessage;
 import com.mojang.brigadier.Message;
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
+import com.mojang.brigadier.suggestion.SuggestionProvider;
 import me.m56738.easyarmorstands.platform.block.BlockData;
 import me.m56738.easyarmorstands.platform.entity.Entity;
 import me.m56738.easyarmorstands.platform.entity.Player;
@@ -23,7 +25,55 @@ public interface CommandAdapter<S> {
 
     CommandSource mapSource(S source);
 
+    default CommandSource getSource(CommandContext<S> context) {
+        return mapSource(context.getSource());
+    }
+
     ComponentSerializer<Component, Component, Message> messageSerializer();
+
+    default LiteralArgumentBuilder<S> literal(String name) {
+        return LiteralArgumentBuilder.literal(name);
+    }
+
+    SuggestionProvider<S> suggestions(CommandSuggestionProvider provider);
+
+    RequiredArgumentBuilder<S, ?> booleanArgument(String name);
+
+    boolean getBoolean(CommandContext<S> context, String name);
+
+    RequiredArgumentBuilder<S, ?> integerArgument(String name, int min, int max);
+
+    default RequiredArgumentBuilder<S, ?> integerArgument(String name) {
+        return integerArgument(name, Integer.MIN_VALUE, Integer.MAX_VALUE);
+    }
+
+    int getInteger(CommandContext<S> context, String name);
+
+    RequiredArgumentBuilder<S, ?> floatArgument(String name, float min, float max);
+
+    default RequiredArgumentBuilder<S, ?> floatArgument(String name, float min) {
+        return floatArgument(name, min, Float.MAX_VALUE);
+    }
+
+    default RequiredArgumentBuilder<S, ?> floatArgument(String name) {
+        return floatArgument(name, -Float.MAX_VALUE);
+    }
+
+    float getFloat(CommandContext<S> context, String name);
+
+    RequiredArgumentBuilder<S, ?> doubleArgument(String name, double min, double max);
+
+    default RequiredArgumentBuilder<S, ?> doubleArgument(String name) {
+        return doubleArgument(name, -Double.MAX_VALUE, Double.MAX_VALUE);
+    }
+
+    double getDouble(CommandContext<S> context, String name);
+
+    RequiredArgumentBuilder<S, ?> wordArgument(String name);
+
+    RequiredArgumentBuilder<S, ?> greedyStringArgument(String name);
+
+    String getString(CommandContext<S> context, String name);
 
     RequiredArgumentBuilder<S, ?> entityArgument(String name);
 

@@ -192,7 +192,7 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
 
     public static <S> void registerCommands(CommandRegistrar<S> registrar, CommandAdapter<S> adapter, Holder<EasyArmorStandsCommon> holder,
                                             BiConsumer<CommandBuilder<S>, SelectionResolver<S>> platformCommands) {
-        LiteralArgumentBuilder<S> root = LiteralArgumentBuilder.literal("eas");
+        LiteralArgumentBuilder<S> root = adapter.literal("eas");
         CommandBuilder<S> builder = new CommandBuilder<>(root);
         SelectionResolver<S> resolver = new SelectionResolver<>(adapter,
                 holder.map(EasyArmorStandsCommon::sessionManager),

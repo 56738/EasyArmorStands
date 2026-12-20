@@ -29,10 +29,10 @@ public class ClipboardCommand<S> implements CommandDefinition<S> {
 
     @Override
     public LiteralArgumentBuilder<S> create() {
-        return LiteralArgumentBuilder.<S>literal("clipboard")
+        return adapter.literal("clipboard")
                 .requires(adapter.permission(Permissions.CLIPBOARD))
                 .executes(this::show)
-                .then(LiteralArgumentBuilder.<S>literal("clear")
+                .then(adapter.literal("clear")
                         .executes(this::clear));
     }
 
@@ -42,7 +42,7 @@ public class ClipboardCommand<S> implements CommandDefinition<S> {
     }
 
     private int show(CommandContext<S> context) throws CommandSyntaxException {
-        CommandSource source = adapter.mapSource(context.getSource());
+        CommandSource source = adapter.getSource(context);
         Clipboard clipboard = getClipboard(source);
         if (clipboard.getProperties().isEmpty()) {
             source.sendMessage(Message.warning("easyarmorstands.warning.clipboard-empty"));
@@ -59,7 +59,7 @@ public class ClipboardCommand<S> implements CommandDefinition<S> {
     }
 
     private int clear(CommandContext<S> context) throws CommandSyntaxException {
-        CommandSource source = adapter.mapSource(context.getSource());
+        CommandSource source = adapter.getSource(context);
         Clipboard clipboard = getClipboard(source);
         if (clipboard.getProperties().isEmpty()) {
             source.sendMessage(Message.warning("easyarmorstands.warning.clipboard-empty"));

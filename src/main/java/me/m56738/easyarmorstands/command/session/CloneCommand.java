@@ -44,7 +44,7 @@ public class CloneCommand<S> implements CommandDefinition<S> {
 
     @Override
     public LiteralArgumentBuilder<S> create() {
-        return LiteralArgumentBuilder.<S>literal("clone")
+        return adapter.literal("clone")
                 .requires(adapter.permission(Permissions.CLONE))
                 .executes(this::run);
     }
@@ -55,9 +55,9 @@ public class CloneCommand<S> implements CommandDefinition<S> {
     }
 
     private int run(CommandContext<S> context) throws CommandSyntaxException {
-        CommandSource source = adapter.mapSource(context.getSource());
+        CommandSource source = adapter.getSource(context);
         Player player = adapter.requireExecutorPlayer(source);
-        ElementSelection selection = selectionResolver.selection(context);
+        ElementSelection selection = selectionResolver.selection(source);
         ElementAccessChecker accessChecker = adapter.require(this.accessChecker);
         ActionFactory actionFactory = adapter.require(this.actionFactory);
 

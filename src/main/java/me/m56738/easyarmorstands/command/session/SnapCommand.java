@@ -1,9 +1,7 @@
 package me.m56738.easyarmorstands.command.session;
 
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.DoubleArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import me.m56738.easyarmorstands.command.CommandDefinition;
@@ -28,16 +26,16 @@ public class SnapCommand<S> implements CommandDefinition<S> {
 
     @Override
     public LiteralArgumentBuilder<S> create() {
-        return LiteralArgumentBuilder.<S>literal("snap")
+        return adapter.literal("snap")
                 .requires(adapter.permission(Permissions.SNAP))
-                .then(LiteralArgumentBuilder.<S>literal("angle")
+                .then(adapter.literal("angle")
                         .executes(context -> setAngleIncrement(context, null))
-                        .then(RequiredArgumentBuilder.<S, Double>argument("value", DoubleArgumentType.doubleArg(0, 90))
-                                .executes(context -> setAngleIncrement(context, DoubleArgumentType.getDouble(context, "value")))))
-                .then(LiteralArgumentBuilder.<S>literal("move")
+                        .then(adapter.doubleArgument("value", 0, 90)
+                                .executes(context -> setAngleIncrement(context, adapter.getDouble(context, "value")))))
+                .then(adapter.literal("move")
                         .executes(context -> setPositionIncrement(context, null))
-                        .then(RequiredArgumentBuilder.<S, Double>argument("value", DoubleArgumentType.doubleArg(0, 10))
-                                .executes(context -> setPositionIncrement(context, DoubleArgumentType.getDouble(context, "value")))));
+                        .then(adapter.doubleArgument("value", 0, 10)
+                                .executes(context -> setPositionIncrement(context, adapter.getDouble(context, "value")))));
     }
 
     @Override
@@ -46,8 +44,8 @@ public class SnapCommand<S> implements CommandDefinition<S> {
     }
 
     private int setAngleIncrement(CommandContext<S> context, @Nullable Double value) throws CommandSyntaxException {
-        CommandSource source = adapter.mapSource(context.getSource());
-        SessionImpl session = selectionResolver.session(context);
+        CommandSource source = adapter.getSource(context);
+        SessionImpl session = selectionResolver.session(source);
         if (value == null) {
             value = SessionSnapper.DEFAULT_ANGLE_INCREMENT;
             if (value == session.snapper().getAngleIncrement()) {
@@ -62,8 +60,8 @@ public class SnapCommand<S> implements CommandDefinition<S> {
     }
 
     private int setPositionIncrement(CommandContext<S> context, @Nullable Double value) throws CommandSyntaxException {
-        CommandSource source = adapter.mapSource(context.getSource());
-        SessionImpl session = selectionResolver.session(context);
+        CommandSource source = adapter.getSource(context);
+        SessionImpl session = selectionResolver.session(source);
         if (value == null) {
             value = SessionSnapper.DEFAULT_POSITION_INCREMENT;
             if (value == session.snapper().getPositionIncrement()) {
