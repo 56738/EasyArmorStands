@@ -36,7 +36,7 @@ shadow = "9.6.1"
 slf4j = "2.0.17"
 towny = "0.103.2.0"
 traincarts = "2.0.5"
-worldguard = "7.0.21"
+worldguard = "7.0.22"
 
 [libraries]
 adventure-api = { module = "net.kyori:adventure-api", version.ref = "adventure" }
