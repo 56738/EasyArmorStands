@@ -2,7 +2,7 @@ package me.m56738.easyarmorstands.platform.fabric.mixin;
 
 import me.m56738.easyarmorstands.platform.fabric.FabricPlatformEvents;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.decoration.ArmorStand;
@@ -19,9 +19,9 @@ public abstract class ArmorStandMixin extends LivingEntity {
         super(type, level);
     }
 
-    @Inject(method = "kill", at = @At("HEAD"))
-    private void kill(ServerLevel level, Entity attributedTo, CallbackInfo ci) {
-        if (attributedTo instanceof Player player) {
+    @Inject(method = "kill(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;)V", at = @At("HEAD"))
+    private void kill(ServerLevel level, DamageSource source, CallbackInfo ci) {
+        if (source.getEntity() instanceof Player player) {
             FabricPlatformEvents.ENTITY_KILL.invoker().onKillEntity(player, this);
         }
     }
