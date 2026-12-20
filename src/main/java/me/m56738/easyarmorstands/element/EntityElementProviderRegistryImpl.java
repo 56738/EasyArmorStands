@@ -1,6 +1,5 @@
 package me.m56738.easyarmorstands.element;
 
-import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.EntityElementProvider;
 import me.m56738.easyarmorstands.api.element.EntityElementProvider.Priority;
@@ -17,12 +16,10 @@ import java.util.List;
 import java.util.Map;
 
 public class EntityElementProviderRegistryImpl implements EntityElementProviderRegistry {
-    private final EasyArmorStandsCommon eas;
     private final Map<Key, EntityElementProvider> providers = new HashMap<>();
     private final Map<Priority, List<EntityElementProvider>> providersByPriority = new LinkedHashMap<>();
 
-    public EntityElementProviderRegistryImpl(EasyArmorStandsCommon eas) {
-        this.eas = eas;
+    public EntityElementProviderRegistryImpl() {
         for (Priority priority : Priority.values()) {
             providersByPriority.put(priority, new ArrayList<>());
         }
@@ -52,14 +49,10 @@ public class EntityElementProviderRegistryImpl implements EntityElementProviderR
         return null;
     }
 
-    public @Nullable EntityElementProvider registerEntity(Entity entity) {
-        if (getReferencedProvider(entity) != null) {
-            return null;
-        }
+    public @Nullable EntityElementProvider findProvider(Entity entity) {
         for (List<EntityElementProvider> providers : providersByPriority.values()) {
             for (EntityElementProvider provider : providers) {
                 if (provider.getElement(entity) != null) {
-                    eas.setEntityElementProvider(entity, provider);
                     return provider;
                 }
             }
@@ -75,8 +68,8 @@ public class EntityElementProviderRegistryImpl implements EntityElementProviderR
         return provider.getElement(entity);
     }
 
-    private @Nullable EntityElementProvider getReferencedProvider(Entity entity) {
-        Key providerKey = eas.getEntityElementProvider(entity);
+    public @Nullable EntityElementProvider getReferencedProvider(Entity entity) {
+        Key providerKey = EntityElementKeys.getProvider(entity);
         if (providerKey == null) {
             return null;
         }

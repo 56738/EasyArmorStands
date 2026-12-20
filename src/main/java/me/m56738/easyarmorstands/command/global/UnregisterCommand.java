@@ -3,7 +3,7 @@ package me.m56738.easyarmorstands.command.global;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
-import me.m56738.easyarmorstands.EasyArmorStandsCommon;
+import me.m56738.easyarmorstands.api.element.EntityElementResolver;
 import me.m56738.easyarmorstands.command.CommandDefinition;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.permission.Permissions;
@@ -17,11 +17,11 @@ import java.util.Collection;
 
 public class UnregisterCommand<S> implements CommandDefinition<S> {
     private final CommandAdapter<S> adapter;
-    private final Reference<EasyArmorStandsCommon> common;
+    private final Reference<EntityElementResolver> entityElementResolver;
 
-    public UnregisterCommand(CommandAdapter<S> adapter, Reference<EasyArmorStandsCommon> common) {
+    public UnregisterCommand(CommandAdapter<S> adapter, Reference<EntityElementResolver> entityElementResolver) {
         this.adapter = adapter;
-        this.common = common;
+        this.entityElementResolver = entityElementResolver;
     }
 
     @Override
@@ -34,12 +34,12 @@ public class UnregisterCommand<S> implements CommandDefinition<S> {
 
     private int run(CommandContext<S> context) throws CommandSyntaxException {
         CommandSource source = adapter.mapSource(context.getSource());
-        EasyArmorStandsCommon common = adapter.require(this.common);
+        EntityElementResolver entityElementResolver = adapter.require(this.entityElementResolver);
         Collection<Entity> entities = adapter.getEntities(context, "entity");
         int count = 0;
         for (Entity entity : entities) {
-            if (common.getEntityElementProvider(entity) != null) {
-                common.setEntityElementProvider(entity, null);
+            if (entityElementResolver.isRegistered(entity)) {
+                entityElementResolver.unregister(entity);
                 count++;
             }
         }

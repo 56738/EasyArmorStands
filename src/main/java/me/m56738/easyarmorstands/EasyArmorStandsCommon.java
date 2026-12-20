@@ -9,7 +9,7 @@ import me.m56738.easyarmorstands.api.element.ElementDiscoverySource;
 import me.m56738.easyarmorstands.api.element.ElementSpawnRequest;
 import me.m56738.easyarmorstands.api.element.ElementType;
 import me.m56738.easyarmorstands.api.element.ElementTypeRegistry;
-import me.m56738.easyarmorstands.api.element.EntityElementProvider;
+import me.m56738.easyarmorstands.api.element.EntityElementResolver;
 import me.m56738.easyarmorstands.api.element.ReferenceProvider;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
@@ -70,9 +70,9 @@ import me.m56738.easyarmorstands.element.ElementAccessChecker;
 import me.m56738.easyarmorstands.element.ElementMenuPopulator;
 import me.m56738.easyarmorstands.element.ElementSpawnRequestImpl;
 import me.m56738.easyarmorstands.element.ElementTypeRegistryImpl;
-import me.m56738.easyarmorstands.element.EntityElementKeys;
 import me.m56738.easyarmorstands.element.EntityElementPopulator;
 import me.m56738.easyarmorstands.element.EntityElementProviderRegistryImpl;
+import me.m56738.easyarmorstands.element.EntityElementResolverImpl;
 import me.m56738.easyarmorstands.element.InteractionElementType;
 import me.m56738.easyarmorstands.element.MannequinElementType;
 import me.m56738.easyarmorstands.element.ReferenceProviderImpl;
@@ -120,8 +120,6 @@ import me.m56738.easyarmorstands.session.SessionListener;
 import me.m56738.easyarmorstands.session.SessionManagerImpl;
 import me.m56738.easyarmorstands.session.SessionToolProvider;
 import me.m56738.easyarmorstands.session.context.ClickContextImpl;
-import net.kyori.adventure.key.InvalidKeyException;
-import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.logger.slf4j.ComponentLogger;
 import net.kyori.adventure.text.minimessage.MiniMessage;
@@ -156,6 +154,7 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
     private @Nullable SessionManagerImpl sessionManager;
     private @Nullable PropertyContainerFactoryImpl propertyContainerFactory;
     private @Nullable ElementAccessChecker elementAccessChecker;
+    private @Nullable EntityElementResolverImpl entityElementResolver;
     private @Nullable HistoryManager historyManager;
     private @Nullable ClipboardManager clipboardManager;
 
@@ -208,13 +207,13 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
         builder.register(new VersionCommand<>(adapter, holder));
         builder.register(new ReloadCommand<>(adapter, holder));
         builder.register(new AlignCommand<>(adapter, resolver));
-        builder.register(new RegisterCommand<>(adapter, holder.map(EasyArmorStandsCommon::entityElementProviderRegistry)));
-        builder.register(new UnregisterCommand<>(adapter, holder));
+        builder.register(new RegisterCommand<>(adapter, holder.map(EasyArmorStandsCommon::entityElementResolver)));
+        builder.register(new UnregisterCommand<>(adapter, holder.map(EasyArmorStandsCommon::entityElementResolver)));
         builder.register(new ClipboardCommand<>(adapter, holder.map(EasyArmorStandsCommon::clipboardManager)));
         builder.register(new HistoryCommand<>(adapter, holder.map(EasyArmorStandsCommon::historyManager)));
         builder.register(new UndoCommand<>(adapter, holder.map(EasyArmorStandsCommon::historyManager)));
         builder.register(new RedoCommand<>(adapter, holder.map(EasyArmorStandsCommon::historyManager)));
-        builder.register(new OpenCommand<>(adapter, resolver, holder));
+        builder.register(new OpenCommand<>(adapter, resolver, holder.map(EasyArmorStandsCommon::entityElementResolver)));
         builder.register(new InfoCommand<>(adapter, resolver));
         builder.register(new ResetCommand<>(adapter, resolver));
         builder.register(new NameCommand<>(adapter, resolver));
@@ -281,7 +280,7 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
         referenceProvider = new ReferenceProviderImpl(platform);
         elementTypeRegistry = new ElementTypeRegistryImpl();
         propertyTypeRegistry = new PropertyTypeRegistryImpl();
-        entityElementProviderRegistry = new EntityElementProviderRegistryImpl(this);
+        entityElementProviderRegistry = new EntityElementProviderRegistryImpl();
 
         new DefaultPropertyTypes(propertyTypeRegistry);
 
@@ -327,6 +326,7 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
         clipboardManager = new ClipboardManager(this);
         propertyContainerFactory = new PropertyContainerFactoryImpl(this);
         elementAccessChecker = new ElementAccessChecker(eventDispatcher());
+        entityElementResolver = new EntityElementResolverImpl(particleProviderFactory(), entityElementProviderRegistry);
     }
 
     private Callable<BufferedReader> getDefaultConfigSource(String name) {
@@ -508,6 +508,11 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
     }
 
     @Override
+    public EntityElementResolver entityElementResolver() {
+        return Objects.requireNonNull(entityElementResolver);
+    }
+
+    @Override
     public ElementSpawnRequest elementSpawnRequest(ElementType type) {
         return new ElementSpawnRequestImpl(this, type);
     }
@@ -520,17 +525,6 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
     @Override
     public PropertyTypeRegistryImpl propertyTypeRegistry() {
         return Objects.requireNonNull(propertyTypeRegistry);
-    }
-
-    @Override
-    public @Nullable Element getElement(Entity entity) {
-        if (!entity.isValid()) {
-            return null;
-        }
-        if (particleProviderFactory().isParticle(entity)) {
-            return null;
-        }
-        return entityElementProviderRegistry.getElement(entity);
     }
 
     @Override
@@ -556,32 +550,6 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
     }
 
     @SuppressWarnings("PatternValidation")
-    public @Nullable Key getEntityElementProvider(Entity entity) {
-        String providerName = entity.getCustomDataString(EntityElementKeys.ELEMENT_TYPE);
-        if (providerName == null) {
-            return null;
-        }
-        try {
-            return Key.key(providerName);
-        } catch (InvalidKeyException e) {
-            return null;
-        }
-    }
-
-    @Override
-    public void setEntityElementProvider(Entity entity, @Nullable EntityElementProvider provider) {
-        setEntityElementType(entity, provider != null ? provider.key() : null);
-    }
-
-    public void setEntityElementType(Entity entity, @Nullable Key key) {
-        if (key != null) {
-            entity.setCustomDataString(EntityElementKeys.ELEMENT_TYPE, key.asString());
-        } else {
-            entity.removeCustomData(EntityElementKeys.ELEMENT_TYPE);
-        }
-
-    }
-
     public abstract ItemStack createEntitySpawnEgg(Entity entity);
 
     public abstract boolean isIgnored(Entity entity);

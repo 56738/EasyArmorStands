@@ -8,7 +8,9 @@ import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.event.EventDispatcher;
 import me.m56738.easyarmorstands.platform.entity.Player;
+import org.jspecify.annotations.NullMarked;
 
+@NullMarked
 public class ElementAccessChecker {
     private final EventDispatcher eventDispatcher;
 

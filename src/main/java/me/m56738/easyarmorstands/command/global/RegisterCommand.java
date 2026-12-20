@@ -3,9 +3,8 @@ package me.m56738.easyarmorstands.command.global;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
-import me.m56738.easyarmorstands.api.element.EntityElementProvider;
+import me.m56738.easyarmorstands.api.element.EntityElementResolver;
 import me.m56738.easyarmorstands.command.CommandDefinition;
-import me.m56738.easyarmorstands.element.EntityElementProviderRegistryImpl;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.permission.Permissions;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
@@ -18,11 +17,11 @@ import java.util.Collection;
 
 public class RegisterCommand<S> implements CommandDefinition<S> {
     private final CommandAdapter<S> adapter;
-    private final Reference<EntityElementProviderRegistryImpl> entityElementProviderRegistry;
+    private final Reference<EntityElementResolver> entityElementResolver;
 
-    public RegisterCommand(CommandAdapter<S> adapter, Reference<EntityElementProviderRegistryImpl> entityElementProviderRegistry) {
+    public RegisterCommand(CommandAdapter<S> adapter, Reference<EntityElementResolver> entityElementResolver) {
         this.adapter = adapter;
-        this.entityElementProviderRegistry = entityElementProviderRegistry;
+        this.entityElementResolver = entityElementResolver;
     }
 
     @Override
@@ -35,13 +34,15 @@ public class RegisterCommand<S> implements CommandDefinition<S> {
 
     private int run(CommandContext<S> context) throws CommandSyntaxException {
         CommandSource source = adapter.mapSource(context.getSource());
-        EntityElementProviderRegistryImpl entityElementProviderRegistry = adapter.require(this.entityElementProviderRegistry);
+        EntityElementResolver entityElementResolver = adapter.require(this.entityElementResolver);
         Collection<Entity> entities = adapter.getEntities(context, "entity");
         int count = 0;
         for (Entity entity : entities) {
-            EntityElementProvider provider = entityElementProviderRegistry.registerEntity(entity);
-            if (provider != null) {
-                count++;
+            if (!entityElementResolver.isRegistered(entity)) {
+                entityElementResolver.register(entity);
+                if (entityElementResolver.isRegistered(entity)) {
+                    count++;
+                }
             }
         }
         if (count > 1) {

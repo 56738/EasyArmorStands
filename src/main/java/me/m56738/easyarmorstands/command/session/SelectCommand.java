@@ -64,7 +64,7 @@ public class SelectCommand<S> implements CommandDefinition<S> {
             if (!filter.test(entity)) {
                 continue;
             }
-            if (!(common.getElement(entity) instanceof EditableElement element)) {
+            if (!(common.entityElementResolver().resolve(entity) instanceof EditableElement element)) {
                 continue;
             }
             if (!accessChecker.canEdit(player, element)) {

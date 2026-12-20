@@ -4,8 +4,8 @@ import com.mojang.brigadier.Command;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
-import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.element.Element;
+import me.m56738.easyarmorstands.api.element.EntityElementResolver;
 import me.m56738.easyarmorstands.api.element.MenuElement;
 import me.m56738.easyarmorstands.command.CommandDefinition;
 import me.m56738.easyarmorstands.command.selection.SelectionResolver;
@@ -21,12 +21,12 @@ import net.kyori.adventure.text.Component;
 public class OpenCommand<S> implements CommandDefinition<S> {
     private final CommandAdapter<S> adapter;
     private final SelectionResolver<S> selectionResolver;
-    private final Reference<EasyArmorStandsCommon> common;
+    private final Reference<EntityElementResolver> entityElementResolver;
 
-    public OpenCommand(CommandAdapter<S> adapter, SelectionResolver<S> selectionResolver, Reference<EasyArmorStandsCommon> common) {
+    public OpenCommand(CommandAdapter<S> adapter, SelectionResolver<S> selectionResolver, Reference<EntityElementResolver> entityElementResolver) {
         this.adapter = adapter;
         this.selectionResolver = selectionResolver;
-        this.common = common;
+        this.entityElementResolver = entityElementResolver;
     }
 
     @Override
@@ -58,9 +58,8 @@ public class OpenCommand<S> implements CommandDefinition<S> {
     private int openEntity(CommandContext<S> context) throws CommandSyntaxException {
         CommandSource source = adapter.mapSource(context.getSource());
         Player player = adapter.requireExecutorPlayer(source);
-        EasyArmorStandsCommon common = adapter.require(this.common);
         Entity entity = adapter.getEntity(context, "entity");
-        Element element = common.getElement(entity);
+        Element element = adapter.require(entityElementResolver).resolve(entity);
         if (element == null) {
             source.sendMessage(Message.error("easyarmorstands.error.unsupported-entity"));
             return 0;

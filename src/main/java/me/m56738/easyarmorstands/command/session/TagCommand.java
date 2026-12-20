@@ -172,7 +172,7 @@ public class TagCommand<S> implements CommandDefinition<S> {
         for (Entity entity : player.world().getEntities()) {
             Set<String> entityTags = entity.getScoreboardTags();
             if (!tags.containsAll(entityTags)) {
-                Element element = common.getElement(entity);
+                Element element = common.entityElementResolver().resolve(entity);
                 if (element instanceof EditableElement editableElement) {
                     if (accessChecker.canDiscover(player, editableElement)) {
                         tags.addAll(entityTags);

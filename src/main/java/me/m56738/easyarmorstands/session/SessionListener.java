@@ -155,7 +155,7 @@ public class SessionListener implements
         if (!(entity instanceof ArmorStand)) {
             return;
         }
-        Element element = eas.getElement(entity);
+        Element element = eas.entityElementResolver().resolve(entity);
         if (element != null) {
             eas.historyManager().getHistory(player).push(new ElementCreateAction(eas, element));
             eas.clipboardManager().getClipboard(player).handleAutoApply(element);
@@ -167,7 +167,7 @@ public class SessionListener implements
         if (!(entity instanceof ArmorStand)) {
             return;
         }
-        Element element = eas.getElement(entity);
+        Element element = eas.entityElementResolver().resolve(entity);
         if (element == null) {
             return;
         }

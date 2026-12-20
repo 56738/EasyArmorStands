@@ -97,7 +97,7 @@ public abstract class SimpleEntityElementType<E extends Entity> implements Entit
 
         @Override
         public void accept(E entity) {
-            eas.setEntityElementType(entity, SimpleEntityElementType.this.key());
+            EntityElementKeys.setProvider(entity, SimpleEntityElementType.this.key());
             element = SimpleEntityElementType.this.getElement(entity);
             if (element != null) {
                 copyProperties(properties, element.getProperties());

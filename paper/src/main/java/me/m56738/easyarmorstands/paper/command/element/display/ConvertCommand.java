@@ -53,10 +53,13 @@ import org.joml.Matrix4dc;
 import org.joml.Quaternionf;
 import org.joml.Vector3d;
 import org.joml.Vector3f;
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
 
+@NullMarked
 public class ConvertCommand implements CommandDefinition<CommandSourceStack> {
     private final CommandAdapter<CommandSourceStack> adapter;
     private final SelectionResolver<CommandSourceStack> selectionResolver;
@@ -93,13 +96,12 @@ public class ConvertCommand implements CommandDefinition<CommandSourceStack> {
         List<Action> allActions = new ArrayList<>();
         boolean foundArmorStand = false;
         int count = 0;
-        boolean isInverted = false;
         for (Element element : selection.elements()) {
-            if (!(element instanceof ArmorStandElement)) {
+            if (!(element instanceof ArmorStandElement armorStandElement)) {
                 continue;
             }
             foundArmorStand = true;
-            ArmorStand entity = PaperArmorStand.toNative(((ArmorStandElement) element).getEntity());
+            ArmorStand entity = PaperArmorStand.toNative(armorStandElement.getEntity());
             EntityEquipment equipment = entity.getEquipment();
 
             Matrix4d headMatrix = new Matrix4d();
@@ -126,12 +128,6 @@ public class ConvertCommand implements CommandDefinition<CommandSourceStack> {
 
             leftMatrix.translate(0.0625, -0.625, 0.125);
             leftMatrix.rotateX(org.joml.Math.PI / 2);
-
-            if (isInverted) {
-                headMatrix.rotateY(org.joml.Math.PI);
-                rightMatrix.rotateY(org.joml.Math.PI);
-                leftMatrix.rotateY(Math.PI);
-            }
 
             List<Action> actions = new ArrayList<>();
             convert(common, accessChecker, player, entity, equipment.getHelmet(), ArmorStandPart.HEAD, ItemDisplay.ItemDisplayTransform.HEAD, headMatrix, actions, createdElements, itemDisplayType);
@@ -184,11 +180,11 @@ public class ConvertCommand implements CommandDefinition<CommandSourceStack> {
         return count;
     }
 
-    private boolean isSkull(ItemStack item) {
+    private boolean isSkull(@Nullable ItemStack item) {
         return item != null && item.getItemMeta() instanceof SkullMeta;
     }
 
-    private void convert(EasyArmorStandsCommon common, ElementAccessChecker accessChecker, Player player, ArmorStand entity, ItemStack item, ArmorStandPart part, ItemDisplay.ItemDisplayTransform itemTransform, Matrix4dc matrix, List<Action> actions, List<Element> elements, ElementType itemDisplayType) {
+    private void convert(EasyArmorStandsCommon common, ElementAccessChecker accessChecker, Player player, ArmorStand entity, @Nullable ItemStack item, ArmorStandPart part, ItemDisplay.ItemDisplayTransform itemTransform, Matrix4dc matrix, List<Action> actions, List<Element> elements, ElementType itemDisplayType) {
         if (item == null || item.getType().isAir()) {
             return;
         }
