@@ -3,7 +3,6 @@ plugins {
 }
 
 repositories {
-    mavenCentral()
     maven("https://repo.56738.me/repository/maven-public/")
     maven("https://maven.enginehub.org/repo/") {
         mavenContent {
