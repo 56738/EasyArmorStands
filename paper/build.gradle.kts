@@ -192,10 +192,6 @@ paperPluginYaml {
     }
 }
 
-val supportedGameVersions = listOf(
-    "26.4",
-)
-
 modrinth {
     projectId = "easyarmorstands"
     versionName = project.version.toString() + " for Paper"
@@ -203,7 +199,7 @@ modrinth {
     versionType = "release"
     changelog = provider { rootProject.file("CHANGELOG.md").readText() }
     syncBodyFrom = provider { rootProject.file("README.md").readText() }
-    gameVersions = supportedGameVersions
+    gameVersions = listOf(libs.versions.minecraft.get())
     loaders = listOf("paper")
 }
 
@@ -217,7 +213,7 @@ hangarPublish {
         platforms {
             register(Platforms.PAPER) {
                 jar = tasks.shadowJar.flatMap { it.archiveFile }
-                platformVersions = supportedGameVersions
+                platformVersions = listOf(libs.versions.minecraft.get())
             }
         }
         pages {
