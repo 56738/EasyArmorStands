@@ -6,6 +6,6 @@ plugins {
 
 dependencies {
     api(project(":easyarmorstands-modded-api"))
-    api(project(":easyarmorstands-platform-fabric"))
+    api(libs.fabric.api)
     minecraft(libs.minecraft)
 }

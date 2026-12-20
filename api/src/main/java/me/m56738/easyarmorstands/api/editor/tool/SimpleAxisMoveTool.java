@@ -2,7 +2,7 @@ package me.m56738.easyarmorstands.api.editor.tool;
 
 import me.m56738.easyarmorstands.api.Axis;
 import me.m56738.easyarmorstands.api.editor.Snapper;
-import me.m56738.easyarmorstands.platform.entity.Player;
+import me.m56738.easyarmorstands.platform.api.entity.Player;
 import net.kyori.adventure.text.Component;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -92,11 +92,6 @@ class SimpleAxisMoveTool implements AxisMoveTool {
         @Override
         public @Nullable Component getDescription() {
             return moveToolSession.getDescription();
-        }
-
-        @Override
-        public boolean canSetValue(Player player) {
-            return moveToolSession.canSetPosition(player);
         }
     }
 }

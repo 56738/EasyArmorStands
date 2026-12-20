@@ -1,19 +1,20 @@
 package me.m56738.easyarmorstands.platform.modded.world;
 
-import me.m56738.easyarmorstands.platform.block.Block;
-import me.m56738.easyarmorstands.platform.entity.Entity;
-import me.m56738.easyarmorstands.platform.entity.EntityType;
+import me.m56738.easyarmorstands.platform.api.entity.EntityType;
+import me.m56738.easyarmorstands.platform.api.util.Location;
+import me.m56738.easyarmorstands.platform.api.world.World;
+import me.m56738.easyarmorstands.platform.block.PlatformBlock;
+import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
 import me.m56738.easyarmorstands.platform.modded.ModdedAdapter;
 import me.m56738.easyarmorstands.platform.modded.ModdedPlatform;
 import me.m56738.easyarmorstands.platform.modded.ModdedPlatformHolder;
 import me.m56738.easyarmorstands.platform.modded.block.ModdedBlock;
 import me.m56738.easyarmorstands.platform.modded.entity.ModdedEntity;
 import me.m56738.easyarmorstands.platform.modded.entity.ModdedEntityType;
-import me.m56738.easyarmorstands.platform.util.Location;
 import me.m56738.easyarmorstands.platform.util.MappedCollection;
 import me.m56738.easyarmorstands.platform.util.MappedIterable;
-import me.m56738.easyarmorstands.platform.world.Chunk;
-import me.m56738.easyarmorstands.platform.world.World;
+import me.m56738.easyarmorstands.platform.world.PlatformChunk;
+import me.m56738.easyarmorstands.platform.world.PlatformWorld;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.platform.modcommon.MinecraftAudiences;
 import net.minecraft.server.level.ServerLevel;
@@ -24,7 +25,7 @@ import org.joml.Vector3dc;
 import java.util.Collection;
 import java.util.function.Consumer;
 
-public interface ModdedWorld extends World, ModdedPlatformHolder {
+public interface ModdedWorld extends PlatformWorld, ModdedPlatformHolder {
     ServerLevel getNative();
 
     static ModdedWorld fromNative(ModdedPlatform platform, ServerLevel level) {
@@ -41,14 +42,14 @@ public interface ModdedWorld extends World, ModdedPlatformHolder {
     }
 
     @Override
-    default Iterable<Entity> getEntities() {
+    default Iterable<PlatformEntity> getEntities() {
         ModdedPlatform platform = getPlatform();
         return new MappedIterable<>(getNative().getAllEntities(),
                 e -> ModdedEntity.fromNative(platform, e));
     }
 
     @Override
-    default Entity spawn(Location location, EntityType type, Consumer<Entity> configurer) {
+    default PlatformEntity spawn(Location location, EntityType type, Consumer<PlatformEntity> configurer) {
         net.minecraft.world.entity.Entity entity = ModdedEntityType.toNative(type).create(getNative(), EntitySpawnReason.COMMAND);
         if (entity == null) {
             throw new IllegalArgumentException();
@@ -60,12 +61,12 @@ public interface ModdedWorld extends World, ModdedPlatformHolder {
     }
 
     @Override
-    default Chunk getChunkAt(Location location) {
+    default PlatformChunk getChunkAt(Location location) {
         return ModdedChunk.fromNative(getPlatform(), getNative().getChunkAt(ModdedAdapter.toBlockPos(location)));
     }
 
     @Override
-    default Collection<Entity> getNearbyEntities(Location location, double dx, double dy, double dz) {
+    default Collection<PlatformEntity> getNearbyEntities(Location location, double dx, double dy, double dz) {
         ModdedPlatform platform = getPlatform();
         Vector3dc position = location.position();
         AABB bb = new AABB(
@@ -80,7 +81,7 @@ public interface ModdedWorld extends World, ModdedPlatformHolder {
     }
 
     @Override
-    default Block getBlock(Location location) {
+    default PlatformBlock getBlock(Location location) {
         return ModdedBlock.fromNative(getPlatform(), getNative(), ModdedAdapter.toBlockPos(location));
     }
 }

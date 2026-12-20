@@ -4,5 +4,6 @@ plugins {
 }
 
 dependencies {
-    compileOnlyApi(project(":easyarmorstands-platform"))
+    compileOnlyApi(project(":easyarmorstands-platform-api"))
+    compileOnlyApi(libs.adventure.text.serializer.plain)
 }

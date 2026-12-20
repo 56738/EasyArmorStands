@@ -1,14 +1,12 @@
 package me.m56738.easyarmorstands.api.property.type;
 
 import me.m56738.easyarmorstands.api.formatter.BooleanFormatter;
-import me.m56738.easyarmorstands.api.formatter.ItemStackFormatter;
 import me.m56738.easyarmorstands.api.formatter.LocationFormatter;
 import me.m56738.easyarmorstands.api.formatter.NumberFormatter;
 import me.m56738.easyarmorstands.api.formatter.OptionalFormatter;
-import me.m56738.easyarmorstands.platform.entity.Player;
-import me.m56738.easyarmorstands.platform.inventory.EquipmentSlot;
-import me.m56738.easyarmorstands.platform.inventory.ItemStack;
-import me.m56738.easyarmorstands.platform.util.Location;
+import me.m56738.easyarmorstands.platform.api.inventory.EquipmentSlot;
+import me.m56738.easyarmorstands.platform.api.inventory.ItemStack;
+import me.m56738.easyarmorstands.platform.api.util.Location;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextDecoration;
 import org.jspecify.annotations.NullMarked;
@@ -43,9 +41,8 @@ public final class EntityPropertyTypes {
                 String name = slot.name().toLowerCase(Locale.ROOT);
                 return PropertyType.builder(key("entity/equipment/" + name), ItemStack.class)
                         .name(Component.translatable("easyarmorstands.property.equipment." + name.replace("_", "-") + ".name"))
-                        .formatter(new ItemStackFormatter())
                         .permission("easyarmorstands.property.equipment." + name.replace("_", ""))
-                        .canCopyPredicate(Player::isCreativeMode)
+                        .copyCreativeOnly(true)
                         .build();
             });
     public static final PropertyType<Boolean> GLOWING = PropertyType.builder(key("entity/glowing"), Boolean.class)
@@ -57,7 +54,7 @@ public final class EntityPropertyTypes {
             .name(translatable("easyarmorstands.property.location.name"))
             .formatter(new LocationFormatter())
             .permission("easyarmorstands.property.location")
-            .canCopyPredicate(_ -> false)
+            .copyable(false)
             .build();
     public static final PropertyType<Double> SCALE = PropertyType.builder(key("entity/scale"), Double.class)
             .name(translatable("easyarmorstands.property.scale.name"))

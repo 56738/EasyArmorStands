@@ -1,6 +1,6 @@
 package me.m56738.easyarmorstands.util;
 
-import me.m56738.easyarmorstands.platform.util.Location;
+import me.m56738.easyarmorstands.platform.api.util.Location;
 import org.joml.Math;
 import org.joml.Quaterniond;
 import org.joml.Vector3d;

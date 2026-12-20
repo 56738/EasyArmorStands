@@ -1,13 +1,13 @@
 package me.m56738.easyarmorstands.api.property.type;
 
-import me.m56738.easyarmorstands.platform.color.RGBColor;
 import me.m56738.easyarmorstands.api.formatter.NumberFormatter;
 import me.m56738.easyarmorstands.api.formatter.OptionalFormatter;
 import me.m56738.easyarmorstands.api.formatter.QuaternionfcFormatter;
 import me.m56738.easyarmorstands.api.formatter.RGBColorFormatter;
 import me.m56738.easyarmorstands.api.formatter.Vector3fcFormatter;
-import me.m56738.easyarmorstands.platform.entity.Display.Billboard;
-import me.m56738.easyarmorstands.platform.entity.Display.Brightness;
+import me.m56738.easyarmorstands.platform.api.color.RGBColor;
+import me.m56738.easyarmorstands.platform.api.entity.Display.Billboard;
+import me.m56738.easyarmorstands.platform.api.entity.Display.Brightness;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;

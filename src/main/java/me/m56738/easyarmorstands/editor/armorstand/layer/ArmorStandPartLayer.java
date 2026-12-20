@@ -9,7 +9,7 @@ import me.m56738.easyarmorstands.api.property.type.ArmorStandPropertyTypes;
 import me.m56738.easyarmorstands.editor.input.ReturnInput;
 import me.m56738.easyarmorstands.element.ArmorStandElement;
 import me.m56738.easyarmorstands.element.ArmorStandPartToolProvider;
-import me.m56738.easyarmorstands.platform.util.Rotations;
+import me.m56738.easyarmorstands.platform.api.util.Rotations;
 import org.jetbrains.annotations.NotNull;
 
 public class ArmorStandPartLayer extends ArmorStandLayer implements ResettableLayer {

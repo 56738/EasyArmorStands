@@ -4,7 +4,7 @@ import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.EntityElementProvider;
 import me.m56738.easyarmorstands.api.element.EntityElementProvider.Priority;
 import me.m56738.easyarmorstands.api.element.EntityElementProviderRegistry;
-import me.m56738.easyarmorstands.platform.entity.Entity;
+import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
 import net.kyori.adventure.key.Key;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -31,7 +31,7 @@ public class EntityElementProviderRegistryImpl implements EntityElementProviderR
         providersByPriority.get(provider.getPriority()).add(provider);
     }
 
-    public Element getElement(Entity entity) {
+    public Element getElement(PlatformEntity entity) {
         Element element = getElementFromReferencedProvider(entity);
         if (element != null) {
             return element;
@@ -49,7 +49,7 @@ public class EntityElementProviderRegistryImpl implements EntityElementProviderR
         return null;
     }
 
-    public @Nullable EntityElementProvider findProvider(Entity entity) {
+    public @Nullable EntityElementProvider findProvider(PlatformEntity entity) {
         for (List<EntityElementProvider> providers : providersByPriority.values()) {
             for (EntityElementProvider provider : providers) {
                 if (provider.getElement(entity) != null) {
@@ -60,7 +60,7 @@ public class EntityElementProviderRegistryImpl implements EntityElementProviderR
         return null;
     }
 
-    private @Nullable Element getElementFromReferencedProvider(Entity entity) {
+    private @Nullable Element getElementFromReferencedProvider(PlatformEntity entity) {
         EntityElementProvider provider = getReferencedProvider(entity);
         if (provider == null) {
             return null;
@@ -68,7 +68,7 @@ public class EntityElementProviderRegistryImpl implements EntityElementProviderR
         return provider.getElement(entity);
     }
 
-    public @Nullable EntityElementProvider getReferencedProvider(Entity entity) {
+    public @Nullable EntityElementProvider getReferencedProvider(PlatformEntity entity) {
         Key providerKey = EntityElementKeys.getProvider(entity);
         if (providerKey == null) {
             return null;

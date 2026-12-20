@@ -5,12 +5,12 @@ import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
-import me.m56738.easyarmorstands.platform.block.BlockData;
+import me.m56738.easyarmorstands.platform.block.PlatformBlockData;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
 import me.m56738.easyarmorstands.platform.command.CommandSource;
 import me.m56738.easyarmorstands.platform.command.CommandSuggestionProvider;
-import me.m56738.easyarmorstands.platform.entity.Entity;
-import me.m56738.easyarmorstands.platform.entity.Player;
+import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import me.m56738.easyarmorstands.platform.modded.ModdedPlatform;
 import me.m56738.easyarmorstands.platform.modded.block.ModdedBlockData;
 import me.m56738.easyarmorstands.platform.modded.entity.ModdedEntity;
@@ -137,7 +137,7 @@ public record ModdedCommandAdapter(ModdedPlatform platform,
     }
 
     @Override
-    public Entity getEntity(CommandContext<CommandSourceStack> context, String name) throws CommandSyntaxException {
+    public PlatformEntity getEntity(CommandContext<CommandSourceStack> context, String name) throws CommandSyntaxException {
         return ModdedEntity.fromNative(platform, EntityArgument.getEntity(context, name));
     }
 
@@ -147,10 +147,10 @@ public record ModdedCommandAdapter(ModdedPlatform platform,
     }
 
     @Override
-    public Collection<Entity> getEntities(CommandContext<CommandSourceStack> context, String name) throws CommandSyntaxException {
+    public Collection<PlatformEntity> getEntities(CommandContext<CommandSourceStack> context, String name) throws CommandSyntaxException {
         return EntityArgument.getEntities(context, name)
                 .stream()
-                .<Entity>map(entity -> ModdedEntity.fromNative(platform, entity))
+                .<PlatformEntity>map(entity -> ModdedEntity.fromNative(platform, entity))
                 .toList();
     }
 
@@ -160,10 +160,10 @@ public record ModdedCommandAdapter(ModdedPlatform platform,
     }
 
     @Override
-    public Collection<Player> getPlayers(CommandContext<CommandSourceStack> context, String name) throws CommandSyntaxException {
+    public Collection<PlatformPlayer> getPlayers(CommandContext<CommandSourceStack> context, String name) throws CommandSyntaxException {
         return EntityArgument.getPlayers(context, name)
                 .stream()
-                .<Player>map(player -> ModdedPlayer.fromNative(platform, player))
+                .<PlatformPlayer>map(player -> ModdedPlayer.fromNative(platform, player))
                 .toList();
     }
 
@@ -184,7 +184,7 @@ public record ModdedCommandAdapter(ModdedPlatform platform,
     }
 
     @Override
-    public BlockData getBlockData(CommandContext<CommandSourceStack> context, String name) {
+    public PlatformBlockData getBlockData(CommandContext<CommandSourceStack> context, String name) {
         return ModdedBlockData.fromNative(platform, BlockStateArgument.getBlock(context, name).getState());
     }
 

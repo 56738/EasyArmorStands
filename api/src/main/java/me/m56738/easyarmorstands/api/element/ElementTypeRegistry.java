@@ -10,6 +10,8 @@ public interface ElementTypeRegistry {
 
     @Nullable ElementType getOrNull(Key key);
 
+    ElementSpawnRequest spawnRequest(ElementType type);
+
     default ElementType get(Key key) {
         ElementType elementType = getOrNull(key);
         if (elementType == null) {

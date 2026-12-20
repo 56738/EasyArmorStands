@@ -1,13 +1,13 @@
 package me.m56738.easyarmorstands.platform.modded.inventory;
 
-import me.m56738.easyarmorstands.platform.inventory.InventoryHolder;
+import me.m56738.easyarmorstands.platform.inventory.PlatformInventoryHolder;
 import me.m56738.easyarmorstands.platform.modded.ModdedPlatform;
 import net.kyori.adventure.text.Component;
 import net.minecraft.world.Container;
 
 record ModdedInventoryImpl(
         ModdedPlatform platform,
-        InventoryHolder holder,
+        PlatformInventoryHolder holder,
         Component title,
         Container container) implements ModdedInventory {
     @Override
@@ -16,7 +16,7 @@ record ModdedInventoryImpl(
     }
 
     @Override
-    public InventoryHolder getHolder() {
+    public PlatformInventoryHolder getHolder() {
         return holder;
     }
 

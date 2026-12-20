@@ -5,6 +5,6 @@ plugins {
 
 dependencies {
     api(project(":easyarmorstands-api"))
-    api(project(":easyarmorstands-platform-paper"))
+    api(project(":easyarmorstands-platform-paper-api"))
     compileOnly(libs.paper.api)
 }

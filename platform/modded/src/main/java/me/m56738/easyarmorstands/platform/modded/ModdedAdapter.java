@@ -1,12 +1,13 @@
 package me.m56738.easyarmorstands.platform.modded;
 
-import me.m56738.easyarmorstands.platform.entity.ArmorStand;
-import me.m56738.easyarmorstands.platform.entity.Display;
-import me.m56738.easyarmorstands.platform.entity.ItemDisplay;
-import me.m56738.easyarmorstands.platform.inventory.EquipmentSlot;
-import me.m56738.easyarmorstands.platform.util.Location;
-import me.m56738.easyarmorstands.platform.util.MainHand;
-import me.m56738.easyarmorstands.platform.util.Rotations;
+import me.m56738.easyarmorstands.platform.api.entity.ArmorStand;
+import me.m56738.easyarmorstands.platform.api.entity.Display;
+import me.m56738.easyarmorstands.platform.api.entity.ItemDisplay;
+import me.m56738.easyarmorstands.platform.api.entity.TextDisplay;
+import me.m56738.easyarmorstands.platform.api.inventory.EquipmentSlot;
+import me.m56738.easyarmorstands.platform.api.util.Location;
+import me.m56738.easyarmorstands.platform.api.util.MainHand;
+import me.m56738.easyarmorstands.platform.api.util.Rotations;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Brightness;
 import net.minecraft.world.entity.HumanoidArm;
@@ -74,6 +75,14 @@ public final class ModdedAdapter {
 
     public static ItemDisplayContext toNative(ItemDisplay.ItemDisplayTransform transform) {
         return ItemDisplayContext.valueOf(transform.name());
+    }
+
+    public static TextDisplay.TextAlignment fromNative(net.minecraft.world.entity.Display.TextDisplay.Align align) {
+        return TextDisplay.TextAlignment.valueOf(align.name());
+    }
+
+    public static net.minecraft.world.entity.Display.TextDisplay.Align toNative(TextDisplay.TextAlignment alignment) {
+        return net.minecraft.world.entity.Display.TextDisplay.Align.valueOf(alignment.name());
     }
 
     public static int toMask(EquipmentSlot slot, ArmorStand.LockType type) {

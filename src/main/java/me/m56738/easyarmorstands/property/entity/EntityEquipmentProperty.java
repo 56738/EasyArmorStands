@@ -3,17 +3,17 @@ package me.m56738.easyarmorstands.property.entity;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.PropertyType;
-import me.m56738.easyarmorstands.platform.entity.LivingEntity;
-import me.m56738.easyarmorstands.platform.inventory.EquipmentSlot;
-import me.m56738.easyarmorstands.platform.inventory.ItemStack;
+import me.m56738.easyarmorstands.platform.api.inventory.EquipmentSlot;
+import me.m56738.easyarmorstands.platform.api.inventory.ItemStack;
+import me.m56738.easyarmorstands.platform.entity.PlatformLivingEntity;
 import org.jetbrains.annotations.NotNull;
 
 public class EntityEquipmentProperty implements Property<ItemStack> {
-    private final LivingEntity entity;
+    private final PlatformLivingEntity entity;
     private final EquipmentSlot slot;
     private final PropertyType<ItemStack> type;
 
-    public EntityEquipmentProperty(LivingEntity entity, EquipmentSlot slot) {
+    public EntityEquipmentProperty(PlatformLivingEntity entity, EquipmentSlot slot) {
         this.entity = entity;
         this.slot = slot;
         this.type = EntityPropertyTypes.EQUIPMENT.get(slot);

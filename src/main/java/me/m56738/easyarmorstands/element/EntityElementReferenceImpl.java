@@ -4,9 +4,11 @@ import me.m56738.easyarmorstands.api.element.EntityElement;
 import me.m56738.easyarmorstands.api.element.EntityElementReference;
 import me.m56738.easyarmorstands.api.element.EntityElementType;
 import me.m56738.easyarmorstands.platform.Platform;
-import me.m56738.easyarmorstands.platform.entity.Entity;
-import me.m56738.easyarmorstands.platform.util.Location;
-import me.m56738.easyarmorstands.platform.world.World;
+import me.m56738.easyarmorstands.platform.PlatformTypes;
+import me.m56738.easyarmorstands.platform.api.entity.Entity;
+import me.m56738.easyarmorstands.platform.api.util.Location;
+import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
+import me.m56738.easyarmorstands.platform.world.PlatformWorld;
 import net.kyori.adventure.key.Key;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -21,11 +23,11 @@ public class EntityElementReferenceImpl<E extends Entity> implements EntityEleme
     private final Vector3dc position;
     private UUID id;
 
-    public EntityElementReferenceImpl(Platform platform, EntityElementType<E> type, Entity entity) {
+    public EntityElementReferenceImpl(Platform platform, EntityElementType<E> type, PlatformEntity entity) {
         Location location = entity.location();
         this.platform = platform;
         this.type = type;
-        this.worldKey = location.world().key();
+        this.worldKey = PlatformTypes.internal(location.world()).key();
         this.position = location.position();
         this.id = entity.uniqueId();
     }
@@ -38,12 +40,12 @@ public class EntityElementReferenceImpl<E extends Entity> implements EntityEleme
     @Override
     public @Nullable EntityElement<E> getElement() {
         // Load chunk at the expected position
-        World world = platform.getWorld(worldKey);
+        PlatformWorld world = platform.getWorld(worldKey);
         if (world != null) {
             world.getChunkAt(Location.of(world, position));
         }
 
-        Entity entity = platform.getEntity(id);
+        PlatformEntity entity = platform.getEntity(id);
         if (entity == null) {
             return null;
         }

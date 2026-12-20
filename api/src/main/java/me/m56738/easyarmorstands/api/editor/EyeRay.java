@@ -1,8 +1,8 @@
 package me.m56738.easyarmorstands.api.editor;
 
 import me.m56738.easyarmorstands.api.util.BoundingBox;
-import me.m56738.easyarmorstands.platform.util.Location;
-import me.m56738.easyarmorstands.platform.world.World;
+import me.m56738.easyarmorstands.platform.api.util.Location;
+import me.m56738.easyarmorstands.platform.api.world.World;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;

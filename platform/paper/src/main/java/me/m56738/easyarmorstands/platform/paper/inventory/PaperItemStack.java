@@ -6,10 +6,11 @@ import io.papermc.paper.datacomponent.item.CustomModelData;
 import io.papermc.paper.datacomponent.item.ItemLore;
 import io.papermc.paper.datacomponent.item.ResolvableProfile;
 import io.papermc.paper.datacomponent.item.TooltipDisplay;
-import me.m56738.easyarmorstands.platform.inventory.ItemStack;
-import me.m56738.easyarmorstands.platform.inventory.ItemType;
+import me.m56738.easyarmorstands.platform.api.inventory.ItemStack;
+import me.m56738.easyarmorstands.platform.api.inventory.ItemType;
+import me.m56738.easyarmorstands.platform.api.profile.Profile;
+import me.m56738.easyarmorstands.platform.inventory.PlatformItemStack;
 import me.m56738.easyarmorstands.platform.paper.profile.PaperProfile;
-import me.m56738.easyarmorstands.platform.profile.Profile;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
@@ -19,7 +20,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-public interface PaperItemStack extends ItemStack {
+public interface PaperItemStack extends PlatformItemStack {
     static PaperItemStack fromNative(org.bukkit.inventory.@Nullable ItemStack item) {
         if (item == null) {
             return empty();
@@ -129,7 +130,7 @@ public interface PaperItemStack extends ItemStack {
 
     @SuppressWarnings("UnstableApiUsage")
     @Override
-    default ItemStack withItemModel(@Nullable Key itemModel) {
+    default PlatformItemStack withItemModel(@Nullable Key itemModel) {
         return withDataOrReset(DataComponentTypes.ITEM_MODEL, itemModel);
     }
 

@@ -2,7 +2,7 @@ package me.m56738.easyarmorstands.property.button;
 
 import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.property.Property;
-import me.m56738.easyarmorstands.platform.color.ARGBColor;
+import me.m56738.easyarmorstands.platform.api.color.ARGBColor;
 
 import java.util.Optional;
 import java.util.function.Function;

@@ -16,10 +16,12 @@ import me.m56738.easyarmorstands.history.action.ActionFactory;
 import me.m56738.easyarmorstands.history.action.ElementCreateAction;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.permission.Permissions;
+import me.m56738.easyarmorstands.platform.PlatformTypes;
+import me.m56738.easyarmorstands.platform.api.entity.Entity;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
 import me.m56738.easyarmorstands.platform.command.CommandSource;
-import me.m56738.easyarmorstands.platform.entity.Entity;
-import me.m56738.easyarmorstands.platform.entity.Player;
+import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import me.m56738.easyarmorstands.platform.reference.Reference;
 import net.kyori.adventure.text.Component;
 import org.jspecify.annotations.Nullable;
@@ -56,7 +58,7 @@ public class CloneCommand<S> implements CommandDefinition<S> {
 
     private int run(CommandContext<S> context) throws CommandSyntaxException {
         CommandSource source = adapter.getSource(context);
-        Player player = adapter.requireExecutorPlayer(source);
+        PlatformPlayer player = adapter.requireExecutorPlayer(source);
         ElementSelection selection = selectionResolver.selection(source);
         ElementAccessChecker accessChecker = adapter.require(this.accessChecker);
         ActionFactory actionFactory = adapter.require(this.actionFactory);
@@ -100,7 +102,8 @@ public class CloneCommand<S> implements CommandDefinition<S> {
     }
 
     private <E extends Entity> @Nullable EntityElement<E> cloneEntity(EntityElement<E> element) {
-        E copy = element.getType().getEntityClass().cast(element.getEntity().copy(element.getEntity().location()));
+        PlatformEntity entity = PlatformTypes.internal(element.getEntity());
+        E copy = element.getType().getEntityClass().cast(entity.copy(entity.location()));
         return element.getType().getElement(copy);
     }
 }

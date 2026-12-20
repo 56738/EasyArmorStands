@@ -7,7 +7,7 @@ import me.m56738.easyarmorstands.api.property.PropertyMap;
 import me.m56738.easyarmorstands.api.property.type.PropertyType;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.permission.Permissions;
-import me.m56738.easyarmorstands.platform.entity.Player;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import me.m56738.easyarmorstands.property.TrackedPropertyContainer;
 import me.m56738.easyarmorstands.util.PropertyCopier;
 
@@ -17,14 +17,14 @@ import java.util.List;
 public class Clipboard {
     private final EasyArmorStandsCommon eas;
     private final PropertyMap properties = new PropertyMap();
-    private Player player;
+    private PlatformPlayer player;
 
-    Clipboard(EasyArmorStandsCommon eas, Player player) {
+    Clipboard(EasyArmorStandsCommon eas, PlatformPlayer player) {
         this.eas = eas;
         this.player = player;
     }
 
-    public void setPlayer(Player player) {
+    public void setPlayer(PlatformPlayer player) {
         this.player = player;
     }
 
@@ -52,7 +52,7 @@ public class Clipboard {
 
     public <T> void handlePropertyShiftClick(Property<T> property) {
         PropertyType<T> type = property.getType();
-        if (player.hasPermission(Permissions.CLIPBOARD) && type.canCopy(player)) {
+        if (player.hasPermission(Permissions.CLIPBOARD) && Permissions.canCopy(player, type)) {
             properties.put(type, property.getValue());
             player.sendMessage(Message.success("easyarmorstands.success.property-copied", type.getName()));
         }
@@ -63,7 +63,7 @@ public class Clipboard {
         properties.forEach(property -> types.add(property.getType()));
 
         for (PropertyType<?> type : types) {
-            if (!type.canCopy(player)) {
+            if (!Permissions.canCopy(player, type)) {
                 properties.remove(type);
             }
         }

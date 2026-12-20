@@ -1,13 +1,14 @@
 package me.m56738.easyarmorstands.platform.paper.entity;
 
-import me.m56738.easyarmorstands.platform.color.ARGBColor;
-import me.m56738.easyarmorstands.platform.entity.TextDisplay;
+import me.m56738.easyarmorstands.platform.api.color.ARGBColor;
+import me.m56738.easyarmorstands.platform.api.entity.TextDisplay;
+import me.m56738.easyarmorstands.platform.entity.PlatformTextDisplay;
 import me.m56738.easyarmorstands.platform.paper.PaperAdapter;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Color;
 import org.jspecify.annotations.Nullable;
 
-public interface PaperTextDisplay extends TextDisplay, PaperDisplay {
+public interface PaperTextDisplay extends PlatformTextDisplay, PaperDisplay {
     static PaperTextDisplay fromNative(org.bukkit.entity.TextDisplay entity) {
         return new PaperTextDisplayImpl(entity);
     }

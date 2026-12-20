@@ -1,6 +1,6 @@
 package me.m56738.easyarmorstands.platform.neoforge;
 
-import me.m56738.easyarmorstands.platform.entity.Player;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import me.m56738.easyarmorstands.platform.event.EventType;
 import me.m56738.easyarmorstands.platform.event.callback.MenuCloseCallback;
 import me.m56738.easyarmorstands.platform.event.callback.PlayerAddCallback;
@@ -74,12 +74,12 @@ public class NeoForgePlatformListener {
         return platform.getEventBus().invoker(type);
     }
 
-    private <C> void invoke(EntityEvent event, EventType<C> type, BiConsumer<C, Player> consumer) {
+    private <C> void invoke(EntityEvent event, EventType<C> type, BiConsumer<C, PlatformPlayer> consumer) {
         if (!(event.getEntity() instanceof ServerPlayer serverPlayer)) return;
         consumer.accept(invoker(type), ModdedPlayer.fromNative(platform, serverPlayer));
     }
 
-    private <C> void invokeBoolean(EntityEvent event, EventType<C> type, BiFunction<C, Player, Boolean> consumer) {
+    private <C> void invokeBoolean(EntityEvent event, EventType<C> type, BiFunction<C, PlatformPlayer, Boolean> consumer) {
         if (!(event.getEntity() instanceof ServerPlayer serverPlayer)) return;
         boolean handled = consumer.apply(invoker(type), ModdedPlayer.fromNative(platform, serverPlayer));
         if (handled && event instanceof ICancellableEvent cancellableEvent) {

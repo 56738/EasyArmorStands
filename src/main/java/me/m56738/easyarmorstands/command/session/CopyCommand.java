@@ -14,7 +14,7 @@ import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.permission.Permissions;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
 import me.m56738.easyarmorstands.platform.command.CommandSource;
-import me.m56738.easyarmorstands.platform.entity.Player;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import me.m56738.easyarmorstands.platform.reference.Reference;
 import net.kyori.adventure.text.Component;
 
@@ -43,11 +43,11 @@ public class CopyCommand<S> implements CommandDefinition<S> {
 
     private int run(CommandContext<S> context) throws CommandSyntaxException {
         CommandSource source = adapter.getSource(context);
-        Player player = adapter.requireExecutorPlayer(source);
+        PlatformPlayer player = adapter.requireExecutorPlayer(source);
         Element element = selectionResolver.element(source);
         Clipboard clipboard = adapter.require(clipboardManager).getClipboard(player);
         element.getProperties().forEach(property -> {
-            if (property.getType().canCopy(player)) {
+            if (Permissions.canCopy(player, property.getType())) {
                 copyProperty(clipboard, property);
             }
         });

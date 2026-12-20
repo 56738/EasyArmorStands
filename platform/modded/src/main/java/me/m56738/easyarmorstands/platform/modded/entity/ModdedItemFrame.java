@@ -1,11 +1,12 @@
 package me.m56738.easyarmorstands.platform.modded.entity;
 
-import me.m56738.easyarmorstands.platform.entity.ItemFrame;
-import me.m56738.easyarmorstands.platform.inventory.ItemStack;
+import me.m56738.easyarmorstands.platform.api.inventory.ItemStack;
+import me.m56738.easyarmorstands.platform.entity.PlatformItemFrame;
+import me.m56738.easyarmorstands.platform.inventory.PlatformItemStack;
 import me.m56738.easyarmorstands.platform.modded.ModdedPlatform;
 import me.m56738.easyarmorstands.platform.modded.inventory.ModdedItemStack;
 
-public interface ModdedItemFrame extends ItemFrame, ModdedEntity {
+public interface ModdedItemFrame extends PlatformItemFrame, ModdedEntity {
     @Override
     net.minecraft.world.entity.decoration.ItemFrame getNative();
 
@@ -13,12 +14,12 @@ public interface ModdedItemFrame extends ItemFrame, ModdedEntity {
         return new ModdedItemFrameImpl(platform, entity);
     }
 
-    static net.minecraft.world.entity.decoration.ItemFrame toNative(ItemFrame entity) {
+    static net.minecraft.world.entity.decoration.ItemFrame toNative(PlatformItemFrame entity) {
         return ((ModdedItemFrame) entity).getNative();
     }
 
     @Override
-    default ItemStack getItem() {
+    default PlatformItemStack getItem() {
         return ModdedItemStack.fromNative(getPlatform(), getNative().getItem());
     }
 

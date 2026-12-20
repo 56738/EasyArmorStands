@@ -25,8 +25,9 @@ import me.m56738.easyarmorstands.editor.button.ElementButtonHandler;
 import me.m56738.easyarmorstands.group.GroupMember;
 import me.m56738.easyarmorstands.group.layer.GroupRootLayer;
 import me.m56738.easyarmorstands.particle.EditorParticle;
-import me.m56738.easyarmorstands.platform.entity.Player;
-import me.m56738.easyarmorstands.platform.util.Location;
+import me.m56738.easyarmorstands.platform.PlatformTypes;
+import me.m56738.easyarmorstands.platform.api.util.Location;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import me.m56738.easyarmorstands.property.TrackedPropertyContainer;
 import me.m56738.easyarmorstands.session.context.AddContextImpl;
 import me.m56738.easyarmorstands.session.context.ClickContextImpl;
@@ -74,7 +75,7 @@ public final class SessionImpl implements Session {
     private final LayerProvider layerProvider;
     private final InputProvider inputProvider;
     private final List<Input> inputs = new ArrayList<>();
-    private Player player;
+    private PlatformPlayer player;
     private int clickTicks = 5;
     private boolean valid = true;
     private Component currentTitle = Component.empty();
@@ -85,7 +86,7 @@ public final class SessionImpl implements Session {
     private Category inputCategory = Category.PRIMARY;
     private boolean hasSecondaryInputs;
 
-    public SessionImpl(EasyArmorStandsCommon eas, Player player) {
+    public SessionImpl(EasyArmorStandsCommon eas, PlatformPlayer player) {
         this.eas = eas;
         this.player = player;
         this.snapper = new SessionSnapper(player);
@@ -414,12 +415,12 @@ public final class SessionImpl implements Session {
         return valid;
     }
 
-    public void setPlayer(Player player) {
+    public void setPlayer(PlatformPlayer player) {
         this.player = player;
     }
 
     @Override
-    public @NotNull Player player() {
+    public @NotNull PlatformPlayer player() {
         return player;
     }
 
@@ -433,7 +434,7 @@ public final class SessionImpl implements Session {
         double length = getRange();
         Location eyeLocation = player.eyeLocation();
         double threshold = getLookThreshold();
-        return new EyeRayImpl(eyeLocation.world(), eyeLocation, length, threshold);
+        return new EyeRayImpl(PlatformTypes.internal(eyeLocation.world()), eyeLocation, length, threshold);
     }
 
     public @NotNull EyeRay eyeRay(Vector2dc cursor) {
@@ -443,7 +444,7 @@ public final class SessionImpl implements Session {
         Vector3d origin = eyeMatrix.transformPosition(cursor.x(), cursor.y(), 0, new Vector3d());
         Location location = eyeLocation.withPosition(origin);
         double threshold = getLookThreshold();
-        return new EyeRayImpl(location.world(), location, length, threshold);
+        return new EyeRayImpl(PlatformTypes.internal(location.world()), location, length, threshold);
     }
 
     private Matrix4dc eyeMatrix(Location eyeLocation) {

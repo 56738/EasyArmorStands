@@ -4,13 +4,23 @@ import me.m56738.easyarmorstands.api.Axis;
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.tool.AxisMoveToolSession;
 import me.m56738.easyarmorstands.api.particle.ParticleColor;
+import me.m56738.easyarmorstands.permission.Permissions;
+import me.m56738.easyarmorstands.platform.PlatformTypes;
 import net.kyori.adventure.text.Component;
 import org.joml.Quaterniondc;
 import org.joml.Vector3dc;
 
 public class AxisMoveToolLayer extends AxisLineToolLayer {
+    private final Session session;
+
     public AxisMoveToolLayer(Session session, AxisMoveToolSession toolSession, Component name, ParticleColor color, double length, Vector3dc position, Quaterniondc rotation, Axis axis) {
         super(session, toolSession, name, color, length, position, rotation, axis);
+        this.session = session;
+    }
+
+    @Override
+    public boolean canSetValue() {
+        return super.canSetValue() && PlatformTypes.internal(session.player()).hasPermission(Permissions.POSITION);
     }
 
     @Override

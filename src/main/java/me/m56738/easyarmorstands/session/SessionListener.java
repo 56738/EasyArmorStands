@@ -3,10 +3,10 @@ package me.m56738.easyarmorstands.session;
 import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.editor.context.ClickContext;
 import me.m56738.easyarmorstands.api.element.Element;
-import me.m56738.easyarmorstands.platform.block.Block;
-import me.m56738.easyarmorstands.platform.entity.ArmorStand;
-import me.m56738.easyarmorstands.platform.entity.Entity;
-import me.m56738.easyarmorstands.platform.entity.Player;
+import me.m56738.easyarmorstands.platform.api.block.Block;
+import me.m56738.easyarmorstands.platform.entity.PlatformArmorStand;
+import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import me.m56738.easyarmorstands.platform.event.callback.MenuCloseCallback;
 import me.m56738.easyarmorstands.platform.event.callback.PlayerAddCallback;
 import me.m56738.easyarmorstands.platform.event.callback.PlayerDestroyEntityCallback;
@@ -50,107 +50,107 @@ public class SessionListener implements
         this.eas = eas;
     }
 
-    private boolean handleClick(Player player, ClickContext.Type type, @Nullable Entity entity, @Nullable Block block) {
+    private boolean handleClick(PlatformPlayer player, ClickContext.Type type, @Nullable PlatformEntity entity, @Nullable Block block) {
         return eas.handleClick(player, type, entity, block);
     }
 
-    public boolean handleLeftClick(Player player, @Nullable Entity entity, @Nullable Block block) {
+    public boolean handleLeftClick(PlatformPlayer player, @Nullable PlatformEntity entity, @Nullable Block block) {
         return handleClick(player, ClickContext.Type.LEFT_CLICK, entity, block);
     }
 
-    private boolean handleRightClick(Player player, @Nullable Entity entity, @Nullable Block block) {
+    private boolean handleRightClick(PlatformPlayer player, @Nullable PlatformEntity entity, @Nullable Block block) {
         return handleClick(player, ClickContext.Type.RIGHT_CLICK, entity, block);
     }
 
-    public boolean handleSwap(Player player) {
+    public boolean handleSwap(PlatformPlayer player) {
         return handleClick(player, ClickContext.Type.SWAP_HANDS, null, null);
     }
 
-    public boolean handleDrop(Player player) {
+    public boolean handleDrop(PlatformPlayer player) {
         scheduleUpdateHeldItem(player);
         return handleClick(player, ClickContext.Type.DROP, null, null);
     }
 
-    private void scheduleUpdateHeldItem(Player player) {
+    private void scheduleUpdateHeldItem(PlatformPlayer player) {
         eas.platform().getScheduler().runTask(() -> eas.sessionManager().updateHeldItem(player));
     }
 
     @Override
-    public void onAddPlayer(Player player) {
+    public void onAddPlayer(PlatformPlayer player) {
         scheduleUpdateHeldItem(player);
     }
 
     @Override
-    public void onRemovePlayer(Player player) {
+    public void onRemovePlayer(PlatformPlayer player) {
         eas.sessionManager().stopSession(player);
         eas.clipboardManager().remove(player);
         eas.historyManager().remove(player);
     }
 
     @Override
-    public void onReplacePlayer(Player newPlayer) {
+    public void onReplacePlayer(PlatformPlayer newPlayer) {
         eas.sessionManager().replacePlayer(newPlayer);
         eas.clipboardManager().replacePlayer(newPlayer);
     }
 
     @Override
-    public boolean onPlayerSwapHands(Player player) {
+    public boolean onPlayerSwapHands(PlatformPlayer player) {
         return handleSwap(player);
     }
 
     @Override
-    public boolean onPlayerLeftClick(Player player) {
+    public boolean onPlayerLeftClick(PlatformPlayer player) {
         return handleLeftClick(player, null, null);
     }
 
     @Override
-    public boolean onPlayerLeftClickBlock(Player player, Block block) {
+    public boolean onPlayerLeftClickBlock(PlatformPlayer player, Block block) {
         return handleLeftClick(player, null, block);
     }
 
     @Override
-    public boolean onPlayerLeftClickEntity(Player player, Entity entity) {
+    public boolean onPlayerLeftClickEntity(PlatformPlayer player, PlatformEntity entity) {
         return handleLeftClick(player, entity, null);
     }
 
     @Override
-    public boolean onPlayerRightClick(Player player) {
+    public boolean onPlayerRightClick(PlatformPlayer player) {
         return handleRightClick(player, null, null);
     }
 
     @Override
-    public boolean onPlayerRightClickBlock(Player player, Block block) {
+    public boolean onPlayerRightClickBlock(PlatformPlayer player, Block block) {
         return handleRightClick(player, null, block);
     }
 
     @Override
-    public boolean onPlayerRightClickEntity(Player player, Entity entity) {
+    public boolean onPlayerRightClickEntity(PlatformPlayer player, PlatformEntity entity) {
         return handleRightClick(player, entity, null);
     }
 
     @Override
-    public boolean onPlayerDropItem(Player player) {
+    public boolean onPlayerDropItem(PlatformPlayer player) {
         return handleDrop(player);
     }
 
     @Override
-    public void onPlayerSwitchSelectedSlot(Player player) {
+    public void onPlayerSwitchSelectedSlot(PlatformPlayer player) {
         scheduleUpdateHeldItem(player);
     }
 
     @Override
-    public void onPlayerPickUpItem(Player player) {
+    public void onPlayerPickUpItem(PlatformPlayer player) {
         scheduleUpdateHeldItem(player);
     }
 
     @Override
-    public void onMenuClose(Player player) {
+    public void onMenuClose(PlatformPlayer player) {
         scheduleUpdateHeldItem(player);
     }
 
     @Override
-    public void onPlayerPlacedEntity(Player player, Entity entity) {
-        if (!(entity instanceof ArmorStand)) {
+    public void onPlayerPlacedEntity(PlatformPlayer player, PlatformEntity entity) {
+        if (!(entity instanceof PlatformArmorStand)) {
             return;
         }
         Element element = eas.entityElementResolver().resolve(entity);
@@ -161,8 +161,8 @@ public class SessionListener implements
     }
 
     @Override
-    public void onPlayerDestroyEntity(Player player, Entity entity) {
-        if (!(entity instanceof ArmorStand)) {
+    public void onPlayerDestroyEntity(PlatformPlayer player, PlatformEntity entity) {
+        if (!(entity instanceof PlatformArmorStand)) {
             return;
         }
         Element element = eas.entityElementResolver().resolve(entity);

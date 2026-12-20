@@ -1,12 +1,13 @@
 package me.m56738.easyarmorstands.platform.modded.entity;
 
-import me.m56738.easyarmorstands.platform.entity.ArmorStand;
-import me.m56738.easyarmorstands.platform.inventory.EquipmentSlot;
+import me.m56738.easyarmorstands.platform.api.entity.ArmorStand;
+import me.m56738.easyarmorstands.platform.api.inventory.EquipmentSlot;
+import me.m56738.easyarmorstands.platform.api.util.Rotations;
+import me.m56738.easyarmorstands.platform.entity.PlatformArmorStand;
 import me.m56738.easyarmorstands.platform.modded.ModdedAdapter;
 import me.m56738.easyarmorstands.platform.modded.ModdedPlatform;
-import me.m56738.easyarmorstands.platform.util.Rotations;
 
-public interface ModdedArmorStand extends ArmorStand, ModdedLivingEntity {
+public interface ModdedArmorStand extends PlatformArmorStand, ModdedLivingEntity {
     @Override
     net.minecraft.world.entity.decoration.ArmorStand getNative();
 

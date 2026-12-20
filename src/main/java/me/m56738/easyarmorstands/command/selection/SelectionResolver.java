@@ -9,7 +9,7 @@ import me.m56738.easyarmorstands.api.property.type.PropertyType;
 import me.m56738.easyarmorstands.permission.Permissions;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
 import me.m56738.easyarmorstands.platform.command.CommandSource;
-import me.m56738.easyarmorstands.platform.entity.Player;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import me.m56738.easyarmorstands.platform.reference.Reference;
 import me.m56738.easyarmorstands.session.SessionImpl;
 import me.m56738.easyarmorstands.session.SessionManagerImpl;
@@ -33,7 +33,7 @@ public class SelectionResolver<S> {
     }
 
     public SessionImpl session(CommandSource source) throws CommandSyntaxException {
-        Player player = adapter.requireExecutorPlayer(source);
+        PlatformPlayer player = adapter.requireExecutorPlayer(source);
         SessionImpl session = adapter.require(sessionManager).getSession(player);
         if (session == null) {
             throw adapter.createException(Component.translatable("easyarmorstands.error.not-using-editor"));
@@ -59,12 +59,12 @@ public class SelectionResolver<S> {
     }
 
     public PropertyContainer properties(CommandSource source, Element element) throws CommandSyntaxException {
-        Player player = adapter.requireExecutorPlayer(source);
+        PlatformPlayer player = adapter.requireExecutorPlayer(source);
         return adapter.require(propertyContainerFactory).create(element, player);
     }
 
     public PropertyContainer properties(CommandSource source, ElementSelection selection) throws CommandSyntaxException {
-        Player player = adapter.requireExecutorPlayer(source);
+        PlatformPlayer player = adapter.requireExecutorPlayer(source);
         return adapter.require(propertyContainerFactory).create(selection.elements(), player);
     }
 

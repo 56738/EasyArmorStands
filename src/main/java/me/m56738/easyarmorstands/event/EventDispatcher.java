@@ -9,20 +9,20 @@ import me.m56738.easyarmorstands.api.element.ElementType;
 import me.m56738.easyarmorstands.api.menu.MenuBuilder;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
-import me.m56738.easyarmorstands.platform.entity.Player;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 
 public interface EventDispatcher {
-    boolean dispatchCreateElement(Player player, ElementType type, PropertyContainer properties);
+    boolean dispatchCreateElement(PlatformPlayer player, ElementType type, PropertyContainer properties);
 
-    boolean dispatchDestroyElement(Player player, DestroyableElement element);
+    boolean dispatchDestroyElement(PlatformPlayer player, DestroyableElement element);
 
-    boolean dispatchEditElement(Player player, EditableElement element);
+    boolean dispatchEditElement(PlatformPlayer player, EditableElement element);
 
-    boolean dispatchDiscoverElement(Player player, EditableElement element);
+    boolean dispatchDiscoverElement(PlatformPlayer player, EditableElement element);
 
-    <T> boolean dispatchEditProperty(Player player, Element element, Property<T> property, T oldValue, T newValue);
+    <T> boolean dispatchEditProperty(PlatformPlayer player, Element element, Property<T> property, T oldValue, T newValue);
 
-    void dispatchCommitElement(Player player, Element element);
+    void dispatchCommitElement(PlatformPlayer player, Element element);
 
     void dispatchSessionStop(Session session);
 
@@ -30,7 +30,7 @@ public interface EventDispatcher {
 
     void dispatchEntityElementInitialize(ConfigurableEntityElement<?> element);
 
-    void dispatchSpawnMenuOpen(Player player, MenuBuilder builder);
+    void dispatchSpawnMenuOpen(PlatformPlayer player, MenuBuilder builder);
 
-    void dispatchElementMenuOpen(Player player, Element element, MenuBuilder builder, PropertyContainer properties);
+    void dispatchElementMenuOpen(PlatformPlayer player, Element element, MenuBuilder builder, PropertyContainer properties);
 }

@@ -7,8 +7,10 @@ import me.m56738.easyarmorstands.menu.button.MenuSlotButton;
 import me.m56738.easyarmorstands.menu.click.MenuClick;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.message.MessageStyle;
-import me.m56738.easyarmorstands.platform.entity.Player;
-import me.m56738.easyarmorstands.platform.inventory.ItemStack;
+import me.m56738.easyarmorstands.platform.PlatformTypes;
+import me.m56738.easyarmorstands.platform.api.inventory.ItemStack;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
+import me.m56738.easyarmorstands.platform.inventory.PlatformItemStack;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.TextComponent;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -41,7 +43,7 @@ public class MenuButtonSlot implements MenuSlot {
     }
 
     public static ItemStack createItem(MenuIcon icon, Component name, Component value, List<Component> description, Locale locale) {
-        ItemStack item = icon.asItem();
+        PlatformItemStack item = PlatformTypes.internal(icon.asItem());
 
         if (name == Component.empty() && description.isEmpty()) {
             return item.withHideTooltip(true);
@@ -94,7 +96,7 @@ public class MenuButtonSlot implements MenuSlot {
         }
         button.onClick(new MenuClickContext() {
             @Override
-            public Player player() {
+            public PlatformPlayer player() {
                 return click.player();
             }
 

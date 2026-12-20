@@ -13,18 +13,18 @@ import me.m56738.easyarmorstands.editor.input.ReturnInput;
 import me.m56738.easyarmorstands.editor.node.ArmorStandNode;
 import me.m56738.easyarmorstands.element.ArmorStandElement;
 import me.m56738.easyarmorstands.message.Message;
-import me.m56738.easyarmorstands.platform.entity.ArmorStand;
-import me.m56738.easyarmorstands.platform.util.Location;
-import me.m56738.easyarmorstands.platform.util.Rotations;
+import me.m56738.easyarmorstands.platform.api.util.Location;
+import me.m56738.easyarmorstands.platform.api.util.Rotations;
+import me.m56738.easyarmorstands.platform.entity.PlatformArmorStand;
 import net.kyori.adventure.text.Component;
 import org.jetbrains.annotations.NotNull;
 
 public class ArmorStandRootLayer extends ArmorStandLayer implements ElementLayer, ResettableLayer {
     private final Session session;
-    private final ArmorStand entity;
+    private final PlatformArmorStand entity;
     private final Component name;
 
-    public ArmorStandRootLayer(EasyArmorStandsCommon eas, Session session, ArmorStand entity, ArmorStandElement element) {
+    public ArmorStandRootLayer(EasyArmorStandsCommon eas, Session session, PlatformArmorStand entity, ArmorStandElement element) {
         super(session, session.properties(element), element);
         this.session = session;
         this.entity = entity;

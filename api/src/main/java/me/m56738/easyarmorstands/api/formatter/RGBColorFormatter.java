@@ -1,6 +1,6 @@
 package me.m56738.easyarmorstands.api.formatter;
 
-import me.m56738.easyarmorstands.platform.color.RGBColor;
+import me.m56738.easyarmorstands.platform.api.color.RGBColor;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextColor;
 

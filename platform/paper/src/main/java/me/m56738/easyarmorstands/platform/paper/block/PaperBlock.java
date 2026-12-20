@@ -1,8 +1,9 @@
 package me.m56738.easyarmorstands.platform.paper.block;
 
-import me.m56738.easyarmorstands.platform.block.Block;
+import me.m56738.easyarmorstands.platform.api.block.Block;
+import me.m56738.easyarmorstands.platform.block.PlatformBlock;
 
-public interface PaperBlock extends Block {
+public interface PaperBlock extends PlatformBlock {
     static PaperBlock fromNative(org.bukkit.block.Block block) {
         return new PaperBlockImpl(block);
     }

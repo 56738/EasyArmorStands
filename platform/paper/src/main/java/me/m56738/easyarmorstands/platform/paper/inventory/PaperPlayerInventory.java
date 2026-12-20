@@ -1,21 +1,22 @@
 package me.m56738.easyarmorstands.platform.paper.inventory;
 
-import me.m56738.easyarmorstands.platform.inventory.ItemStack;
-import me.m56738.easyarmorstands.platform.inventory.PlayerInventory;
+import me.m56738.easyarmorstands.platform.api.inventory.ItemStack;
+import me.m56738.easyarmorstands.platform.inventory.PlatformItemStack;
+import me.m56738.easyarmorstands.platform.inventory.PlatformPlayerInventory;
 
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-public interface PaperPlayerInventory extends PlayerInventory, PaperInventory {
+public interface PaperPlayerInventory extends PlatformPlayerInventory, PaperInventory {
     static PaperPlayerInventory fromNative(org.bukkit.inventory.PlayerInventory inventory) {
         return new PaperPlayerInventoryImpl(inventory);
     }
 
     org.bukkit.inventory.PlayerInventory getNative();
 
-    static org.bukkit.inventory.PlayerInventory toNative(PlayerInventory inventory) {
+    static org.bukkit.inventory.PlayerInventory toNative(PlatformPlayerInventory inventory) {
         return ((PaperPlayerInventory) inventory).getNative();
     }
 
@@ -29,12 +30,12 @@ public interface PaperPlayerInventory extends PlayerInventory, PaperInventory {
     }
 
     @Override
-    default ItemStack getItemInMainHand() {
+    default PlatformItemStack getItemInMainHand() {
         return PaperItemStack.fromNative(getNative().getItemInMainHand());
     }
 
     @Override
-    default ItemStack getItemInOffHand() {
+    default PlatformItemStack getItemInOffHand() {
         return PaperItemStack.fromNative(getNative().getItemInOffHand());
     }
 

@@ -8,13 +8,15 @@ import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
+import me.m56738.easyarmorstands.api.property.type.PropertyFormatter;
 import me.m56738.easyarmorstands.api.property.type.TextDisplayPropertyTypes;
 import me.m56738.easyarmorstands.command.CommandDefinition;
 import me.m56738.easyarmorstands.command.selection.SelectionResolver;
 import me.m56738.easyarmorstands.message.Message;
-import me.m56738.easyarmorstands.platform.color.ARGBColor;
+import me.m56738.easyarmorstands.platform.api.color.ARGBColor;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
 import me.m56738.easyarmorstands.platform.command.CommandSource;
+import me.m56738.easyarmorstands.platform.reference.Reference;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextColor;
 
@@ -23,10 +25,12 @@ import java.util.Optional;
 public class TextCommand<S> implements CommandDefinition<S> {
     private final CommandAdapter<S> adapter;
     private final SelectionResolver<S> selectionResolver;
+    private final Reference<PropertyFormatter> propertyFormatter;
 
-    public TextCommand(CommandAdapter<S> adapter, SelectionResolver<S> selectionResolver) {
+    public TextCommand(CommandAdapter<S> adapter, SelectionResolver<S> selectionResolver, Reference<PropertyFormatter> propertyFormatter) {
         this.adapter = adapter;
         this.selectionResolver = selectionResolver;
+        this.propertyFormatter = propertyFormatter;
     }
 
     @Override
@@ -89,7 +93,7 @@ public class TextCommand<S> implements CommandDefinition<S> {
         }
         properties.commit();
         source.sendMessage(Message.success("easyarmorstands.success.changed-text",
-                property.getType().getValueComponent(value)));
+                adapter.require(propertyFormatter).format(property.getType(), value)));
         return Command.SINGLE_SUCCESS;
     }
 
@@ -108,7 +112,7 @@ public class TextCommand<S> implements CommandDefinition<S> {
         }
         properties.commit();
         source.sendMessage(Message.success("easyarmorstands.success.changed-text-line-width",
-                property.getType().getValueComponent(value)));
+                adapter.require(propertyFormatter).format(property.getType(), value)));
         return Command.SINGLE_SUCCESS;
     }
 
@@ -127,7 +131,7 @@ public class TextCommand<S> implements CommandDefinition<S> {
         }
         properties.commit();
         source.sendMessage(Message.success("easyarmorstands.success.changed-text-background",
-                property.getType().getValueComponent(value)));
+                adapter.require(propertyFormatter).format(property.getType(), value)));
         return Command.SINGLE_SUCCESS;
     }
 
@@ -146,7 +150,7 @@ public class TextCommand<S> implements CommandDefinition<S> {
         }
         properties.commit();
         source.sendMessage(Message.success("easyarmorstands.success.changed-text-background",
-                property.getType().getValueComponent(value)));
+                adapter.require(propertyFormatter).format(property.getType(), value)));
         return Command.SINGLE_SUCCESS;
     }
 
@@ -165,7 +169,7 @@ public class TextCommand<S> implements CommandDefinition<S> {
         }
         properties.commit();
         source.sendMessage(Message.success("easyarmorstands.success.changed-text-background",
-                property.getType().getValueComponent(value)));
+                adapter.require(propertyFormatter).format(property.getType(), value)));
         return Command.SINGLE_SUCCESS;
     }
 

@@ -21,61 +21,61 @@ import me.m56738.easyarmorstands.paper.api.event.player.PlayerEditElementEvent;
 import me.m56738.easyarmorstands.paper.api.event.player.PlayerEditPropertyEvent;
 import me.m56738.easyarmorstands.paper.api.event.session.SessionStartEvent;
 import me.m56738.easyarmorstands.paper.api.event.session.SessionStopEvent;
-import me.m56738.easyarmorstands.platform.entity.Player;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import me.m56738.easyarmorstands.platform.paper.entity.PaperPlayer;
 import org.bukkit.Bukkit;
 
 public class PaperEventDispatcher implements EventDispatcher {
     @Override
-    public boolean dispatchCreateElement(Player player, ElementType type, PropertyContainer properties) {
+    public boolean dispatchCreateElement(PlatformPlayer player, ElementType type, PropertyContainer properties) {
         PlayerCreateElementEvent event = new PlayerCreateElementEvent(PaperPlayer.toNative(player), type, properties);
         Bukkit.getPluginManager().callEvent(event);
         return !event.isCancelled();
     }
 
     @Override
-    public boolean dispatchDestroyElement(Player player, DestroyableElement element) {
+    public boolean dispatchDestroyElement(PlatformPlayer player, DestroyableElement element) {
         PlayerDestroyElementEvent event = new PlayerDestroyElementEvent(PaperPlayer.toNative(player), element);
         Bukkit.getPluginManager().callEvent(event);
         return !event.isCancelled();
     }
 
     @Override
-    public boolean dispatchEditElement(Player player, EditableElement element) {
+    public boolean dispatchEditElement(PlatformPlayer player, EditableElement element) {
         PlayerEditElementEvent event = new PlayerEditElementEvent(PaperPlayer.toNative(player), element);
         Bukkit.getPluginManager().callEvent(event);
         return !event.isCancelled();
     }
 
     @Override
-    public boolean dispatchDiscoverElement(Player player, EditableElement element) {
+    public boolean dispatchDiscoverElement(PlatformPlayer player, EditableElement element) {
         PlayerDiscoverElementEvent event = new PlayerDiscoverElementEvent(PaperPlayer.toNative(player), element);
         Bukkit.getPluginManager().callEvent(event);
         return !event.isCancelled();
     }
 
     @Override
-    public <T> boolean dispatchEditProperty(Player player, Element element, Property<T> property, T oldValue, T newValue) {
+    public <T> boolean dispatchEditProperty(PlatformPlayer player, Element element, Property<T> property, T oldValue, T newValue) {
         PlayerEditPropertyEvent<T> event = new PlayerEditPropertyEvent<>(PaperPlayer.toNative(player), element, property, oldValue, newValue);
         Bukkit.getPluginManager().callEvent(event);
         return !event.isCancelled();
     }
 
     @Override
-    public void dispatchCommitElement(Player player, Element element) {
+    public void dispatchCommitElement(PlatformPlayer player, Element element) {
         PlayerCommitElementEvent event = new PlayerCommitElementEvent(PaperPlayer.toNative(player), element);
         Bukkit.getPluginManager().callEvent(event);
     }
 
     @Override
     public void dispatchSessionStop(Session session) {
-        SessionStopEvent event = new SessionStopEvent(session);
+        SessionStopEvent event = new SessionStopEvent(session, PaperPlayer.toNative(session.player()));
         Bukkit.getPluginManager().callEvent(event);
     }
 
     @Override
     public void dispatchSessionStart(Session session) {
-        SessionStartEvent event = new SessionStartEvent(session);
+        SessionStartEvent event = new SessionStartEvent(session, PaperPlayer.toNative(session.player()));
         Bukkit.getPluginManager().callEvent(event);
     }
 
@@ -86,13 +86,13 @@ public class PaperEventDispatcher implements EventDispatcher {
     }
 
     @Override
-    public void dispatchSpawnMenuOpen(Player player, MenuBuilder builder) {
+    public void dispatchSpawnMenuOpen(PlatformPlayer player, MenuBuilder builder) {
         SpawnMenuOpenEvent event = new SpawnMenuOpenEvent(PaperPlayer.toNative(player), builder);
         Bukkit.getPluginManager().callEvent(event);
     }
 
     @Override
-    public void dispatchElementMenuOpen(Player player, Element element, MenuBuilder builder, PropertyContainer properties) {
+    public void dispatchElementMenuOpen(PlatformPlayer player, Element element, MenuBuilder builder, PropertyContainer properties) {
         ElementMenuOpenEvent event = new ElementMenuOpenEvent(PaperPlayer.toNative(player), element, builder, properties);
         Bukkit.getPluginManager().callEvent(event);
     }

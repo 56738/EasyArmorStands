@@ -4,8 +4,8 @@ import me.m56738.easyarmorstands.api.property.PendingChange;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.PropertyType;
-import me.m56738.easyarmorstands.platform.entity.Entity;
-import me.m56738.easyarmorstands.platform.util.Location;
+import me.m56738.easyarmorstands.platform.api.util.Location;
+import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3dc;
@@ -13,9 +13,9 @@ import org.joml.Vector3dc;
 public class EntityLocationProperty implements Property<Location> {
     private static final double HEIGHT_LIMIT = 20000000;
     private static final double COORDINATE_LIMIT = 30000000;
-    private final Entity entity;
+    private final PlatformEntity entity;
 
-    public EntityLocationProperty(Entity entity) {
+    public EntityLocationProperty(PlatformEntity entity) {
         this.entity = entity;
     }
 

@@ -5,15 +5,15 @@ import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyMap;
 import me.m56738.easyarmorstands.api.property.type.DisplayPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
-import me.m56738.easyarmorstands.platform.entity.Display;
-import me.m56738.easyarmorstands.platform.entity.EntityType;
-import me.m56738.easyarmorstands.platform.util.Location;
+import me.m56738.easyarmorstands.platform.api.util.Location;
+import me.m56738.easyarmorstands.platform.entity.PlatformDisplay;
+import me.m56738.easyarmorstands.platform.entity.PlatformEntityType;
 import me.m56738.easyarmorstands.registry.EntityTypeKeys;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3f;
 
-public class DisplayElementType<E extends Display> extends SimpleEntityElementType<E> {
-    public DisplayElementType(EasyArmorStandsCommon eas, EntityType entityType, Class<E> entityClass) {
+public class DisplayElementType<E extends PlatformDisplay> extends SimpleEntityElementType<E> {
+    public DisplayElementType(EasyArmorStandsCommon eas, PlatformEntityType entityType, Class<E> entityClass) {
         super(eas, entityType, entityClass);
     }
 

@@ -1,13 +1,14 @@
 package me.m56738.easyarmorstands.platform.paper.entity;
 
-import me.m56738.easyarmorstands.platform.entity.Entity;
-import me.m56738.easyarmorstands.platform.entity.EntityType;
-import me.m56738.easyarmorstands.platform.inventory.ItemStack;
+import me.m56738.easyarmorstands.platform.api.entity.Entity;
+import me.m56738.easyarmorstands.platform.api.util.Location;
+import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
+import me.m56738.easyarmorstands.platform.entity.PlatformEntityType;
+import me.m56738.easyarmorstands.platform.inventory.PlatformItemStack;
 import me.m56738.easyarmorstands.platform.paper.PaperAdapter;
 import me.m56738.easyarmorstands.platform.paper.inventory.PaperItemStack;
 import me.m56738.easyarmorstands.platform.paper.world.PaperWorld;
-import me.m56738.easyarmorstands.platform.util.Location;
-import me.m56738.easyarmorstands.platform.world.World;
+import me.m56738.easyarmorstands.platform.world.PlatformWorld;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
 import org.bukkit.entity.Display;
@@ -20,7 +21,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.Set;
 import java.util.UUID;
 
-public interface PaperEntity extends Entity {
+public interface PaperEntity extends PlatformEntity {
     static PaperEntity fromNative(org.bukkit.entity.Entity entity) {
         return switch (entity) {
             case ItemFrame e -> PaperItemFrame.fromNative(e);
@@ -37,7 +38,7 @@ public interface PaperEntity extends Entity {
         return ((PaperEntity) entity).getNative();
     }
 
-    default EntityType type() {
+    default PlatformEntityType type() {
         return PaperEntityType.fromNative(getNative().getType());
     }
 
@@ -92,13 +93,13 @@ public interface PaperEntity extends Entity {
     }
 
     @Override
-    default World world() {
+    default PlatformWorld world() {
         return PaperWorld.fromNative(getNative().getWorld());
     }
 
     @SuppressWarnings("UnstableApiUsage")
     @Override
-    default Entity copy(Location location) {
+    default PlatformEntity copy(Location location) {
         return PaperEntity.fromNative(getNative().copy(PaperAdapter.toNative(location)));
     }
 
@@ -129,7 +130,7 @@ public interface PaperEntity extends Entity {
     }
 
     @Override
-    default ItemStack getPickItemStack() {
+    default PlatformItemStack getPickItemStack() {
         return PaperItemStack.fromNative(getNative().getPickItemStack());
     }
 

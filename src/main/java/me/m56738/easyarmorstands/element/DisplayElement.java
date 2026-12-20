@@ -13,12 +13,12 @@ import me.m56738.easyarmorstands.editor.display.BlockDisplayOffsetProvider;
 import me.m56738.easyarmorstands.editor.display.DisplayOffsetProvider;
 import me.m56738.easyarmorstands.editor.display.DisplayRotationProvider;
 import me.m56738.easyarmorstands.editor.display.layer.DisplayRootLayer;
-import me.m56738.easyarmorstands.platform.entity.BlockDisplay;
-import me.m56738.easyarmorstands.platform.entity.Display;
+import me.m56738.easyarmorstands.platform.entity.PlatformBlockDisplay;
+import me.m56738.easyarmorstands.platform.entity.PlatformDisplay;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3dc;
 
-public class DisplayElement<T extends Display> extends SimpleEntityElement<T> {
+public class DisplayElement<T extends PlatformDisplay> extends SimpleEntityElement<T> {
     private final T entity;
 
     public DisplayElement(EasyArmorStandsCommon eas, T entity, SimpleEntityElementType<T> type) {
@@ -49,7 +49,7 @@ public class DisplayElement<T extends Display> extends SimpleEntityElement<T> {
     }
 
     private OffsetProvider getOffsetProvider(PropertyContainer properties) {
-        if (entity instanceof BlockDisplay && eas.getConfiguration().editor.centeredPivot) {
+        if (entity instanceof PlatformBlockDisplay && eas.getConfiguration().editor.centeredPivot) {
             return new BlockDisplayOffsetProvider(properties);
         } else {
             return new DisplayOffsetProvider(properties);

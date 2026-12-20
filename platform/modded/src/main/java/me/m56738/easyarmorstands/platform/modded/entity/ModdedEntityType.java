@@ -1,13 +1,14 @@
 package me.m56738.easyarmorstands.platform.modded.entity;
 
-import me.m56738.easyarmorstands.platform.entity.EntityType;
+import me.m56738.easyarmorstands.platform.api.entity.EntityType;
+import me.m56738.easyarmorstands.platform.entity.PlatformEntityType;
 import me.m56738.easyarmorstands.platform.modded.ModdedPlatform;
 import me.m56738.easyarmorstands.platform.modded.ModdedPlatformHolder;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.platform.modcommon.MinecraftAudiences;
 import net.minecraft.core.registries.BuiltInRegistries;
 
-public interface ModdedEntityType extends EntityType, ModdedPlatformHolder {
+public interface ModdedEntityType extends PlatformEntityType, ModdedPlatformHolder {
     net.minecraft.world.entity.EntityType<?> getNative();
 
     static ModdedEntityType fromNative(ModdedPlatform platform, net.minecraft.world.entity.EntityType<?> type) {

@@ -7,8 +7,8 @@ import me.m56738.easyarmorstands.api.editor.tool.ToolContext;
 import me.m56738.easyarmorstands.editor.box.BoundingBoxEditor;
 import me.m56738.easyarmorstands.editor.box.BoundingBoxEditorSession;
 import me.m56738.easyarmorstands.message.Message;
-import me.m56738.easyarmorstands.permission.Permissions;
-import me.m56738.easyarmorstands.platform.entity.Player;
+import me.m56738.easyarmorstands.platform.PlatformTypes;
+import me.m56738.easyarmorstands.platform.api.entity.Player;
 import me.m56738.easyarmorstands.util.Util;
 import net.kyori.adventure.text.Component;
 import org.jetbrains.annotations.NotNull;
@@ -43,7 +43,7 @@ public class BoxMoveTool implements MoveTool {
 
     @Override
     public boolean canUse(@NotNull Player player) {
-        return editor.canMove(player);
+        return editor.canMove(PlatformTypes.internal(player));
     }
 
     private static class SessionImpl implements MoveToolSession {
@@ -102,11 +102,6 @@ public class BoxMoveTool implements MoveTool {
         @Override
         public @Nullable Component getDescription() {
             return Message.component("easyarmorstands.history.move-box", Util.formatOffset(offset));
-        }
-
-        @Override
-        public boolean canSetPosition(Player player) {
-            return player.hasPermission(Permissions.POSITION);
         }
     }
 }

@@ -1,15 +1,15 @@
 package me.m56738.easyarmorstands.platform.paper;
 
-import me.m56738.easyarmorstands.platform.entity.ArmorStand;
-import me.m56738.easyarmorstands.platform.entity.Display;
-import me.m56738.easyarmorstands.platform.entity.ItemDisplay;
-import me.m56738.easyarmorstands.platform.entity.TextDisplay;
-import me.m56738.easyarmorstands.platform.inventory.EquipmentSlot;
+import me.m56738.easyarmorstands.platform.api.entity.ArmorStand;
+import me.m56738.easyarmorstands.platform.api.entity.Display;
+import me.m56738.easyarmorstands.platform.api.entity.ItemDisplay;
+import me.m56738.easyarmorstands.platform.api.entity.TextDisplay;
+import me.m56738.easyarmorstands.platform.api.inventory.EquipmentSlot;
+import me.m56738.easyarmorstands.platform.api.util.Location;
+import me.m56738.easyarmorstands.platform.api.util.MainHand;
+import me.m56738.easyarmorstands.platform.api.util.Rotations;
 import me.m56738.easyarmorstands.platform.paper.world.PaperWorld;
-import me.m56738.easyarmorstands.platform.util.Location;
-import me.m56738.easyarmorstands.platform.util.MainHand;
-import me.m56738.easyarmorstands.platform.util.Rotations;
-import me.m56738.easyarmorstands.platform.world.World;
+import me.m56738.easyarmorstands.platform.world.PlatformWorld;
 import net.kyori.adventure.key.Key;
 import org.bukkit.NamespacedKey;
 import org.joml.Vector3d;
@@ -28,7 +28,7 @@ public final class PaperAdapter {
     }
 
     public static Location fromNative(org.bukkit.Location location) {
-        World world = PaperWorld.fromNative(location.getWorld());
+        PlatformWorld world = PaperWorld.fromNative(location.getWorld());
         Vector3dc position = new Vector3d(location.getX(), location.getY(), location.getZ());
         float yaw = location.getYaw();
         float pitch = location.getPitch();

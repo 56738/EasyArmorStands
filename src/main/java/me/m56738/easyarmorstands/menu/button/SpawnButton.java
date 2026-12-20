@@ -10,7 +10,7 @@ import me.m56738.easyarmorstands.api.element.SelectableElement;
 import me.m56738.easyarmorstands.api.menu.button.MenuButton;
 import me.m56738.easyarmorstands.api.menu.button.MenuIcon;
 import me.m56738.easyarmorstands.api.menu.click.MenuClickContext;
-import me.m56738.easyarmorstands.platform.entity.Player;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
 
@@ -18,11 +18,11 @@ import java.util.List;
 
 public class SpawnButton implements MenuButton {
     private final EasyArmorStandsCommon eas;
-    private final Player player;
+    private final PlatformPlayer player;
     private final ElementType type;
     private final MenuIcon icon;
 
-    public SpawnButton(EasyArmorStandsCommon eas, Player player, ElementType type, MenuIcon icon) {
+    public SpawnButton(EasyArmorStandsCommon eas, PlatformPlayer player, ElementType type, MenuIcon icon) {
         this.eas = eas;
         this.player = player;
         this.type = type;
@@ -52,7 +52,7 @@ public class SpawnButton implements MenuButton {
     @Override
     public void onClick(MenuClickContext context) {
         if (context.isLeftClick()) {
-            ElementSpawnRequest spawnRequest = eas.elementSpawnRequest(type);
+            ElementSpawnRequest spawnRequest = eas.elementTypeRegistry().spawnRequest(type);
             spawnRequest.setPlayer(player);
             Element element = spawnRequest.spawn();
 

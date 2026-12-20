@@ -1,9 +1,9 @@
 package me.m56738.easyarmorstands.color;
 
-import me.m56738.easyarmorstands.platform.color.RGBColor;
 import me.m56738.easyarmorstands.api.menu.button.MenuIcon;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.platform.Platform;
+import me.m56738.easyarmorstands.platform.api.color.RGBColor;
 import me.m56738.easyarmorstands.registry.ItemTypeKeys;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
@@ -46,7 +46,7 @@ public enum ColorAxis {
     }
 
     public MenuIcon getIcon(Platform platform) {
-        return MenuIcon.of(platform.getItemType(itemTypeKey));
+        return MenuIcon.of(platform.getItemType(itemTypeKey).createItemStack());
     }
 
     @FunctionalInterface

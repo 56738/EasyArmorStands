@@ -8,6 +8,7 @@ import me.m56738.easyarmorstands.editor.input.OpenElementMenuInput;
 import me.m56738.easyarmorstands.editor.layer.PropertyLayer;
 import me.m56738.easyarmorstands.element.ArmorStandElement;
 import me.m56738.easyarmorstands.permission.Permissions;
+import me.m56738.easyarmorstands.platform.PlatformTypes;
 import org.jetbrains.annotations.NotNull;
 
 public class ArmorStandLayer extends PropertyLayer implements ElementLayer {
@@ -19,7 +20,7 @@ public class ArmorStandLayer extends PropertyLayer implements ElementLayer {
         super(session, properties);
         this.session = session;
         this.element = element;
-        this.allowMenu = session.player().hasPermission(Permissions.OPEN);
+        this.allowMenu = PlatformTypes.internal(session.player()).hasPermission(Permissions.OPEN);
     }
 
     @Override

@@ -1,6 +1,6 @@
 package me.m56738.easyarmorstands.api.element;
 
-import me.m56738.easyarmorstands.platform.entity.Entity;
+import me.m56738.easyarmorstands.platform.api.entity.Entity;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 

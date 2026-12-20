@@ -1,7 +1,7 @@
 package me.m56738.easyarmorstands.platform.event.callback;
 
-import me.m56738.easyarmorstands.platform.entity.Player;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 
 public interface PlayerRemoveCallback {
-    void onRemovePlayer(Player player);
+    void onRemovePlayer(PlatformPlayer player);
 }

@@ -1,7 +1,8 @@
 package me.m56738.easyarmorstands.platform.paper.entity;
 
-import me.m56738.easyarmorstands.platform.color.RGBColor;
-import me.m56738.easyarmorstands.platform.entity.Display;
+import me.m56738.easyarmorstands.platform.api.color.RGBColor;
+import me.m56738.easyarmorstands.platform.api.entity.Display;
+import me.m56738.easyarmorstands.platform.entity.PlatformDisplay;
 import me.m56738.easyarmorstands.platform.paper.PaperAdapter;
 import org.bukkit.Color;
 import org.bukkit.entity.BlockDisplay;
@@ -12,7 +13,7 @@ import org.joml.Quaternionfc;
 import org.joml.Vector3fc;
 import org.jspecify.annotations.Nullable;
 
-public interface PaperDisplay extends Display, PaperEntity {
+public interface PaperDisplay extends PlatformDisplay, PaperEntity {
     static PaperDisplay fromNative(org.bukkit.entity.Display entity) {
         return switch (entity) {
             case BlockDisplay e -> PaperBlockDisplay.fromNative(e);

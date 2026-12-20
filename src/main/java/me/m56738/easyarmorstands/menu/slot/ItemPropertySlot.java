@@ -4,7 +4,9 @@ import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.menu.button.MenuIcon;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.menu.click.MenuClick;
-import me.m56738.easyarmorstands.platform.inventory.ItemStack;
+import me.m56738.easyarmorstands.platform.PlatformTypes;
+import me.m56738.easyarmorstands.platform.api.inventory.ItemStack;
+import me.m56738.easyarmorstands.platform.inventory.PlatformItemStack;
 import me.m56738.easyarmorstands.registry.ItemTypeKeys;
 import net.kyori.adventure.text.Component;
 import org.jetbrains.annotations.NotNull;
@@ -27,10 +29,10 @@ public class ItemPropertySlot implements MenuSlot {
 
     @Override
     public ItemStack getItem(Locale locale) {
-        ItemStack item = property.getValue();
+        PlatformItemStack item = PlatformTypes.internal(property.getValue());
         if (item.isEmpty()) {
             return MenuButtonSlot.createItem(
-                    MenuIcon.of(eas.platform().getItemType(ItemTypeKeys.GLASS_PANE)),
+                    MenuIcon.of(eas.platform().getItemType(ItemTypeKeys.GLASS_PANE).createItemStack()),
                     property.getType().getName(),
                     Component.empty(),
                     List.of(),

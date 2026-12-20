@@ -1,23 +1,24 @@
 package me.m56738.easyarmorstands.platform.paper.world;
 
-import me.m56738.easyarmorstands.platform.block.Block;
-import me.m56738.easyarmorstands.platform.entity.Entity;
-import me.m56738.easyarmorstands.platform.entity.EntityType;
+import me.m56738.easyarmorstands.platform.api.entity.EntityType;
+import me.m56738.easyarmorstands.platform.api.util.Location;
+import me.m56738.easyarmorstands.platform.api.world.World;
+import me.m56738.easyarmorstands.platform.block.PlatformBlock;
+import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
 import me.m56738.easyarmorstands.platform.paper.PaperAdapter;
 import me.m56738.easyarmorstands.platform.paper.block.PaperBlock;
 import me.m56738.easyarmorstands.platform.paper.entity.PaperEntity;
 import me.m56738.easyarmorstands.platform.paper.entity.PaperEntityType;
-import me.m56738.easyarmorstands.platform.util.Location;
 import me.m56738.easyarmorstands.platform.util.MappedCollection;
-import me.m56738.easyarmorstands.platform.world.Chunk;
-import me.m56738.easyarmorstands.platform.world.World;
+import me.m56738.easyarmorstands.platform.world.PlatformChunk;
+import me.m56738.easyarmorstands.platform.world.PlatformWorld;
 import net.kyori.adventure.key.Key;
 import org.bukkit.event.entity.CreatureSpawnEvent;
 
 import java.util.Collection;
 import java.util.function.Consumer;
 
-public interface PaperWorld extends World {
+public interface PaperWorld extends PlatformWorld {
     static PaperWorld fromNative(org.bukkit.World world) {
         return new PaperWorldImpl(world);
     }
@@ -34,12 +35,12 @@ public interface PaperWorld extends World {
     }
 
     @Override
-    default Iterable<Entity> getEntities() {
+    default Iterable<PlatformEntity> getEntities() {
         return new MappedCollection<>(getNative().getEntities(), PaperEntity::fromNative);
     }
 
     @Override
-    default Entity spawn(Location location, EntityType type, Consumer<Entity> configurer) {
+    default PlatformEntity spawn(Location location, EntityType type, Consumer<PlatformEntity> configurer) {
         return PaperEntity.fromNative(getNative().spawnEntity(
                 PaperAdapter.toNative(location),
                 PaperEntityType.toNative(type),
@@ -48,17 +49,17 @@ public interface PaperWorld extends World {
     }
 
     @Override
-    default Chunk getChunkAt(Location location) {
+    default PlatformChunk getChunkAt(Location location) {
         return PaperChunk.fromNative(getNative().getChunkAt(PaperAdapter.toNative(location)));
     }
 
     @Override
-    default Collection<Entity> getNearbyEntities(Location location, double dx, double dy, double dz) {
+    default Collection<PlatformEntity> getNearbyEntities(Location location, double dx, double dy, double dz) {
         return new MappedCollection<>(getNative().getNearbyEntities(PaperAdapter.toNative(location), dx, dy, dz), PaperEntity::fromNative);
     }
 
     @Override
-    default Block getBlock(Location location) {
+    default PlatformBlock getBlock(Location location) {
         return PaperBlock.fromNative(getNative().getBlockAt(PaperAdapter.toNative(location)));
     }
 }

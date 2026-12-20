@@ -6,8 +6,10 @@ import me.m56738.easyarmorstands.lib.configurate.ConfigurationNode;
 import me.m56738.easyarmorstands.lib.configurate.serialize.SerializationException;
 import me.m56738.easyarmorstands.lib.configurate.serialize.TypeSerializer;
 import me.m56738.easyarmorstands.platform.Platform;
-import me.m56738.easyarmorstands.platform.inventory.ItemStack;
-import me.m56738.easyarmorstands.platform.inventory.ItemType;
+import me.m56738.easyarmorstands.platform.PlatformTypes;
+import me.m56738.easyarmorstands.platform.api.inventory.ItemType;
+import me.m56738.easyarmorstands.platform.inventory.PlatformItemStack;
+import me.m56738.easyarmorstands.platform.inventory.PlatformItemType;
 import me.m56738.easyarmorstands.registry.ItemTypeKeys;
 import me.m56738.easyarmorstands.util.ItemTemplate;
 import net.kyori.adventure.key.Key;
@@ -27,8 +29,8 @@ public class ItemTemplateSerializer implements TypeSerializer<ItemTemplate> {
 
     @Override
     public ItemTemplate deserialize(Type type, ConfigurationNode node) throws SerializationException {
-        ItemType itemType = node.node("type").get(ItemType.class, (Supplier<ItemType>) () -> platform.getItemType(ItemTypeKeys.AIR));
-        ItemStack template = itemType.createItemStack(node.node("amount").getInt(1))
+        PlatformItemType itemType = PlatformTypes.internal(node.node("type").get(ItemType.class, (Supplier<ItemType>) () -> platform.getItemType(ItemTypeKeys.AIR)));
+        PlatformItemStack template = itemType.createItemStack(node.node("amount").getInt(1))
                 .withHideTooltip(node.node("hide-tooltip").getBoolean())
                 .withCustomModelData(node.node("custom-model-data").get(Integer.class))
                 .withItemModel(node.node("item-model").get(Key.class));

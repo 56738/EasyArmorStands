@@ -1,24 +1,25 @@
 package me.m56738.easyarmorstands.platform.modded.inventory;
 
-import me.m56738.easyarmorstands.platform.inventory.Inventory;
-import me.m56738.easyarmorstands.platform.inventory.InventoryHolder;
-import me.m56738.easyarmorstands.platform.inventory.ItemStack;
+import me.m56738.easyarmorstands.platform.api.inventory.ItemStack;
+import me.m56738.easyarmorstands.platform.inventory.PlatformInventory;
+import me.m56738.easyarmorstands.platform.inventory.PlatformInventoryHolder;
+import me.m56738.easyarmorstands.platform.inventory.PlatformItemStack;
 import me.m56738.easyarmorstands.platform.modded.ModdedPlatformHolder;
 import net.kyori.adventure.text.Component;
 import net.minecraft.world.Container;
 import org.jspecify.annotations.Nullable;
 
-public interface ModdedInventory extends Inventory, ModdedPlatformHolder {
+public interface ModdedInventory extends PlatformInventory, ModdedPlatformHolder {
     Component getTitle();
 
     Container getNative();
 
-    static Container toNative(Inventory inventory) {
+    static Container toNative(PlatformInventory inventory) {
         return ((ModdedInventory) inventory).getNative();
     }
 
     @Override
-    default @Nullable InventoryHolder getHolder() {
+    default @Nullable PlatformInventoryHolder getHolder() {
         return null;
     }
 
@@ -28,7 +29,7 @@ public interface ModdedInventory extends Inventory, ModdedPlatformHolder {
     }
 
     @Override
-    default ItemStack getItem(int i) {
+    default PlatformItemStack getItem(int i) {
         return ModdedItemStack.fromNative(getPlatform(), getNative().getItem(i));
     }
 

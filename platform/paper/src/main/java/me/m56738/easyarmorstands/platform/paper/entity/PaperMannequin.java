@@ -1,23 +1,25 @@
 package me.m56738.easyarmorstands.platform.paper.entity;
 
 import com.destroystokyo.paper.SkinParts;
-import me.m56738.easyarmorstands.platform.entity.Mannequin;
-import me.m56738.easyarmorstands.platform.entity.Pose;
+import me.m56738.easyarmorstands.platform.api.entity.Pose;
+import me.m56738.easyarmorstands.platform.api.profile.Profile;
+import me.m56738.easyarmorstands.platform.api.util.MainHand;
+import me.m56738.easyarmorstands.platform.entity.PlatformMannequin;
+import me.m56738.easyarmorstands.platform.entity.PlatformPose;
 import me.m56738.easyarmorstands.platform.paper.PaperAdapter;
 import me.m56738.easyarmorstands.platform.paper.profile.PaperProfile;
-import me.m56738.easyarmorstands.platform.profile.Profile;
-import me.m56738.easyarmorstands.platform.util.MainHand;
+import me.m56738.easyarmorstands.platform.profile.PlatformProfile;
 import net.kyori.adventure.text.Component;
 import org.jspecify.annotations.Nullable;
 
-public interface PaperMannequin extends Mannequin, PaperLivingEntity {
+public interface PaperMannequin extends PlatformMannequin, PaperLivingEntity {
     static PaperMannequin fromNative(org.bukkit.entity.Mannequin entity) {
         return new PaperMannequinImpl(entity);
     }
 
     org.bukkit.entity.Mannequin getNative();
 
-    static org.bukkit.entity.Mannequin toNative(Mannequin entity) {
+    static org.bukkit.entity.Mannequin toNative(PlatformMannequin entity) {
         return ((PaperMannequin) entity).getNative();
     }
 
@@ -33,7 +35,7 @@ public interface PaperMannequin extends Mannequin, PaperLivingEntity {
 
     @SuppressWarnings("UnstableApiUsage")
     @Override
-    default Profile getProfile() {
+    default PlatformProfile getProfile() {
         return PaperProfile.fromNative(getNative().getProfile());
     }
 
@@ -64,7 +66,7 @@ public interface PaperMannequin extends Mannequin, PaperLivingEntity {
     }
 
     @Override
-    default Pose getPose() {
+    default PlatformPose getPose() {
         return PaperPose.fromNative(getNative().getPose());
     }
 

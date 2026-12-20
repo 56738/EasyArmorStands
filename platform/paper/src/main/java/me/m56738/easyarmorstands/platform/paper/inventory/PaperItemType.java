@@ -1,9 +1,10 @@
 package me.m56738.easyarmorstands.platform.paper.inventory;
 
-import me.m56738.easyarmorstands.platform.inventory.ItemType;
+import me.m56738.easyarmorstands.platform.api.inventory.ItemType;
+import me.m56738.easyarmorstands.platform.inventory.PlatformItemType;
 import net.kyori.adventure.key.Key;
 
-public interface PaperItemType extends ItemType {
+public interface PaperItemType extends PlatformItemType {
     static PaperItemType fromNative(org.bukkit.inventory.ItemType type) {
         return new PaperItemTypeImpl(type);
     }

@@ -3,9 +3,9 @@ package me.m56738.easyarmorstands.api.property.type;
 import me.m56738.easyarmorstands.api.SkinPart;
 import me.m56738.easyarmorstands.api.formatter.BooleanFormatter;
 import me.m56738.easyarmorstands.api.formatter.OptionalFormatter;
-import me.m56738.easyarmorstands.platform.entity.Pose;
-import me.m56738.easyarmorstands.platform.profile.Profile;
-import me.m56738.easyarmorstands.platform.util.MainHand;
+import me.m56738.easyarmorstands.platform.api.entity.Pose;
+import me.m56738.easyarmorstands.platform.api.profile.Profile;
+import me.m56738.easyarmorstands.platform.api.util.MainHand;
 import net.kyori.adventure.text.Component;
 import org.jspecify.annotations.NullMarked;
 
@@ -28,7 +28,6 @@ public final class MannequinPropertyTypes {
             .build();
     public static final PropertyType<Profile> PROFILE = PropertyType.builder(key("mannequin/profile"), Profile.class)
             .name(translatable("easyarmorstands.property.mannequin.profile.name"))
-            .formatter(Component::object)
             .permission("easyarmorstands.property.mannequin.profile")
             .build();
     public static final PropertyType<Boolean> IMMOVABLE = PropertyType.builder(key("mannequin/immovable"), Boolean.class)
@@ -45,7 +44,6 @@ public final class MannequinPropertyTypes {
             .build();
     public static final PropertyType<Pose> POSE = PropertyType.builder(key("mannequin/pose"), Pose.class)
             .name(translatable("easyarmorstands.property.mannequin.pose.name"))
-            .formatter(value -> translatable("easyarmorstands.property.mannequin.pose." + value.name().toLowerCase(Locale.ROOT).replace("_", "-")))
             .permission("easyarmorstands.property.mannequin.pose")
             .build();
     public static final KeyedPropertyType<SkinPart, Boolean> SKIN_PART_VISIBLE = new EnumKeyedPropertyType<>(SkinPart.class,

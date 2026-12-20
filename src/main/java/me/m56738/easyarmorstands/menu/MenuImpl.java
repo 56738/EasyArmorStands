@@ -4,10 +4,10 @@ import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.menu.click.MenuClick;
 import me.m56738.easyarmorstands.menu.click.MenuClickInterceptor;
 import me.m56738.easyarmorstands.menu.slot.MenuSlot;
-import me.m56738.easyarmorstands.platform.entity.Player;
-import me.m56738.easyarmorstands.platform.inventory.Inventory;
-import me.m56738.easyarmorstands.platform.inventory.InventoryHolder;
-import me.m56738.easyarmorstands.platform.inventory.ItemStack;
+import me.m56738.easyarmorstands.platform.api.inventory.ItemStack;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
+import me.m56738.easyarmorstands.platform.inventory.PlatformInventory;
+import me.m56738.easyarmorstands.platform.inventory.PlatformInventoryHolder;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.translation.GlobalTranslator;
 import org.jetbrains.annotations.NotNull;
@@ -18,9 +18,9 @@ import java.util.List;
 import java.util.Locale;
 import java.util.function.Predicate;
 
-public class MenuImpl implements Menu, InventoryHolder {
+public class MenuImpl implements Menu, PlatformInventoryHolder {
     private final EasyArmorStandsCommon eas;
-    private final Inventory inventory;
+    private final PlatformInventory inventory;
     private final MenuSlot[] slots;
     private final Locale locale;
     private final List<MenuCloseListener> closeListeners = new ArrayList<>();
@@ -113,7 +113,7 @@ public class MenuImpl implements Menu, InventoryHolder {
     }
 
     @Override
-    public Inventory getInventory() {
+    public PlatformInventory getInventory() {
         return inventory;
     }
 
@@ -128,7 +128,7 @@ public class MenuImpl implements Menu, InventoryHolder {
     }
 
     @Override
-    public void close(@NotNull Player player) {
+    public void close(@NotNull PlatformPlayer player) {
         for (MenuCloseListener listener : closeListeners) {
             listener.onClose(player, this);
         }

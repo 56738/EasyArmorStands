@@ -2,14 +2,14 @@ package me.m56738.easyarmorstands.platform.modded;
 
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import me.m56738.easyarmorstands.platform.Platform;
-import me.m56738.easyarmorstands.platform.block.BlockData;
+import me.m56738.easyarmorstands.platform.api.entity.Pose;
+import me.m56738.easyarmorstands.platform.block.PlatformBlockData;
 import me.m56738.easyarmorstands.platform.dialog.DialogResponseView;
-import me.m56738.easyarmorstands.platform.entity.Entity;
-import me.m56738.easyarmorstands.platform.entity.EntityType;
-import me.m56738.easyarmorstands.platform.entity.Pose;
+import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
+import me.m56738.easyarmorstands.platform.entity.PlatformEntityType;
 import me.m56738.easyarmorstands.platform.event.EventBus;
 import me.m56738.easyarmorstands.platform.event.EventBusImpl;
-import me.m56738.easyarmorstands.platform.inventory.ItemType;
+import me.m56738.easyarmorstands.platform.inventory.PlatformItemType;
 import me.m56738.easyarmorstands.platform.modded.block.ModdedBlockData;
 import me.m56738.easyarmorstands.platform.modded.dialog.ModdedDialogFactory;
 import me.m56738.easyarmorstands.platform.modded.dialog.ModdedDialogResponseView;
@@ -23,7 +23,7 @@ import me.m56738.easyarmorstands.platform.modded.world.ModdedWorld;
 import me.m56738.easyarmorstands.platform.scheduler.Scheduler;
 import me.m56738.easyarmorstands.platform.util.MappedCollection;
 import me.m56738.easyarmorstands.platform.util.MappedIterable;
-import me.m56738.easyarmorstands.platform.world.World;
+import me.m56738.easyarmorstands.platform.world.PlatformWorld;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.platform.modcommon.MinecraftAudiences;
 import net.kyori.adventure.platform.modcommon.MinecraftServerAudiences;
@@ -130,26 +130,26 @@ public abstract class ModdedPlatform implements Platform {
     }
 
     @Override
-    public EntityType getEntityType(Key key) {
+    public PlatformEntityType getEntityType(Key key) {
         return getRegistryAccess().get(ResourceKey.create(Registries.ENTITY_TYPE, MinecraftAudiences.asNative(key)))
                 .map(r -> ModdedEntityType.fromNative(this, r.value()))
                 .orElseThrow(NoSuchElementException::new);
     }
 
     @Override
-    public Iterable<EntityType> getEntityTypes() {
+    public Iterable<PlatformEntityType> getEntityTypes() {
         return new MappedIterable<>(getRegistryAccess().lookupOrThrow(Registries.ENTITY_TYPE), t -> ModdedEntityType.fromNative(this, t));
     }
 
     @Override
-    public ItemType getItemType(Key key) {
+    public PlatformItemType getItemType(Key key) {
         return getRegistryAccess().get(ResourceKey.create(Registries.ITEM, MinecraftAudiences.asNative(key)))
                 .map(r -> ModdedItemType.fromNative(this, r.value()))
                 .orElseThrow(NoSuchElementException::new);
     }
 
     @Override
-    public @Nullable World getWorld(Key key) {
+    public @Nullable PlatformWorld getWorld(Key key) {
         ServerLevel level = getServer().getLevel(ResourceKey.create(Registries.DIMENSION, MinecraftAudiences.asNative(key)));
         if (level == null) {
             return null;
@@ -158,7 +158,7 @@ public abstract class ModdedPlatform implements Platform {
     }
 
     @Override
-    public @Nullable Entity getEntity(UUID uniqueId) {
+    public @Nullable PlatformEntity getEntity(UUID uniqueId) {
         for (ServerLevel level : getServer().getAllLevels()) {
             net.minecraft.world.entity.Entity entity = level.getEntity(uniqueId);
             if (entity != null) {
@@ -176,7 +176,7 @@ public abstract class ModdedPlatform implements Platform {
     }
 
     @Override
-    public BlockData parseBlockData(String input) throws IllegalArgumentException {
+    public PlatformBlockData parseBlockData(String input) throws IllegalArgumentException {
         BlockStateParser.BlockResult result;
         try {
             result = BlockStateParser.parseForBlock(getRegistryAccess().lookupOrThrow(Registries.BLOCK), input, false);

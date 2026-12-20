@@ -1,26 +1,29 @@
 package me.m56738.easyarmorstands.api.property.type;
 
-import me.m56738.easyarmorstands.api.formatter.StringFormatter;
 import me.m56738.easyarmorstands.api.formatter.ValueFormatter;
-import me.m56738.easyarmorstands.platform.entity.Player;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Objects;
-import java.util.function.Predicate;
 
 @NullMarked
 record PropertyTypeImpl<T>(
         Key key,
         Component name,
-        ValueFormatter<T> formatter,
+        @Nullable ValueFormatter<T> formatter,
         @Nullable String permission,
-        Predicate<Player> canCopyPredicate) implements PropertyType<T> {
+        boolean copyable,
+        boolean copyCreativeOnly) implements PropertyType<T> {
     @Override
     public Component getName() {
         return name;
+    }
+
+    @Override
+    public @Nullable ValueFormatter<T> getFormatter() {
+        return formatter;
     }
 
     @Override
@@ -29,26 +32,22 @@ record PropertyTypeImpl<T>(
     }
 
     @Override
-    public Component getValueComponent(T value) {
-        return formatter.format(value);
+    public boolean isCopyable() {
+        return copyable;
     }
 
     @Override
-    public String getValueString(T value) {
-        return formatter.formatAsString(value);
-    }
-
-    @Override
-    public boolean canCopy(Player player) {
-        return canCopyPredicate.test(player);
+    public boolean isCopyCreativeOnly() {
+        return copyCreativeOnly;
     }
 
     static class Builder<T> implements PropertyType.Builder<T> {
         private final Key key;
         private Component name;
-        private ValueFormatter<T> formatter = new StringFormatter<>();
+        private @Nullable ValueFormatter<T> formatter;
         private @Nullable String permission;
-        private Predicate<Player> canCopyPredicate = p -> true;
+        private boolean copyable = true;
+        private boolean copyCreativeOnly;
 
         public Builder(Key key) {
             this.key = key;
@@ -74,14 +73,20 @@ record PropertyTypeImpl<T>(
         }
 
         @Override
-        public Builder<T> canCopyPredicate(Predicate<Player> predicate) {
-            this.canCopyPredicate = predicate;
+        public Builder<T> copyable(boolean copyable) {
+            this.copyable = copyable;
+            return this;
+        }
+
+        @Override
+        public Builder<T> copyCreativeOnly(boolean copyCreativeOnly) {
+            this.copyCreativeOnly = copyCreativeOnly;
             return this;
         }
 
         @Override
         public PropertyType<T> build() {
-            return new PropertyTypeImpl<>(key, name, formatter, permission, canCopyPredicate);
+            return new PropertyTypeImpl<>(key, name, formatter, permission, copyable, copyCreativeOnly);
         }
     }
 }

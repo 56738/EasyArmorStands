@@ -5,7 +5,7 @@ import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.api.property.type.DisplayPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
 import me.m56738.easyarmorstands.api.util.RotationProvider;
-import me.m56738.easyarmorstands.platform.util.Location;
+import me.m56738.easyarmorstands.platform.api.util.Location;
 import me.m56738.easyarmorstands.util.EasMath;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Quaterniond;

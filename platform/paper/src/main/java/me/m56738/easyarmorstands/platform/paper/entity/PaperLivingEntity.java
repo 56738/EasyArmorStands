@@ -1,11 +1,12 @@
 package me.m56738.easyarmorstands.platform.paper.entity;
 
-import me.m56738.easyarmorstands.platform.entity.LivingEntity;
-import me.m56738.easyarmorstands.platform.inventory.EquipmentSlot;
-import me.m56738.easyarmorstands.platform.inventory.ItemStack;
+import me.m56738.easyarmorstands.platform.api.inventory.EquipmentSlot;
+import me.m56738.easyarmorstands.platform.api.inventory.ItemStack;
+import me.m56738.easyarmorstands.platform.api.util.Location;
+import me.m56738.easyarmorstands.platform.entity.PlatformLivingEntity;
+import me.m56738.easyarmorstands.platform.inventory.PlatformItemStack;
 import me.m56738.easyarmorstands.platform.paper.PaperAdapter;
 import me.m56738.easyarmorstands.platform.paper.inventory.PaperItemStack;
-import me.m56738.easyarmorstands.platform.util.Location;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.entity.ArmorStand;
@@ -14,7 +15,7 @@ import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.EntityEquipment;
 
-public interface PaperLivingEntity extends LivingEntity, PaperEntity {
+public interface PaperLivingEntity extends PlatformLivingEntity, PaperEntity {
     static PaperLivingEntity fromNative(org.bukkit.entity.LivingEntity entity) {
         return switch (entity) {
             case Player e -> PaperPlayer.fromNative(e);
@@ -27,7 +28,7 @@ public interface PaperLivingEntity extends LivingEntity, PaperEntity {
 
     org.bukkit.entity.LivingEntity getNative();
 
-    static org.bukkit.entity.LivingEntity toNative(LivingEntity entity) {
+    static org.bukkit.entity.LivingEntity toNative(PlatformLivingEntity entity) {
         return ((PaperLivingEntity) entity).getNative();
     }
 
@@ -43,7 +44,7 @@ public interface PaperLivingEntity extends LivingEntity, PaperEntity {
     }
 
     @Override
-    default ItemStack getEquipment(EquipmentSlot slot) {
+    default PlatformItemStack getEquipment(EquipmentSlot slot) {
         EntityEquipment equipment = getNative().getEquipment();
         if (equipment == null) {
             return PaperItemStack.empty();

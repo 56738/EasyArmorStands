@@ -5,7 +5,7 @@ import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyWrapperContainer;
 import me.m56738.easyarmorstands.history.ChangeTracker;
-import me.m56738.easyarmorstands.platform.entity.Player;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import net.kyori.adventure.text.Component;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -20,7 +20,7 @@ public class TrackedPropertyContainer extends PropertyWrapperContainer {
     private final Element element;
     private final ChangeTracker tracker;
 
-    public TrackedPropertyContainer(EasyArmorStandsCommon eas, Element element, Player player) {
+    public TrackedPropertyContainer(EasyArmorStandsCommon eas, Element element, PlatformPlayer player) {
         super(new PermissionCheckedPropertyContainer(eas.elementAccessChecker(), eas.eventDispatcher(), element, player));
         this.element = element;
         this.tracker = eas.historyManager().getHistory(player).getTracker();

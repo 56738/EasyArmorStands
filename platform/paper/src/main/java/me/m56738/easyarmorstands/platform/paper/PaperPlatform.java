@@ -2,9 +2,9 @@ package me.m56738.easyarmorstands.platform.paper;
 
 import io.papermc.paper.ServerBuildInfo;
 import me.m56738.easyarmorstands.platform.Platform;
-import me.m56738.easyarmorstands.platform.block.BlockData;
-import me.m56738.easyarmorstands.platform.entity.EntityType;
-import me.m56738.easyarmorstands.platform.entity.Pose;
+import me.m56738.easyarmorstands.platform.api.entity.Pose;
+import me.m56738.easyarmorstands.platform.block.PlatformBlockData;
+import me.m56738.easyarmorstands.platform.entity.PlatformEntityType;
 import me.m56738.easyarmorstands.platform.event.EventBus;
 import me.m56738.easyarmorstands.platform.paper.block.PaperBlockData;
 import me.m56738.easyarmorstands.platform.paper.dialog.PaperDialogFactory;
@@ -86,7 +86,7 @@ public class PaperPlatform implements Platform {
     }
 
     @Override
-    public Iterable<EntityType> getEntityTypes() {
+    public Iterable<PlatformEntityType> getEntityTypes() {
         return new MappedIterable<>(Registry.ENTITY_TYPE, PaperEntityType::fromNative);
     }
 
@@ -121,7 +121,7 @@ public class PaperPlatform implements Platform {
     }
 
     @Override
-    public BlockData parseBlockData(String input) throws IllegalArgumentException {
+    public PlatformBlockData parseBlockData(String input) throws IllegalArgumentException {
         return PaperBlockData.fromNative(server.createBlockData(input));
     }
 

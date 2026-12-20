@@ -1,12 +1,13 @@
 package me.m56738.easyarmorstands.platform.modded.entity;
 
-import me.m56738.easyarmorstands.platform.entity.LivingEntity;
-import me.m56738.easyarmorstands.platform.inventory.EquipmentSlot;
-import me.m56738.easyarmorstands.platform.inventory.ItemStack;
+import me.m56738.easyarmorstands.platform.api.inventory.EquipmentSlot;
+import me.m56738.easyarmorstands.platform.api.inventory.ItemStack;
+import me.m56738.easyarmorstands.platform.api.util.Location;
+import me.m56738.easyarmorstands.platform.entity.PlatformLivingEntity;
+import me.m56738.easyarmorstands.platform.inventory.PlatformItemStack;
 import me.m56738.easyarmorstands.platform.modded.ModdedAdapter;
 import me.m56738.easyarmorstands.platform.modded.ModdedPlatform;
 import me.m56738.easyarmorstands.platform.modded.inventory.ModdedItemStack;
-import me.m56738.easyarmorstands.platform.util.Location;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
@@ -15,7 +16,7 @@ import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.decoration.Mannequin;
 import org.joml.Vector3d;
 
-public interface ModdedLivingEntity extends LivingEntity, ModdedEntity {
+public interface ModdedLivingEntity extends PlatformLivingEntity, ModdedEntity {
     @Override
     net.minecraft.world.entity.LivingEntity getNative();
 
@@ -29,7 +30,7 @@ public interface ModdedLivingEntity extends LivingEntity, ModdedEntity {
         };
     }
 
-    static net.minecraft.world.entity.LivingEntity toNative(LivingEntity entity) {
+    static net.minecraft.world.entity.LivingEntity toNative(PlatformLivingEntity entity) {
         return ((ModdedLivingEntity) entity).getNative();
     }
 
@@ -51,7 +52,7 @@ public interface ModdedLivingEntity extends LivingEntity, ModdedEntity {
     }
 
     @Override
-    default ItemStack getEquipment(EquipmentSlot slot) {
+    default PlatformItemStack getEquipment(EquipmentSlot slot) {
         return ModdedItemStack.fromNative(getPlatform(), getNative().getItemBySlot(ModdedAdapter.toNative(slot)));
     }
 

@@ -19,8 +19,8 @@ import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.permission.Permissions;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
 import me.m56738.easyarmorstands.platform.command.CommandSource;
-import me.m56738.easyarmorstands.platform.entity.Entity;
-import me.m56738.easyarmorstands.platform.entity.Player;
+import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import me.m56738.easyarmorstands.platform.reference.Reference;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -154,10 +154,10 @@ public class TagCommand<S> implements CommandDefinition<S> {
     }
 
     private int select(CommandContext<S> context) throws CommandSyntaxException {
-        Player player = adapter.requireExecutorPlayer(adapter.getSource(context));
+        PlatformPlayer player = adapter.requireExecutorPlayer(adapter.getSource(context));
         String tag = adapter.getString(context, "value");
-        List<Entity> entities = new ArrayList<>();
-        for (Entity entity : player.world().getEntities()) {
+        List<PlatformEntity> entities = new ArrayList<>();
+        for (PlatformEntity entity : player.world().getEntities()) {
             if (entity.getScoreboardTags().contains(tag)) {
                 entities.add(entity);
             }
@@ -166,14 +166,14 @@ public class TagCommand<S> implements CommandDefinition<S> {
     }
 
     private CompletableFuture<Suggestions> suggestDiscoverableTags(CommandSource source, CommandContext<?> context, SuggestionsBuilder builder) {
-        Player player = source.executorPlayer();
+        PlatformPlayer player = source.executorPlayer();
         if (player == null || !accessChecker.isValid() || !entityElementResolver.isValid()) {
             return builder.buildFuture();
         }
         ElementAccessChecker accessChecker = this.accessChecker.get();
         EntityElementResolver entityElementResolver = this.entityElementResolver.get();
         Set<String> tags = new TreeSet<>();
-        for (Entity entity : player.world().getEntities()) {
+        for (PlatformEntity entity : player.world().getEntities()) {
             Set<String> entityTags = entity.getScoreboardTags();
             if (!tags.containsAll(entityTags)) {
                 Element element = entityElementResolver.resolve(entity);

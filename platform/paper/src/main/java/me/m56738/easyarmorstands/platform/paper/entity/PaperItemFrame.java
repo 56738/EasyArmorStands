@@ -1,22 +1,23 @@
 package me.m56738.easyarmorstands.platform.paper.entity;
 
-import me.m56738.easyarmorstands.platform.entity.ItemFrame;
-import me.m56738.easyarmorstands.platform.inventory.ItemStack;
+import me.m56738.easyarmorstands.platform.api.inventory.ItemStack;
+import me.m56738.easyarmorstands.platform.entity.PlatformItemFrame;
+import me.m56738.easyarmorstands.platform.inventory.PlatformItemStack;
 import me.m56738.easyarmorstands.platform.paper.inventory.PaperItemStack;
 
-public interface PaperItemFrame extends ItemFrame, PaperEntity {
+public interface PaperItemFrame extends PlatformItemFrame, PaperEntity {
     static PaperItemFrame fromNative(org.bukkit.entity.ItemFrame entity) {
         return new PaperItemFrameImpl(entity);
     }
 
     org.bukkit.entity.ItemFrame getNative();
 
-    static org.bukkit.entity.ItemFrame toNative(ItemFrame entity) {
+    static org.bukkit.entity.ItemFrame toNative(PlatformItemFrame entity) {
         return ((PaperItemFrame) entity).getNative();
     }
 
     @Override
-    default ItemStack getItem() {
+    default PlatformItemStack getItem() {
         return PaperItemStack.fromNative(getNative().getItem());
     }
 

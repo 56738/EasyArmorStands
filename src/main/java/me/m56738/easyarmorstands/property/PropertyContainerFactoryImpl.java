@@ -5,7 +5,8 @@ import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.api.property.PropertyContainerFactory;
 import me.m56738.easyarmorstands.group.property.GroupPropertyContainer;
-import me.m56738.easyarmorstands.platform.entity.Player;
+import me.m56738.easyarmorstands.platform.PlatformTypes;
+import me.m56738.easyarmorstands.platform.api.entity.Player;
 import org.jspecify.annotations.NullMarked;
 
 import java.util.ArrayList;
@@ -22,7 +23,7 @@ public class PropertyContainerFactoryImpl implements PropertyContainerFactory {
 
     @Override
     public PropertyContainer create(Element element, Player player) {
-        return new TrackedPropertyContainer(eas, element, player);
+        return new TrackedPropertyContainer(eas, element, PlatformTypes.internal(player));
     }
 
     @Override

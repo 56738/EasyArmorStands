@@ -5,7 +5,7 @@ import me.m56738.easyarmorstands.message.TranslationManager;
 import me.m56738.easyarmorstands.modded.EasyArmorStandsModdedImpl;
 import me.m56738.easyarmorstands.neoforge.api.EasyArmorStandsNeoForge;
 import me.m56738.easyarmorstands.neoforge.event.NeoForgeEventDispatcher;
-import me.m56738.easyarmorstands.platform.entity.Entity;
+import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
 import me.m56738.easyarmorstands.platform.modded.ModdedPlatform;
 import me.m56738.gizmo.neoforge.api.NeoForgeServerGizmos;
 import net.neoforged.fml.ModContainer;
@@ -38,7 +38,7 @@ public class EasyArmorStandsNeoForgeImpl extends EasyArmorStandsModdedImpl imple
     }
 
     @Override
-    public boolean isIgnored(Entity entity) {
+    public boolean isIgnored(PlatformEntity entity) {
         return false;
     }
 }

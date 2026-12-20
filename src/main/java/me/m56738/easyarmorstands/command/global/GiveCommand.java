@@ -7,11 +7,12 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import me.m56738.easyarmorstands.command.CommandDefinition;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.permission.Permissions;
+import me.m56738.easyarmorstands.platform.api.inventory.ItemStack;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
 import me.m56738.easyarmorstands.platform.command.CommandSource;
-import me.m56738.easyarmorstands.platform.entity.Player;
-import me.m56738.easyarmorstands.platform.inventory.ItemStack;
-import me.m56738.easyarmorstands.platform.inventory.PlayerInventory;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
+import me.m56738.easyarmorstands.platform.inventory.PlatformItemStack;
+import me.m56738.easyarmorstands.platform.inventory.PlatformPlayerInventory;
 import me.m56738.easyarmorstands.platform.reference.Reference;
 import me.m56738.easyarmorstands.session.SessionManagerImpl;
 import me.m56738.easyarmorstands.session.SessionToolProvider;
@@ -52,7 +53,7 @@ public class GiveCommand<S> implements CommandDefinition<S> {
             // also called by "/eas", which doesn't check the permission itself
             throw CommandSyntaxException.BUILT_IN_EXCEPTIONS.dispatcherUnknownCommand().create();
         }
-        Player player = adapter.requireExecutorPlayer(source);
+        PlatformPlayer player = adapter.requireExecutorPlayer(source);
         give(adapter.require(sessionManager), adapter.require(toolProvider), source, player);
         return Command.SINGLE_SUCCESS;
     }
@@ -68,7 +69,7 @@ public class GiveCommand<S> implements CommandDefinition<S> {
         SessionToolProvider toolProvider = adapter.require(this.toolProvider);
         CommandSource source = adapter.getSource(context);
         int count = 0;
-        for (Player player : adapter.getPlayers(context, "player")) {
+        for (PlatformPlayer player : adapter.getPlayers(context, "player")) {
             HashMap<Integer, ItemStack> failed = player.getInventory().addItem(toolProvider.createTool(player.locale()));
             for (ItemStack item : failed.values()) {
                 player.dropItem(item);
@@ -79,8 +80,8 @@ public class GiveCommand<S> implements CommandDefinition<S> {
         return count;
     }
 
-    private void give(SessionManagerImpl sessionManager, SessionToolProvider toolProvider, CommandSource source, Player player) {
-        PlayerInventory inventory = player.getInventory();
+    private void give(SessionManagerImpl sessionManager, SessionToolProvider toolProvider, CommandSource source, PlatformPlayer player) {
+        PlatformPlayerInventory inventory = player.getInventory();
 
         // if tool is already selected: do nothing
         if (sessionManager.isHoldingTool(player)) {
@@ -113,7 +114,7 @@ public class GiveCommand<S> implements CommandDefinition<S> {
         sessionManager.updateHeldItem(player);
     }
 
-    private boolean selectExistingTool(SessionToolProvider toolProvider, PlayerInventory inventory) {
+    private boolean selectExistingTool(SessionToolProvider toolProvider, PlatformPlayerInventory inventory) {
         for (int i = 0; i < inventory.getSize(); i++) {
             ItemStack item = inventory.getItem(i);
             if (!toolProvider.isTool(item)) {
@@ -134,7 +135,7 @@ public class GiveCommand<S> implements CommandDefinition<S> {
             }
 
             for (int j = 0; j < 9; j++) {
-                ItemStack existingItem = inventory.getItem(j);
+                PlatformItemStack existingItem = inventory.getItem(j);
                 if (!existingItem.isEmpty()) {
                     continue;
                 }
@@ -146,7 +147,7 @@ public class GiveCommand<S> implements CommandDefinition<S> {
             }
 
             // hotbar is full: swap tool with selected slot
-            ItemStack existingItem = inventory.getItemInMainHand();
+            PlatformItemStack existingItem = inventory.getItemInMainHand();
             inventory.setItemInMainHand(item);
             inventory.setItem(i, existingItem);
             return true;
@@ -158,7 +159,7 @@ public class GiveCommand<S> implements CommandDefinition<S> {
         sender.sendMessage(Message.success("easyarmorstands.success.added-tool-to-inventory"));
     }
 
-    private void sendAddedOther(Audience sender, Player player) {
+    private void sendAddedOther(Audience sender, PlatformPlayer player) {
         sender.sendMessage(Message.success("easyarmorstands.success.added-tool-to-inventory.other", player.displayName()));
     }
 

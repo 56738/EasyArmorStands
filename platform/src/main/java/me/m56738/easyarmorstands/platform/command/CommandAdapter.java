@@ -8,9 +8,9 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
-import me.m56738.easyarmorstands.platform.block.BlockData;
-import me.m56738.easyarmorstands.platform.entity.Entity;
-import me.m56738.easyarmorstands.platform.entity.Player;
+import me.m56738.easyarmorstands.platform.block.PlatformBlockData;
+import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import me.m56738.easyarmorstands.platform.reference.Reference;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextColor;
@@ -77,15 +77,15 @@ public interface CommandAdapter<S> {
 
     RequiredArgumentBuilder<S, ?> entityArgument(String name);
 
-    Entity getEntity(CommandContext<S> context, String name) throws CommandSyntaxException;
+    PlatformEntity getEntity(CommandContext<S> context, String name) throws CommandSyntaxException;
 
     RequiredArgumentBuilder<S, ?> entitiesArgument(String name);
 
-    Collection<Entity> getEntities(CommandContext<S> context, String name) throws CommandSyntaxException;
+    Collection<PlatformEntity> getEntities(CommandContext<S> context, String name) throws CommandSyntaxException;
 
     RequiredArgumentBuilder<S, ?> playersArgument(String name);
 
-    Collection<Player> getPlayers(CommandContext<S> context, String name) throws CommandSyntaxException;
+    Collection<PlatformPlayer> getPlayers(CommandContext<S> context, String name) throws CommandSyntaxException;
 
     RequiredArgumentBuilder<S, ?> positionArgument(String name);
 
@@ -93,7 +93,7 @@ public interface CommandAdapter<S> {
 
     RequiredArgumentBuilder<S, ?> blockDataArgument(String name);
 
-    BlockData getBlockData(CommandContext<S> context, String name);
+    PlatformBlockData getBlockData(CommandContext<S> context, String name);
 
     RequiredArgumentBuilder<S, ?> namedColorArgument(String name);
 
@@ -118,8 +118,8 @@ public interface CommandAdapter<S> {
         return reference.get();
     }
 
-    default Player requireExecutorPlayer(CommandSource source) throws CommandSyntaxException {
-        Player player = source.executorPlayer();
+    default PlatformPlayer requireExecutorPlayer(CommandSource source) throws CommandSyntaxException {
+        PlatformPlayer player = source.executorPlayer();
         if (player == null) {
             throw createException(Component.translatable("permissions.requires.player"));
         }

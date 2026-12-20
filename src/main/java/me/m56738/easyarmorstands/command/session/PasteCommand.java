@@ -13,7 +13,7 @@ import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.permission.Permissions;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
 import me.m56738.easyarmorstands.platform.command.CommandSource;
-import me.m56738.easyarmorstands.platform.entity.Player;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import me.m56738.easyarmorstands.platform.reference.Reference;
 import me.m56738.easyarmorstands.util.PropertyCopier;
 import net.kyori.adventure.text.Component;
@@ -43,7 +43,7 @@ public class PasteCommand<S> implements CommandDefinition<S> {
 
     private int run(CommandContext<S> context) throws CommandSyntaxException {
         CommandSource source = adapter.getSource(context);
-        Player player = adapter.requireExecutorPlayer(source);
+        PlatformPlayer player = adapter.requireExecutorPlayer(source);
         ElementSelection selection = selectionResolver.selection(source);
         Clipboard clipboard = adapter.require(clipboardManager).getClipboard(player);
         if (clipboard.getProperties().isEmpty()) {

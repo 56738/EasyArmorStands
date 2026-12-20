@@ -9,7 +9,7 @@ import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.permission.Permissions;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
 import me.m56738.easyarmorstands.platform.command.CommandSource;
-import me.m56738.easyarmorstands.platform.entity.Entity;
+import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
 import me.m56738.easyarmorstands.platform.reference.Reference;
 import net.kyori.adventure.text.Component;
 
@@ -35,9 +35,9 @@ public class UnregisterCommand<S> implements CommandDefinition<S> {
     private int run(CommandContext<S> context) throws CommandSyntaxException {
         CommandSource source = adapter.getSource(context);
         EntityElementResolver entityElementResolver = adapter.require(this.entityElementResolver);
-        Collection<Entity> entities = adapter.getEntities(context, "entity");
+        Collection<PlatformEntity> entities = adapter.getEntities(context, "entity");
         int count = 0;
-        for (Entity entity : entities) {
+        for (PlatformEntity entity : entities) {
             if (entityElementResolver.isRegistered(entity)) {
                 entityElementResolver.unregister(entity);
                 count++;

@@ -4,6 +4,7 @@ import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.context.ClickContext;
 import me.m56738.easyarmorstands.api.editor.input.Input;
+import me.m56738.easyarmorstands.platform.PlatformTypes;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.Style;
@@ -37,6 +38,6 @@ public class OpenSpawnMenuInput implements Input {
 
     @Override
     public void execute(@NotNull ClickContext context) {
-        eas.openSpawnMenu(session.player());
+        eas.openSpawnMenu(PlatformTypes.internal(session.player()));
     }
 }

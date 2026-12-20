@@ -11,7 +11,7 @@ import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.permission.Permissions;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
 import me.m56738.easyarmorstands.platform.command.CommandSource;
-import me.m56738.easyarmorstands.platform.entity.Player;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import me.m56738.easyarmorstands.platform.reference.Reference;
 import net.kyori.adventure.text.Component;
 
@@ -40,7 +40,7 @@ public class RedoCommand<S> implements CommandDefinition<S> {
 
     private int run(CommandContext<S> context, int count) throws CommandSyntaxException {
         CommandSource source = adapter.getSource(context);
-        Player player = adapter.requireExecutorPlayer(source);
+        PlatformPlayer player = adapter.requireExecutorPlayer(source);
         History history = adapter.require(historyManager).getHistory(player);
         int done = 0;
         for (int i = 0; i < count; i++) {

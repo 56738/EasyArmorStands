@@ -1,15 +1,11 @@
 package me.m56738.easyarmorstands.api.property.type;
 
 import me.m56738.easyarmorstands.api.formatter.ValueFormatter;
-import me.m56738.easyarmorstands.platform.entity.Player;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.key.Keyed;
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-
-import java.util.function.Predicate;
 
 public interface PropertyType<T> extends Keyed {
     static <T> Builder<T> builder(Key key) {
@@ -22,18 +18,13 @@ public interface PropertyType<T> extends Keyed {
 
     @Nullable String getPermission();
 
-    default boolean canChange(@NotNull Player player) {
-        String permission = getPermission();
-        if (permission != null) {
-            return player.hasPermission(permission);
-        } else {
-            return true;
-        }
-    }
+    boolean isCopyable();
 
-    default boolean canCopy(@NotNull Player player) {
-        return true;
-    }
+    /**
+     * Whether only players in creative mode may copy values of this property.
+     * Used for values which would otherwise allow players to duplicate items.
+     */
+    boolean isCopyCreativeOnly();
 
     /**
      * Display name of this property.
@@ -43,22 +34,12 @@ public interface PropertyType<T> extends Keyed {
     @NotNull Component getName();
 
     /**
-     * Format a value for display in a chat message.
+     * The formatter for values of this property.
+     * If absent, values are formatted by EasyArmorStands, see {@link PropertyFormatter}.
      *
-     * @param value The value to format.
-     * @return The formatted value.
+     * @return The formatter.
      */
-    @NotNull Component getValueComponent(@NotNull T value);
-
-    /**
-     * Format a value as a string.
-     *
-     * @param value The value to format.
-     * @return The formatted value.
-     */
-    default @NotNull String getValueString(@NotNull T value) {
-        return PlainTextComponentSerializer.plainText().serialize(getValueComponent(value));
-    }
+    @Nullable ValueFormatter<T> getFormatter();
 
     default @NotNull T cloneValue(@NotNull T value) {
         return value;
@@ -71,7 +52,9 @@ public interface PropertyType<T> extends Keyed {
 
         Builder<T> permission(String permission);
 
-        Builder<T> canCopyPredicate(Predicate<Player> predicate);
+        Builder<T> copyable(boolean copyable);
+
+        Builder<T> copyCreativeOnly(boolean copyCreativeOnly);
 
         PropertyType<T> build();
     }

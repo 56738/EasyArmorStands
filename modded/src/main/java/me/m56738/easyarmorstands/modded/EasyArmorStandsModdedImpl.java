@@ -10,10 +10,13 @@ import me.m56738.easyarmorstands.modded.color.ModdedColorPickerContext;
 import me.m56738.easyarmorstands.modded.particle.ModdedParticleProviderFactory;
 import me.m56738.easyarmorstands.modded.session.ModdedSessionToolProvider;
 import me.m56738.easyarmorstands.particle.ParticleProviderFactory;
-import me.m56738.easyarmorstands.platform.entity.Entity;
-import me.m56738.easyarmorstands.platform.entity.Player;
-import me.m56738.easyarmorstands.platform.inventory.ItemStack;
+import me.m56738.easyarmorstands.platform.api.inventory.ItemStack;
+import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
+import me.m56738.easyarmorstands.platform.inventory.PlatformItemStack;
+import me.m56738.easyarmorstands.platform.modded.ModdedNativeAdapterImpl;
 import me.m56738.easyarmorstands.platform.modded.ModdedPlatform;
+import me.m56738.easyarmorstands.platform.modded.api.ModdedNativeAdapter;
 import me.m56738.easyarmorstands.platform.modded.entity.ModdedEntity;
 import me.m56738.easyarmorstands.platform.modded.entity.ModdedEntitySnapshot;
 import me.m56738.easyarmorstands.platform.modded.inventory.ModdedItemStack;
@@ -32,6 +35,7 @@ public abstract class EasyArmorStandsModdedImpl extends EasyArmorStandsCommon im
     public static final ComponentLogger LOGGER = ComponentLogger.logger("EasyArmorStands");
 
     private final ModdedPlatform platform;
+    private final ModdedNativeAdapter adapter;
     private final ClassLoader classLoader;
     private final ModdedServerGizmos gizmos;
     private final ParticleProviderFactory particleProviderFactory;
@@ -40,6 +44,7 @@ public abstract class EasyArmorStandsModdedImpl extends EasyArmorStandsCommon im
     public EasyArmorStandsModdedImpl(TranslationManager translationManager, ModdedPlatform platform, ModdedServerGizmos gizmos, ClassLoader classLoader) {
         super(translationManager, platform);
         this.platform = platform;
+        this.adapter = new ModdedNativeAdapterImpl(platform);
         this.classLoader = classLoader;
         this.gizmos = gizmos;
         this.particleProviderFactory = new ModdedParticleProviderFactory(gizmos);
@@ -52,9 +57,13 @@ public abstract class EasyArmorStandsModdedImpl extends EasyArmorStandsCommon im
         super.update();
     }
 
-    @Override
     public ModdedPlatform platform() {
         return platform;
+    }
+
+    @Override
+    public ModdedNativeAdapter adapter() {
+        return adapter;
     }
 
     @Override
@@ -78,7 +87,7 @@ public abstract class EasyArmorStandsModdedImpl extends EasyArmorStandsCommon im
     }
 
     @Override
-    public Menu createColorPicker(Player player, Property<ItemStack> property) {
+    public Menu createColorPicker(PlatformPlayer player, Property<ItemStack> property) {
         return ColorPicker.create(this, player, new ModdedColorPickerContext(platform, property));
     }
 
@@ -88,7 +97,7 @@ public abstract class EasyArmorStandsModdedImpl extends EasyArmorStandsCommon im
     }
 
     @Override
-    public ItemStack createEntitySpawnEgg(Entity entity) {
+    public PlatformItemStack createEntitySpawnEgg(PlatformEntity entity) {
         net.minecraft.world.entity.Entity nativeEntity = ModdedEntity.toNative(entity);
         net.minecraft.world.item.ItemStack item = nativeEntity.getPickResult();
         if (item == null) {

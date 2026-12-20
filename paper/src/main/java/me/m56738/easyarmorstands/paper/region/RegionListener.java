@@ -10,9 +10,10 @@ import me.m56738.easyarmorstands.paper.api.event.player.PlayerEditElementEvent;
 import me.m56738.easyarmorstands.paper.api.event.player.PlayerEditPropertyEvent;
 import me.m56738.easyarmorstands.paper.api.event.session.SessionStartEvent;
 import me.m56738.easyarmorstands.paper.api.region.RegionPrivilegeChecker;
-import me.m56738.easyarmorstands.platform.entity.Entity;
+import me.m56738.easyarmorstands.platform.PlatformTypes;
+import me.m56738.easyarmorstands.platform.api.util.Location;
+import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
 import me.m56738.easyarmorstands.platform.paper.PaperAdapter;
-import me.m56738.easyarmorstands.platform.util.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -82,7 +83,7 @@ public class RegionListener implements Listener {
         if (bypassCache.computeIfAbsent(event.getPlayer(), this::canBypass)) {
             return;
         }
-        Entity entity = ((EntityElement<?>) element).getEntity();
+        PlatformEntity entity = PlatformTypes.internal(((EntityElement<?>) element).getEntity());
         if (isAllowed(event.getPlayer(), entity.location(), true)) {
             if (event.getProperty().getType() != EntityPropertyTypes.LOCATION) {
                 return;

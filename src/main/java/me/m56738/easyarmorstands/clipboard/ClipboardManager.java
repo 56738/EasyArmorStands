@@ -1,7 +1,7 @@
 package me.m56738.easyarmorstands.clipboard;
 
 import me.m56738.easyarmorstands.EasyArmorStandsCommon;
-import me.m56738.easyarmorstands.platform.entity.Player;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -15,15 +15,15 @@ public class ClipboardManager {
         this.eas = eas;
     }
 
-    public Clipboard getClipboard(Player player) {
+    public Clipboard getClipboard(PlatformPlayer player) {
         return clipboards.computeIfAbsent(player.uniqueId(), _ -> new Clipboard(eas, player));
     }
 
-    public void remove(Player player) {
+    public void remove(PlatformPlayer player) {
         clipboards.remove(player.uniqueId());
     }
 
-    public void replacePlayer(Player newPlayer) {
+    public void replacePlayer(PlatformPlayer newPlayer) {
         Clipboard clipboard = clipboards.get(newPlayer.uniqueId());
         if (clipboard != null) {
             clipboard.setPlayer(newPlayer);

@@ -4,8 +4,8 @@ import me.m56738.easyarmorstands.api.editor.Snapper;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.api.util.EasFormat;
-import me.m56738.easyarmorstands.platform.entity.Player;
-import me.m56738.easyarmorstands.platform.util.Location;
+import me.m56738.easyarmorstands.platform.api.entity.Player;
+import me.m56738.easyarmorstands.platform.api.util.Location;
 import net.kyori.adventure.text.Component;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -101,11 +101,6 @@ class LocationMoveTool implements MoveTool {
         public @Nullable Component getDescription() {
             Component value = EasFormat.formatLocation(locationProperty.getValue());
             return Component.translatable("easyarmorstands.history.move", value);
-        }
-
-        @Override
-        public boolean canSetPosition(Player player) {
-            return player.hasPermission("easyarmorstands.position");
         }
     }
 }

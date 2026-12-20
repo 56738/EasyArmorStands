@@ -1,8 +1,9 @@
 package me.m56738.easyarmorstands.platform.paper.entity;
 
-import me.m56738.easyarmorstands.platform.entity.Pose;
+import me.m56738.easyarmorstands.platform.api.entity.Pose;
+import me.m56738.easyarmorstands.platform.entity.PlatformPose;
 
-public interface PaperPose extends Pose {
+public interface PaperPose extends PlatformPose {
     static PaperPose fromNative(org.bukkit.entity.Pose pose) {
         return new PaperPoseImpl(pose);
     }

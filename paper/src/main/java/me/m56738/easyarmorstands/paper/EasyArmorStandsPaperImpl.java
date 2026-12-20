@@ -17,10 +17,13 @@ import me.m56738.easyarmorstands.paper.session.PaperSessionToolProvider;
 import me.m56738.easyarmorstands.paper.update.UpdateManager;
 import me.m56738.easyarmorstands.particle.ParticleProviderFactory;
 import me.m56738.easyarmorstands.permission.Permissions;
-import me.m56738.easyarmorstands.platform.entity.Entity;
-import me.m56738.easyarmorstands.platform.entity.Player;
-import me.m56738.easyarmorstands.platform.inventory.ItemStack;
+import me.m56738.easyarmorstands.platform.api.inventory.ItemStack;
+import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
+import me.m56738.easyarmorstands.platform.inventory.PlatformItemStack;
+import me.m56738.easyarmorstands.platform.paper.PaperNativeAdapterImpl;
 import me.m56738.easyarmorstands.platform.paper.PaperPlatform;
+import me.m56738.easyarmorstands.platform.paper.api.PaperNativeAdapter;
 import me.m56738.easyarmorstands.platform.paper.entity.PaperEntity;
 import me.m56738.easyarmorstands.platform.paper.inventory.PaperItemStack;
 import me.m56738.easyarmorstands.session.SessionToolProvider;
@@ -37,6 +40,7 @@ public class EasyArmorStandsPaperImpl extends EasyArmorStandsCommon implements E
     private final RegionListenerManager regionPrivilegeManager;
     private final AddonManager addonManager;
     private final PaperEventDispatcher eventDispatcher;
+    private final PaperNativeAdapter adapter = new PaperNativeAdapterImpl();
     private @Nullable BukkitGizmos gizmos;
     private @Nullable ParticleProviderFactory particleProviderFactory;
     private @Nullable UpdateManager updateManager;
@@ -98,6 +102,11 @@ public class EasyArmorStandsPaperImpl extends EasyArmorStandsCommon implements E
     }
 
     @Override
+    public PaperNativeAdapter adapter() {
+        return adapter;
+    }
+
+    @Override
     public void onLoad() {
         super.onLoad();
         addonManager.load(getClassLoader());
@@ -136,7 +145,7 @@ public class EasyArmorStandsPaperImpl extends EasyArmorStandsCommon implements E
     }
 
     @Override
-    public Menu createColorPicker(Player player, Property<ItemStack> property) {
+    public Menu createColorPicker(PlatformPlayer player, Property<ItemStack> property) {
         return ColorPicker.create(this, player, new PaperColorPickerContext(platform(), property));
     }
 
@@ -146,12 +155,12 @@ public class EasyArmorStandsPaperImpl extends EasyArmorStandsCommon implements E
     }
 
     @Override
-    public ItemStack createEntitySpawnEgg(Entity entity) {
+    public PlatformItemStack createEntitySpawnEgg(PlatformEntity entity) {
         return PaperItemStack.fromNative(PaperEntitySpawnEggProvider.createSpawnEgg(PaperEntity.toNative(entity)));
     }
 
     @Override
-    public boolean isIgnored(Entity entity) {
+    public boolean isIgnored(PlatformEntity entity) {
         return PaperEntity.toNative(entity).hasMetadata("NPC");
     }
 

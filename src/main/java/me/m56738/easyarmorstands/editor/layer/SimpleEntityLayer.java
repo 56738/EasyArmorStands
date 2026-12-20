@@ -10,6 +10,7 @@ import me.m56738.easyarmorstands.api.element.MenuElement;
 import me.m56738.easyarmorstands.editor.input.OpenElementMenuInput;
 import me.m56738.easyarmorstands.editor.input.ReturnInput;
 import me.m56738.easyarmorstands.permission.Permissions;
+import me.m56738.easyarmorstands.platform.PlatformTypes;
 import org.jetbrains.annotations.NotNull;
 
 public class SimpleEntityLayer extends AbstractLayer implements ElementLayer {
@@ -21,7 +22,7 @@ public class SimpleEntityLayer extends AbstractLayer implements ElementLayer {
         super(session);
         this.session = session;
         this.element = element;
-        this.allowMenu = session.player().hasPermission(Permissions.OPEN);
+        this.allowMenu = PlatformTypes.internal(session.player()).hasPermission(Permissions.OPEN);
         addNode(session.nodeProvider().tools(element.getTools(session.properties(element))));
     }
 

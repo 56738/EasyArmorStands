@@ -1,7 +1,8 @@
 package me.m56738.easyarmorstands.platform.modded.inventory;
 
-import me.m56738.easyarmorstands.platform.inventory.ItemStack;
-import me.m56738.easyarmorstands.platform.inventory.PlayerInventory;
+import me.m56738.easyarmorstands.platform.api.inventory.ItemStack;
+import me.m56738.easyarmorstands.platform.inventory.PlatformItemStack;
+import me.m56738.easyarmorstands.platform.inventory.PlatformPlayerInventory;
 import me.m56738.easyarmorstands.platform.modded.ModdedPlatform;
 import net.kyori.adventure.text.Component;
 import net.minecraft.network.protocol.game.ClientboundSetHeldSlotPacket;
@@ -11,14 +12,14 @@ import net.minecraft.world.entity.player.Inventory;
 
 import java.util.HashMap;
 
-public interface ModdedPlayerInventory extends PlayerInventory, ModdedInventory {
+public interface ModdedPlayerInventory extends PlatformPlayerInventory, ModdedInventory {
     Inventory getNative();
 
     static ModdedPlayerInventory fromNative(ModdedPlatform platform, Inventory inventory) {
         return new ModdedPlayerInventoryImpl(platform, inventory);
     }
 
-    static Inventory toNative(PlayerInventory inventory) {
+    static Inventory toNative(PlatformPlayerInventory inventory) {
         return ((ModdedPlayerInventory) inventory).getNative();
     }
 
@@ -42,12 +43,12 @@ public interface ModdedPlayerInventory extends PlayerInventory, ModdedInventory 
     }
 
     @Override
-    default ItemStack getItemInMainHand() {
+    default PlatformItemStack getItemInMainHand() {
         return ModdedItemStack.fromNative(getPlatform(), getNative().player.getItemInHand(InteractionHand.MAIN_HAND));
     }
 
     @Override
-    default ItemStack getItemInOffHand() {
+    default PlatformItemStack getItemInOffHand() {
         return ModdedItemStack.fromNative(getPlatform(), getNative().player.getItemInHand(InteractionHand.OFF_HAND));
     }
 

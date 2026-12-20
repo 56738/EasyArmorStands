@@ -3,13 +3,13 @@ package me.m56738.easyarmorstands.property.entity;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.PropertyType;
-import me.m56738.easyarmorstands.platform.entity.LivingEntity;
+import me.m56738.easyarmorstands.platform.entity.PlatformLivingEntity;
 import org.jetbrains.annotations.NotNull;
 
 public class EntityScaleProperty implements Property<Double> {
-    private final LivingEntity entity;
+    private final PlatformLivingEntity entity;
 
-    public EntityScaleProperty(LivingEntity entity) {
+    public EntityScaleProperty(PlatformLivingEntity entity) {
         this.entity = entity;
     }
 

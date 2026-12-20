@@ -17,11 +17,10 @@ import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.permission.Permissions;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
 import me.m56738.easyarmorstands.platform.command.CommandSource;
-import me.m56738.easyarmorstands.platform.entity.Entity;
-import me.m56738.easyarmorstands.platform.entity.Player;
+import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import me.m56738.easyarmorstands.platform.reference.Reference;
 import net.kyori.adventure.text.Component;
-
 
 public class EntityGroupSelector<S> {
     private final CommandAdapter<S> adapter;
@@ -38,15 +37,15 @@ public class EntityGroupSelector<S> {
         this.config = config;
     }
 
-    public int select(CommandContext<S> context, Iterable<Entity> entities) throws CommandSyntaxException {
+    public int select(CommandContext<S> context, Iterable<PlatformEntity> entities) throws CommandSyntaxException {
         CommandSource source = adapter.getSource(context);
-        Player player = adapter.requireExecutorPlayer(source);
+        PlatformPlayer player = adapter.requireExecutorPlayer(source);
         Session session = selectionResolver.session(source);
         ElementAccessChecker accessChecker = adapter.require(this.accessChecker);
         EntityElementResolver entityElementResolver = adapter.require(this.entityElementResolver);
         int limit = adapter.require(config).editor.selection.group.limit;
         Group group = new Group(session);
-        for (Entity entity : entities) {
+        for (PlatformEntity entity : entities) {
             if (!(entityElementResolver.resolve(entity) instanceof EditableElement element)) {
                 continue;
             }

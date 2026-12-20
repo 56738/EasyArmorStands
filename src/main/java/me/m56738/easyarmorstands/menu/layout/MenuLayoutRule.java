@@ -3,7 +3,7 @@ package me.m56738.easyarmorstands.menu.layout;
 import me.m56738.easyarmorstands.api.menu.button.MenuButton;
 import me.m56738.easyarmorstands.api.menu.button.MenuButtonCategory;
 import me.m56738.easyarmorstands.menu.button.MenuButtonFactory;
-import me.m56738.easyarmorstands.platform.inventory.EquipmentSlot;
+import me.m56738.easyarmorstands.platform.api.inventory.EquipmentSlot;
 import org.jspecify.annotations.Nullable;
 
 @FunctionalInterface

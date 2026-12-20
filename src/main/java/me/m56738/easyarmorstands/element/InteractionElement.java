@@ -10,14 +10,14 @@ import me.m56738.easyarmorstands.api.util.BoundingBox;
 import me.m56738.easyarmorstands.api.util.RotationProvider;
 import me.m56738.easyarmorstands.editor.EntityPositionProvider;
 import me.m56738.easyarmorstands.editor.interaction.layer.InteractionRootLayer;
-import me.m56738.easyarmorstands.platform.entity.Interaction;
+import me.m56738.easyarmorstands.platform.entity.PlatformInteraction;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3dc;
 
-public class InteractionElement extends SimpleEntityElement<Interaction> {
-    private final Interaction entity;
+public class InteractionElement extends SimpleEntityElement<PlatformInteraction> {
+    private final PlatformInteraction entity;
 
-    public InteractionElement(EasyArmorStandsCommon eas, Interaction entity, SimpleEntityElementType<Interaction> type) {
+    public InteractionElement(EasyArmorStandsCommon eas, PlatformInteraction entity, SimpleEntityElementType<PlatformInteraction> type) {
         super(eas, entity, type);
         this.entity = entity;
     }

@@ -11,7 +11,7 @@ import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.event.EventDispatcher;
 import me.m56738.easyarmorstands.fabric.api.event.EasyArmorStandsEvents;
-import me.m56738.easyarmorstands.platform.entity.Player;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import org.jspecify.annotations.NullMarked;
 
 import static me.m56738.easyarmorstands.platform.modded.entity.ModdedEntity.toNative;
@@ -20,32 +20,32 @@ import static me.m56738.easyarmorstands.platform.modded.entity.ModdedPlayer.toNa
 @NullMarked
 public class FabricEventDispatcher implements EventDispatcher {
     @Override
-    public boolean dispatchCreateElement(Player player, ElementType type, PropertyContainer properties) {
+    public boolean dispatchCreateElement(PlatformPlayer player, ElementType type, PropertyContainer properties) {
         return EasyArmorStandsEvents.CREATE_ELEMENT.invoker().onCreateElement(toNative(player), type, properties);
     }
 
     @Override
-    public boolean dispatchDestroyElement(Player player, DestroyableElement element) {
+    public boolean dispatchDestroyElement(PlatformPlayer player, DestroyableElement element) {
         return EasyArmorStandsEvents.DESTROY_ELEMENT.invoker().onDestroyElement(toNative(player), element);
     }
 
     @Override
-    public boolean dispatchEditElement(Player player, EditableElement element) {
+    public boolean dispatchEditElement(PlatformPlayer player, EditableElement element) {
         return EasyArmorStandsEvents.EDIT_ELEMENT.invoker().onEditElement(toNative(player), element);
     }
 
     @Override
-    public boolean dispatchDiscoverElement(Player player, EditableElement element) {
+    public boolean dispatchDiscoverElement(PlatformPlayer player, EditableElement element) {
         return EasyArmorStandsEvents.DISCOVER_ELEMENT.invoker().onDiscoverElement(toNative(player), element);
     }
 
     @Override
-    public <T> boolean dispatchEditProperty(Player player, Element element, Property<T> property, T oldValue, T newValue) {
+    public <T> boolean dispatchEditProperty(PlatformPlayer player, Element element, Property<T> property, T oldValue, T newValue) {
         return EasyArmorStandsEvents.EDIT_PROPERTY.invoker().onEditProperty(toNative(player), element, property, oldValue, newValue);
     }
 
     @Override
-    public void dispatchCommitElement(Player player, Element element) {
+    public void dispatchCommitElement(PlatformPlayer player, Element element) {
         EasyArmorStandsEvents.COMMIT_ELEMENT.invoker().onCommitElement(toNative(player), element);
     }
 
@@ -65,12 +65,12 @@ public class FabricEventDispatcher implements EventDispatcher {
     }
 
     @Override
-    public void dispatchSpawnMenuOpen(Player player, MenuBuilder builder) {
+    public void dispatchSpawnMenuOpen(PlatformPlayer player, MenuBuilder builder) {
         EasyArmorStandsEvents.SPAWN_MENU_OPEN.invoker().onSpawnMenuOpen(toNative(player), builder);
     }
 
     @Override
-    public void dispatchElementMenuOpen(Player player, Element element, MenuBuilder builder, PropertyContainer properties) {
+    public void dispatchElementMenuOpen(PlatformPlayer player, Element element, MenuBuilder builder, PropertyContainer properties) {
         EasyArmorStandsEvents.ELEMENT_MENU_OPEN.invoker().onElementMenuOpen(toNative(player), element, builder, properties);
     }
 }

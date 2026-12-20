@@ -5,11 +5,11 @@ import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.menu.click.MenuClick;
 import me.m56738.easyarmorstands.menu.click.MenuClickInterceptor;
 import me.m56738.easyarmorstands.menu.slot.MenuSlot;
-import me.m56738.easyarmorstands.platform.entity.Player;
+import me.m56738.easyarmorstands.platform.api.inventory.ItemStack;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import me.m56738.easyarmorstands.platform.event.callback.MenuClickCallback;
 import me.m56738.easyarmorstands.platform.event.callback.MenuDragCallback;
-import me.m56738.easyarmorstands.platform.inventory.Inventory;
-import me.m56738.easyarmorstands.platform.inventory.ItemStack;
+import me.m56738.easyarmorstands.platform.inventory.PlatformInventory;
 import net.kyori.adventure.audience.Audience;
 import org.jetbrains.annotations.Nullable;
 
@@ -21,7 +21,7 @@ public class MenuListener implements MenuClickCallback, MenuDragCallback {
     }
 
     @Override
-    public boolean onClick(Player player, Inventory inventory, int slot, ClickOptions options) {
+    public boolean onClick(PlatformPlayer player, PlatformInventory inventory, int slot, ClickOptions options) {
         if (!(inventory.getHolder() instanceof Menu menu)) {
             return false;
         }
@@ -36,7 +36,7 @@ public class MenuListener implements MenuClickCallback, MenuDragCallback {
     }
 
     @Override
-    public boolean onDrag(Player player, Inventory inventory) {
+    public boolean onDrag(PlatformPlayer player, PlatformInventory inventory) {
         // disallow dragging
         return inventory.getHolder() instanceof Menu;
     }
@@ -45,10 +45,10 @@ public class MenuListener implements MenuClickCallback, MenuDragCallback {
         private final Menu menu;
         private final @Nullable MenuSlot slot;
         private final int index;
-        private final Player player;
+        private final PlatformPlayer player;
         private final @Nullable Session session;
 
-        private Click(EasyArmorStandsCommon eas, Player player, Menu menu, int index) {
+        private Click(EasyArmorStandsCommon eas, PlatformPlayer player, Menu menu, int index) {
             this.menu = menu;
             this.slot = menu.getSlot(index);
             this.index = index;
@@ -72,7 +72,7 @@ public class MenuListener implements MenuClickCallback, MenuDragCallback {
         }
 
         @Override
-        public Player player() {
+        public PlatformPlayer player() {
             return player;
         }
 
@@ -120,7 +120,7 @@ public class MenuListener implements MenuClickCallback, MenuDragCallback {
     private static class SingleClick extends Click {
         private final ClickOptions options;
 
-        private SingleClick(EasyArmorStandsCommon eas, Player player, Menu menu, int index, ClickOptions options) {
+        private SingleClick(EasyArmorStandsCommon eas, PlatformPlayer player, Menu menu, int index, ClickOptions options) {
             super(eas, player, menu, index);
             this.options = options;
         }

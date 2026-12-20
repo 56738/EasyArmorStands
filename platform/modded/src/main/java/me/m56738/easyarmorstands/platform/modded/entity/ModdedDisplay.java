@@ -1,7 +1,8 @@
 package me.m56738.easyarmorstands.platform.modded.entity;
 
-import me.m56738.easyarmorstands.platform.color.RGBColor;
-import me.m56738.easyarmorstands.platform.entity.Display;
+import me.m56738.easyarmorstands.platform.api.color.RGBColor;
+import me.m56738.easyarmorstands.platform.api.entity.Display;
+import me.m56738.easyarmorstands.platform.entity.PlatformDisplay;
 import me.m56738.easyarmorstands.platform.modded.ModdedAdapter;
 import me.m56738.easyarmorstands.platform.modded.ModdedPlatform;
 import org.joml.Quaternionf;
@@ -10,7 +11,7 @@ import org.joml.Vector3f;
 import org.joml.Vector3fc;
 import org.jspecify.annotations.Nullable;
 
-public interface ModdedDisplay extends Display, ModdedEntity {
+public interface ModdedDisplay extends PlatformDisplay, ModdedEntity {
     @Override
     net.minecraft.world.entity.Display getNative();
 

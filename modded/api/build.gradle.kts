@@ -6,7 +6,7 @@ plugins {
 
 dependencies {
     api(project(":easyarmorstands-api"))
-    api(project(":easyarmorstands-platform-modded"))
+    api(project(":easyarmorstands-platform-modded-api"))
 }
 
 neoForge {

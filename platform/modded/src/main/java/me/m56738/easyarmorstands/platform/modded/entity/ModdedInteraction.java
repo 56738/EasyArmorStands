@@ -1,9 +1,9 @@
 package me.m56738.easyarmorstands.platform.modded.entity;
 
-import me.m56738.easyarmorstands.platform.entity.Interaction;
+import me.m56738.easyarmorstands.platform.entity.PlatformInteraction;
 import me.m56738.easyarmorstands.platform.modded.ModdedPlatform;
 
-public interface ModdedInteraction extends Interaction, ModdedEntity {
+public interface ModdedInteraction extends PlatformInteraction, ModdedEntity {
     @Override
     net.minecraft.world.entity.Interaction getNative();
 
@@ -11,7 +11,7 @@ public interface ModdedInteraction extends Interaction, ModdedEntity {
         return new ModdedInteractionImpl(platform, entity);
     }
 
-    static net.minecraft.world.entity.Interaction toNative(Interaction entity) {
+    static net.minecraft.world.entity.Interaction toNative(PlatformInteraction entity) {
         return ((ModdedInteraction) entity).getNative();
     }
 

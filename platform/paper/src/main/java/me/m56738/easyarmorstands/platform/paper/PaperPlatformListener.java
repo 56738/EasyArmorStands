@@ -1,8 +1,8 @@
 package me.m56738.easyarmorstands.platform.paper;
 
-import me.m56738.easyarmorstands.platform.block.Block;
-import me.m56738.easyarmorstands.platform.entity.Entity;
-import me.m56738.easyarmorstands.platform.entity.Player;
+import me.m56738.easyarmorstands.platform.api.block.Block;
+import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import me.m56738.easyarmorstands.platform.event.EventType;
 import me.m56738.easyarmorstands.platform.event.callback.MenuClickCallback;
 import me.m56738.easyarmorstands.platform.event.callback.MenuClickCallback.ClickOptions;
@@ -66,7 +66,7 @@ class PaperPlatformListener implements Listener {
     @EventHandler
     public void onPlayerInteract(PlayerInteractEvent event) {
         Action action = event.getAction();
-        Player player = PaperPlayer.fromNative(event.getPlayer());
+        PlatformPlayer player = PaperPlayer.fromNative(event.getPlayer());
         Block block = Optional.ofNullable(event.getClickedBlock()).map(PaperBlock::fromNative).orElse(null);
 
         boolean handled;
@@ -95,8 +95,8 @@ class PaperPlatformListener implements Listener {
         if (!(event.getDamager() instanceof org.bukkit.entity.Player nativePlayer)) {
             return;
         }
-        Player player = PaperPlayer.fromNative(nativePlayer);
-        Entity entity = PaperEntity.fromNative(event.getEntity());
+        PlatformPlayer player = PaperPlayer.fromNative(nativePlayer);
+        PlatformEntity entity = PaperEntity.fromNative(event.getEntity());
         boolean handled = invoker(EventType.PLAYER_LEFT_CLICK_ENTITY).onPlayerLeftClickEntity(player, entity);
         if (handled) {
             event.setCancelled(true);
@@ -105,8 +105,8 @@ class PaperPlatformListener implements Listener {
 
     @EventHandler
     public void onPlayerInteractEntity(PlayerInteractEntityEvent event) {
-        Player player = PaperPlayer.fromNative(event.getPlayer());
-        Entity entity = PaperEntity.fromNative(event.getRightClicked());
+        PlatformPlayer player = PaperPlayer.fromNative(event.getPlayer());
+        PlatformEntity entity = PaperEntity.fromNative(event.getRightClicked());
         boolean handled = invoker(EventType.PLAYER_RIGHT_CLICK_ENTITY).onPlayerRightClickEntity(player, entity);
         if (handled) {
             event.setCancelled(true);
@@ -137,7 +137,7 @@ class PaperPlatformListener implements Listener {
         if (!(event.getEntity() instanceof org.bukkit.entity.Player nativePlayer)) {
             return;
         }
-        Player player = PaperPlayer.fromNative(nativePlayer);
+        PlatformPlayer player = PaperPlayer.fromNative(nativePlayer);
         invoker(EventType.PLAYER_PICK_UP_ITEM).onPlayerPickUpItem(player);
     }
 
@@ -146,8 +146,8 @@ class PaperPlatformListener implements Listener {
         if (!(event.getDamageSource().getCausingEntity() instanceof org.bukkit.entity.Player nativePlayer)) {
             return;
         }
-        Player player = PaperPlayer.fromNative(nativePlayer);
-        Entity entity = PaperEntity.fromNative(event.getEntity());
+        PlatformPlayer player = PaperPlayer.fromNative(nativePlayer);
+        PlatformEntity entity = PaperEntity.fromNative(event.getEntity());
         invoker(EventType.PLAYER_DESTROY_ENTITY).onPlayerDestroyEntity(player, entity);
     }
 
@@ -199,7 +199,7 @@ class PaperPlatformListener implements Listener {
         if (!(event.getPlayer() instanceof org.bukkit.entity.Player nativePlayer)) {
             return;
         }
-        Player player = PaperPlayer.fromNative(nativePlayer);
+        PlatformPlayer player = PaperPlayer.fromNative(nativePlayer);
         invoker(EventType.MENU_CLOSE).onMenuClose(player);
     }
 

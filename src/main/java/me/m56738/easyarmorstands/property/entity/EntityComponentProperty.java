@@ -3,7 +3,7 @@ package me.m56738.easyarmorstands.property.entity;
 import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.type.PropertyType;
-import me.m56738.easyarmorstands.platform.entity.Entity;
+import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
@@ -21,11 +21,11 @@ public class EntityComponentProperty implements Property<Component> {
             .build();
     private final PropertyType<Component> type;
     private final Key key;
-    private final Entity entity;
+    private final PlatformEntity entity;
     private final Supplier<Component> getter;
     private final Consumer<Component> setter;
 
-    public EntityComponentProperty(PropertyType<Component> type, Entity entity, Supplier<Component> getter, Consumer<Component> setter) {
+    public EntityComponentProperty(PropertyType<Component> type, PlatformEntity entity, Supplier<Component> getter, Consumer<Component> setter) {
         this.type = type;
         this.key = type.key();
         this.entity = entity;
@@ -33,7 +33,7 @@ public class EntityComponentProperty implements Property<Component> {
         this.setter = setter;
     }
 
-    public static Component resolveValue(Entity entity, Key key, Component realText) {
+    public static Component resolveValue(PlatformEntity entity, Key key, Component realText) {
         String miniMessageText = entity.getCustomDataString(key);
         if (miniMessageText != null) {
             if (nonVirtualSerializer.deserialize(miniMessageText).equals(realText.compact())) {
@@ -43,7 +43,7 @@ public class EntityComponentProperty implements Property<Component> {
         return realText;
     }
 
-    public static void saveValue(Entity entity, Key key, @Nullable Component value) {
+    public static void saveValue(PlatformEntity entity, Key key, @Nullable Component value) {
         if (value != null) {
             entity.setCustomDataString(key, serializer.serialize(value));
         } else {

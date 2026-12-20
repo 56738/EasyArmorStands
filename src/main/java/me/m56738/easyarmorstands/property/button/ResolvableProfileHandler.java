@@ -5,9 +5,10 @@ import me.m56738.easyarmorstands.api.menu.button.MenuIcon;
 import me.m56738.easyarmorstands.api.menu.click.MenuClickContext;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.message.Message;
-import me.m56738.easyarmorstands.platform.entity.Player;
-import me.m56738.easyarmorstands.platform.inventory.ItemStack;
-import me.m56738.easyarmorstands.platform.profile.Profile;
+import me.m56738.easyarmorstands.platform.PlatformTypes;
+import me.m56738.easyarmorstands.platform.api.profile.Profile;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
+import me.m56738.easyarmorstands.platform.inventory.PlatformItemStack;
 import me.m56738.easyarmorstands.registry.ItemTypeKeys;
 
 import java.util.function.Function;
@@ -27,16 +28,16 @@ public class ResolvableProfileHandler implements ButtonHandler {
 
     @Override
     public MenuIcon modifyIcon(MenuIcon icon) {
-        return MenuIcon.of(icon.asItem().withProfile(property.getValue()));
+        return MenuIcon.of(PlatformTypes.internal(icon.asItem()).withProfile(property.getValue()));
     }
 
     @Override
     public void onClick(MenuClickContext context) {
-        Player player = context.player();
+        PlatformPlayer player = PlatformTypes.internal(context.player());
         if (context.isShiftClick()) {
             eas.getClipboard(player).handlePropertyShiftClick(property);
         } else if (context.isLeftClick()) {
-            ItemStack item = player.getItemOnCursor();
+            PlatformItemStack item = player.getItemOnCursor();
             Profile profile = item.getProfile();
             if (profile != null) {
                 if (property.setValue(profile)) {

@@ -3,9 +3,9 @@ package me.m56738.easyarmorstands.menu;
 import me.m56738.easyarmorstands.menu.click.MenuClick;
 import me.m56738.easyarmorstands.menu.click.MenuClickInterceptor;
 import me.m56738.easyarmorstands.menu.slot.MenuSlot;
-import me.m56738.easyarmorstands.platform.entity.Player;
-import me.m56738.easyarmorstands.platform.inventory.InventoryHolder;
-import me.m56738.easyarmorstands.platform.inventory.ItemStack;
+import me.m56738.easyarmorstands.platform.api.inventory.ItemStack;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
+import me.m56738.easyarmorstands.platform.inventory.PlatformInventoryHolder;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
@@ -14,7 +14,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.function.Predicate;
 
 @ApiStatus.NonExtendable
-public interface Menu extends InventoryHolder {
+public interface Menu extends PlatformInventoryHolder {
     static int index(int row, int column) {
         return 9 * row + column;
     }
@@ -25,7 +25,7 @@ public interface Menu extends InventoryHolder {
     @Contract(pure = true)
     @Nullable MenuSlot getSlot(int index);
 
-    void close(@NotNull Player player);
+    void close(@NotNull PlatformPlayer player);
 
     @Nullable ItemStack getItem(int index);
 

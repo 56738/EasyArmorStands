@@ -9,6 +9,7 @@ import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.api.property.type.DisplayPropertyTypes;
+import me.m56738.easyarmorstands.api.property.type.PropertyFormatter;
 import me.m56738.easyarmorstands.command.CommandDefinition;
 import me.m56738.easyarmorstands.command.selection.SelectionResolver;
 import me.m56738.easyarmorstands.editor.display.layer.DisplayBoxLayer;
@@ -16,15 +17,18 @@ import me.m56738.easyarmorstands.element.DisplayElement;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
 import me.m56738.easyarmorstands.platform.command.CommandSource;
+import me.m56738.easyarmorstands.platform.reference.Reference;
 import net.kyori.adventure.text.Component;
 
 public class BoxCommand<S> implements CommandDefinition<S> {
     private final CommandAdapter<S> adapter;
     private final SelectionResolver<S> selectionResolver;
+    private final Reference<PropertyFormatter> propertyFormatter;
 
-    public BoxCommand(CommandAdapter<S> adapter, SelectionResolver<S> selectionResolver) {
+    public BoxCommand(CommandAdapter<S> adapter, SelectionResolver<S> selectionResolver, Reference<PropertyFormatter> propertyFormatter) {
         this.adapter = adapter;
         this.selectionResolver = selectionResolver;
+        this.propertyFormatter = propertyFormatter;
     }
 
     @Override
@@ -82,7 +86,7 @@ public class BoxCommand<S> implements CommandDefinition<S> {
         }
         properties.commit();
         source.sendMessage(Message.success("easyarmorstands.success.changed-box-width",
-                widthProperty.getType().getValueComponent(value)));
+                adapter.require(propertyFormatter).format(widthProperty.getType(), value)));
         return Command.SINGLE_SUCCESS;
     }
 
@@ -105,7 +109,7 @@ public class BoxCommand<S> implements CommandDefinition<S> {
         }
         properties.commit();
         source.sendMessage(Message.success("easyarmorstands.success.changed-box-height",
-                heightProperty.getType().getValueComponent(value)));
+                adapter.require(propertyFormatter).format(heightProperty.getType(), value)));
         return Command.SINGLE_SUCCESS;
     }
 

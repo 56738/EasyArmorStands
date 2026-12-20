@@ -32,14 +32,16 @@ import me.m56738.easyarmorstands.menu.slot.EntityCopyButton;
 import me.m56738.easyarmorstands.menu.slot.EquipmentPropertySlot;
 import me.m56738.easyarmorstands.menu.slot.ItemPropertySlot;
 import me.m56738.easyarmorstands.permission.Permissions;
-import me.m56738.easyarmorstands.platform.entity.Display;
-import me.m56738.easyarmorstands.platform.entity.Entity;
-import me.m56738.easyarmorstands.platform.entity.ItemDisplay;
-import me.m56738.easyarmorstands.platform.entity.Player;
-import me.m56738.easyarmorstands.platform.entity.TextDisplay;
-import me.m56738.easyarmorstands.platform.inventory.EquipmentSlot;
-import me.m56738.easyarmorstands.platform.inventory.ItemStack;
-import me.m56738.easyarmorstands.platform.util.MainHand;
+import me.m56738.easyarmorstands.platform.PlatformTypes;
+import me.m56738.easyarmorstands.platform.api.entity.Display;
+import me.m56738.easyarmorstands.platform.api.entity.ItemDisplay;
+import me.m56738.easyarmorstands.platform.api.entity.TextDisplay;
+import me.m56738.easyarmorstands.platform.api.inventory.EquipmentSlot;
+import me.m56738.easyarmorstands.platform.api.inventory.ItemStack;
+import me.m56738.easyarmorstands.platform.api.util.MainHand;
+import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
+import me.m56738.easyarmorstands.platform.inventory.PlatformItemStack;
 import me.m56738.easyarmorstands.property.button.BlockDataHandler;
 import me.m56738.easyarmorstands.property.button.BooleanHandler;
 import me.m56738.easyarmorstands.property.button.ButtonHandler;
@@ -64,7 +66,7 @@ public class ElementMenuPopulator {
         this.eas = eas;
     }
 
-    public void populateMenu(Element element, MenuBuilder builder, Player player, PropertyContainer container) {
+    public void populateMenu(Element element, MenuBuilder builder, PlatformPlayer player, PropertyContainer container) {
         MenuPopulator populator = new MenuPopulator(eas, builder, container, player);
         populator.addButton(ArmorStandPropertyTypes.ARMS, ItemTypeKeys.STICK);
         populator.addButton(ArmorStandPropertyTypes.BASE_PLATE, ItemTypeKeys.STONE_SLAB);
@@ -73,8 +75,8 @@ public class ElementMenuPopulator {
             ButtonHandler handler = canTickProperty != null
                     ? new GravityHandler(eas, property, canTickProperty)
                     : new BooleanHandler(eas, property);
-            return new PropertyButtonBuilder<>(property)
-                    .icon(MenuIcon.of(eas.platform().getItemType(ItemTypeKeys.FEATHER)))
+            return new PropertyButtonBuilder<>(property, eas.propertyFormatter())
+                    .icon(MenuIcon.of(eas.platform().getItemType(ItemTypeKeys.FEATHER).createItemStack()))
                     .handler(handler);
         });
         populator.addButton(ArmorStandPropertyTypes.INVULNERABLE, ItemTypeKeys.GOLDEN_APPLE);
@@ -89,8 +91,8 @@ public class ElementMenuPopulator {
             ButtonHandler handler = customNameVisibleProperty != null
                     ? new CustomNameHandler(eas, property, customNameVisibleProperty)
                     : new OptionalComponentHandler(eas, property);
-            return new PropertyButtonBuilder<>(property)
-                    .icon(MenuIcon.of(eas.platform().getItemType(ItemTypeKeys.NAME_TAG)))
+            return new PropertyButtonBuilder<>(property, eas.propertyFormatter())
+                    .icon(MenuIcon.of(eas.platform().getItemType(ItemTypeKeys.NAME_TAG).createItemStack()))
                     .handler(handler);
         });
         populator.addButton(EntityPropertyTypes.GLOWING, ItemTypeKeys.GLOWSTONE_DUST, Component.translatable("easyarmorstands.property.glow.description"));
@@ -137,8 +139,8 @@ public class ElementMenuPopulator {
         }
 
         if (element instanceof EntityElement<?> entityElement && player.hasPermission(Permissions.COPY_ENTITY)) {
-            Entity entity = entityElement.getEntity();
-            ItemStack item = eas.createEntitySpawnEgg(entity);
+            PlatformEntity entity = PlatformTypes.internal(entityElement.getEntity());
+            PlatformItemStack item = eas.createEntitySpawnEgg(entity);
             if (!item.isEmpty()) {
                 builder.addButton(new EntityCopyButton(eas, entity, element.getType(), item));
             }
@@ -161,7 +163,7 @@ public class ElementMenuPopulator {
     }
 
     private record MenuPopulator(EasyArmorStandsCommon eas, MenuBuilder builder, PropertyContainer container,
-                                 Player player) {
+                                 PlatformPlayer player) {
         private <T> void addButton(PropertyType<T> type, Function<Property<T>, PropertyButtonBuilder<T>> provider) {
             Property<T> property = container.getOrNull(type);
             if (property != null && property.canChange(player)) {
@@ -174,11 +176,11 @@ public class ElementMenuPopulator {
         }
 
         private <T> void addButton(PropertyType<T> type, Function<Property<T>, ? extends ButtonHandler> handlerProvider, Key itemTypeKey, Component... description) {
-            addButton(type, handlerProvider, MenuIcon.of(eas.platform().getItemType(itemTypeKey)), description);
+            addButton(type, handlerProvider, MenuIcon.of(eas.platform().getItemType(itemTypeKey).createItemStack()), description);
         }
 
         private <T> void addButton(PropertyType<T> type, Function<Property<T>, ? extends ButtonHandler> handlerProvider, MenuIcon icon, Component... description) {
-            addButton(type, property -> new PropertyButtonBuilder<>(property)
+            addButton(type, property -> new PropertyButtonBuilder<>(property, eas.propertyFormatter())
                     .icon(icon)
                     .description(description)
                     .handler(handlerProvider.apply(property)));

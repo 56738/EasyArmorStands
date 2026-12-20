@@ -2,8 +2,8 @@ package me.m56738.easyarmorstands.session;
 
 import me.m56738.easyarmorstands.api.editor.EyeRay;
 import me.m56738.easyarmorstands.api.util.BoundingBox;
-import me.m56738.easyarmorstands.platform.util.Location;
-import me.m56738.easyarmorstands.platform.world.World;
+import me.m56738.easyarmorstands.platform.api.util.Location;
+import me.m56738.easyarmorstands.platform.world.PlatformWorld;
 import me.m56738.easyarmorstands.util.EasMath;
 import me.m56738.easyarmorstands.util.Util;
 import me.m56738.gizmo.api.cursor.Cursor;
@@ -16,7 +16,7 @@ import org.joml.Vector3d;
 import org.joml.Vector3dc;
 
 public class EyeRayImpl implements EyeRay {
-    private final World world;
+    private final PlatformWorld world;
     private final Vector3dc origin;
     private final Vector3dc direction;
     private final Vector3dc target;
@@ -28,7 +28,7 @@ public class EyeRayImpl implements EyeRay {
     private final Matrix4dc matrix;
     private Matrix4dc inverseMatrix;
 
-    public EyeRayImpl(World world, Location location, double length, double threshold) {
+    public EyeRayImpl(PlatformWorld world, Location location, double length, double threshold) {
         this.world = world;
         this.origin = location.position();
         this.direction = EasMath.getDirection(location);
@@ -50,7 +50,7 @@ public class EyeRayImpl implements EyeRay {
     }
 
     @Override
-    public @NotNull World world() {
+    public @NotNull PlatformWorld world() {
         return world;
     }
 

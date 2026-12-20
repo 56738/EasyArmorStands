@@ -1,7 +1,7 @@
 package me.m56738.easyarmorstands.platform.modded.command;
 
 import me.m56738.easyarmorstands.platform.command.CommandSource;
-import me.m56738.easyarmorstands.platform.entity.Player;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import me.m56738.easyarmorstands.platform.modded.ModdedPlatform;
 import me.m56738.easyarmorstands.platform.modded.entity.ModdedPlayer;
 import net.kyori.adventure.audience.Audience;
@@ -17,7 +17,7 @@ public record ModdedCommandSource(ModdedPlatform platform, CommandSourceStack so
     }
 
     @Override
-    public @Nullable Player executorPlayer() {
+    public @Nullable PlatformPlayer executorPlayer() {
         if (source.getEntity() instanceof ServerPlayer player) {
             return ModdedPlayer.fromNative(platform, player);
         }

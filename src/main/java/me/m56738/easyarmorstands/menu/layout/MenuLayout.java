@@ -11,9 +11,9 @@ import me.m56738.easyarmorstands.menu.button.MenuButtonFactory;
 import me.m56738.easyarmorstands.menu.button.MenuSlotButton;
 import me.m56738.easyarmorstands.menu.slot.BackgroundSlot;
 import me.m56738.easyarmorstands.menu.slot.MenuButtonSlot;
-import me.m56738.easyarmorstands.platform.inventory.EquipmentSlot;
-import me.m56738.easyarmorstands.platform.inventory.ItemStack;
-import me.m56738.easyarmorstands.platform.inventory.ItemType;
+import me.m56738.easyarmorstands.platform.api.inventory.EquipmentSlot;
+import me.m56738.easyarmorstands.platform.api.inventory.ItemStack;
+import me.m56738.easyarmorstands.platform.inventory.PlatformItemType;
 import me.m56738.easyarmorstands.registry.ItemTypeKeys;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
@@ -43,7 +43,7 @@ public class MenuLayout {
         return e -> createBackground(e.platform().getItemType(itemTypeKey));
     }
 
-    public static MenuButton createBackground(ItemType itemType) {
+    public static MenuButton createBackground(PlatformItemType itemType) {
         ItemStack item = itemType.createItemStack().withHideTooltip(true);
         return MenuSlotButton.toButton(
                 EasyArmorStands.key("background"),

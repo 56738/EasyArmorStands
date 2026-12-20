@@ -21,7 +21,7 @@ import me.m56738.easyarmorstands.neoforge.api.event.PlayerElementMenuOpenEvent;
 import me.m56738.easyarmorstands.neoforge.api.event.PlayerSessionStartEvent;
 import me.m56738.easyarmorstands.neoforge.api.event.PlayerSessionStopEvent;
 import me.m56738.easyarmorstands.neoforge.api.event.PlayerSpawnMenuOpenEvent;
-import me.m56738.easyarmorstands.platform.entity.Player;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import net.neoforged.neoforge.common.NeoForge;
 
 import static me.m56738.easyarmorstands.platform.modded.entity.ModdedEntity.toNative;
@@ -29,37 +29,37 @@ import static me.m56738.easyarmorstands.platform.modded.entity.ModdedPlayer.toNa
 
 public class NeoForgeEventDispatcher implements EventDispatcher {
     @Override
-    public boolean dispatchCreateElement(Player player, ElementType type, PropertyContainer properties) {
+    public boolean dispatchCreateElement(PlatformPlayer player, ElementType type, PropertyContainer properties) {
         PlayerCreateElementEvent event = new PlayerCreateElementEvent(toNative(player), type, properties);
         return !NeoForge.EVENT_BUS.post(event).isCanceled();
     }
 
     @Override
-    public boolean dispatchDestroyElement(Player player, DestroyableElement element) {
+    public boolean dispatchDestroyElement(PlatformPlayer player, DestroyableElement element) {
         PlayerDestroyElementEvent event = new PlayerDestroyElementEvent(toNative(player), element);
         return !NeoForge.EVENT_BUS.post(event).isCanceled();
     }
 
     @Override
-    public boolean dispatchEditElement(Player player, EditableElement element) {
+    public boolean dispatchEditElement(PlatformPlayer player, EditableElement element) {
         PlayerEditElementEvent event = new PlayerEditElementEvent(toNative(player), element);
         return !NeoForge.EVENT_BUS.post(event).isCanceled();
     }
 
     @Override
-    public boolean dispatchDiscoverElement(Player player, EditableElement element) {
+    public boolean dispatchDiscoverElement(PlatformPlayer player, EditableElement element) {
         PlayerDiscoverElementEvent event = new PlayerDiscoverElementEvent(toNative(player), element);
         return !NeoForge.EVENT_BUS.post(event).isCanceled();
     }
 
     @Override
-    public <T> boolean dispatchEditProperty(Player player, Element element, Property<T> property, T oldValue, T newValue) {
+    public <T> boolean dispatchEditProperty(PlatformPlayer player, Element element, Property<T> property, T oldValue, T newValue) {
         PlayerEditPropertyEvent<T> event = new PlayerEditPropertyEvent<>(toNative(player), element, property, oldValue, newValue);
         return !NeoForge.EVENT_BUS.post(event).isCanceled();
     }
 
     @Override
-    public void dispatchCommitElement(Player player, Element element) {
+    public void dispatchCommitElement(PlatformPlayer player, Element element) {
         PlayerCommitElementEvent event = new PlayerCommitElementEvent(toNative(player), element);
         NeoForge.EVENT_BUS.post(event);
     }
@@ -83,13 +83,13 @@ public class NeoForgeEventDispatcher implements EventDispatcher {
     }
 
     @Override
-    public void dispatchSpawnMenuOpen(Player player, MenuBuilder builder) {
+    public void dispatchSpawnMenuOpen(PlatformPlayer player, MenuBuilder builder) {
         PlayerSpawnMenuOpenEvent event = new PlayerSpawnMenuOpenEvent(toNative(player), builder);
         NeoForge.EVENT_BUS.post(event);
     }
 
     @Override
-    public void dispatchElementMenuOpen(Player player, Element element, MenuBuilder builder, PropertyContainer properties) {
+    public void dispatchElementMenuOpen(PlatformPlayer player, Element element, MenuBuilder builder, PropertyContainer properties) {
         PlayerElementMenuOpenEvent event = new PlayerElementMenuOpenEvent(toNative(player), element, builder, properties);
         NeoForge.EVENT_BUS.post(event);
     }

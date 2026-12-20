@@ -6,6 +6,7 @@ import me.m56738.easyarmorstands.api.editor.context.ClickContext;
 import me.m56738.easyarmorstands.api.element.SelectableElement;
 import me.m56738.easyarmorstands.editor.input.SelectLayerInput;
 import me.m56738.easyarmorstands.editor.layer.LayerFactory;
+import me.m56738.easyarmorstands.platform.PlatformTypes;
 import org.jetbrains.annotations.NotNull;
 
 public class SelectElementInput extends SelectLayerInput {
@@ -22,7 +23,7 @@ public class SelectElementInput extends SelectLayerInput {
 
     @Override
     public void execute(@NotNull ClickContext context) {
-        if (!eas.elementAccessChecker().canEdit(session.player(), element)) {
+        if (!eas.elementAccessChecker().canEdit(PlatformTypes.internal(session.player()), element)) {
             return;
         }
         super.execute(context);

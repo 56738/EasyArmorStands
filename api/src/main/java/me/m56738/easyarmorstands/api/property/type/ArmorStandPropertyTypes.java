@@ -4,7 +4,7 @@ import me.m56738.easyarmorstands.api.ArmorStandPart;
 import me.m56738.easyarmorstands.api.ArmorStandSize;
 import me.m56738.easyarmorstands.api.formatter.BooleanFormatter;
 import me.m56738.easyarmorstands.api.formatter.RotationsFormatter;
-import me.m56738.easyarmorstands.platform.util.Rotations;
+import me.m56738.easyarmorstands.platform.api.util.Rotations;
 import org.jspecify.annotations.NullMarked;
 
 import java.util.Locale;

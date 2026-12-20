@@ -12,6 +12,9 @@ plugins {
 
 dependencies {
     api(project(":easyarmorstands-paper-api"))
+    api(project(":easyarmorstands-platform-paper"))
+    api(project(":easyarmorstands-addon-api"))
+    api(project(":easyarmorstands-paper-addon-api"))
     compileOnly(libs.paper.api)
 
     api(project(":"))

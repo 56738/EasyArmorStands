@@ -7,7 +7,7 @@ import me.m56738.easyarmorstands.api.element.ElementType;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.event.EventDispatcher;
-import me.m56738.easyarmorstands.platform.entity.Player;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked
@@ -18,35 +18,35 @@ public class ElementAccessChecker {
         this.eventDispatcher = eventDispatcher;
     }
 
-    public boolean canCreate(Player player, ElementType type, PropertyContainer properties) {
+    public boolean canCreate(PlatformPlayer player, ElementType type, PropertyContainer properties) {
         if (!type.canSpawn(player)) {
             return false;
         }
         return eventDispatcher.dispatchCreateElement(player, type, properties);
     }
 
-    public boolean canDestroy(Player player, DestroyableElement element) {
+    public boolean canDestroy(PlatformPlayer player, DestroyableElement element) {
         if (!element.canDestroy(player)) {
             return false;
         }
         return eventDispatcher.dispatchDestroyElement(player, element);
     }
 
-    public boolean canEdit(Player player, EditableElement element) {
+    public boolean canEdit(PlatformPlayer player, EditableElement element) {
         if (!element.canEdit(player)) {
             return false;
         }
         return eventDispatcher.dispatchEditElement(player, element);
     }
 
-    public boolean canDiscover(Player player, EditableElement element) {
+    public boolean canDiscover(PlatformPlayer player, EditableElement element) {
         if (!element.canEdit(player)) {
             return false;
         }
         return eventDispatcher.dispatchDiscoverElement(player, element);
     }
 
-    public <T> boolean canChangeProperty(Player player, Element element, Property<T> property, T value) {
+    public <T> boolean canChangeProperty(PlatformPlayer player, Element element, Property<T> property, T value) {
         if (!element.isValid()) {
             return false;
         }

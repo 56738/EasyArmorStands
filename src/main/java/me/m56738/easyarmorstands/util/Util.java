@@ -1,9 +1,9 @@
 package me.m56738.easyarmorstands.util;
 
-import me.m56738.easyarmorstands.platform.color.RGBColor;
-import me.m56738.easyarmorstands.platform.entity.Entity;
-import me.m56738.easyarmorstands.platform.util.Location;
-import me.m56738.easyarmorstands.platform.util.Rotations;
+import me.m56738.easyarmorstands.platform.api.color.RGBColor;
+import me.m56738.easyarmorstands.platform.api.util.Location;
+import me.m56738.easyarmorstands.platform.api.util.Rotations;
+import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.joml.Math;
@@ -162,7 +162,7 @@ public class Util {
         return getRoundedYawRotation(location.yaw(), dest);
     }
 
-    public static Quaterniond getRoundedYawRotation(Entity entity, Quaterniond dest) {
+    public static Quaterniond getRoundedYawRotation(PlatformEntity entity, Quaterniond dest) {
         return getRoundedYawRotation(entity.location(), dest);
     }
 
@@ -174,7 +174,7 @@ public class Util {
         return getRoundedYawRotation(location.yaw(), dest);
     }
 
-    public static Quaternionf getRoundedYawRotation(Entity entity, Quaternionf dest) {
+    public static Quaternionf getRoundedYawRotation(PlatformEntity entity, Quaternionf dest) {
         return getRoundedYawRotation(entity.location(), dest);
     }
 
@@ -186,7 +186,7 @@ public class Util {
         return getRoundedYawPitchRotation(location.yaw(), location.pitch(), dest);
     }
 
-    public static Quaterniond getRoundedYawPitchRotation(Entity entity, Quaterniond dest) {
+    public static Quaterniond getRoundedYawPitchRotation(PlatformEntity entity, Quaterniond dest) {
         return getRoundedYawPitchRotation(entity.location(), dest);
     }
 
@@ -198,7 +198,7 @@ public class Util {
         return getRoundedYawPitchRotation(location.yaw(), location.pitch(), dest);
     }
 
-    public static Quaternionf getRoundedYawPitchRotation(Entity entity, Quaternionf dest) {
+    public static Quaternionf getRoundedYawPitchRotation(PlatformEntity entity, Quaternionf dest) {
         return getRoundedYawPitchRotation(entity.location(), dest);
     }
 

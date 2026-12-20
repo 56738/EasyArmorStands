@@ -5,7 +5,7 @@ import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyWrapperContainer;
 import me.m56738.easyarmorstands.element.ElementAccessChecker;
 import me.m56738.easyarmorstands.event.EventDispatcher;
-import me.m56738.easyarmorstands.platform.entity.Player;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import net.kyori.adventure.text.Component;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -17,9 +17,9 @@ public class PermissionCheckedPropertyContainer extends PropertyWrapperContainer
     private final ElementAccessChecker accessChecker;
     private final EventDispatcher eventDispatcher;
     private final Element element;
-    private final Player player;
+    private final PlatformPlayer player;
 
-    public PermissionCheckedPropertyContainer(ElementAccessChecker accessChecker, EventDispatcher eventDispatcher, Element element, Player player) {
+    public PermissionCheckedPropertyContainer(ElementAccessChecker accessChecker, EventDispatcher eventDispatcher, Element element, PlatformPlayer player) {
         super(element.getProperties());
         this.accessChecker = accessChecker;
         this.eventDispatcher = eventDispatcher;

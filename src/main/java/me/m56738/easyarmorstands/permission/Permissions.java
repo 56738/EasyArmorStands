@@ -2,7 +2,8 @@ package me.m56738.easyarmorstands.permission;
 
 import me.m56738.easyarmorstands.api.property.type.PropertyType;
 import me.m56738.easyarmorstands.platform.Platform;
-import me.m56738.easyarmorstands.platform.entity.EntityType;
+import me.m56738.easyarmorstands.platform.entity.PlatformEntityType;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import me.m56738.easyarmorstands.property.type.PropertyTypeRegistryImpl;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
@@ -156,7 +157,7 @@ public class Permissions {
             throw new RuntimeException(e);
         }
 
-        for (EntityType entityType : platform.getEntityTypes()) {
+        for (PlatformEntityType entityType : platform.getEntityTypes()) {
             register(entityType, SPAWN, "spawning", registrar);
             register(entityType, DESTROY, "destroying", registrar);
             register(entityType, EDIT, "editing", registrar);
@@ -173,11 +174,11 @@ public class Permissions {
 
     public static String entityType(
             @MagicConstant(valuesFromClass = Permissions.class) String prefix,
-            EntityType type) {
+            PlatformEntityType type) {
         return prefix + "." + type.key().value().toLowerCase(Locale.ROOT).replace("_", "");
     }
 
-    private static void register(EntityType type, String owner, String verb, PermissionRegistrar registrar) {
+    private static void register(PlatformEntityType type, String owner, String verb, PermissionRegistrar registrar) {
         String name = entityType(owner, type);
         Map<String, Boolean> children = new HashMap<>(1);
         children.put(owner, true);
@@ -202,5 +203,14 @@ public class Permissions {
         }
 
         registrar.registerPermission(name, description, children);
+    }
+
+    public static boolean canChange(PlatformPlayer player, PropertyType<?> type) {
+        String permission = type.getPermission();
+        return permission == null || player.hasPermission(permission);
+    }
+
+    public static boolean canCopy(PlatformPlayer player, PropertyType<?> type) {
+        return type.isCopyable() && (!type.isCopyCreativeOnly() || player.isCreativeMode());
     }
 }

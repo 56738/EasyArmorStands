@@ -4,12 +4,17 @@ import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.SessionManager;
 import me.m56738.easyarmorstands.api.editor.layer.ElementSelectionLayer;
+import me.m56738.easyarmorstands.api.element.ElementDiscoverySource;
 import me.m56738.easyarmorstands.editor.layer.ElementSelectionLayerImpl;
 import me.m56738.easyarmorstands.editor.layer.EntityElementDiscoverySource;
 import me.m56738.easyarmorstands.event.EventDispatcher;
 import me.m56738.easyarmorstands.permission.Permissions;
-import me.m56738.easyarmorstands.platform.entity.Player;
-import me.m56738.easyarmorstands.platform.inventory.EquipmentSlot;
+import me.m56738.easyarmorstands.platform.PlatformTypes;
+import me.m56738.easyarmorstands.platform.api.entity.Entity;
+import me.m56738.easyarmorstands.platform.api.entity.Player;
+import me.m56738.easyarmorstands.platform.api.inventory.EquipmentSlot;
+import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -43,7 +48,8 @@ public class SessionManagerImpl implements SessionManager {
     }
 
     @Override
-    public @NotNull SessionImpl startSession(@NotNull Player player) {
+    public @NotNull SessionImpl startSession(@NotNull Player apiPlayer) {
+        PlatformPlayer player = PlatformTypes.internal(apiPlayer);
         SessionImpl session = new SessionImpl(eas, player);
         ElementSelectionLayer layer = new ElementSelectionLayerImpl(eas, session);
         layer.addSource(new EntityElementDiscoverySource(eas, player));
@@ -55,13 +61,13 @@ public class SessionManagerImpl implements SessionManager {
     @Override
     public void stopSession(@NotNull Session session) {
         SessionImpl s = (SessionImpl) session;
-        if (sessions.remove(session.player().uniqueId(), s)) {
+        if (sessions.remove(s.player().uniqueId(), s)) {
             s.stop();
             eventDispatcher.dispatchSessionStop(session);
         }
     }
 
-    public boolean stopSession(Player player) {
+    public boolean stopSession(PlatformPlayer player) {
         SessionImpl session = sessions.remove(player.uniqueId());
         if (session != null) {
             session.stop();
@@ -103,10 +109,10 @@ public class SessionManagerImpl implements SessionManager {
 
     @Override
     public @Nullable SessionImpl getSession(@NotNull Player player) {
-        return sessions.get(player.uniqueId());
+        return sessions.get(PlatformTypes.internal(player).uniqueId());
     }
 
-    public boolean isHoldingTool(Player player) {
+    public boolean isHoldingTool(PlatformPlayer player) {
         if (!player.hasPermission(Permissions.EDIT)) {
             return false;
         }
@@ -114,7 +120,7 @@ public class SessionManagerImpl implements SessionManager {
                 || toolProvider.isTool(player.getEquipment(EquipmentSlot.OFF_HAND));
     }
 
-    public void updateHeldItem(Player player) {
+    public void updateHeldItem(PlatformPlayer player) {
         SessionImpl session = getSession(player);
         if (session != null) {
             updateHeldItem(session);
@@ -125,16 +131,31 @@ public class SessionManagerImpl implements SessionManager {
     }
 
     public void updateHeldItem(SessionImpl session) {
-        Player player = session.player();
+        PlatformPlayer player = session.player();
         if (session.isToolRequired() && !isHoldingTool(player)) {
             stopSession(player);
         }
     }
 
-    public void replacePlayer(Player newPlayer) {
+    public void replacePlayer(PlatformPlayer newPlayer) {
         SessionImpl session = sessions.get(newPlayer.uniqueId());
         if (session != null) {
             session.setPlayer(newPlayer);
+        }
+    }
+
+    @Override
+    public void refreshEntity(Entity entity) {
+        PlatformEntity platformEntity = PlatformTypes.internal(entity);
+        for (SessionImpl session : getAllSessions()) {
+            ElementSelectionLayer layer = session.findLayer(ElementSelectionLayer.class);
+            if (layer != null) {
+                for (ElementDiscoverySource source : layer.getSources()) {
+                    if (source instanceof EntityElementDiscoverySource entitySource) {
+                        layer.refreshEntry(entitySource.getEntry(platformEntity));
+                    }
+                }
+            }
         }
     }
 }

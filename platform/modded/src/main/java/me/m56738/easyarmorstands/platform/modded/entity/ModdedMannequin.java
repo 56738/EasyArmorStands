@@ -1,18 +1,20 @@
 package me.m56738.easyarmorstands.platform.modded.entity;
 
-import me.m56738.easyarmorstands.platform.entity.Mannequin;
-import me.m56738.easyarmorstands.platform.entity.Pose;
+import me.m56738.easyarmorstands.platform.api.entity.Pose;
+import me.m56738.easyarmorstands.platform.api.profile.Profile;
+import me.m56738.easyarmorstands.platform.api.util.MainHand;
+import me.m56738.easyarmorstands.platform.entity.PlatformMannequin;
+import me.m56738.easyarmorstands.platform.entity.PlatformPose;
 import me.m56738.easyarmorstands.platform.modded.ModdedAdapter;
 import me.m56738.easyarmorstands.platform.modded.ModdedPlatform;
 import me.m56738.easyarmorstands.platform.modded.profile.ModdedProfile;
-import me.m56738.easyarmorstands.platform.profile.Profile;
-import me.m56738.easyarmorstands.platform.util.MainHand;
+import me.m56738.easyarmorstands.platform.profile.PlatformProfile;
 import net.kyori.adventure.text.Component;
 import net.minecraft.world.entity.Avatar;
 import net.minecraft.world.entity.player.PlayerModelPart;
 import org.jspecify.annotations.Nullable;
 
-public interface ModdedMannequin extends Mannequin, ModdedLivingEntity {
+public interface ModdedMannequin extends PlatformMannequin, ModdedLivingEntity {
     @Override
     net.minecraft.world.entity.decoration.Mannequin getNative();
 
@@ -20,7 +22,7 @@ public interface ModdedMannequin extends Mannequin, ModdedLivingEntity {
         return new ModdedMannequinImpl(platform, entity);
     }
 
-    static net.minecraft.world.entity.decoration.Mannequin toNative(Mannequin entity) {
+    static net.minecraft.world.entity.decoration.Mannequin toNative(PlatformMannequin entity) {
         return ((ModdedMannequin) entity).getNative();
     }
 
@@ -35,7 +37,7 @@ public interface ModdedMannequin extends Mannequin, ModdedLivingEntity {
     }
 
     @Override
-    default Profile getProfile() {
+    default PlatformProfile getProfile() {
         return ModdedProfile.fromNative(getPlatform(), getNative().getProfile());
     }
 
@@ -68,7 +70,7 @@ public interface ModdedMannequin extends Mannequin, ModdedLivingEntity {
     }
 
     @Override
-    default Pose getPose() {
+    default PlatformPose getPose() {
         return ModdedPose.fromNative(getPlatform(), getNative().getPose());
     }
 

@@ -5,7 +5,9 @@ import me.m56738.easyarmorstands.api.property.PendingChange;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.type.PropertyType;
 import me.m56738.easyarmorstands.element.ElementAccessChecker;
-import me.m56738.easyarmorstands.platform.entity.Player;
+import me.m56738.easyarmorstands.permission.Permissions;
+import me.m56738.easyarmorstands.platform.PlatformTypes;
+import me.m56738.easyarmorstands.platform.api.entity.Player;
 import net.kyori.adventure.text.Component;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -29,7 +31,7 @@ class PermissionCheckedPropertyWrapper<T> implements Property<T> {
             return hasPermissionCache;
         }
 
-        boolean result = property.getType().canChange(player);
+        boolean result = Permissions.canChange(PlatformTypes.internal(player), property.getType());
         hasPermissionCache = result;
         return result;
     }
@@ -48,7 +50,7 @@ class PermissionCheckedPropertyWrapper<T> implements Property<T> {
         if (!hasPermission()) {
             return false;
         }
-        return accessChecker.canChangeProperty(player, element, property, value);
+        return accessChecker.canChangeProperty(PlatformTypes.internal(player), element, property, value);
     }
 
     @Override

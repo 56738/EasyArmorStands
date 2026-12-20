@@ -10,9 +10,10 @@ import me.m56738.easyarmorstands.command.CommandDefinition;
 import me.m56738.easyarmorstands.command.selection.SelectionResolver;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.permission.Permissions;
+import me.m56738.easyarmorstands.platform.PlatformTypes;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
 import me.m56738.easyarmorstands.platform.command.CommandSource;
-import me.m56738.easyarmorstands.platform.entity.Entity;
+import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.ClickEvent;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -45,7 +46,7 @@ public class InfoCommand<S> implements CommandDefinition<S> {
         source.sendMessage(Message.hint("easyarmorstands.info.type", element.getType().getDisplayName().colorIfAbsent(NamedTextColor.WHITE)
                 .hoverEvent(Component.text(element.getType().key().asString()))));
         if (element instanceof EntityElement<?> entityElement) {
-            Entity entity = entityElement.getEntity();
+            PlatformEntity entity = PlatformTypes.internal(entityElement.getEntity());
             source.sendMessage(Component.text()
                     .append(Message.hint("easyarmorstands.info.uuid",
                             Component.text(entity.uniqueId().toString(), NamedTextColor.WHITE)))

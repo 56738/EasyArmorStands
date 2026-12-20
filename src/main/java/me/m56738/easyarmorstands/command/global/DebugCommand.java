@@ -8,13 +8,14 @@ import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.editor.layer.Layer;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.property.Property;
+import me.m56738.easyarmorstands.api.property.type.PropertyFormatter;
 import me.m56738.easyarmorstands.api.property.type.PropertyType;
 import me.m56738.easyarmorstands.command.CommandDefinition;
 import me.m56738.easyarmorstands.permission.Permissions;
 import me.m56738.easyarmorstands.platform.Platform;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
 import me.m56738.easyarmorstands.platform.command.CommandSource;
-import me.m56738.easyarmorstands.platform.entity.Player;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import me.m56738.easyarmorstands.platform.reference.Reference;
 import me.m56738.easyarmorstands.session.SessionImpl;
 import net.kyori.adventure.text.Component;
@@ -58,7 +59,7 @@ public class DebugCommand<S> implements CommandDefinition<S> {
         source.sendMessage(debugLine(Component.text(platform.getName()), Component.text(platform.getVersion())));
         source.sendMessage(debugLine(Component.text("Game"), Component.text(platform.getGameVersion())));
 
-        Player player = source.executorPlayer();
+        PlatformPlayer player = source.executorPlayer();
         if (player != null) {
             SessionImpl session = common.sessionManager().getSession(player);
             Element element = null;
@@ -86,7 +87,7 @@ public class DebugCommand<S> implements CommandDefinition<S> {
                 builder.color(NamedTextColor.GRAY);
                 element.getProperties().forEach(property -> {
                     try {
-                        appendPropertyDebug(builder, property);
+                        appendPropertyDebug(builder, property, common.propertyFormatter());
                     } catch (Exception e) {
                         throw new RuntimeException("Failed to process property: " + property.getType().key(), e);
                     }
@@ -97,7 +98,7 @@ public class DebugCommand<S> implements CommandDefinition<S> {
         return Command.SINGLE_SUCCESS;
     }
 
-    private <T> void appendPropertyDebug(TextComponent.Builder builder, Property<T> property) {
+    private <T> void appendPropertyDebug(TextComponent.Builder builder, Property<T> property, PropertyFormatter propertyFormatter) {
         PropertyType<T> type = property.getType();
         T value = Objects.requireNonNull(property.getValue());
 
@@ -107,7 +108,7 @@ public class DebugCommand<S> implements CommandDefinition<S> {
         hover.appendNewline();
         hover.append(debugLine(Component.text("Type"), Component.text(type.getClass().getName())));
         hover.appendNewline();
-        hover.append(debugLine(Component.text("Value"), type.getValueComponent(value)));
+        hover.append(debugLine(Component.text("Value"), propertyFormatter.format(type, value)));
         String permission = type.getPermission();
         if (permission != null) {
             hover.appendNewline();
@@ -117,7 +118,7 @@ public class DebugCommand<S> implements CommandDefinition<S> {
         if (!builder.children().isEmpty()) {
             builder.append(Component.text(", "));
         }
-        builder.append(type.getName().hoverEvent(hover.build()).clickEvent(ClickEvent.copyToClipboard(type.getValueString(value))));
+        builder.append(type.getName().hoverEvent(hover.build()).clickEvent(ClickEvent.copyToClipboard(propertyFormatter.formatAsString(type, value))));
     }
 
     private Component debugLine(Component key, Component value) {

@@ -35,7 +35,7 @@ public class DisplayBoxButton implements MenuButton {
 
     @Override
     public MenuIcon icon() {
-        return MenuIcon.of(eas.platform().getItemType(ItemTypeKeys.BLACK_STAINED_GLASS));
+        return MenuIcon.of(eas.platform().getItemType(ItemTypeKeys.BLACK_STAINED_GLASS).createItemStack());
     }
 
     @Override

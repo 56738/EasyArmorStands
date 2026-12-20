@@ -1,8 +1,8 @@
 package me.m56738.easyarmorstands.platform.event.callback;
 
-import me.m56738.easyarmorstands.platform.entity.Entity;
-import me.m56738.easyarmorstands.platform.entity.Player;
+import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 
 public interface PlayerPlacedEntityCallback {
-    void onPlayerPlacedEntity(Player player, Entity entity);
+    void onPlayerPlacedEntity(PlatformPlayer player, PlatformEntity entity);
 }

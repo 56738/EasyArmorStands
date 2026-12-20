@@ -23,9 +23,11 @@ module("api")
 module("dependencies")
 
 fun addon(name: String) {
-    includeAt("easyarmorstands-$name", "addons/$name")
+    includeAt("easyarmorstands-$name", "addon/$name")
 }
 
+includeAt("easyarmorstands-addon-api", "addon/api")
+includeAt("easyarmorstands-paper-addon-api", "addon/paper-api")
 addon("bentobox")
 addon("fancyholograms")
 addon("griefdefender")
@@ -40,10 +42,13 @@ addon("traincarts")
 addon("worldguard")
 
 includeAt("easyarmorstands-platform", "platform")
+includeAt("easyarmorstands-platform-api", "platform/api")
 includeAt("easyarmorstands-platform-fabric", "platform/fabric")
 includeAt("easyarmorstands-platform-modded", "platform/modded")
+includeAt("easyarmorstands-platform-modded-api", "platform/modded/api")
 includeAt("easyarmorstands-platform-neoforge", "platform/neoforge")
 includeAt("easyarmorstands-platform-paper", "platform/paper")
+includeAt("easyarmorstands-platform-paper-api", "platform/paper/api")
 
 includeAt("easyarmorstands-paper", "paper")
 includeAt("easyarmorstands-paper-api", "paper/api")

@@ -1,6 +1,5 @@
 package me.m56738.easyarmorstands.api;
 
-import me.m56738.easyarmorstands.platform.entity.ArmorStand;
 import net.kyori.adventure.text.Component;
 import org.jetbrains.annotations.NotNull;
 
@@ -22,10 +21,6 @@ public enum ArmorStandSize {
 
     public static @NotNull ArmorStandSize get(boolean small) {
         return small ? SMALL : NORMAL;
-    }
-
-    public static @NotNull ArmorStandSize get(@NotNull ArmorStand entity) {
-        return get(entity.isSmall());
     }
 
     @Override

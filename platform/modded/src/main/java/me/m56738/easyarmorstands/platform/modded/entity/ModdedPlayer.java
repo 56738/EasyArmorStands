@@ -1,10 +1,12 @@
 package me.m56738.easyarmorstands.platform.modded.entity;
 
-import me.m56738.easyarmorstands.platform.entity.Entity;
-import me.m56738.easyarmorstands.platform.entity.Player;
-import me.m56738.easyarmorstands.platform.inventory.Inventory;
-import me.m56738.easyarmorstands.platform.inventory.ItemStack;
-import me.m56738.easyarmorstands.platform.inventory.PlayerInventory;
+import me.m56738.easyarmorstands.platform.api.entity.Player;
+import me.m56738.easyarmorstands.platform.api.inventory.ItemStack;
+import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
+import me.m56738.easyarmorstands.platform.inventory.PlatformInventory;
+import me.m56738.easyarmorstands.platform.inventory.PlatformItemStack;
+import me.m56738.easyarmorstands.platform.inventory.PlatformPlayerInventory;
 import me.m56738.easyarmorstands.platform.modded.ModdedPlatform;
 import me.m56738.easyarmorstands.platform.modded.command.ModdedCommandSender;
 import me.m56738.easyarmorstands.platform.modded.dialog.ModdedDialog;
@@ -29,7 +31,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.Locale;
 import java.util.Objects;
 
-public interface ModdedPlayer extends Player, ModdedLivingEntity, ModdedCommandSender, ForwardingAudience.Single {
+public interface ModdedPlayer extends PlatformPlayer, ModdedLivingEntity, ModdedCommandSender, ForwardingAudience.Single {
     ServerPlayer getNative();
 
     static ModdedPlayer fromNative(ModdedPlatform platform, ServerPlayer player) {
@@ -66,12 +68,12 @@ public interface ModdedPlayer extends Player, ModdedLivingEntity, ModdedCommandS
     }
 
     @Override
-    default PlayerInventory getInventory() {
+    default PlatformPlayerInventory getInventory() {
         return ModdedPlayerInventory.fromNative(getPlatform(), getNative().getInventory());
     }
 
     @Override
-    default boolean canSee(Entity entity) {
+    default boolean canSee(PlatformEntity entity) {
         return true;
     }
 
@@ -81,12 +83,12 @@ public interface ModdedPlayer extends Player, ModdedLivingEntity, ModdedCommandS
     }
 
     @Override
-    default ItemStack getItemOnCursor() {
+    default PlatformItemStack getItemOnCursor() {
         return ModdedItemStack.fromNative(getPlatform(), getNative().containerMenu.getCarried());
     }
 
     @Override
-    default void openInventory(Inventory inventory) {
+    default void openInventory(PlatformInventory inventory) {
         ModdedInventory moddedInventory = (ModdedInventory) inventory;
         getNative().openMenu(new MenuProvider() {
             @Override
@@ -117,7 +119,7 @@ public interface ModdedPlayer extends Player, ModdedLivingEntity, ModdedCommandS
     }
 
     @Override
-    default boolean isInventoryOpen(Inventory inventory) {
+    default boolean isInventoryOpen(PlatformInventory inventory) {
         if (!(getNative().containerMenu instanceof ChestMenu chestMenu)) {
             return false;
         }

@@ -29,14 +29,15 @@ import me.m56738.easyarmorstands.history.action.Action;
 import me.m56738.easyarmorstands.history.action.ActionFactory;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.permission.Permissions;
+import me.m56738.easyarmorstands.platform.api.util.Rotations;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
 import me.m56738.easyarmorstands.platform.command.CommandSource;
-import me.m56738.easyarmorstands.platform.entity.Player;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import me.m56738.easyarmorstands.platform.paper.PaperAdapter;
 import me.m56738.easyarmorstands.platform.paper.entity.PaperArmorStand;
 import me.m56738.easyarmorstands.platform.paper.inventory.PaperItemStack;
 import me.m56738.easyarmorstands.platform.reference.Reference;
-import me.m56738.easyarmorstands.platform.util.Rotations;
+import me.m56738.easyarmorstands.property.armorstand.ArmorStandPoseProperty;
 import me.m56738.easyarmorstands.registry.EntityTypeKeys;
 import me.m56738.easyarmorstands.util.ArmorStandPartInfo;
 import me.m56738.easyarmorstands.util.Util;
@@ -91,7 +92,7 @@ public class ConvertCommand implements CommandDefinition<CommandSourceStack> {
 
     private int run(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         CommandSource source = adapter.getSource(context);
-        Player player = adapter.requireExecutorPlayer(source);
+        PlatformPlayer player = adapter.requireExecutorPlayer(source);
         Session session = selectionResolver.session(source);
         ElementSelection selection = selectionResolver.selection(source);
         ElementAccessChecker accessChecker = adapter.require(this.accessChecker);
@@ -190,7 +191,7 @@ public class ConvertCommand implements CommandDefinition<CommandSourceStack> {
         return item != null && item.getItemMeta() instanceof SkullMeta;
     }
 
-    private void convert(ActionFactory actionFactory, ElementAccessChecker accessChecker, Player player, ArmorStand entity, @Nullable ItemStack item, ArmorStandPart part, ItemDisplay.ItemDisplayTransform itemTransform, Matrix4dc matrix, List<Action> actions, List<Element> elements, ElementType itemDisplayType) {
+    private void convert(ActionFactory actionFactory, ElementAccessChecker accessChecker, PlatformPlayer player, ArmorStand entity, @Nullable ItemStack item, ArmorStandPart part, ItemDisplay.ItemDisplayTransform itemTransform, Matrix4dc matrix, List<Action> actions, List<Element> elements, ElementType itemDisplayType) {
         if (item == null || item.getType().isAir()) {
             return;
         }
@@ -200,7 +201,7 @@ public class ConvertCommand implements CommandDefinition<CommandSourceStack> {
         Vector3d offset = info.getOffset(ArmorStandSize.get(entity.isSmall()), 1).rotateY(Util.getRoundedYawAngle(location.getYaw()), new Vector3d());
         location.add(offset.x, offset.y, offset.z);
 
-        Rotations rotations = part.getPose(PaperArmorStand.fromNative(entity));
+        Rotations rotations = ArmorStandPoseProperty.getPose(PaperArmorStand.fromNative(entity), part);
         Matrix4d transform = new Matrix4d()
                 .rotateY(Util.getRoundedYawAngle(location.getYaw()))
                 .rotateZYX(-Math.toRadians(rotations.z()), -Math.toRadians(rotations.y()), Math.toRadians(rotations.x()))

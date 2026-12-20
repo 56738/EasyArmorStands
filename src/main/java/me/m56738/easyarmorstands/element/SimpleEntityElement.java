@@ -18,9 +18,10 @@ import me.m56738.easyarmorstands.api.util.RotationProvider;
 import me.m56738.easyarmorstands.editor.EntityPositionProvider;
 import me.m56738.easyarmorstands.editor.layer.SimpleEntityLayer;
 import me.m56738.easyarmorstands.permission.Permissions;
-import me.m56738.easyarmorstands.platform.entity.Entity;
-import me.m56738.easyarmorstands.platform.entity.LivingEntity;
-import me.m56738.easyarmorstands.platform.entity.Player;
+import me.m56738.easyarmorstands.platform.PlatformTypes;
+import me.m56738.easyarmorstands.platform.api.entity.Player;
+import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
+import me.m56738.easyarmorstands.platform.entity.PlatformLivingEntity;
 import me.m56738.easyarmorstands.util.Util;
 import net.kyori.adventure.text.Component;
 import org.jetbrains.annotations.NotNull;
@@ -28,7 +29,7 @@ import org.joml.Vector3dc;
 
 import java.util.Objects;
 
-public class SimpleEntityElement<E extends Entity> implements ConfigurableEntityElement<E>, SelectableElement, MenuElement, DestroyableElement, EditableElement {
+public class SimpleEntityElement<E extends PlatformEntity> implements ConfigurableEntityElement<E>, SelectableElement, MenuElement, DestroyableElement, EditableElement {
     protected final EasyArmorStandsCommon eas;
     private final E entity;
     private final SimpleEntityElementType<E> type;
@@ -74,7 +75,7 @@ public class SimpleEntityElement<E extends Entity> implements ConfigurableEntity
     }
 
     public double getScale() {
-        if (entity instanceof LivingEntity livingEntity) {
+        if (entity instanceof PlatformLivingEntity livingEntity) {
             if (livingEntity.hasScaleAttribute()) {
                 return livingEntity.getScaleAttribute();
             }
@@ -96,7 +97,7 @@ public class SimpleEntityElement<E extends Entity> implements ConfigurableEntity
 
     @Override
     public void openMenu(@NotNull Player player) {
-        eas.openElementMenu(player, this);
+        eas.menuManager().openElementMenu(player, this);
     }
 
     @Override
@@ -106,7 +107,7 @@ public class SimpleEntityElement<E extends Entity> implements ConfigurableEntity
 
     @Override
     public boolean canEdit(@NotNull Player player) {
-        return player.hasPermission(Permissions.entityType(Permissions.EDIT, type.getEntityType()));
+        return PlatformTypes.internal(player).hasPermission(Permissions.entityType(Permissions.EDIT, type.getEntityType()));
     }
 
     @Override
@@ -114,7 +115,7 @@ public class SimpleEntityElement<E extends Entity> implements ConfigurableEntity
         if (entity instanceof Player) {
             return false;
         }
-        return player.hasPermission(Permissions.entityType(Permissions.DESTROY, type.getEntityType()));
+        return PlatformTypes.internal(player).hasPermission(Permissions.entityType(Permissions.DESTROY, type.getEntityType()));
     }
 
     @Override

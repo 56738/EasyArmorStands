@@ -14,9 +14,10 @@ import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
 import me.m56738.easyarmorstands.element.ElementAccessChecker;
 import me.m56738.easyarmorstands.history.HistoryManager;
 import me.m56738.easyarmorstands.permission.Permissions;
-import me.m56738.easyarmorstands.platform.entity.Entity;
-import me.m56738.easyarmorstands.platform.entity.EntitySnapshot;
-import me.m56738.easyarmorstands.platform.entity.Player;
+import me.m56738.easyarmorstands.platform.PlatformTypes;
+import me.m56738.easyarmorstands.platform.api.entity.Entity;
+import me.m56738.easyarmorstands.platform.entity.PlatformEntitySnapshot;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.Nullable;
 
@@ -27,7 +28,7 @@ abstract class ElementPresenceAction implements Action {
     private final HistoryManager historyManager;
     private final ElementAccessChecker accessChecker;
     private final PropertyContainer properties;
-    private final @Nullable EntitySnapshot snapshot;
+    private final @Nullable PlatformEntitySnapshot snapshot;
     private ElementReference reference;
 
     ElementPresenceAction(ReferenceProvider referenceProvider, HistoryManager historyManager, ElementAccessChecker accessChecker, Element element) {
@@ -39,15 +40,15 @@ abstract class ElementPresenceAction implements Action {
         this.reference = element.getReference(referenceProvider);
     }
 
-    private static @Nullable EntitySnapshot getSnapshot(Element element) {
+    private static @Nullable PlatformEntitySnapshot getSnapshot(Element element) {
         if (element instanceof EntityElement<?> entityElement) {
-            return entityElement.getEntity().createSnapshot();
+            return PlatformTypes.internal(entityElement.getEntity()).createSnapshot();
         } else {
             return null;
         }
     }
 
-    protected boolean create(Player player) {
+    protected boolean create(PlatformPlayer player) {
         ElementType type = reference.getType();
         if (!accessChecker.canCreate(player, type, properties)) {
             return false;
@@ -74,7 +75,7 @@ abstract class ElementPresenceAction implements Action {
         return true;
     }
 
-    protected boolean destroy(Player player) {
+    protected boolean destroy(PlatformPlayer player) {
         if (reference == null) {
             return false;
         }

@@ -4,6 +4,7 @@ plugins {
 }
 
 dependencies {
+    api(project(":easyarmorstands-platform-api"))
     compileOnlyApi(libs.adventure.api)
     compileOnlyApi(libs.adventure.text.logger.slf4j)
     compileOnlyApi(libs.adventure.text.minimessage)

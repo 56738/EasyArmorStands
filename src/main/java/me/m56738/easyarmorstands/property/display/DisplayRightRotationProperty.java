@@ -3,14 +3,14 @@ package me.m56738.easyarmorstands.property.display;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.type.DisplayPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.PropertyType;
-import me.m56738.easyarmorstands.platform.entity.Display;
+import me.m56738.easyarmorstands.platform.entity.PlatformDisplay;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Quaternionfc;
 
 public class DisplayRightRotationProperty implements Property<Quaternionfc> {
-    private final Display entity;
+    private final PlatformDisplay entity;
 
-    public DisplayRightRotationProperty(Display entity) {
+    public DisplayRightRotationProperty(PlatformDisplay entity) {
         this.entity = entity;
     }
 

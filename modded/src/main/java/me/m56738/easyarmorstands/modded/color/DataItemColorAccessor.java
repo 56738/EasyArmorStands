@@ -1,6 +1,6 @@
 package me.m56738.easyarmorstands.modded.color;
 
-import me.m56738.easyarmorstands.platform.color.RGBColor;
+import me.m56738.easyarmorstands.platform.api.color.RGBColor;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.world.item.Item;

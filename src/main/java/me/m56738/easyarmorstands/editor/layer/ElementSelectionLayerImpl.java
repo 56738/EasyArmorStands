@@ -34,6 +34,7 @@ import me.m56738.easyarmorstands.group.layer.GroupRootLayer;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.message.MessageStyle;
 import me.m56738.easyarmorstands.permission.Permissions;
+import me.m56738.easyarmorstands.platform.PlatformTypes;
 import net.kyori.adventure.text.Component;
 import org.jetbrains.annotations.Unmodifiable;
 import org.joml.Vector3d;
@@ -81,8 +82,8 @@ public class ElementSelectionLayerImpl extends AbstractLayer implements ElementS
         this.name = Message.component("easyarmorstands.node.select-entity");
         this.selectionBoxParticle = session.particleProvider().createAxisAlignedBox();
         this.openSpawnMenuInput = new OpenSpawnMenuInput(eas, session);
-        this.allowGroups = session.player().hasPermission(Permissions.GROUP);
-        this.allowSpawn = session.player().hasPermission(Permissions.SPAWN);
+        this.allowGroups = PlatformTypes.internal(session.player()).hasPermission(Permissions.GROUP);
+        this.allowSpawn = PlatformTypes.internal(session.player()).hasPermission(Permissions.SPAWN);
 
         EditorConfig config = eas.getConfiguration().editor;
         this.range = config.selection.range;
@@ -295,7 +296,7 @@ public class ElementSelectionLayerImpl extends AbstractLayer implements ElementS
 
     private Entry addEntry(ElementDiscoveryEntry entry) {
         SelectableElement element = entry.getElement();
-        if (element == null || !accessChecker.canDiscover(session.player(), element)) {
+        if (element == null || !accessChecker.canDiscover(PlatformTypes.internal(session.player()), element)) {
             return new Entry(entry);
         }
         buttonCount++;
@@ -329,7 +330,7 @@ public class ElementSelectionLayerImpl extends AbstractLayer implements ElementS
 
     @Override
     public boolean selectElement(SelectableElement element) {
-        if (!accessChecker.canEdit(session.player(), element)) {
+        if (!accessChecker.canEdit(PlatformTypes.internal(session.player()), element)) {
             return false;
         }
 
@@ -347,7 +348,7 @@ public class ElementSelectionLayerImpl extends AbstractLayer implements ElementS
 
         Group group = new Group(session);
         for (SelectableElement element : elements) {
-            if (accessChecker.canEdit(session.player(), element)) {
+            if (accessChecker.canEdit(PlatformTypes.internal(session.player()), element)) {
                 group.addMember(element);
             }
         }
@@ -432,7 +433,7 @@ public class ElementSelectionLayerImpl extends AbstractLayer implements ElementS
             }
             return selectionBox != null
                     || !groupMembers.isEmpty()
-                    || session.player().isSneaking();
+                    || PlatformTypes.internal(session.player()).isSneaking();
         }
     }
 

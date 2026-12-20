@@ -11,21 +11,24 @@ import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.type.BlockDisplayPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.DisplayPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
+import me.m56738.easyarmorstands.api.property.type.PropertyFormatter;
 import me.m56738.easyarmorstands.editor.input.OpenElementMenuInput;
 import me.m56738.easyarmorstands.editor.input.ReturnInput;
 import me.m56738.easyarmorstands.element.DisplayElement;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.permission.Permissions;
-import me.m56738.easyarmorstands.platform.block.Block;
-import me.m56738.easyarmorstands.platform.block.BlockData;
-import me.m56738.easyarmorstands.platform.entity.Player;
-import me.m56738.easyarmorstands.platform.util.Location;
+import me.m56738.easyarmorstands.platform.PlatformTypes;
+import me.m56738.easyarmorstands.platform.api.block.BlockData;
+import me.m56738.easyarmorstands.platform.api.util.Location;
+import me.m56738.easyarmorstands.platform.block.PlatformBlock;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
 public class DisplayRootLayer extends DisplayLayer implements ElementLayer, ResettableLayer {
     private final Session session;
+    private final PropertyFormatter propertyFormatter;
     private final DisplayElement<?> element;
     private final Property<Location> locationProperty;
     private final Property<BlockData> blockDataProperty;
@@ -34,10 +37,11 @@ public class DisplayRootLayer extends DisplayLayer implements ElementLayer, Rese
     public DisplayRootLayer(EasyArmorStandsCommon eas, Session session, DisplayElement<?> element) {
         super(session, eas.propertyContainerFactory().create(element, session.player()));
         this.session = session;
+        this.propertyFormatter = eas.propertyFormatter();
         this.element = element;
         this.locationProperty = properties().get(EntityPropertyTypes.LOCATION);
         this.blockDataProperty = properties().getOrNull(BlockDisplayPropertyTypes.BLOCK);
-        this.allowMenu = session.player().hasPermission(Permissions.OPEN);
+        this.allowMenu = PlatformTypes.internal(session.player()).hasPermission(Permissions.OPEN);
         addNode(session.nodeProvider().tools(element.getTools(properties())));
     }
 
@@ -46,15 +50,15 @@ public class DisplayRootLayer extends DisplayLayer implements ElementLayer, Rese
         if (super.onClick(context)) {
             return true;
         }
-        Player player = session.player();
+        PlatformPlayer player = PlatformTypes.internal(session.player());
         if (blockDataProperty != null && context.type() == ClickContext.Type.LEFT_CLICK && player.isSneaking()) {
-            Block block = context.block();
+            PlatformBlock block = PlatformTypes.internal(context.block());
             if (block != null) {
                 BlockData blockData = block.getBlockData();
                 if (blockDataProperty.setValue(blockData)) {
                     properties().commit();
                     player.sendMessage(Message.success("easyarmorstands.success.changed-block",
-                            blockDataProperty.getType().getValueComponent(blockData)));
+                            propertyFormatter.format(blockDataProperty.getType(), blockData)));
                     return true;
                 }
             }

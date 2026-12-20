@@ -1,11 +1,11 @@
 package me.m56738.easyarmorstands.platform.paper.entity;
 
-import me.m56738.easyarmorstands.platform.entity.EntitySnapshot;
+import me.m56738.easyarmorstands.platform.api.util.Location;
+import me.m56738.easyarmorstands.platform.entity.PlatformEntitySnapshot;
 import me.m56738.easyarmorstands.platform.paper.PaperAdapter;
-import me.m56738.easyarmorstands.platform.util.Location;
 import org.jspecify.annotations.Nullable;
 
-public interface PaperEntitySnapshot extends EntitySnapshot {
+public interface PaperEntitySnapshot extends PlatformEntitySnapshot {
     static PaperEntitySnapshot fromNative(org.bukkit.entity.EntitySnapshot snapshot) {
         return new PaperEntitySnapshotImpl(snapshot);
     }
@@ -19,7 +19,7 @@ public interface PaperEntitySnapshot extends EntitySnapshot {
 
     org.bukkit.entity.EntitySnapshot getNative();
 
-    static org.bukkit.entity.EntitySnapshot toNative(EntitySnapshot snapshot) {
+    static org.bukkit.entity.EntitySnapshot toNative(PlatformEntitySnapshot snapshot) {
         return ((PaperEntitySnapshot) snapshot).getNative();
     }
 

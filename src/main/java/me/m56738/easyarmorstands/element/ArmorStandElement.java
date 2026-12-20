@@ -16,14 +16,14 @@ import me.m56738.easyarmorstands.editor.armorstand.ArmorStandOffsetProvider;
 import me.m56738.easyarmorstands.editor.armorstand.ArmorStandRotationProvider;
 import me.m56738.easyarmorstands.editor.armorstand.layer.ArmorStandRootLayer;
 import me.m56738.easyarmorstands.editor.node.ArmorStandNode;
-import me.m56738.easyarmorstands.platform.entity.ArmorStand;
+import me.m56738.easyarmorstands.platform.entity.PlatformArmorStand;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3dc;
 
-public class ArmorStandElement extends SimpleEntityElement<ArmorStand> {
-    private final ArmorStand entity;
+public class ArmorStandElement extends SimpleEntityElement<PlatformArmorStand> {
+    private final PlatformArmorStand entity;
 
-    public ArmorStandElement(EasyArmorStandsCommon eas, ArmorStand entity, SimpleEntityElementType<ArmorStand> type) {
+    public ArmorStandElement(EasyArmorStandsCommon eas, PlatformArmorStand entity, SimpleEntityElementType<PlatformArmorStand> type) {
         super(eas, entity, type);
         this.entity = entity;
     }
@@ -56,7 +56,7 @@ public class ArmorStandElement extends SimpleEntityElement<ArmorStand> {
 
     @Override
     public @NotNull BoundingBox getBoundingBox() {
-        ArmorStandSize size = ArmorStandSize.get(entity);
+        ArmorStandSize size = ArmorStandSize.get(entity.isSmall());
         Vector3dc position = entity.location().position();
         double scale = getScale();
         double width = size.getWidth() * scale;

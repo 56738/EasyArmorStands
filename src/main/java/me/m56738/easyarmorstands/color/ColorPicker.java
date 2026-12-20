@@ -9,8 +9,8 @@ import me.m56738.easyarmorstands.menu.color.ColorPickerContext;
 import me.m56738.easyarmorstands.menu.layout.MenuLayout;
 import me.m56738.easyarmorstands.menu.layout.MenuLayoutBuilder;
 import me.m56738.easyarmorstands.menu.layout.MenuLayoutRule;
-import me.m56738.easyarmorstands.platform.color.RGBColor;
-import me.m56738.easyarmorstands.platform.entity.Player;
+import me.m56738.easyarmorstands.platform.api.color.RGBColor;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import me.m56738.easyarmorstands.registry.ItemTypeKeys;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
@@ -51,22 +51,22 @@ public final class ColorPicker {
     private ColorPicker() {
     }
 
-    public static Menu create(EasyArmorStandsCommon eas, Player player, ColorPickerContext context) {
+    public static Menu create(EasyArmorStandsCommon eas, PlatformPlayer player, ColorPickerContext context) {
         List<MenuButton> buttons = new ArrayList<>();
         buttons.add(new ColorIndicatorButton(context));
         for (ColorAxis axis : ColorAxis.values()) {
             @Subst("red")
             String name = axis.name().toLowerCase(Locale.ROOT);
-            buttons.add(new ColorAxisChangeButton(context, EasyArmorStands.key("color_picker/axis/" + name + "/decrement"), MenuIcon.of(context.platform().getItemType(ItemTypeKeys.GRAY_CONCRETE)), axis, -10, -1, -100));
+            buttons.add(new ColorAxisChangeButton(context, EasyArmorStands.key("color_picker/axis/" + name + "/decrement"), MenuIcon.of(context.platform().getItemType(ItemTypeKeys.GRAY_CONCRETE).createItemStack()), axis, -10, -1, -100));
             buttons.add(new ColorAxisButton(context, EasyArmorStands.key("color_picker/axis/" + name), axis));
-            buttons.add(new ColorAxisChangeButton(context, EasyArmorStands.key("color_picker/axis/" + name + "/increment"), MenuIcon.of(context.platform().getItemType(ItemTypeKeys.LIGHT_GRAY_CONCRETE)), axis, 10, 1, 100));
+            buttons.add(new ColorAxisChangeButton(context, EasyArmorStands.key("color_picker/axis/" + name + "/increment"), MenuIcon.of(context.platform().getItemType(ItemTypeKeys.LIGHT_GRAY_CONCRETE).createItemStack()), axis, 10, 1, 100));
         }
 
         for (Map.Entry<String, RGBColor> entry : PRESETS.entrySet()) {
             @Subst("light_blue")
             String name = entry.getKey();
             Key key = EasyArmorStands.key("color_picker/preset/" + name);
-            MenuIcon icon = MenuIcon.of(context.platform().getItemType(Key.key(name + "_wool")));
+            MenuIcon icon = MenuIcon.of(context.platform().getItemType(Key.key(name + "_wool")).createItemStack());
             Component title = Component.translatable("easyarmorstands.color.preset." + name.replace('_', '-'));
             buttons.add(new ColorPresetButton(context, key, icon, title, entry.getValue()));
         }

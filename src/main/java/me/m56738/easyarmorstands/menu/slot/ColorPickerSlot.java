@@ -7,8 +7,10 @@ import me.m56738.easyarmorstands.menu.Menu;
 import me.m56738.easyarmorstands.menu.click.MenuClick;
 import me.m56738.easyarmorstands.menu.click.MenuClickInterceptor;
 import me.m56738.easyarmorstands.message.MessageStyle;
-import me.m56738.easyarmorstands.platform.entity.Player;
-import me.m56738.easyarmorstands.platform.inventory.ItemStack;
+import me.m56738.easyarmorstands.platform.PlatformTypes;
+import me.m56738.easyarmorstands.platform.api.inventory.ItemStack;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
+import me.m56738.easyarmorstands.platform.inventory.PlatformItemStack;
 import me.m56738.easyarmorstands.registry.ItemTypeKeys;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
@@ -30,7 +32,7 @@ public class ColorPickerSlot implements MenuSlot, MenuClickInterceptor {
 
     @Override
     public ItemStack getItem(Locale locale) {
-        ItemStack item = eas.platform().getItemType(ItemTypeKeys.BRUSH).createItemStack();
+        PlatformItemStack item = eas.platform().getItemType(ItemTypeKeys.BRUSH).createItemStack();
         if (active) {
             item = item.withEnchantmentGlintOverride(true);
             item = item.withLore(List.of(MenuButtonSlot.format(Component.translatable("easyarmorstands.menu.color-picker.click-target"), MessageStyle.BUTTON_DESCRIPTION, locale)));
@@ -47,7 +49,7 @@ public class ColorPickerSlot implements MenuSlot, MenuClickInterceptor {
             return;
         }
 
-        if (!click.isLeftClick() || !click.cursor().isEmpty()) {
+        if (!click.isLeftClick() || !PlatformTypes.internal(click.cursor()).isEmpty()) {
             return;
         }
 
@@ -82,7 +84,7 @@ public class ColorPickerSlot implements MenuSlot, MenuClickInterceptor {
         active = false;
         click.updateItem(this);
 
-        if (!click.isLeftClick() || !click.cursor().isEmpty()) {
+        if (!click.isLeftClick() || !PlatformTypes.internal(click.cursor()).isEmpty()) {
             return;
         }
 
@@ -94,14 +96,14 @@ public class ColorPickerSlot implements MenuSlot, MenuClickInterceptor {
         }
     }
 
-    private void open(Player player, ItemPropertySlot itemSlot) {
+    private void open(PlatformPlayer player, ItemPropertySlot itemSlot) {
         Menu menu = eas.createColorPicker(player, itemSlot.getProperty());
         menu.addCloseListener((p, m) -> element.openMenu(p));
         player.openInventory(menu.getInventory());
     }
 
     private boolean isApplicable(ItemPropertySlot slot) {
-        ItemStack item = slot.getProperty().getValue();
+        PlatformItemStack item = PlatformTypes.internal(slot.getProperty().getValue());
         return eas.isColorPickerSupported(item);
     }
 }

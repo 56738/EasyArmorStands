@@ -5,6 +5,7 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import me.m56738.easyarmorstands.api.property.Property;
+import me.m56738.easyarmorstands.api.property.type.PropertyFormatter;
 import me.m56738.easyarmorstands.api.property.type.PropertyType;
 import me.m56738.easyarmorstands.clipboard.Clipboard;
 import me.m56738.easyarmorstands.clipboard.ClipboardManager;
@@ -13,7 +14,7 @@ import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.permission.Permissions;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
 import me.m56738.easyarmorstands.platform.command.CommandSource;
-import me.m56738.easyarmorstands.platform.entity.Player;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import me.m56738.easyarmorstands.platform.reference.Reference;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -21,10 +22,12 @@ import net.kyori.adventure.text.format.NamedTextColor;
 public class ClipboardCommand<S> implements CommandDefinition<S> {
     private final CommandAdapter<S> adapter;
     private final Reference<ClipboardManager> clipboardManager;
+    private final Reference<PropertyFormatter> propertyFormatter;
 
-    public ClipboardCommand(CommandAdapter<S> adapter, Reference<ClipboardManager> clipboardManager) {
+    public ClipboardCommand(CommandAdapter<S> adapter, Reference<ClipboardManager> clipboardManager, Reference<PropertyFormatter> propertyFormatter) {
         this.adapter = adapter;
         this.clipboardManager = clipboardManager;
+        this.propertyFormatter = propertyFormatter;
     }
 
     @Override
@@ -48,11 +51,12 @@ public class ClipboardCommand<S> implements CommandDefinition<S> {
             source.sendMessage(Message.warning("easyarmorstands.warning.clipboard-empty"));
             return 0;
         }
+        PropertyFormatter formatter = adapter.require(propertyFormatter);
         source.sendMessage(Message.title("easyarmorstands.title.clipboard"));
         clipboard.getProperties().forEach(property -> source.sendMessage(Component.text()
                 .content("* ")
                 .color(NamedTextColor.GRAY)
-                .append(describeProperty(property))));
+                .append(describeProperty(property, formatter))));
         source.sendMessage(Message.hint("easyarmorstands.hint.paste-clipboard", Message.command("/eas paste")));
         source.sendMessage(Message.hint("easyarmorstands.hint.clear-clipboard", Message.command("/eas clipboard clear")));
         return Command.SINGLE_SUCCESS;
@@ -71,16 +75,16 @@ public class ClipboardCommand<S> implements CommandDefinition<S> {
     }
 
     private Clipboard getClipboard(CommandSource source) throws CommandSyntaxException {
-        Player player = adapter.requireExecutorPlayer(source);
+        PlatformPlayer player = adapter.requireExecutorPlayer(source);
         return adapter.require(clipboardManager).getClipboard(player);
     }
 
-    private <T> Component describeProperty(Property<T> property) {
+    private <T> Component describeProperty(Property<T> property, PropertyFormatter formatter) {
         PropertyType<T> type = property.getType();
         return Component.text()
                 .append(type.getName())
                 .append(Component.text(": "))
-                .append(type.getValueComponent(property.getValue()))
+                .append(formatter.format(type, property.getValue()))
                 .build();
     }
 }

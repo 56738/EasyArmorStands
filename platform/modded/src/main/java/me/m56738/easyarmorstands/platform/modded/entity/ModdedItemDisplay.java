@@ -1,13 +1,15 @@
 package me.m56738.easyarmorstands.platform.modded.entity;
 
-import me.m56738.easyarmorstands.platform.entity.ItemDisplay;
-import me.m56738.easyarmorstands.platform.inventory.ItemStack;
+import me.m56738.easyarmorstands.platform.api.entity.ItemDisplay;
+import me.m56738.easyarmorstands.platform.api.inventory.ItemStack;
+import me.m56738.easyarmorstands.platform.entity.PlatformItemDisplay;
+import me.m56738.easyarmorstands.platform.inventory.PlatformItemStack;
 import me.m56738.easyarmorstands.platform.modded.ModdedAdapter;
 import me.m56738.easyarmorstands.platform.modded.ModdedPlatform;
 import me.m56738.easyarmorstands.platform.modded.inventory.ModdedItemStack;
 import net.minecraft.world.entity.Display;
 
-public interface ModdedItemDisplay extends ItemDisplay, ModdedDisplay {
+public interface ModdedItemDisplay extends PlatformItemDisplay, ModdedDisplay {
     @Override
     Display.ItemDisplay getNative();
 
@@ -20,7 +22,7 @@ public interface ModdedItemDisplay extends ItemDisplay, ModdedDisplay {
     }
 
     @Override
-    default ItemStack getItemStack() {
+    default PlatformItemStack getItemStack() {
         return ModdedItemStack.fromNative(getPlatform(), getNative().getItemStack());
     }
 

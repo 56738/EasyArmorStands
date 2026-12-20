@@ -13,8 +13,8 @@ import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.permission.Permissions;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
 import me.m56738.easyarmorstands.platform.command.CommandSource;
-import me.m56738.easyarmorstands.platform.entity.Entity;
-import me.m56738.easyarmorstands.platform.entity.Player;
+import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import me.m56738.easyarmorstands.platform.reference.Reference;
 import net.kyori.adventure.text.Component;
 
@@ -45,7 +45,7 @@ public class OpenCommand<S> implements CommandDefinition<S> {
 
     private int openSelected(CommandContext<S> context) throws CommandSyntaxException {
         CommandSource source = adapter.getSource(context);
-        Player player = adapter.requireExecutorPlayer(source);
+        PlatformPlayer player = adapter.requireExecutorPlayer(source);
         Element element = selectionResolver.element(source);
         if (!(element instanceof MenuElement menuElement)) {
             source.sendMessage(Message.error("easyarmorstands.error.menu-unsupported"));
@@ -57,8 +57,8 @@ public class OpenCommand<S> implements CommandDefinition<S> {
 
     private int openEntity(CommandContext<S> context) throws CommandSyntaxException {
         CommandSource source = adapter.getSource(context);
-        Player player = adapter.requireExecutorPlayer(source);
-        Entity entity = adapter.getEntity(context, "entity");
+        PlatformPlayer player = adapter.requireExecutorPlayer(source);
+        PlatformEntity entity = adapter.getEntity(context, "entity");
         Element element = adapter.require(entityElementResolver).resolve(entity);
         if (element == null) {
             source.sendMessage(Message.error("easyarmorstands.error.unsupported-entity"));

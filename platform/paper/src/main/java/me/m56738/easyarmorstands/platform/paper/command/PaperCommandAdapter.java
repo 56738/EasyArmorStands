@@ -17,12 +17,12 @@ import io.papermc.paper.command.brigadier.argument.resolvers.FinePositionResolve
 import io.papermc.paper.command.brigadier.argument.resolvers.selector.EntitySelectorArgumentResolver;
 import io.papermc.paper.command.brigadier.argument.resolvers.selector.PlayerSelectorArgumentResolver;
 import io.papermc.paper.math.FinePosition;
-import me.m56738.easyarmorstands.platform.block.BlockData;
+import me.m56738.easyarmorstands.platform.block.PlatformBlockData;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
 import me.m56738.easyarmorstands.platform.command.CommandSource;
 import me.m56738.easyarmorstands.platform.command.CommandSuggestionProvider;
-import me.m56738.easyarmorstands.platform.entity.Entity;
-import me.m56738.easyarmorstands.platform.entity.Player;
+import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import me.m56738.easyarmorstands.platform.paper.block.PaperBlockData;
 import me.m56738.easyarmorstands.platform.paper.entity.PaperEntity;
 import me.m56738.easyarmorstands.platform.paper.entity.PaperPlayer;
@@ -113,7 +113,7 @@ public record PaperCommandAdapter() implements CommandAdapter<CommandSourceStack
     }
 
     @Override
-    public Entity getEntity(CommandContext<CommandSourceStack> context, String name) throws CommandSyntaxException {
+    public PlatformEntity getEntity(CommandContext<CommandSourceStack> context, String name) throws CommandSyntaxException {
         return PaperEntity.fromNative(context.getArgument(name, EntitySelectorArgumentResolver.class)
                 .resolve(context.getSource())
                 .getFirst());
@@ -125,11 +125,11 @@ public record PaperCommandAdapter() implements CommandAdapter<CommandSourceStack
     }
 
     @Override
-    public Collection<Entity> getEntities(CommandContext<CommandSourceStack> context, String name) throws CommandSyntaxException {
+    public Collection<PlatformEntity> getEntities(CommandContext<CommandSourceStack> context, String name) throws CommandSyntaxException {
         return context.getArgument(name, EntitySelectorArgumentResolver.class)
                 .resolve(context.getSource())
                 .stream()
-                .<Entity>map(PaperEntity::fromNative)
+                .<PlatformEntity>map(PaperEntity::fromNative)
                 .toList();
     }
 
@@ -139,11 +139,11 @@ public record PaperCommandAdapter() implements CommandAdapter<CommandSourceStack
     }
 
     @Override
-    public Collection<Player> getPlayers(CommandContext<CommandSourceStack> context, String name) throws CommandSyntaxException {
+    public Collection<PlatformPlayer> getPlayers(CommandContext<CommandSourceStack> context, String name) throws CommandSyntaxException {
         return context.getArgument(name, PlayerSelectorArgumentResolver.class)
                 .resolve(context.getSource())
                 .stream()
-                .<Player>map(PaperPlayer::fromNative)
+                .<PlatformPlayer>map(PaperPlayer::fromNative)
                 .toList();
     }
 
@@ -164,7 +164,7 @@ public record PaperCommandAdapter() implements CommandAdapter<CommandSourceStack
     }
 
     @Override
-    public BlockData getBlockData(CommandContext<CommandSourceStack> context, String name) {
+    public PlatformBlockData getBlockData(CommandContext<CommandSourceStack> context, String name) {
         return PaperBlockData.fromNative(context.getArgument(name, BlockState.class).getBlockData());
     }
 

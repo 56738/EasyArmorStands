@@ -1,7 +1,7 @@
 package me.m56738.easyarmorstands.session;
 
 import me.m56738.easyarmorstands.api.editor.Snapper;
-import me.m56738.easyarmorstands.platform.entity.Player;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import me.m56738.easyarmorstands.util.Util;
 
 public class SessionSnapper implements Snapper {
@@ -9,12 +9,12 @@ public class SessionSnapper implements Snapper {
     public static final double DEFAULT_POSITION_INCREMENT = 1.0 / 32;
     public static final double DEFAULT_ANGLE_INCREMENT = 2 * Math.PI / 256;
 
-    private final Player player;
+    private final PlatformPlayer player;
     private double offsetIncrement = DEFAULT_OFFSET_INCREMENT;
     private double positionIncrement = DEFAULT_POSITION_INCREMENT;
     private double angleIncrement = DEFAULT_ANGLE_INCREMENT;
 
-    public SessionSnapper(Player player) {
+    public SessionSnapper(PlatformPlayer player) {
         this.player = player;
     }
 

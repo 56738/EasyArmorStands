@@ -1,10 +1,11 @@
 package me.m56738.easyarmorstands.platform.modded.entity;
 
-import me.m56738.easyarmorstands.platform.entity.Pose;
+import me.m56738.easyarmorstands.platform.api.entity.Pose;
+import me.m56738.easyarmorstands.platform.entity.PlatformPose;
 import me.m56738.easyarmorstands.platform.modded.ModdedPlatform;
 import me.m56738.easyarmorstands.platform.modded.ModdedPlatformHolder;
 
-public interface ModdedPose extends Pose, ModdedPlatformHolder {
+public interface ModdedPose extends PlatformPose, ModdedPlatformHolder {
     net.minecraft.world.entity.Pose getNative();
 
     static ModdedPose fromNative(ModdedPlatform platform, net.minecraft.world.entity.Pose pose) {

@@ -1,9 +1,10 @@
 package me.m56738.easyarmorstands.platform.modded.profile;
 
 import com.mojang.authlib.GameProfile;
+import me.m56738.easyarmorstands.platform.api.profile.Profile;
 import me.m56738.easyarmorstands.platform.modded.ModdedPlatform;
 import me.m56738.easyarmorstands.platform.modded.ModdedPlatformHolder;
-import me.m56738.easyarmorstands.platform.profile.Profile;
+import me.m56738.easyarmorstands.platform.profile.PlatformProfile;
 import net.kyori.adventure.platform.modcommon.MinecraftAudiences;
 import net.kyori.adventure.text.object.ObjectContents;
 import net.kyori.adventure.text.object.PlayerHeadObjectContents;
@@ -11,7 +12,7 @@ import net.minecraft.core.ClientAsset;
 import net.minecraft.util.Util;
 import net.minecraft.world.item.component.ResolvableProfile;
 
-public interface ModdedProfile extends Profile, ModdedPlatformHolder {
+public interface ModdedProfile extends PlatformProfile, ModdedPlatformHolder {
     ResolvableProfile getNative();
 
     static ModdedProfile fromNative(ModdedPlatform platform, ResolvableProfile profile) {

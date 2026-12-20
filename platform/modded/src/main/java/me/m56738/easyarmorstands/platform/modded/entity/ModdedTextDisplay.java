@@ -1,13 +1,14 @@
 package me.m56738.easyarmorstands.platform.modded.entity;
 
-import me.m56738.easyarmorstands.platform.color.ARGBColor;
-import me.m56738.easyarmorstands.platform.entity.TextDisplay;
+import me.m56738.easyarmorstands.platform.api.color.ARGBColor;
+import me.m56738.easyarmorstands.platform.api.entity.TextDisplay;
+import me.m56738.easyarmorstands.platform.entity.PlatformTextDisplay;
 import me.m56738.easyarmorstands.platform.modded.ModdedPlatform;
 import net.kyori.adventure.text.Component;
 import net.minecraft.world.entity.Display;
 import org.jspecify.annotations.Nullable;
 
-public interface ModdedTextDisplay extends TextDisplay, ModdedDisplay {
+public interface ModdedTextDisplay extends PlatformTextDisplay, ModdedDisplay {
     @Override
     Display.TextDisplay getNative();
 

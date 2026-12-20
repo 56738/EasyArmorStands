@@ -7,22 +7,26 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.api.property.type.BlockDisplayPropertyTypes;
+import me.m56738.easyarmorstands.api.property.type.PropertyFormatter;
 import me.m56738.easyarmorstands.api.property.type.PropertyType;
 import me.m56738.easyarmorstands.command.CommandDefinition;
 import me.m56738.easyarmorstands.command.selection.SelectionResolver;
 import me.m56738.easyarmorstands.message.Message;
-import me.m56738.easyarmorstands.platform.block.BlockData;
+import me.m56738.easyarmorstands.platform.api.block.BlockData;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
 import me.m56738.easyarmorstands.platform.command.CommandSource;
+import me.m56738.easyarmorstands.platform.reference.Reference;
 import net.kyori.adventure.text.Component;
 
 public class BlockCommand<S> implements CommandDefinition<S> {
     private final CommandAdapter<S> adapter;
     private final SelectionResolver<S> selectionResolver;
+    private final Reference<PropertyFormatter> propertyFormatter;
 
-    public BlockCommand(CommandAdapter<S> adapter, SelectionResolver<S> selectionResolver) {
+    public BlockCommand(CommandAdapter<S> adapter, SelectionResolver<S> selectionResolver, Reference<PropertyFormatter> propertyFormatter) {
         this.adapter = adapter;
         this.selectionResolver = selectionResolver;
+        this.propertyFormatter = propertyFormatter;
     }
 
     @Override
@@ -51,8 +55,8 @@ public class BlockCommand<S> implements CommandDefinition<S> {
         BlockData value = property.getValue();
         source.sendMessage(Message.editableValue(
                 type.getName(),
-                type.getValueComponent(value),
-                "/eas block " + type.getValueString(value)));
+                adapter.require(propertyFormatter).format(type, value),
+                "/eas block " + adapter.require(propertyFormatter).formatAsString(type, value)));
         return Command.SINGLE_SUCCESS;
     }
 
@@ -72,7 +76,7 @@ public class BlockCommand<S> implements CommandDefinition<S> {
         properties.commit();
         source.sendMessage(Message.success("easyarmorstands.success.changed-property",
                 property.getType().getName(),
-                property.getType().getValueComponent(value)));
+                adapter.require(propertyFormatter).format(property.getType(), value)));
         return Command.SINGLE_SUCCESS;
     }
 }

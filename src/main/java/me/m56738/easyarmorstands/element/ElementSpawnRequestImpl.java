@@ -7,8 +7,10 @@ import me.m56738.easyarmorstands.api.element.ElementSpawnRequest;
 import me.m56738.easyarmorstands.api.element.ElementType;
 import me.m56738.easyarmorstands.api.property.PropertyMap;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
-import me.m56738.easyarmorstands.platform.entity.Player;
-import me.m56738.easyarmorstands.platform.util.Location;
+import me.m56738.easyarmorstands.platform.PlatformTypes;
+import me.m56738.easyarmorstands.platform.api.entity.Player;
+import me.m56738.easyarmorstands.platform.api.util.Location;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import me.m56738.easyarmorstands.util.EasMath;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -18,7 +20,7 @@ public class ElementSpawnRequestImpl implements ElementSpawnRequest {
     private final EasyArmorStandsCommon eas;
     private final PropertyMap properties = new PropertyMap();
     private final ElementType type;
-    private Player player;
+    private @Nullable PlatformPlayer player;
 
     public ElementSpawnRequestImpl(EasyArmorStandsCommon eas, ElementType type) {
         this.eas = eas;
@@ -31,13 +33,13 @@ public class ElementSpawnRequestImpl implements ElementSpawnRequest {
     }
 
     @Override
-    public @Nullable Player getPlayer() {
+    public @Nullable PlatformPlayer getPlayer() {
         return player;
     }
 
     @Override
     public void setPlayer(@Nullable Player player) {
-        this.player = player;
+        this.player = player != null ? PlatformTypes.internal(player) : null;
     }
 
     @Override

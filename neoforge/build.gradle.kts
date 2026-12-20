@@ -9,6 +9,7 @@ plugins {
 
 dependencies {
     api(project(":easyarmorstands-neoforge-api"))
+    api(project(":easyarmorstands-platform-neoforge"))
     api(project(":easyarmorstands-modded"))
     api(libs.adventure.platform.neoforge)
     api(libs.gizmo.neoforge)
@@ -25,7 +26,9 @@ dependencies {
     jarJar(project(":easyarmorstands-modded-api"))
     jarJar(project(":easyarmorstands-neoforge-api"))
     jarJar(project(":easyarmorstands-platform"))
+    jarJar(project(":easyarmorstands-platform-api"))
     jarJar(project(":easyarmorstands-platform-modded"))
+    jarJar(project(":easyarmorstands-platform-modded-api"))
     jarJar(project(":easyarmorstands-platform-neoforge"))
 }
 

@@ -1,15 +1,15 @@
 package me.m56738.easyarmorstands.platform;
 
-import me.m56738.easyarmorstands.platform.block.BlockData;
+import me.m56738.easyarmorstands.platform.api.entity.Pose;
+import me.m56738.easyarmorstands.platform.block.PlatformBlockData;
 import me.m56738.easyarmorstands.platform.dialog.DialogFactory;
-import me.m56738.easyarmorstands.platform.entity.Entity;
-import me.m56738.easyarmorstands.platform.entity.EntityType;
-import me.m56738.easyarmorstands.platform.entity.Pose;
+import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
+import me.m56738.easyarmorstands.platform.entity.PlatformEntityType;
 import me.m56738.easyarmorstands.platform.event.EventBus;
 import me.m56738.easyarmorstands.platform.inventory.InventoryFactory;
-import me.m56738.easyarmorstands.platform.inventory.ItemType;
+import me.m56738.easyarmorstands.platform.inventory.PlatformItemType;
 import me.m56738.easyarmorstands.platform.scheduler.Scheduler;
-import me.m56738.easyarmorstands.platform.world.World;
+import me.m56738.easyarmorstands.platform.world.PlatformWorld;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.key.KeyPattern;
 import org.jspecify.annotations.Nullable;
@@ -32,19 +32,19 @@ public interface Platform {
 
     Scheduler getScheduler();
 
-    EntityType getEntityType(Key key);
+    PlatformEntityType getEntityType(Key key);
 
-    Iterable<EntityType> getEntityTypes();
+    Iterable<PlatformEntityType> getEntityTypes();
 
-    ItemType getItemType(Key key);
+    PlatformItemType getItemType(Key key);
 
-    @Nullable World getWorld(Key key);
+    @Nullable PlatformWorld getWorld(Key key);
 
-    @Nullable Entity getEntity(UUID uniqueId);
+    @Nullable PlatformEntity getEntity(UUID uniqueId);
 
     void checkMainThread();
 
-    BlockData parseBlockData(String input) throws IllegalArgumentException;
+    PlatformBlockData parseBlockData(String input) throws IllegalArgumentException;
 
     Collection<Pose> getValidMannequinPoses();
 

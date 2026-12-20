@@ -1,11 +1,12 @@
 package me.m56738.easyarmorstands.platform.paper.entity;
 
-import me.m56738.easyarmorstands.platform.entity.ArmorStand;
-import me.m56738.easyarmorstands.platform.inventory.EquipmentSlot;
+import me.m56738.easyarmorstands.platform.api.entity.ArmorStand;
+import me.m56738.easyarmorstands.platform.api.inventory.EquipmentSlot;
+import me.m56738.easyarmorstands.platform.api.util.Rotations;
+import me.m56738.easyarmorstands.platform.entity.PlatformArmorStand;
 import me.m56738.easyarmorstands.platform.paper.PaperAdapter;
-import me.m56738.easyarmorstands.platform.util.Rotations;
 
-public interface PaperArmorStand extends ArmorStand, PaperLivingEntity {
+public interface PaperArmorStand extends PlatformArmorStand, PaperLivingEntity {
     static PaperArmorStand fromNative(org.bukkit.entity.ArmorStand entity) {
         return new PaperArmorStandImpl(entity);
     }

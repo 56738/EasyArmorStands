@@ -5,6 +5,7 @@ plugins {
 
 dependencies {
     api(project(":easyarmorstands-modded-api"))
+    api(project(":easyarmorstands-platform-modded"))
 
     api(project(":"))
 

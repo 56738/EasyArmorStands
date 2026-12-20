@@ -3,18 +3,18 @@ package me.m56738.easyarmorstands.element;
 import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.property.PropertyMap;
 import me.m56738.easyarmorstands.api.property.type.ArmorStandPropertyTypes;
-import me.m56738.easyarmorstands.platform.entity.ArmorStand;
+import me.m56738.easyarmorstands.platform.entity.PlatformArmorStand;
 import me.m56738.easyarmorstands.registry.EntityTypeKeys;
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked
-public class ArmorStandElementType extends SimpleEntityElementType<ArmorStand> {
+public class ArmorStandElementType extends SimpleEntityElementType<PlatformArmorStand> {
     public ArmorStandElementType(EasyArmorStandsCommon eas) {
-        super(eas, eas.platform().getEntityType(EntityTypeKeys.ARMOR_STAND), ArmorStand.class);
+        super(eas, eas.platform().getEntityType(EntityTypeKeys.ARMOR_STAND), PlatformArmorStand.class);
     }
 
     @Override
-    protected SimpleEntityElement<ArmorStand> createInstance(ArmorStand entity) {
+    protected SimpleEntityElement<PlatformArmorStand> createInstance(PlatformArmorStand entity) {
         return new ArmorStandElement(eas, entity, this);
     }
 

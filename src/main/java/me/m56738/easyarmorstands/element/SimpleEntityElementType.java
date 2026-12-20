@@ -7,10 +7,11 @@ import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.PropertyType;
 import me.m56738.easyarmorstands.permission.Permissions;
-import me.m56738.easyarmorstands.platform.entity.Entity;
-import me.m56738.easyarmorstands.platform.entity.EntityType;
-import me.m56738.easyarmorstands.platform.entity.Player;
-import me.m56738.easyarmorstands.platform.util.Location;
+import me.m56738.easyarmorstands.platform.PlatformTypes;
+import me.m56738.easyarmorstands.platform.api.entity.Player;
+import me.m56738.easyarmorstands.platform.api.util.Location;
+import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
+import me.m56738.easyarmorstands.platform.entity.PlatformEntityType;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
 import org.jetbrains.annotations.NotNull;
@@ -18,13 +19,13 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.function.Consumer;
 
-public abstract class SimpleEntityElementType<E extends Entity> implements EntityElementType<E> {
+public abstract class SimpleEntityElementType<E extends PlatformEntity> implements EntityElementType<E> {
     protected final EasyArmorStandsCommon eas;
-    private final EntityType entityType;
+    private final PlatformEntityType entityType;
     private final Class<E> entityClass;
     private final Component displayName;
 
-    public SimpleEntityElementType(EasyArmorStandsCommon eas, EntityType entityType, Class<E> entityClass) {
+    public SimpleEntityElementType(EasyArmorStandsCommon eas, PlatformEntityType entityType, Class<E> entityClass) {
         this.eas = eas;
         this.entityType = entityType;
         this.entityClass = entityClass;
@@ -37,7 +38,7 @@ public abstract class SimpleEntityElementType<E extends Entity> implements Entit
     }
 
     @Override
-    public @NotNull EntityType getEntityType() {
+    public @NotNull PlatformEntityType getEntityType() {
         return entityType;
     }
 
@@ -67,7 +68,7 @@ public abstract class SimpleEntityElementType<E extends Entity> implements Entit
         Location location = locationProperty.getValue();
         SpawnedEntityConfigurator configurator = new SpawnedEntityConfigurator(properties);
         @SuppressWarnings("unchecked")
-        E entity = (E) location.world().spawn(location, entityType, e -> configurator.accept((E) e));
+        E entity = (E) PlatformTypes.internal(location.world()).spawn(location, entityType, e -> configurator.accept((E) e));
         SimpleEntityElement<E> element = configurator.getElement();
         if (element != null) {
             entity.teleport(location);
@@ -84,7 +85,7 @@ public abstract class SimpleEntityElementType<E extends Entity> implements Entit
 
     @Override
     public boolean canSpawn(@NotNull Player player) {
-        return player.hasPermission(Permissions.entityType(Permissions.SPAWN, entityType));
+        return PlatformTypes.internal(player).hasPermission(Permissions.entityType(Permissions.SPAWN, entityType));
     }
 
     private class SpawnedEntityConfigurator implements Consumer<E> {

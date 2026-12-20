@@ -2,7 +2,7 @@ package me.m56738.easyarmorstands.platform.paper.command;
 
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import me.m56738.easyarmorstands.platform.command.CommandSource;
-import me.m56738.easyarmorstands.platform.entity.Player;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import me.m56738.easyarmorstands.platform.paper.entity.PaperPlayer;
 import net.kyori.adventure.audience.Audience;
 import net.kyori.adventure.audience.ForwardingAudience;
@@ -15,7 +15,7 @@ public record PaperCommandSource(CommandSourceStack source) implements CommandSo
     }
 
     @Override
-    public @Nullable Player executorPlayer() {
+    public @Nullable PlatformPlayer executorPlayer() {
         if (source.getExecutor() instanceof org.bukkit.entity.Player player) {
             return PaperPlayer.fromNative(player);
         }

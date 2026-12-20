@@ -4,7 +4,8 @@ import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.EntityElementProvider;
 import me.m56738.easyarmorstands.api.element.EntityElementResolver;
 import me.m56738.easyarmorstands.particle.ParticleProviderFactory;
-import me.m56738.easyarmorstands.platform.entity.Entity;
+import me.m56738.easyarmorstands.platform.PlatformTypes;
+import me.m56738.easyarmorstands.platform.api.entity.Entity;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
@@ -20,21 +21,21 @@ public class EntityElementResolverImpl implements EntityElementResolver {
 
     @Override
     public @Nullable Element resolve(Entity entity) {
-        if (!entity.isValid()) {
+        if (!PlatformTypes.internal(entity).isValid()) {
             return null;
         }
-        if (particleProviderFactory.isParticle(entity)) {
+        if (particleProviderFactory.isParticle(PlatformTypes.internal(entity))) {
             return null;
         }
-        return entityElementProviderRegistry.getElement(entity);
+        return entityElementProviderRegistry.getElement(PlatformTypes.internal(entity));
     }
 
     @Override
     public void register(Entity entity) {
-        if (entityElementProviderRegistry.getReferencedProvider(entity) != null) {
+        if (entityElementProviderRegistry.getReferencedProvider(PlatformTypes.internal(entity)) != null) {
             return;
         }
-        EntityElementProvider provider = entityElementProviderRegistry.findProvider(entity);
+        EntityElementProvider provider = entityElementProviderRegistry.findProvider(PlatformTypes.internal(entity));
         if (provider != null) {
             register(entity, provider);
         }
@@ -42,16 +43,16 @@ public class EntityElementResolverImpl implements EntityElementResolver {
 
     @Override
     public void register(Entity entity, EntityElementProvider provider) {
-        EntityElementKeys.setProvider(entity, provider.key());
+        EntityElementKeys.setProvider(PlatformTypes.internal(entity), provider.key());
     }
 
     @Override
     public void unregister(Entity entity) {
-        EntityElementKeys.setProvider(entity, null);
+        EntityElementKeys.setProvider(PlatformTypes.internal(entity), null);
     }
 
     @Override
     public boolean isRegistered(Entity entity) {
-        return EntityElementKeys.getProvider(entity) != null;
+        return EntityElementKeys.getProvider(PlatformTypes.internal(entity)) != null;
     }
 }

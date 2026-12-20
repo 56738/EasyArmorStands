@@ -8,8 +8,8 @@ import me.m56738.easyarmorstands.api.util.BoundingBox;
 import me.m56738.easyarmorstands.editor.box.AbstractBoundingBoxEditorSession;
 import me.m56738.easyarmorstands.editor.box.BoundingBoxEditor;
 import me.m56738.easyarmorstands.editor.box.BoundingBoxEditorSession;
-import me.m56738.easyarmorstands.platform.entity.Player;
-import me.m56738.easyarmorstands.platform.util.Location;
+import me.m56738.easyarmorstands.platform.api.util.Location;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import org.joml.Vector3d;
 import org.joml.Vector3dc;
 
@@ -35,12 +35,12 @@ public class InteractionBoxEditor implements BoundingBoxEditor {
     }
 
     @Override
-    public boolean canMove(Player player) {
+    public boolean canMove(PlatformPlayer player) {
         return locationProperty.canChange(player);
     }
 
     @Override
-    public boolean canResize(Player player) {
+    public boolean canResize(PlatformPlayer player) {
         return widthProperty.canChange(player) && heightProperty.canChange(player);
     }
 

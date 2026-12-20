@@ -7,6 +7,7 @@ plugins {
 
 dependencies {
     api(project(":easyarmorstands-fabric-api"))
+    api(project(":easyarmorstands-platform-fabric"))
     api(project(":easyarmorstands-modded"))
     api(libs.gizmo.fabric)
     minecraft(libs.minecraft)
@@ -22,8 +23,10 @@ dependencies {
     include(project(":easyarmorstands-modded"))
     include(project(":easyarmorstands-modded-api"))
     include(project(":easyarmorstands-platform"))
+    include(project(":easyarmorstands-platform-api"))
     include(project(":easyarmorstands-platform-fabric"))
     include(project(":easyarmorstands-platform-modded"))
+    include(project(":easyarmorstands-platform-modded-api"))
 }
 
 loom {

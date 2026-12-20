@@ -6,7 +6,8 @@ import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.clipboard.Clipboard;
 import me.m56738.easyarmorstands.dialog.DialogBuilder;
 import me.m56738.easyarmorstands.dialog.OptionalTextDialogEntry;
-import me.m56738.easyarmorstands.platform.entity.Player;
+import me.m56738.easyarmorstands.platform.PlatformTypes;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import net.kyori.adventure.text.Component;
 
 import java.util.Optional;
@@ -27,7 +28,7 @@ public class OptionalComponentHandler implements ButtonHandler {
 
     @Override
     public void onClick(MenuClickContext context) {
-        Player player = context.player();
+        PlatformPlayer player = PlatformTypes.internal(context.player());
         if (context.isShiftClick()) {
             Clipboard clipboard = eas.getClipboard(player);
             clipboard.handlePropertyShiftClick(property);

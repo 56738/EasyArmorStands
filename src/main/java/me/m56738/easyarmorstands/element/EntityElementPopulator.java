@@ -21,19 +21,20 @@ import me.m56738.easyarmorstands.api.property.type.MannequinPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.TextDisplayPropertyTypes;
 import me.m56738.easyarmorstands.menu.button.SpawnButton;
 import me.m56738.easyarmorstands.platform.Platform;
-import me.m56738.easyarmorstands.platform.entity.ArmorStand;
-import me.m56738.easyarmorstands.platform.entity.BlockDisplay;
-import me.m56738.easyarmorstands.platform.entity.Display;
-import me.m56738.easyarmorstands.platform.entity.Entity;
-import me.m56738.easyarmorstands.platform.entity.Interaction;
-import me.m56738.easyarmorstands.platform.entity.ItemDisplay;
-import me.m56738.easyarmorstands.platform.entity.ItemFrame;
-import me.m56738.easyarmorstands.platform.entity.LivingEntity;
-import me.m56738.easyarmorstands.platform.entity.Mannequin;
-import me.m56738.easyarmorstands.platform.entity.Mob;
-import me.m56738.easyarmorstands.platform.entity.Player;
-import me.m56738.easyarmorstands.platform.entity.TextDisplay;
-import me.m56738.easyarmorstands.platform.inventory.EquipmentSlot;
+import me.m56738.easyarmorstands.platform.PlatformTypes;
+import me.m56738.easyarmorstands.platform.api.inventory.EquipmentSlot;
+import me.m56738.easyarmorstands.platform.entity.PlatformArmorStand;
+import me.m56738.easyarmorstands.platform.entity.PlatformBlockDisplay;
+import me.m56738.easyarmorstands.platform.entity.PlatformDisplay;
+import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
+import me.m56738.easyarmorstands.platform.entity.PlatformInteraction;
+import me.m56738.easyarmorstands.platform.entity.PlatformItemDisplay;
+import me.m56738.easyarmorstands.platform.entity.PlatformItemFrame;
+import me.m56738.easyarmorstands.platform.entity.PlatformLivingEntity;
+import me.m56738.easyarmorstands.platform.entity.PlatformMannequin;
+import me.m56738.easyarmorstands.platform.entity.PlatformMob;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
+import me.m56738.easyarmorstands.platform.entity.PlatformTextDisplay;
 import me.m56738.easyarmorstands.property.armorstand.ArmorStandLockProperty;
 import me.m56738.easyarmorstands.property.armorstand.ArmorStandPoseProperty;
 import me.m56738.easyarmorstands.property.display.DisplayLeftRotationProperty;
@@ -68,53 +69,53 @@ public class EntityElementPopulator {
         this.platform = platform;
     }
 
-    public void populateSpawnMenu(EasyArmorStandsCommon eas, MenuBuilder builder, Player player) {
+    public void populateSpawnMenu(EasyArmorStandsCommon eas, MenuBuilder builder, PlatformPlayer player) {
         ElementTypeRegistry elementTypeRegistry = eas.elementTypeRegistry();
-        builder.addButton(new SpawnButton(eas, player, elementTypeRegistry.get(EntityTypeKeys.ARMOR_STAND), MenuIcon.of(Objects.requireNonNull(platform.getItemType(ItemTypeKeys.ARMOR_STAND)))));
-        builder.addButton(new SpawnButton(eas, player, elementTypeRegistry.get(EntityTypeKeys.ITEM_DISPLAY), MenuIcon.of(Objects.requireNonNull(platform.getItemType(ItemTypeKeys.STICK)))));
-        builder.addButton(new SpawnButton(eas, player, elementTypeRegistry.get(EntityTypeKeys.BLOCK_DISPLAY), MenuIcon.of(Objects.requireNonNull(platform.getItemType(ItemTypeKeys.STONE)))));
-        builder.addButton(new SpawnButton(eas, player, elementTypeRegistry.get(EntityTypeKeys.TEXT_DISPLAY), MenuIcon.of(Objects.requireNonNull(platform.getItemType(ItemTypeKeys.NAME_TAG)))));
-        builder.addButton(new SpawnButton(eas, player, elementTypeRegistry.get(EntityTypeKeys.INTERACTION), MenuIcon.of(Objects.requireNonNull(platform.getItemType(ItemTypeKeys.TARGET)))));
-        builder.addButton(new SpawnButton(eas, player, elementTypeRegistry.get(EntityTypeKeys.MANNEQUIN), MenuIcon.of(Objects.requireNonNull(platform.getItemType(ItemTypeKeys.PLAYER_HEAD)))));
+        builder.addButton(new SpawnButton(eas, player, elementTypeRegistry.get(EntityTypeKeys.ARMOR_STAND), MenuIcon.of(Objects.requireNonNull(platform.getItemType(ItemTypeKeys.ARMOR_STAND)).createItemStack())));
+        builder.addButton(new SpawnButton(eas, player, elementTypeRegistry.get(EntityTypeKeys.ITEM_DISPLAY), MenuIcon.of(Objects.requireNonNull(platform.getItemType(ItemTypeKeys.STICK)).createItemStack())));
+        builder.addButton(new SpawnButton(eas, player, elementTypeRegistry.get(EntityTypeKeys.BLOCK_DISPLAY), MenuIcon.of(Objects.requireNonNull(platform.getItemType(ItemTypeKeys.STONE)).createItemStack())));
+        builder.addButton(new SpawnButton(eas, player, elementTypeRegistry.get(EntityTypeKeys.TEXT_DISPLAY), MenuIcon.of(Objects.requireNonNull(platform.getItemType(ItemTypeKeys.NAME_TAG)).createItemStack())));
+        builder.addButton(new SpawnButton(eas, player, elementTypeRegistry.get(EntityTypeKeys.INTERACTION), MenuIcon.of(Objects.requireNonNull(platform.getItemType(ItemTypeKeys.TARGET)).createItemStack())));
+        builder.addButton(new SpawnButton(eas, player, elementTypeRegistry.get(EntityTypeKeys.MANNEQUIN), MenuIcon.of(Objects.requireNonNull(platform.getItemType(ItemTypeKeys.PLAYER_HEAD)).createItemStack())));
     }
 
     public void registerProperties(ConfigurableEntityElement<?> element) {
-        Entity entity = element.getEntity();
+        PlatformEntity entity = PlatformTypes.internal(element.getEntity());
         PropertyRegistry registry = element.getProperties();
         registerEntityProperties(entity, registry);
-        if (entity instanceof LivingEntity) {
-            registerLivingEntityProperties((LivingEntity) entity, registry);
+        if (entity instanceof PlatformLivingEntity) {
+            registerLivingEntityProperties((PlatformLivingEntity) entity, registry);
         }
-        if (entity instanceof Mob) {
-            registerMobProperties((Mob) entity, registry);
+        if (entity instanceof PlatformMob) {
+            registerMobProperties((PlatformMob) entity, registry);
         }
-        if (entity instanceof ArmorStand) {
-            registerArmorStandProperties((ArmorStand) entity, registry);
+        if (entity instanceof PlatformArmorStand) {
+            registerArmorStandProperties((PlatformArmorStand) entity, registry);
         }
-        if (entity instanceof Mannequin) {
-            registerMannequinProperties((Mannequin) entity, registry);
+        if (entity instanceof PlatformMannequin) {
+            registerMannequinProperties((PlatformMannequin) entity, registry);
         }
-        if (entity instanceof Display) {
-            registerDisplayProperties((Display) entity, registry);
+        if (entity instanceof PlatformDisplay) {
+            registerDisplayProperties((PlatformDisplay) entity, registry);
         }
-        if (entity instanceof ItemDisplay) {
-            registerItemDisplayProperties((ItemDisplay) entity, registry);
+        if (entity instanceof PlatformItemDisplay) {
+            registerItemDisplayProperties((PlatformItemDisplay) entity, registry);
         }
-        if (entity instanceof BlockDisplay) {
-            registerBlockDisplayProperties((BlockDisplay) entity, registry);
+        if (entity instanceof PlatformBlockDisplay) {
+            registerBlockDisplayProperties((PlatformBlockDisplay) entity, registry);
         }
-        if (entity instanceof TextDisplay) {
-            registerTextDisplayProperties((TextDisplay) entity, registry);
+        if (entity instanceof PlatformTextDisplay) {
+            registerTextDisplayProperties((PlatformTextDisplay) entity, registry);
         }
-        if (entity instanceof Interaction) {
-            registerInteractionProperties((Interaction) entity, registry);
+        if (entity instanceof PlatformInteraction) {
+            registerInteractionProperties((PlatformInteraction) entity, registry);
         }
-        if (entity instanceof ItemFrame itemFrame) {
+        if (entity instanceof PlatformItemFrame itemFrame) {
             registerItemFrameProperties(itemFrame, registry);
         }
     }
 
-    private void registerEntityProperties(Entity entity, PropertyRegistry registry) {
+    private void registerEntityProperties(PlatformEntity entity, PropertyRegistry registry) {
         registry.register(Property.of(EntityPropertyTypes.GLOWING, entity::isGlowing, entity::setGlowing));
         registry.register(new EntityLocationProperty(entity));
         registry.register(Property.of(EntityPropertyTypes.SILENT, entity::isSilent, entity::setSilent));
@@ -123,7 +124,7 @@ public class EntityElementPopulator {
         registry.register(Property.of(EntityPropertyTypes.CUSTOM_NAME_VISIBLE, entity::isCustomNameVisible, entity::setCustomNameVisible));
     }
 
-    private void registerLivingEntityProperties(LivingEntity entity, PropertyRegistry registry) {
+    private void registerLivingEntityProperties(PlatformLivingEntity entity, PropertyRegistry registry) {
         for (EquipmentSlot slot : EquipmentSlot.values()) {
             if (hasSlot(entity, slot)) {
                 registry.register(new EntityEquipmentProperty(entity, slot));
@@ -132,23 +133,23 @@ public class EntityElementPopulator {
         registry.register(new EntityScaleProperty(entity));
     }
 
-    private void registerMobProperties(Mob entity, PropertyRegistry registry) {
+    private void registerMobProperties(PlatformMob entity, PropertyRegistry registry) {
         registry.register(Property.of(EntityPropertyTypes.AI, entity::hasAI, entity::setAI));
     }
 
-    private boolean hasSlot(LivingEntity entity, EquipmentSlot slot) {
+    private boolean hasSlot(PlatformLivingEntity entity, EquipmentSlot slot) {
         if (EntityTypeKeys.ARMOR_STAND.equals(entity.type().key())) {
             return DEFAULT_SLOTS.contains(slot);
         }
         return entity.hasEquipmentSlot(slot);
     }
 
-    private void registerArmorStandProperties(ArmorStand entity, PropertyRegistry registry) {
+    private void registerArmorStandProperties(PlatformArmorStand entity, PropertyRegistry registry) {
         registry.register(Property.of(ArmorStandPropertyTypes.ARMS, entity::hasArms, entity::setArms));
         registry.register(Property.of(ArmorStandPropertyTypes.BASE_PLATE, entity::hasBasePlate, entity::setBasePlate));
         registry.register(Property.of(ArmorStandPropertyTypes.MARKER, entity::isMarker, entity::setMarker));
         registry.register(Property.of(ArmorStandPropertyTypes.SIZE,
-                () -> ArmorStandSize.get(entity),
+                () -> ArmorStandSize.get(entity.isSmall()),
                 size -> entity.setSmall(size.isSmall())));
         registry.register(Property.of(EntityPropertyTypes.VISIBLE, entity::isVisible, entity::setVisible));
         if (entity.isCanTickSupported()) {
@@ -162,7 +163,7 @@ public class EntityElementPopulator {
         }
     }
 
-    private void registerMannequinProperties(Mannequin entity, PropertyRegistry registry) {
+    private void registerMannequinProperties(PlatformMannequin entity, PropertyRegistry registry) {
         registry.register(Property.of(MannequinPropertyTypes.MAIN_HAND, entity::getMainHand, entity::setMainHand));
         registry.register(Property.of(MannequinPropertyTypes.PROFILE, entity::getProfile, entity::setProfile));
         registry.register(Property.of(MannequinPropertyTypes.IMMOVABLE, entity::isImmovable, entity::setImmovable));
@@ -177,7 +178,7 @@ public class EntityElementPopulator {
         registry.register(Property.of(MannequinPropertyTypes.SKIN_PART_VISIBLE.get(SkinPart.HAT), entity::isHatVisible, entity::setHatVisible));
     }
 
-    private void registerDisplayProperties(Display entity, PropertyRegistry registry) {
+    private void registerDisplayProperties(PlatformDisplay entity, PropertyRegistry registry) {
         registry.register(new DisplayTranslationProperty(entity));
         registry.register(new DisplayLeftRotationProperty(entity));
         registry.register(new DisplayScaleProperty(entity));
@@ -192,16 +193,16 @@ public class EntityElementPopulator {
         registry.register(Property.of(DisplayPropertyTypes.TELEPORT_DURATION, entity::getTeleportDuration, entity::setTeleportDuration));
     }
 
-    private void registerItemDisplayProperties(ItemDisplay entity, PropertyRegistry registry) {
+    private void registerItemDisplayProperties(PlatformItemDisplay entity, PropertyRegistry registry) {
         registry.register(Property.of(ItemDisplayPropertyTypes.ITEM, entity::getItemStack, entity::setItemStack));
         registry.register(Property.of(ItemDisplayPropertyTypes.TRANSFORM, entity::getItemDisplayTransform, entity::setItemDisplayTransform));
     }
 
-    private void registerBlockDisplayProperties(BlockDisplay entity, PropertyRegistry registry) {
+    private void registerBlockDisplayProperties(PlatformBlockDisplay entity, PropertyRegistry registry) {
         registry.register(Property.of(BlockDisplayPropertyTypes.BLOCK, entity::getBlock, entity::setBlock));
     }
 
-    private void registerTextDisplayProperties(TextDisplay entity, PropertyRegistry registry) {
+    private void registerTextDisplayProperties(PlatformTextDisplay entity, PropertyRegistry registry) {
         registry.register(Property.of(TextDisplayPropertyTypes.ALIGNMENT, entity::getAlignment, entity::setAlignment));
         registry.register(new TextDisplayBackgroundProperty(entity));
         registry.register(Property.of(TextDisplayPropertyTypes.LINE_WIDTH, entity::getLineWidth, entity::setLineWidth));
@@ -210,13 +211,13 @@ public class EntityElementPopulator {
         registry.register(new EntityComponentProperty(TextDisplayPropertyTypes.TEXT, entity, entity::getText, entity::setText));
     }
 
-    private void registerInteractionProperties(Interaction entity, PropertyRegistry registry) {
+    private void registerInteractionProperties(PlatformInteraction entity, PropertyRegistry registry) {
         registry.register(Property.of(DisplayPropertyTypes.BOX_WIDTH, entity::getInteractionWidth, entity::setInteractionWidth));
         registry.register(Property.of(DisplayPropertyTypes.BOX_HEIGHT, entity::getInteractionHeight, entity::setInteractionHeight));
         registry.register(Property.of(InteractionPropertyTypes.RESPONSIVE, entity::isResponsive, entity::setResponsive));
     }
 
-    private void registerItemFrameProperties(ItemFrame entity, PropertyRegistry registry) {
+    private void registerItemFrameProperties(PlatformItemFrame entity, PropertyRegistry registry) {
         registry.register(Property.of(ItemFramePropertyTypes.ITEM, entity::getItem, entity::setItem));
         registry.register(Property.of(ItemFramePropertyTypes.FIXED, entity::isFixed, entity::setFixed));
         registry.register(Property.of(EntityPropertyTypes.VISIBLE, entity::isVisible, entity::setVisible));

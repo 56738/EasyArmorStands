@@ -1,10 +1,10 @@
 package me.m56738.easyarmorstands.api.property.type;
 
-import me.m56738.easyarmorstands.platform.color.ARGBColor;
 import me.m56738.easyarmorstands.api.formatter.ARGBColorFormatter;
 import me.m56738.easyarmorstands.api.formatter.BooleanFormatter;
 import me.m56738.easyarmorstands.api.formatter.OptionalFormatter;
-import me.m56738.easyarmorstands.platform.entity.TextDisplay.TextAlignment;
+import me.m56738.easyarmorstands.platform.api.color.ARGBColor;
+import me.m56738.easyarmorstands.platform.api.entity.TextDisplay.TextAlignment;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.jspecify.annotations.NullMarked;

@@ -1,9 +1,11 @@
 package me.m56738.easyarmorstands.platform.paper.entity;
 
-import me.m56738.easyarmorstands.platform.entity.Entity;
-import me.m56738.easyarmorstands.platform.entity.Player;
-import me.m56738.easyarmorstands.platform.inventory.Inventory;
-import me.m56738.easyarmorstands.platform.inventory.ItemStack;
+import me.m56738.easyarmorstands.platform.api.entity.Player;
+import me.m56738.easyarmorstands.platform.api.inventory.ItemStack;
+import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
+import me.m56738.easyarmorstands.platform.inventory.PlatformInventory;
+import me.m56738.easyarmorstands.platform.inventory.PlatformItemStack;
 import me.m56738.easyarmorstands.platform.paper.command.PaperCommandSender;
 import me.m56738.easyarmorstands.platform.paper.inventory.PaperInventory;
 import me.m56738.easyarmorstands.platform.paper.inventory.PaperItemStack;
@@ -14,9 +16,14 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.Locale;
 
-public interface PaperPlayer extends Player, PaperLivingEntity, PaperCommandSender {
+public interface PaperPlayer extends PlatformPlayer, PaperLivingEntity, PaperCommandSender {
     static PaperPlayer fromNative(org.bukkit.entity.Player player) {
         return new PaperPlayerImpl(player);
+    }
+
+    @Override
+    default boolean hasPermission(String permission) {
+        return PaperCommandSender.super.hasPermission(permission);
     }
 
     org.bukkit.entity.Player getNative();
@@ -46,7 +53,7 @@ public interface PaperPlayer extends Player, PaperLivingEntity, PaperCommandSend
     }
 
     @Override
-    default boolean canSee(Entity entity) {
+    default boolean canSee(PlatformEntity entity) {
         return getNative().canSee(PaperEntity.toNative(entity));
     }
 
@@ -56,12 +63,12 @@ public interface PaperPlayer extends Player, PaperLivingEntity, PaperCommandSend
     }
 
     @Override
-    default ItemStack getItemOnCursor() {
+    default PlatformItemStack getItemOnCursor() {
         return PaperItemStack.fromNative(getNative().getItemOnCursor());
     }
 
     @Override
-    default void openInventory(Inventory inventory) {
+    default void openInventory(PlatformInventory inventory) {
         getNative().openInventory(PaperInventory.toNative(inventory));
     }
 
@@ -71,7 +78,7 @@ public interface PaperPlayer extends Player, PaperLivingEntity, PaperCommandSend
     }
 
     @Override
-    default boolean isInventoryOpen(Inventory inventory) {
+    default boolean isInventoryOpen(PlatformInventory inventory) {
         return getNative().getOpenInventory().getTopInventory().equals(PaperInventory.toNative(inventory));
     }
 

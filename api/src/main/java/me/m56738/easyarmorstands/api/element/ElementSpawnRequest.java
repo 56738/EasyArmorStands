@@ -1,7 +1,7 @@
 package me.m56738.easyarmorstands.api.element;
 
 import me.m56738.easyarmorstands.api.property.PropertyMap;
-import me.m56738.easyarmorstands.platform.entity.Player;
+import me.m56738.easyarmorstands.platform.api.entity.Player;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -9,7 +9,7 @@ import org.jetbrains.annotations.Nullable;
 /**
  * A request to spawn an element.
  *
- * @see me.m56738.easyarmorstands.api.EasyArmorStands#elementSpawnRequest(ElementType) Creating a request
+ * @see ElementTypeRegistry#spawnRequest(ElementType) Creating a request
  */
 public interface ElementSpawnRequest {
     /**

@@ -8,15 +8,18 @@ import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.api.property.type.DisplayPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
+import me.m56738.easyarmorstands.api.property.type.PropertyFormatter;
 import me.m56738.easyarmorstands.command.CommandDefinition;
 import me.m56738.easyarmorstands.command.selection.SelectionResolver;
 import me.m56738.easyarmorstands.message.Message;
-import me.m56738.easyarmorstands.platform.block.Block;
+import me.m56738.easyarmorstands.platform.PlatformTypes;
+import me.m56738.easyarmorstands.platform.api.entity.Display.Brightness;
+import me.m56738.easyarmorstands.platform.api.util.Location;
+import me.m56738.easyarmorstands.platform.block.PlatformBlock;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
 import me.m56738.easyarmorstands.platform.command.CommandSource;
-import me.m56738.easyarmorstands.platform.entity.Display.Brightness;
-import me.m56738.easyarmorstands.platform.entity.Player;
-import me.m56738.easyarmorstands.platform.util.Location;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
+import me.m56738.easyarmorstands.platform.reference.Reference;
 import net.kyori.adventure.text.Component;
 
 import java.util.Optional;
@@ -24,10 +27,12 @@ import java.util.Optional;
 public class BrightnessCommand<S> implements CommandDefinition<S> {
     private final CommandAdapter<S> adapter;
     private final SelectionResolver<S> selectionResolver;
+    private final Reference<PropertyFormatter> propertyFormatter;
 
-    public BrightnessCommand(CommandAdapter<S> adapter, SelectionResolver<S> selectionResolver) {
+    public BrightnessCommand(CommandAdapter<S> adapter, SelectionResolver<S> selectionResolver, Reference<PropertyFormatter> propertyFormatter) {
         this.adapter = adapter;
         this.selectionResolver = selectionResolver;
+        this.propertyFormatter = propertyFormatter;
     }
 
     @Override
@@ -63,7 +68,7 @@ public class BrightnessCommand<S> implements CommandDefinition<S> {
         }
         int skyLight = property.getValue()
                 .map(Brightness::skyLight)
-                .orElseGet(() -> location.world().getBlock(location).skyLight());
+                .orElseGet(() -> PlatformTypes.internal(location.world()).getBlock(location).skyLight());
         Optional<Brightness> brightness = Optional.of(new Brightness(blockLight, skyLight));
         if (!property.setValue(brightness)) {
             source.sendMessage(Message.error("easyarmorstands.error.cannot-change"));
@@ -71,7 +76,7 @@ public class BrightnessCommand<S> implements CommandDefinition<S> {
         }
         properties.commit();
         source.sendMessage(Message.success("easyarmorstands.success.changed-brightness",
-                property.getType().getValueComponent(brightness)));
+                adapter.require(propertyFormatter).format(property.getType(), brightness)));
         return Command.SINGLE_SUCCESS;
     }
 
@@ -87,7 +92,7 @@ public class BrightnessCommand<S> implements CommandDefinition<S> {
         }
         int blockLight = property.getValue()
                 .map(Brightness::blockLight)
-                .orElseGet(() -> location.world().getBlock(location).blockLight());
+                .orElseGet(() -> PlatformTypes.internal(location.world()).getBlock(location).blockLight());
         Optional<Brightness> brightness = Optional.of(new Brightness(blockLight, skyLight));
         if (!property.setValue(brightness)) {
             source.sendMessage(Message.error("easyarmorstands.error.cannot-change"));
@@ -95,20 +100,20 @@ public class BrightnessCommand<S> implements CommandDefinition<S> {
         }
         properties.commit();
         source.sendMessage(Message.success("easyarmorstands.success.changed-brightness",
-                property.getType().getValueComponent(brightness)));
+                adapter.require(propertyFormatter).format(property.getType(), brightness)));
         return Command.SINGLE_SUCCESS;
     }
 
     private int setHere(CommandContext<S> context) throws CommandSyntaxException {
         CommandSource source = adapter.getSource(context);
-        Player player = adapter.requireExecutorPlayer(source);
+        PlatformPlayer player = adapter.requireExecutorPlayer(source);
         PropertyContainer properties = selectionResolver.properties(source, selectionResolver.selection(source));
         Property<Optional<Brightness>> property = properties.getOrNull(DisplayPropertyTypes.BRIGHTNESS);
         if (property == null) {
             source.sendMessage(Message.error("easyarmorstands.error.brightness-unsupported"));
             return 0;
         }
-        Block block = player.world().getBlock(player.location());
+        PlatformBlock block = player.world().getBlock(player.location());
         Optional<Brightness> brightness = Optional.of(new Brightness(block.blockLight(), block.skyLight()));
         if (!property.setValue(brightness)) {
             source.sendMessage(Message.error("easyarmorstands.error.cannot-change"));
@@ -116,7 +121,7 @@ public class BrightnessCommand<S> implements CommandDefinition<S> {
         }
         properties.commit();
         source.sendMessage(Message.success("easyarmorstands.success.changed-brightness",
-                property.getType().getValueComponent(brightness)));
+                adapter.require(propertyFormatter).format(property.getType(), brightness)));
         return Command.SINGLE_SUCCESS;
     }
 
@@ -135,7 +140,7 @@ public class BrightnessCommand<S> implements CommandDefinition<S> {
         }
         properties.commit();
         source.sendMessage(Message.success("easyarmorstands.success.changed-brightness",
-                property.getType().getValueComponent(brightness)));
+                adapter.require(propertyFormatter).format(property.getType(), brightness)));
         return Command.SINGLE_SUCCESS;
     }
 }

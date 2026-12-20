@@ -7,9 +7,10 @@ import me.m56738.easyarmorstands.api.menu.button.MenuButton;
 import me.m56738.easyarmorstands.api.menu.button.MenuButtonCategory;
 import me.m56738.easyarmorstands.api.menu.button.MenuIcon;
 import me.m56738.easyarmorstands.api.menu.click.MenuClickContext;
-import me.m56738.easyarmorstands.platform.entity.Entity;
-import me.m56738.easyarmorstands.platform.entity.Player;
-import me.m56738.easyarmorstands.platform.inventory.ItemStack;
+import me.m56738.easyarmorstands.platform.PlatformTypes;
+import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
+import me.m56738.easyarmorstands.platform.inventory.PlatformItemStack;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -22,11 +23,11 @@ import java.util.List;
 public class EntityCopyButton implements MenuButton {
     private static final Key KEY = EasyArmorStands.key("copy");
     private final EasyArmorStandsCommon eas;
-    private final Entity entity;
+    private final PlatformEntity entity;
     private final ElementType type;
-    private final ItemStack item;
+    private final PlatformItemStack item;
 
-    public EntityCopyButton(EasyArmorStandsCommon eas, Entity entity, ElementType type, ItemStack item) {
+    public EntityCopyButton(EasyArmorStandsCommon eas, PlatformEntity entity, ElementType type, PlatformItemStack item) {
         this.eas = eas;
         this.entity = entity;
         this.type = type;
@@ -60,11 +61,11 @@ public class EntityCopyButton implements MenuButton {
 
     @Override
     public void onClick(MenuClickContext context) {
-        Player player = context.player();
-        ItemStack cursor = player.getItemOnCursor();
+        PlatformPlayer player = PlatformTypes.internal(context.player());
+        PlatformItemStack cursor = player.getItemOnCursor();
         if (cursor.isEmpty()) {
             eas.platform().getScheduler().runTask(() -> {
-                ItemStack item = eas.createEntitySpawnEgg(entity);
+                PlatformItemStack item = eas.createEntitySpawnEgg(entity);
                 if (!item.isEmpty()) {
                     item = item.withItemName(GlobalTranslator.render(Component.translatable("easyarmorstands.copy.item.name",
                             NamedTextColor.GOLD,

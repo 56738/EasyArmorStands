@@ -3,7 +3,7 @@ package me.m56738.easyarmorstands.menu.slot;
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
-import me.m56738.easyarmorstands.platform.entity.Player;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import net.kyori.adventure.permission.PermissionChecker;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
@@ -13,7 +13,7 @@ import java.util.Locale;
 
 @ApiStatus.NonExtendable
 public interface MenuSlotContext {
-    @NotNull Player player();
+    @NotNull PlatformPlayer player();
 
     @Nullable Session session();
 

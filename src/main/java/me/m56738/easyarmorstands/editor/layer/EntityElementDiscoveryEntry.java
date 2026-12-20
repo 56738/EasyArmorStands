@@ -3,17 +3,17 @@ package me.m56738.easyarmorstands.editor.layer;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.ElementDiscoveryEntry;
 import me.m56738.easyarmorstands.api.element.SelectableElement;
-import me.m56738.easyarmorstands.platform.entity.Entity;
-import me.m56738.easyarmorstands.platform.entity.Player;
+import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 
 import java.util.Objects;
 
 public class EntityElementDiscoveryEntry implements ElementDiscoveryEntry {
     private final EntityElementDiscoverySource source;
-    private final Player player;
-    private final Entity entity;
+    private final PlatformPlayer player;
+    private final PlatformEntity entity;
 
-    public EntityElementDiscoveryEntry(EntityElementDiscoverySource source, Player player, Entity entity) {
+    public EntityElementDiscoveryEntry(EntityElementDiscoverySource source, PlatformPlayer player, PlatformEntity entity) {
         this.source = source;
         this.player = player;
         this.entity = entity;

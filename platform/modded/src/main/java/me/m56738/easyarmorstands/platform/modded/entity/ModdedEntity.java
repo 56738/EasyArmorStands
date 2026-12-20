@@ -1,15 +1,16 @@
 package me.m56738.easyarmorstands.platform.modded.entity;
 
-import me.m56738.easyarmorstands.platform.entity.Entity;
-import me.m56738.easyarmorstands.platform.entity.EntitySnapshot;
-import me.m56738.easyarmorstands.platform.entity.EntityType;
-import me.m56738.easyarmorstands.platform.inventory.ItemStack;
+import me.m56738.easyarmorstands.platform.api.entity.Entity;
+import me.m56738.easyarmorstands.platform.api.util.Location;
+import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
+import me.m56738.easyarmorstands.platform.entity.PlatformEntitySnapshot;
+import me.m56738.easyarmorstands.platform.entity.PlatformEntityType;
+import me.m56738.easyarmorstands.platform.inventory.PlatformItemStack;
 import me.m56738.easyarmorstands.platform.modded.ModdedPlatform;
 import me.m56738.easyarmorstands.platform.modded.ModdedPlatformHolder;
 import me.m56738.easyarmorstands.platform.modded.inventory.ModdedItemStack;
 import me.m56738.easyarmorstands.platform.modded.world.ModdedWorld;
-import me.m56738.easyarmorstands.platform.util.Location;
-import me.m56738.easyarmorstands.platform.world.World;
+import me.m56738.easyarmorstands.platform.world.PlatformWorld;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
 import net.minecraft.core.component.DataComponents;
@@ -30,7 +31,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.Set;
 import java.util.UUID;
 
-public interface ModdedEntity extends Entity, ModdedPlatformHolder {
+public interface ModdedEntity extends PlatformEntity, ModdedPlatformHolder {
     static ModdedEntity fromNative(ModdedPlatform platform, net.minecraft.world.entity.Entity entity) {
         return switch (entity) {
             case ItemFrame e -> ModdedItemFrame.fromNative(platform, e);
@@ -56,7 +57,7 @@ public interface ModdedEntity extends Entity, ModdedPlatformHolder {
     }
 
     @Override
-    default World world() {
+    default PlatformWorld world() {
         return ModdedWorld.fromNative(getPlatform(), (ServerLevel) getNative().level());
     }
 
@@ -68,13 +69,13 @@ public interface ModdedEntity extends Entity, ModdedPlatformHolder {
     }
 
     @Override
-    default EntityType type() {
+    default PlatformEntityType type() {
         return ModdedEntityType.fromNative(getPlatform(), getNative().getType());
     }
 
     @Override
-    default Entity copy(Location location) {
-        EntitySnapshot snapshot = createSnapshot();
+    default PlatformEntity copy(Location location) {
+        PlatformEntitySnapshot snapshot = createSnapshot();
         if (snapshot == null) {
             throw new IllegalArgumentException();
         }
@@ -149,7 +150,7 @@ public interface ModdedEntity extends Entity, ModdedPlatformHolder {
     }
 
     @Override
-    default @Nullable EntitySnapshot createSnapshot() {
+    default @Nullable PlatformEntitySnapshot createSnapshot() {
         net.minecraft.world.entity.Entity entity = getNative();
         CompoundTag tag;
         try (ProblemReporter.ScopedCollector reporter = new ProblemReporter.ScopedCollector(getPlatform().getLogger())) {
@@ -162,7 +163,7 @@ public interface ModdedEntity extends Entity, ModdedPlatformHolder {
     }
 
     @Override
-    default ItemStack getPickItemStack() {
+    default PlatformItemStack getPickItemStack() {
         return ModdedItemStack.fromNative(getPlatform(), getNative().getPickResult());
     }
 
