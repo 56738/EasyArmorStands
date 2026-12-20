@@ -544,6 +544,7 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
         return propertyTypeRegistry.get();
     }
 
+    @Override
     public ReferenceProvider referenceProvider() {
         return referenceProvider.get();
     }
