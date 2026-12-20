@@ -1,6 +1,9 @@
 package me.m56738.easyarmorstands.history;
 
-import me.m56738.easyarmorstands.EasyArmorStandsCommon;
+import me.m56738.easyarmorstands.api.element.ReferenceProvider;
+import me.m56738.easyarmorstands.element.ElementAccessChecker;
+import me.m56738.easyarmorstands.event.EventDispatcher;
+import me.m56738.easyarmorstands.history.action.ActionFactory;
 import me.m56738.easyarmorstands.platform.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
@@ -9,18 +12,22 @@ import java.util.Map;
 import java.util.UUID;
 
 public class HistoryManager {
-    private final EasyArmorStandsCommon eas;
+    private final ActionFactory actionFactory;
     private final Map<UUID, History> history = new HashMap<>();
 
-    public HistoryManager(EasyArmorStandsCommon eas) {
-        this.eas = eas;
+    public HistoryManager(ReferenceProvider referenceProvider, ElementAccessChecker accessChecker, EventDispatcher eventDispatcher) {
+        this.actionFactory = new ActionFactory(referenceProvider, this, accessChecker, eventDispatcher);
+    }
+
+    public ActionFactory getActionFactory() {
+        return actionFactory;
     }
 
     public History getHistory(Player player) {
         if (!player.isOnline()) {
-            return new History(eas);
+            return new History(actionFactory);
         }
-        return history.computeIfAbsent(player.uniqueId(), _ -> new History(eas));
+        return history.computeIfAbsent(player.uniqueId(), _ -> new History(actionFactory));
     }
 
     public void remove(Player player) {

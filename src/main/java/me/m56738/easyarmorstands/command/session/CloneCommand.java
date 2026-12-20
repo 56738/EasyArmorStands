@@ -3,7 +3,6 @@ package me.m56738.easyarmorstands.command.session;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
-import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.ElementType;
 import me.m56738.easyarmorstands.api.element.EntityElement;
@@ -12,6 +11,8 @@ import me.m56738.easyarmorstands.command.CommandDefinition;
 import me.m56738.easyarmorstands.command.selection.ElementSelection;
 import me.m56738.easyarmorstands.command.selection.SelectionResolver;
 import me.m56738.easyarmorstands.element.ElementAccessChecker;
+import me.m56738.easyarmorstands.history.HistoryManager;
+import me.m56738.easyarmorstands.history.action.ActionFactory;
 import me.m56738.easyarmorstands.history.action.ElementCreateAction;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.permission.Permissions;
@@ -29,12 +30,16 @@ import java.util.List;
 public class CloneCommand<S> implements CommandDefinition<S> {
     private final CommandAdapter<S> adapter;
     private final SelectionResolver<S> selectionResolver;
-    private final Reference<EasyArmorStandsCommon> common;
+    private final Reference<ElementAccessChecker> accessChecker;
+    private final Reference<HistoryManager> historyManager;
+    private final Reference<ActionFactory> actionFactory;
 
-    public CloneCommand(CommandAdapter<S> adapter, SelectionResolver<S> selectionResolver, Reference<EasyArmorStandsCommon> common) {
+    public CloneCommand(CommandAdapter<S> adapter, SelectionResolver<S> selectionResolver, Reference<ElementAccessChecker> accessChecker, Reference<HistoryManager> historyManager, Reference<ActionFactory> actionFactory) {
         this.adapter = adapter;
         this.selectionResolver = selectionResolver;
-        this.common = common;
+        this.accessChecker = accessChecker;
+        this.historyManager = historyManager;
+        this.actionFactory = actionFactory;
     }
 
     @Override
@@ -52,9 +57,9 @@ public class CloneCommand<S> implements CommandDefinition<S> {
     private int run(CommandContext<S> context) throws CommandSyntaxException {
         CommandSource source = adapter.mapSource(context.getSource());
         Player player = adapter.requireExecutorPlayer(source);
-        EasyArmorStandsCommon common = adapter.require(this.common);
         ElementSelection selection = selectionResolver.selection(context);
-        ElementAccessChecker accessChecker = common.elementAccessChecker();
+        ElementAccessChecker accessChecker = adapter.require(this.accessChecker);
+        ActionFactory actionFactory = adapter.require(this.actionFactory);
 
         List<Element> clones = new ArrayList<>();
         for (Element element : selection.elements()) {
@@ -88,9 +93,9 @@ public class CloneCommand<S> implements CommandDefinition<S> {
 
         List<ElementCreateAction> actions = new ArrayList<>();
         for (Element clone : clones) {
-            actions.add(new ElementCreateAction(common, clone));
+            actions.add(actionFactory.create(clone));
         }
-        common.getHistory(player).push(actions, description);
+        adapter.require(historyManager).getHistory(player).push(actions, description);
         return count;
     }
 

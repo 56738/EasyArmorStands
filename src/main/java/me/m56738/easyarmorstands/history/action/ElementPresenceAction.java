@@ -1,6 +1,5 @@
 package me.m56738.easyarmorstands.history.action;
 
-import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.element.DestroyableElement;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.ElementReference;
@@ -8,9 +7,12 @@ import me.m56738.easyarmorstands.api.element.ElementType;
 import me.m56738.easyarmorstands.api.element.EntityElement;
 import me.m56738.easyarmorstands.api.element.EntityElementReference;
 import me.m56738.easyarmorstands.api.element.EntityElementType;
+import me.m56738.easyarmorstands.api.element.ReferenceProvider;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.api.property.PropertyMap;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
+import me.m56738.easyarmorstands.element.ElementAccessChecker;
+import me.m56738.easyarmorstands.history.HistoryManager;
 import me.m56738.easyarmorstands.permission.Permissions;
 import me.m56738.easyarmorstands.platform.entity.Entity;
 import me.m56738.easyarmorstands.platform.entity.EntitySnapshot;
@@ -21,16 +23,20 @@ import org.jspecify.annotations.Nullable;
 import java.util.UUID;
 
 abstract class ElementPresenceAction implements Action {
-    private final EasyArmorStandsCommon eas;
+    private final ReferenceProvider referenceProvider;
+    private final HistoryManager historyManager;
+    private final ElementAccessChecker accessChecker;
     private final PropertyContainer properties;
     private final @Nullable EntitySnapshot snapshot;
     private ElementReference reference;
 
-    public ElementPresenceAction(@NotNull EasyArmorStandsCommon eas, @NotNull Element element) {
-        this.eas = eas;
+    ElementPresenceAction(ReferenceProvider referenceProvider, HistoryManager historyManager, ElementAccessChecker accessChecker, Element element) {
+        this.referenceProvider = referenceProvider;
+        this.historyManager = historyManager;
+        this.accessChecker = accessChecker;
         this.properties = new PropertyMap(element.getProperties());
         this.snapshot = getSnapshot(element);
-        this.reference = element.getReference(eas.referenceProvider());
+        this.reference = element.getReference(referenceProvider);
     }
 
     private static @Nullable EntitySnapshot getSnapshot(Element element) {
@@ -43,7 +49,7 @@ abstract class ElementPresenceAction implements Action {
 
     protected boolean create(Player player) {
         ElementType type = reference.getType();
-        if (!eas.elementAccessChecker().canCreate(player, type, properties)) {
+        if (!accessChecker.canCreate(player, type, properties)) {
             return false;
         }
 
@@ -59,10 +65,10 @@ abstract class ElementPresenceAction implements Action {
         }
 
         UUID oldId = getId(reference);
-        reference = element.getReference(eas.referenceProvider());
+        reference = element.getReference(referenceProvider);
         UUID newId = getId(reference);
         if (oldId != null && newId != null) {
-            eas.historyManager().onEntityReplaced(oldId, newId);
+            historyManager.onEntityReplaced(oldId, newId);
         }
 
         return true;
@@ -78,7 +84,7 @@ abstract class ElementPresenceAction implements Action {
             return false;
         }
 
-        if (!eas.elementAccessChecker().canDestroy(player, destroyableElement)) {
+        if (!accessChecker.canDestroy(player, destroyableElement)) {
             return false;
         }
 

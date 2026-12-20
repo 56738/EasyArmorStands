@@ -3,8 +3,6 @@ package me.m56738.easyarmorstands.session;
 import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.editor.context.ClickContext;
 import me.m56738.easyarmorstands.api.element.Element;
-import me.m56738.easyarmorstands.history.action.ElementCreateAction;
-import me.m56738.easyarmorstands.history.action.ElementDestroyAction;
 import me.m56738.easyarmorstands.platform.block.Block;
 import me.m56738.easyarmorstands.platform.entity.ArmorStand;
 import me.m56738.easyarmorstands.platform.entity.Entity;
@@ -157,7 +155,7 @@ public class SessionListener implements
         }
         Element element = eas.entityElementResolver().resolve(entity);
         if (element != null) {
-            eas.historyManager().getHistory(player).push(new ElementCreateAction(eas, element));
+            eas.historyManager().getHistory(player).push(eas.actionFactory().create(element));
             eas.clipboardManager().getClipboard(player).handleAutoApply(element);
         }
     }
@@ -171,6 +169,6 @@ public class SessionListener implements
         if (element == null) {
             return;
         }
-        eas.getHistory(player).push(new ElementDestroyAction(eas, element));
+        eas.getHistory(player).push(eas.actionFactory().destroy(element));
     }
 }

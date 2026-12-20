@@ -81,6 +81,7 @@ import me.m56738.easyarmorstands.element.TextDisplayElementType;
 import me.m56738.easyarmorstands.event.EventDispatcher;
 import me.m56738.easyarmorstands.history.History;
 import me.m56738.easyarmorstands.history.HistoryManager;
+import me.m56738.easyarmorstands.history.action.ActionFactory;
 import me.m56738.easyarmorstands.lib.configurate.CommentedConfigurationNode;
 import me.m56738.easyarmorstands.lib.configurate.ConfigurateException;
 import me.m56738.easyarmorstands.lib.configurate.loader.HeaderMode;
@@ -226,8 +227,14 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
         builder.register(new BlockCommand<>(adapter, resolver));
         builder.register(new TagCommand<>(adapter, resolver, holder));
         builder.register(new SelectCommand<>(adapter, resolver, holder));
-        builder.register(new CloneCommand<>(adapter, resolver, holder));
-        builder.register(new DestroyCommand<>(adapter, resolver, holder));
+        builder.register(new CloneCommand<>(adapter, resolver,
+                holder.map(EasyArmorStandsCommon::elementAccessChecker),
+                holder.map(EasyArmorStandsCommon::historyManager),
+                holder.map(EasyArmorStandsCommon::actionFactory)));
+        builder.register(new DestroyCommand<>(adapter, resolver,
+                holder.map(EasyArmorStandsCommon::elementAccessChecker),
+                holder.map(EasyArmorStandsCommon::historyManager),
+                holder.map(EasyArmorStandsCommon::actionFactory)));
         builder.register(new SnapCommand<>(adapter, resolver));
         builder.register(new SetCommand<>(adapter, resolver));
         builder.register(new CopyCommand<>(adapter, resolver, holder.map(EasyArmorStandsCommon::clipboardManager)));
@@ -322,10 +329,10 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
         messageManager.load(config);
 
         sessionManager = new SessionManagerImpl(eventDispatcher(), sessionToolProvider(), this);
-        historyManager = new HistoryManager(this);
+        elementAccessChecker = new ElementAccessChecker(eventDispatcher());
+        historyManager = new HistoryManager(referenceProvider(), elementAccessChecker, eventDispatcher());
         clipboardManager = new ClipboardManager(this);
         propertyContainerFactory = new PropertyContainerFactoryImpl(this);
-        elementAccessChecker = new ElementAccessChecker(eventDispatcher());
         entityElementResolver = new EntityElementResolverImpl(particleProviderFactory(), entityElementProviderRegistry);
     }
 
@@ -505,6 +512,10 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
 
     public ElementAccessChecker elementAccessChecker() {
         return Objects.requireNonNull(elementAccessChecker);
+    }
+
+    public ActionFactory actionFactory() {
+        return historyManager().getActionFactory();
     }
 
     @Override

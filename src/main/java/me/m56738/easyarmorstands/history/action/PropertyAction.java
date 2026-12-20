@@ -1,11 +1,12 @@
 package me.m56738.easyarmorstands.history.action;
 
-import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.ElementReference;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.api.property.type.PropertyType;
+import me.m56738.easyarmorstands.element.ElementAccessChecker;
+import me.m56738.easyarmorstands.event.EventDispatcher;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.platform.entity.Player;
 import me.m56738.easyarmorstands.property.PermissionCheckedPropertyContainer;
@@ -16,14 +17,16 @@ import org.jetbrains.annotations.NotNull;
 import java.util.UUID;
 
 public class PropertyAction<T> implements Action {
-    private final EasyArmorStandsCommon eas;
+    private final ElementAccessChecker accessChecker;
+    private final EventDispatcher eventDispatcher;
     private final ElementReference elementReference;
     private final PropertyType<T> propertyType;
     private final T oldValue;
     private final T newValue;
 
-    public PropertyAction(EasyArmorStandsCommon eas, ElementReference elementReference, PropertyType<T> propertyType, T oldValue, T newValue) {
-        this.eas = eas;
+    PropertyAction(ElementAccessChecker accessChecker, EventDispatcher eventDispatcher, ElementReference elementReference, PropertyType<T> propertyType, T oldValue, T newValue) {
+        this.accessChecker = accessChecker;
+        this.eventDispatcher = eventDispatcher;
         this.elementReference = elementReference;
         this.propertyType = propertyType;
         this.oldValue = propertyType.cloneValue(oldValue);
@@ -45,7 +48,7 @@ public class PropertyAction<T> implements Action {
         if (element == null) {
             return false;
         }
-        PropertyContainer properties = new PermissionCheckedPropertyContainer(eas, element, player);
+        PropertyContainer properties = new PermissionCheckedPropertyContainer(accessChecker, eventDispatcher, element, player);
         Property<T> property = properties.getOrNull(propertyType);
         if (property == null) {
             return false;

@@ -4,7 +4,6 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
-import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.ArmorStandPart;
 import me.m56738.easyarmorstands.api.ArmorStandSize;
 import me.m56738.easyarmorstands.api.editor.Session;
@@ -12,6 +11,7 @@ import me.m56738.easyarmorstands.api.editor.layer.ElementSelectionLayer;
 import me.m56738.easyarmorstands.api.element.EditableElement;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.ElementType;
+import me.m56738.easyarmorstands.api.element.ElementTypeRegistry;
 import me.m56738.easyarmorstands.api.element.SelectableElement;
 import me.m56738.easyarmorstands.api.property.PropertyMap;
 import me.m56738.easyarmorstands.api.property.type.DisplayPropertyTypes;
@@ -24,9 +24,9 @@ import me.m56738.easyarmorstands.element.ArmorStandElement;
 import me.m56738.easyarmorstands.element.ElementAccessChecker;
 import me.m56738.easyarmorstands.group.Group;
 import me.m56738.easyarmorstands.group.layer.GroupRootLayer;
+import me.m56738.easyarmorstands.history.HistoryManager;
 import me.m56738.easyarmorstands.history.action.Action;
-import me.m56738.easyarmorstands.history.action.ElementCreateAction;
-import me.m56738.easyarmorstands.history.action.ElementDestroyAction;
+import me.m56738.easyarmorstands.history.action.ActionFactory;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.permission.Permissions;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
@@ -63,12 +63,18 @@ import java.util.List;
 public class ConvertCommand implements CommandDefinition<CommandSourceStack> {
     private final CommandAdapter<CommandSourceStack> adapter;
     private final SelectionResolver<CommandSourceStack> selectionResolver;
-    private final Reference<EasyArmorStandsCommon> common;
+    private final Reference<ElementAccessChecker> accessChecker;
+    private final Reference<HistoryManager> historyManager;
+    private final Reference<ActionFactory> actionFactory;
+    private final Reference<ElementTypeRegistry> elementTypeRegistry;
 
-    public ConvertCommand(CommandAdapter<CommandSourceStack> adapter, SelectionResolver<CommandSourceStack> selectionResolver, Reference<EasyArmorStandsCommon> common) {
+    public ConvertCommand(CommandAdapter<CommandSourceStack> adapter, SelectionResolver<CommandSourceStack> selectionResolver, Reference<ElementAccessChecker> accessChecker, Reference<HistoryManager> historyManager, Reference<ActionFactory> actionFactory, Reference<ElementTypeRegistry> elementTypeRegistry) {
         this.adapter = adapter;
         this.selectionResolver = selectionResolver;
-        this.common = common;
+        this.accessChecker = accessChecker;
+        this.historyManager = historyManager;
+        this.actionFactory = actionFactory;
+        this.elementTypeRegistry = elementTypeRegistry;
     }
 
     @Override
@@ -86,11 +92,11 @@ public class ConvertCommand implements CommandDefinition<CommandSourceStack> {
     private int run(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         CommandSource source = adapter.mapSource(context.getSource());
         Player player = adapter.requireExecutorPlayer(source);
-        EasyArmorStandsCommon common = adapter.require(this.common);
         Session session = selectionResolver.session(context);
         ElementSelection selection = selectionResolver.selection(context);
-        ElementAccessChecker accessChecker = common.elementAccessChecker();
-        ElementType itemDisplayType = common.elementTypeRegistry().get(EntityTypeKeys.ITEM_DISPLAY);
+        ElementAccessChecker accessChecker = adapter.require(this.accessChecker);
+        ActionFactory actionFactory = adapter.require(this.actionFactory);
+        ElementType itemDisplayType = adapter.require(elementTypeRegistry).get(EntityTypeKeys.ITEM_DISPLAY);
 
         List<Element> createdElements = new ArrayList<>();
         List<Action> allActions = new ArrayList<>();
@@ -130,18 +136,18 @@ public class ConvertCommand implements CommandDefinition<CommandSourceStack> {
             leftMatrix.rotateX(org.joml.Math.PI / 2);
 
             List<Action> actions = new ArrayList<>();
-            convert(common, accessChecker, player, entity, equipment.getHelmet(), ArmorStandPart.HEAD, ItemDisplay.ItemDisplayTransform.HEAD, headMatrix, actions, createdElements, itemDisplayType);
-            convert(common, accessChecker, player, entity, equipment.getItemInMainHand(), ArmorStandPart.RIGHT_ARM, ItemDisplay.ItemDisplayTransform.THIRDPERSON_RIGHTHAND, rightMatrix, actions, createdElements, itemDisplayType);
-            convert(common, accessChecker, player, entity, equipment.getItemInOffHand(), ArmorStandPart.LEFT_ARM, ItemDisplay.ItemDisplayTransform.THIRDPERSON_LEFTHAND, leftMatrix, actions, createdElements, itemDisplayType);
+            convert(actionFactory, accessChecker, player, entity, equipment.getHelmet(), ArmorStandPart.HEAD, ItemDisplay.ItemDisplayTransform.HEAD, headMatrix, actions, createdElements, itemDisplayType);
+            convert(actionFactory, accessChecker, player, entity, equipment.getItemInMainHand(), ArmorStandPart.RIGHT_ARM, ItemDisplay.ItemDisplayTransform.THIRDPERSON_RIGHTHAND, rightMatrix, actions, createdElements, itemDisplayType);
+            convert(actionFactory, accessChecker, player, entity, equipment.getItemInOffHand(), ArmorStandPart.LEFT_ARM, ItemDisplay.ItemDisplayTransform.THIRDPERSON_LEFTHAND, leftMatrix, actions, createdElements, itemDisplayType);
             if (!actions.isEmpty()) {
-                actions.add(new ElementDestroyAction(common, element));
+                actions.add(actionFactory.destroy(element));
                 entity.remove();
                 count++;
             }
             allActions.addAll(actions);
         }
 
-        common.getHistory(player).push(allActions, Message.component("easyarmorstands.history.converted-armor-stand"));
+        adapter.require(historyManager).getHistory(player).push(allActions, Message.component("easyarmorstands.history.converted-armor-stand"));
 
         if (!foundArmorStand) {
             // None of the elements are armor stands
@@ -184,7 +190,7 @@ public class ConvertCommand implements CommandDefinition<CommandSourceStack> {
         return item != null && item.getItemMeta() instanceof SkullMeta;
     }
 
-    private void convert(EasyArmorStandsCommon common, ElementAccessChecker accessChecker, Player player, ArmorStand entity, @Nullable ItemStack item, ArmorStandPart part, ItemDisplay.ItemDisplayTransform itemTransform, Matrix4dc matrix, List<Action> actions, List<Element> elements, ElementType itemDisplayType) {
+    private void convert(ActionFactory actionFactory, ElementAccessChecker accessChecker, Player player, ArmorStand entity, @Nullable ItemStack item, ArmorStandPart part, ItemDisplay.ItemDisplayTransform itemTransform, Matrix4dc matrix, List<Action> actions, List<Element> elements, ElementType itemDisplayType) {
         if (item == null || item.getType().isAir()) {
             return;
         }
@@ -220,7 +226,7 @@ public class ConvertCommand implements CommandDefinition<CommandSourceStack> {
             return;
         }
 
-        actions.add(new ElementCreateAction(common, element));
+        actions.add(actionFactory.create(element));
         elements.add(element);
     }
 }

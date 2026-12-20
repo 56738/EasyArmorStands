@@ -7,7 +7,6 @@ import me.m56738.easyarmorstands.api.element.ElementSpawnRequest;
 import me.m56738.easyarmorstands.api.element.ElementType;
 import me.m56738.easyarmorstands.api.property.PropertyMap;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
-import me.m56738.easyarmorstands.history.action.ElementCreateAction;
 import me.m56738.easyarmorstands.platform.entity.Player;
 import me.m56738.easyarmorstands.platform.util.Location;
 import me.m56738.easyarmorstands.util.EasMath;
@@ -87,7 +86,7 @@ public class ElementSpawnRequestImpl implements ElementSpawnRequest {
         }
 
         if (player != null) {
-            eas.historyManager().getHistory(player).push(new ElementCreateAction(eas, element));
+            eas.historyManager().getHistory(player).push(eas.actionFactory().create(element));
             eas.clipboardManager().getClipboard(player).handleAutoApply(element);
         }
         return element;
