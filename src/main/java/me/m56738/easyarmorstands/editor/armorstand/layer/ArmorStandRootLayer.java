@@ -7,6 +7,7 @@ import me.m56738.easyarmorstands.api.editor.context.UpdateContext;
 import me.m56738.easyarmorstands.api.editor.layer.ElementLayer;
 import me.m56738.easyarmorstands.api.editor.layer.ResettableLayer;
 import me.m56738.easyarmorstands.api.property.Property;
+import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.ArmorStandPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
 import me.m56738.easyarmorstands.editor.input.ReturnInput;
@@ -50,7 +51,7 @@ public class ArmorStandRootLayer extends ArmorStandLayer implements ElementLayer
     }
 
     @Override
-    public void reset() {
+    public void reset() throws ValueChangeException {
         Property<Location> locationProperty = properties().get(EntityPropertyTypes.LOCATION);
         locationProperty.setValue(locationProperty.getValue()
                 .withYaw(0)

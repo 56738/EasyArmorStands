@@ -5,6 +5,7 @@ import me.m56738.easyarmorstands.api.editor.Snapper;
 import me.m56738.easyarmorstands.api.editor.tool.AxisRotateTool;
 import me.m56738.easyarmorstands.api.editor.tool.AxisRotateToolSession;
 import me.m56738.easyarmorstands.api.editor.tool.ToolContext;
+import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
 import me.m56738.easyarmorstands.util.Util;
@@ -66,7 +67,7 @@ public class GroupAxisRotateTool implements AxisRotateTool {
         }
 
         @Override
-        public void setChange(double change) {
+        public void setChange(double change) throws ValueChangeException {
             this.change = change;
             for (AxisRotateToolSession session : sessions) {
                 session.setChange(change);

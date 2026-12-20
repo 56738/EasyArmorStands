@@ -11,6 +11,7 @@ import me.m56738.easyarmorstands.api.editor.tool.AxisRotateToolSession;
 import me.m56738.easyarmorstands.api.particle.CircleParticle;
 import me.m56738.easyarmorstands.api.particle.LineParticle;
 import me.m56738.easyarmorstands.api.particle.ParticleColor;
+import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.util.Cursor2D;
 import me.m56738.easyarmorstands.util.Util;
 import net.kyori.adventure.text.Component;
@@ -115,7 +116,8 @@ public class AxisRotateToolLayer extends ToolLayer implements ValueLayer<Double>
                     .normalize(currentOffset.length())
                     .add(position);
 
-            toolSession.setChange(angle);
+            double finalAngle = angle;
+            applyChange(() -> toolSession.setChange(finalAngle));
             cursorLineParticle.setFromTo(position, snappedCursor);
         }
 
@@ -138,7 +140,7 @@ public class AxisRotateToolLayer extends ToolLayer implements ValueLayer<Double>
     }
 
     @Override
-    public void setValue(Double value) {
+    public void setValue(Double value) throws ValueChangeException {
         toolSession.setValue(Math.toRadians(value));
         hasManualInput = true;
         session.removeParticle(cursorLineParticle);

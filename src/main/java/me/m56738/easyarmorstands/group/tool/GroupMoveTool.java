@@ -4,6 +4,7 @@ import me.m56738.easyarmorstands.api.editor.Snapper;
 import me.m56738.easyarmorstands.api.editor.tool.MoveTool;
 import me.m56738.easyarmorstands.api.editor.tool.MoveToolSession;
 import me.m56738.easyarmorstands.api.editor.tool.ToolContext;
+import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
 import me.m56738.easyarmorstands.util.Util;
@@ -61,7 +62,7 @@ public class GroupMoveTool implements MoveTool {
         }
 
         @Override
-        public void setChange(@NotNull Vector3dc change) {
+        public void setChange(@NotNull Vector3dc change) throws ValueChangeException {
             this.offset.set(change);
             for (MoveToolSession session : sessions) {
                 session.setChange(change);
@@ -79,7 +80,7 @@ public class GroupMoveTool implements MoveTool {
         }
 
         @Override
-        public void setPosition(@NotNull Vector3dc position) {
+        public void setPosition(@NotNull Vector3dc position) throws ValueChangeException {
             position.sub(originalPosition, offset);
             setChange(offset);
         }

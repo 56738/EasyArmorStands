@@ -8,6 +8,7 @@ import me.m56738.easyarmorstands.api.editor.tool.AxisRotateToolSession;
 import me.m56738.easyarmorstands.api.editor.tool.ToolContext;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
+import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.ArmorStandPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
 import me.m56738.easyarmorstands.editor.tool.AbstractToolSession;
@@ -83,7 +84,7 @@ public class ArmorStandPoseTool implements AxisRotateTool {
         }
 
         @Override
-        public void setChange(double change) {
+        public void setChange(double change) throws ValueChangeException {
             this.change = change;
             currentRotation.setAngleAxis(change, direction).mul(originalRotation);
             poseProperty.setValue(Util.toEuler(currentRotation));
@@ -95,7 +96,7 @@ public class ArmorStandPoseTool implements AxisRotateTool {
         }
 
         @Override
-        public void revert() {
+        public void revert() throws ValueChangeException {
             poseProperty.setValue(originalAngle);
         }
 

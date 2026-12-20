@@ -11,6 +11,7 @@ import me.m56738.easyarmorstands.platform.PlatformTypes;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
 import me.m56738.easyarmorstands.platform.api.util.Location;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
+import me.m56738.easyarmorstands.property.PropertyMapImpl;
 import me.m56738.easyarmorstands.util.EasMath;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -18,7 +19,7 @@ import org.joml.Vector3d;
 
 public class ElementSpawnRequestImpl implements ElementSpawnRequest {
     private final EasyArmorStandsCommon eas;
-    private final PropertyMap properties = new PropertyMap();
+    private final PropertyMap properties = new PropertyMapImpl();
     private final ElementType type;
     private @Nullable PlatformPlayer player;
 
@@ -49,7 +50,7 @@ public class ElementSpawnRequestImpl implements ElementSpawnRequest {
 
     @Override
     public @Nullable Element spawn() {
-        PropertyMap properties = new PropertyMap();
+        PropertyMap properties = new PropertyMapImpl();
         if (player != null) {
             Location originLocation;
             if (type.isSpawnedAtEyeHeight()) {

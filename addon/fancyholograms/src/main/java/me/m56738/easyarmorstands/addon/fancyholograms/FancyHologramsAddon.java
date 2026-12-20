@@ -2,13 +2,17 @@ package me.m56738.easyarmorstands.addon.fancyholograms;
 
 import de.oliver.fancyholograms.api.FancyHologramsPlugin;
 import de.oliver.fancyholograms.api.HologramManager;
+import de.oliver.fancyholograms.api.data.HologramData;
+import java.util.List;
 import me.m56738.easyarmorstands.addon.api.Addon;
 import me.m56738.easyarmorstands.addon.api.MessageFormatter;
 import me.m56738.easyarmorstands.addon.fancyholograms.element.HologramElementDiscoverySource;
 import me.m56738.easyarmorstands.addon.fancyholograms.element.HologramElementType;
 import me.m56738.easyarmorstands.addon.fancyholograms.property.HologramPropertyTypes;
 import me.m56738.easyarmorstands.addon.paper.api.PaperAddonContext;
+import me.m56738.easyarmorstands.api.property.type.PropertyTypeDefinition;
 import me.m56738.easyarmorstands.paper.api.EasyArmorStandsPaper;
+import net.kyori.adventure.text.Component;
 import org.bukkit.event.HandlerList;
 import org.bukkit.plugin.Plugin;
 import org.jspecify.annotations.Nullable;
@@ -32,8 +36,15 @@ public class FancyHologramsAddon implements Addon {
 
     @Override
     public void enable() {
-        eas.propertyTypeRegistry().register(HologramPropertyTypes.DATA);
-        eas.propertyTypeRegistry().register(HologramPropertyTypes.TEXT);
+        eas.propertyTypeRegistry().register(HologramPropertyTypes.DATA, PropertyTypeDefinition.<HologramData>builder()
+                .name(Component.text("Data"))
+                .formatter(value -> Component.text(value.getClass().getSimpleName()))
+                .build());
+        eas.propertyTypeRegistry().register(HologramPropertyTypes.TEXT, PropertyTypeDefinition.<List<String>>builder()
+                .name(Component.translatable("easyarmorstands.property.text-display.text.name"))
+                .formatter(value -> Component.text(String.join("\n", value)))
+                .permission("easyarmorstands.property.fancyholograms.text")
+                .build());
 
         HologramManager manager = FancyHologramsPlugin.get().getHologramManager();
         HologramElementType type = new HologramElementType(eas, manager, this);

@@ -1,12 +1,14 @@
 package me.m56738.easyarmorstands.history;
 
 import me.m56738.easyarmorstands.api.element.ReferenceProvider;
-import me.m56738.easyarmorstands.api.property.type.PropertyFormatter;
 import me.m56738.easyarmorstands.element.ElementAccessChecker;
 import me.m56738.easyarmorstands.event.EventDispatcher;
 import me.m56738.easyarmorstands.history.action.ActionFactory;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
+import me.m56738.easyarmorstands.property.type.PropertyTypeRegistryImpl;
+import net.kyori.adventure.text.Component;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -16,8 +18,8 @@ public class HistoryManager {
     private final ActionFactory actionFactory;
     private final Map<UUID, History> history = new HashMap<>();
 
-    public HistoryManager(ReferenceProvider referenceProvider, ElementAccessChecker accessChecker, EventDispatcher eventDispatcher, PropertyFormatter propertyFormatter) {
-        this.actionFactory = new ActionFactory(referenceProvider, this, accessChecker, eventDispatcher, propertyFormatter);
+    public HistoryManager(ReferenceProvider referenceProvider, ElementAccessChecker accessChecker, EventDispatcher eventDispatcher, PropertyTypeRegistryImpl propertyTypeRegistry) {
+        this.actionFactory = new ActionFactory(referenceProvider, this, accessChecker, eventDispatcher, propertyTypeRegistry);
     }
 
     public ActionFactory getActionFactory() {
@@ -29,6 +31,10 @@ public class HistoryManager {
             return new History(actionFactory);
         }
         return history.computeIfAbsent(player.uniqueId(), _ -> new History(actionFactory));
+    }
+
+    public void commit(PlatformPlayer player, @Nullable Component description) {
+        getHistory(player).getTracker().commit(description);
     }
 
     public void remove(PlatformPlayer player) {

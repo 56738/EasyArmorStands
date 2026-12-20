@@ -10,6 +10,7 @@ import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.EntityElementResolver;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
+import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
 import me.m56738.easyarmorstands.command.CommandDefinition;
 import me.m56738.easyarmorstands.command.selection.ElementSelection;
@@ -78,14 +79,18 @@ public class TagCommand<S> implements CommandDefinition<S> {
         String tag = adapter.getString(context, "value");
         ElementSelection selection = selectionResolver.selection(source);
         List<PropertyContainer> changed = new ArrayList<>();
+        ValueChangeException failure = null;
         for (Element element : selection.elements()) {
             PropertyContainer properties = selectionResolver.properties(source, element);
             Property<Set<String>> property = properties.getOrNull(EntityPropertyTypes.TAGS);
             if (property != null) {
                 Set<String> tags = new TreeSet<>(property.getValue());
                 if (tags.add(tag)) {
-                    if (property.setValue(tags)) {
+                    try {
+                        property.setValue(tags);
                         changed.add(properties);
+                    } catch (ValueChangeException e) {
+                        failure = e;
                     }
                 }
             }
@@ -99,7 +104,7 @@ public class TagCommand<S> implements CommandDefinition<S> {
             source.sendMessage(Message.success("easyarmorstands.success.added-tag", Component.text(tag, NamedTextColor.WHITE)));
             return changed.size();
         } else {
-            source.sendMessage(Message.error("easyarmorstands.error.cannot-add-tag"));
+            source.sendMessage(failure != null ? Message.error(failure.getReason()) : Message.error("easyarmorstands.error.cannot-add-tag"));
             return 0;
         }
     }
@@ -109,14 +114,18 @@ public class TagCommand<S> implements CommandDefinition<S> {
         String tag = adapter.getString(context, "value");
         ElementSelection selection = selectionResolver.selection(source);
         List<PropertyContainer> changed = new ArrayList<>();
+        ValueChangeException failure = null;
         for (Element element : selection.elements()) {
             PropertyContainer properties = selectionResolver.properties(source, element);
             Property<Set<String>> property = properties.getOrNull(EntityPropertyTypes.TAGS);
             if (property != null) {
                 Set<String> tags = new TreeSet<>(property.getValue());
                 if (tags.remove(tag)) {
-                    if (property.setValue(tags)) {
+                    try {
+                        property.setValue(tags);
                         changed.add(properties);
+                    } catch (ValueChangeException e) {
+                        failure = e;
                     }
                 }
             }
@@ -130,7 +139,7 @@ public class TagCommand<S> implements CommandDefinition<S> {
             source.sendMessage(Message.success("easyarmorstands.success.removed-tag", Component.text(tag, NamedTextColor.WHITE)));
             return changed.size();
         } else {
-            source.sendMessage(Message.error("easyarmorstands.error.cannot-remove-tag"));
+            source.sendMessage(failure != null ? Message.error(failure.getReason()) : Message.error("easyarmorstands.error.cannot-remove-tag"));
             return 0;
         }
     }

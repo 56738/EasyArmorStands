@@ -4,6 +4,7 @@ import me.m56738.easyarmorstands.api.editor.Snapper;
 import me.m56738.easyarmorstands.api.editor.tool.MoveTool;
 import me.m56738.easyarmorstands.api.editor.tool.MoveToolSession;
 import me.m56738.easyarmorstands.api.editor.tool.ToolContext;
+import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.editor.box.BoundingBoxEditor;
 import me.m56738.easyarmorstands.editor.box.BoundingBoxEditorSession;
 import me.m56738.easyarmorstands.message.Message;
@@ -57,7 +58,7 @@ public class BoxMoveTool implements MoveTool {
         }
 
         @Override
-        public void setChange(@NotNull Vector3dc change) {
+        public void setChange(@NotNull Vector3dc change) throws ValueChangeException {
             this.offset.set(change);
             session.setCenter(center.add(change, new Vector3d(offset)));
         }
@@ -75,12 +76,12 @@ public class BoxMoveTool implements MoveTool {
         }
 
         @Override
-        public void setPosition(@NotNull Vector3dc position) {
+        public void setPosition(@NotNull Vector3dc position) throws ValueChangeException {
             setChange(position.sub(center, offset));
         }
 
         @Override
-        public void revert() {
+        public void revert() throws ValueChangeException {
             session.revert();
         }
 

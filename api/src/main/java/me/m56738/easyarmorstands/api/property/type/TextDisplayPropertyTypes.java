@@ -1,53 +1,22 @@
 package me.m56738.easyarmorstands.api.property.type;
 
-import me.m56738.easyarmorstands.api.formatter.ARGBColorFormatter;
-import me.m56738.easyarmorstands.api.formatter.BooleanFormatter;
-import me.m56738.easyarmorstands.api.formatter.OptionalFormatter;
 import me.m56738.easyarmorstands.platform.api.color.ARGBColor;
 import me.m56738.easyarmorstands.platform.api.entity.TextDisplay.TextAlignment;
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
 import org.jspecify.annotations.NullMarked;
 
-import java.util.Locale;
 import java.util.Optional;
 
 import static me.m56738.easyarmorstands.api.EasyArmorStands.key;
-import static net.kyori.adventure.text.Component.translatable;
 
 @NullMarked
 public final class TextDisplayPropertyTypes {
-    public static final PropertyType<TextAlignment> ALIGNMENT = PropertyType.builder(key("text_display/alignment"), TextAlignment.class)
-            .name(translatable("easyarmorstands.property.text-display.alignment.name"))
-            .formatter(value -> translatable("easyarmorstands.property.text-display.alignment." + value.name().toLowerCase(Locale.ROOT)))
-            .permission("easyarmorstands.property.display.text.alignment")
-            .build();
-    public static final PropertyType<Optional<ARGBColor>> BACKGROUND = PropertyType.<Optional<ARGBColor>>builder(key("text_display/background"))
-            .name(translatable("easyarmorstands.property.text-display.background.name"))
-            .formatter(new OptionalFormatter<>(
-                    new ARGBColorFormatter(Component.translatable("easyarmorstands.property.text-display.background.none")),
-                    Component.translatable("easyarmorstands.property.text-display.background.default", NamedTextColor.DARK_GRAY)))
-            .permission("easyarmorstands.property.display.text.background")
-            .build();
-    public static final PropertyType<Integer> LINE_WIDTH = PropertyType.builder(key("text_display/line_width"), Integer.class)
-            .name(translatable("easyarmorstands.property.text-display.line-width.name"))
-            .permission("easyarmorstands.property.display.text.linewidth")
-            .build();
-    public static final PropertyType<Boolean> SEE_THROUGH = PropertyType.builder(key("text_display/see_through"), Boolean.class)
-            .name(translatable("easyarmorstands.property.text-display.see-through.name"))
-            .formatter(BooleanFormatter.toggle())
-            .permission("easyarmorstands.property.display.text.seethrough")
-            .build();
-    public static final PropertyType<Boolean> SHADOW = PropertyType.builder(key("text_display/shadow"), Boolean.class)
-            .name(translatable("easyarmorstands.property.text-display.shadow.name"))
-            .formatter(BooleanFormatter.toggle())
-            .permission("easyarmorstands.property.display.text.shadow")
-            .build();
-    public static final PropertyType<Component> TEXT = PropertyType.builder(key("text_display/text"), Component.class)
-            .name(translatable("easyarmorstands.property.text-display.text.name"))
-            .formatter(value -> value)
-            .permission("easyarmorstands.property.display.text")
-            .build();
+    public static final PropertyType<TextAlignment> ALIGNMENT = PropertyType.of(key("text_display/alignment"));
+    public static final PropertyType<Optional<ARGBColor>> BACKGROUND = PropertyType.of(key("text_display/background"));
+    public static final PropertyType<Integer> LINE_WIDTH = PropertyType.of(key("text_display/line_width"));
+    public static final PropertyType<Boolean> SEE_THROUGH = PropertyType.of(key("text_display/see_through"));
+    public static final PropertyType<Boolean> SHADOW = PropertyType.of(key("text_display/shadow"));
+    public static final PropertyType<Component> TEXT = PropertyType.of(key("text_display/text"));
 
     private TextDisplayPropertyTypes() {
     }

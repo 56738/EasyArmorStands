@@ -3,8 +3,11 @@ package me.m56738.easyarmorstands.color;
 import me.m56738.easyarmorstands.api.menu.button.MenuButton;
 import me.m56738.easyarmorstands.api.menu.button.MenuIcon;
 import me.m56738.easyarmorstands.api.menu.click.MenuClickContext;
+import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.menu.color.ColorPickerContext;
 import me.m56738.easyarmorstands.menu.layout.MenuLayoutRule;
+import me.m56738.easyarmorstands.message.Message;
+import me.m56738.easyarmorstands.platform.PlatformTypes;
 import me.m56738.easyarmorstands.platform.api.color.RGBColor;
 import me.m56738.easyarmorstands.util.Util;
 import net.kyori.adventure.key.Key;
@@ -82,7 +85,11 @@ public class ColorAxisChangeButton implements MenuButton {
         int value = axis.get(color);
         int newValue = Math.clamp(value + change, 0, 255);
         RGBColor newColor = axis.set(color, newValue);
-        this.context.setColor(newColor);
+        try {
+            this.context.setColor(newColor);
+        } catch (ValueChangeException e) {
+            PlatformTypes.internal(context.player()).sendMessage(Message.error(e.getReason()));
+        }
         context.updateMenu();
     }
 }

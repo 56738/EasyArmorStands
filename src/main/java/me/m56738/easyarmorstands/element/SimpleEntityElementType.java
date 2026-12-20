@@ -4,6 +4,7 @@ import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.element.EntityElementType;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
+import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.PropertyType;
 import me.m56738.easyarmorstands.permission.Permissions;
@@ -117,7 +118,11 @@ public abstract class SimpleEntityElementType<E extends PlatformEntity> implemen
             }
             Property<T> targetProperty = target.getOrNull(type);
             if (targetProperty != null) {
-                targetProperty.setValue(sourceProperty.getValue());
+                try {
+                    targetProperty.setValue(sourceProperty.getValue());
+                } catch (ValueChangeException ignored) {
+                    // Keep the default value
+                }
             }
         }
 

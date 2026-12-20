@@ -8,6 +8,7 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.suggestion.Suggestions;
 import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 import me.m56738.easyarmorstands.api.editor.layer.Layer;
+import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.command.CommandDefinition;
 import me.m56738.easyarmorstands.command.selection.SelectionResolver;
 import me.m56738.easyarmorstands.editor.layer.ValueLayer;
@@ -54,7 +55,12 @@ public class SetCommand<S> implements CommandDefinition<S> {
         if (reader.canRead()) {
             throw CommandSyntaxException.BUILT_IN_EXCEPTIONS.dispatcherUnknownArgument().createWithContext(reader);
         }
-        layer.setValue(value);
+        try {
+            layer.setValue(value);
+        } catch (ValueChangeException e) {
+            source.sendMessage(Message.error(e.getReason()));
+            return 0;
+        }
         source.sendMessage(Message.success("easyarmorstands.success.changed-value",
                 layer.getName(),
                 layer.formatValue(value)));

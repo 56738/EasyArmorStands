@@ -37,7 +37,8 @@ import me.m56738.easyarmorstands.platform.paper.PaperAdapter;
 import me.m56738.easyarmorstands.platform.paper.entity.PaperArmorStand;
 import me.m56738.easyarmorstands.platform.paper.inventory.PaperItemStack;
 import me.m56738.easyarmorstands.platform.reference.Reference;
-import me.m56738.easyarmorstands.property.armorstand.ArmorStandPoseProperty;
+import me.m56738.easyarmorstands.property.PropertyMapImpl;
+import me.m56738.easyarmorstands.property.armorstand.ArmorStandPoseAccessor;
 import me.m56738.easyarmorstands.registry.EntityTypeKeys;
 import me.m56738.easyarmorstands.util.ArmorStandPartInfo;
 import me.m56738.easyarmorstands.util.Util;
@@ -201,7 +202,7 @@ public class ConvertCommand implements CommandDefinition<CommandSourceStack> {
         Vector3d offset = info.getOffset(ArmorStandSize.get(entity.isSmall()), 1).rotateY(Util.getRoundedYawAngle(location.getYaw()), new Vector3d());
         location.add(offset.x, offset.y, offset.z);
 
-        Rotations rotations = ArmorStandPoseProperty.getPose(PaperArmorStand.fromNative(entity), part);
+        Rotations rotations = ArmorStandPoseAccessor.getPose(PaperArmorStand.fromNative(entity), part);
         Matrix4d transform = new Matrix4d()
                 .rotateY(Util.getRoundedYawAngle(location.getYaw()))
                 .rotateZYX(-Math.toRadians(rotations.z()), -Math.toRadians(rotations.y()), Math.toRadians(rotations.x()))
@@ -210,7 +211,7 @@ public class ConvertCommand implements CommandDefinition<CommandSourceStack> {
         location.setYaw(0);
         location.setPitch(0);
 
-        PropertyMap properties = new PropertyMap();
+        PropertyMap properties = new PropertyMapImpl();
         properties.put(EntityPropertyTypes.LOCATION, PaperAdapter.fromNative(location));
         properties.put(ItemDisplayPropertyTypes.ITEM, PaperItemStack.fromNative(item));
         properties.put(ItemDisplayPropertyTypes.TRANSFORM, PaperAdapter.fromNative(itemTransform));

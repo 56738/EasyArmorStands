@@ -9,6 +9,7 @@ import me.m56738.easyarmorstands.api.editor.layer.AbstractLayer;
 import me.m56738.easyarmorstands.api.editor.layer.ElementLayer;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
+import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.BlockDisplayPropertyTypes;
 import me.m56738.easyarmorstands.paper.api.EasyArmorStandsPaper;
 import me.m56738.easyarmorstands.platform.api.block.Block;
@@ -50,13 +51,17 @@ public class HologramRootLayer extends AbstractLayer implements ElementLayer {
             Block block = context.block();
             if (block != null) {
                 BlockData blockData = eas.adapter().fromNative(eas.adapter().toNative(block).getBlockData());
-                if (blockDataProperty.setValue(blockData)) {
-                    properties.commit();
-                    player.sendMessage(messageFormatter.success(
-                            Component.translatable("easyarmorstands.success.changed-block",
-                                    eas.propertyFormatter().format(blockDataProperty.getType(), blockData))));
+                try {
+                    blockDataProperty.setValue(blockData);
+                } catch (ValueChangeException e) {
+                    player.sendMessage(messageFormatter.error(e.getReason()));
                     return true;
                 }
+                properties.commit();
+                player.sendMessage(messageFormatter.success(
+                        Component.translatable("easyarmorstands.success.changed-block",
+                                eas.propertyTypeRegistry().getDefinition(blockDataProperty.getType()).getFormatter().format(blockData))));
+                return true;
             }
         }
         return false;

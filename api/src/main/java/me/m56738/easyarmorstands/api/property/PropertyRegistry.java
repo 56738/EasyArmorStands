@@ -1,48 +1,22 @@
 package me.m56738.easyarmorstands.api.property;
 
-import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.property.type.PropertyType;
-import net.kyori.adventure.text.Component;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-
-import java.util.Comparator;
-import java.util.Map;
-import java.util.TreeMap;
-import java.util.function.Consumer;
+import org.jetbrains.annotations.ApiStatus;
+import org.jspecify.annotations.NullMarked;
 
 /**
- * A property container which stores instances of properties.
- * <p>
- * Use {@link #register(Property)} to add a property.
- * Properties contained in a registry are typically bound to an element.
+ * The properties of an element.
+ *
+ * @see PropertyContainerFactory#createRegistry(me.m56738.easyarmorstands.api.element.Element)
  */
-public abstract class PropertyRegistry implements PropertyContainer {
-    @SuppressWarnings("rawtypes")
-    private final Map<PropertyType, Property> properties = new TreeMap<>(Comparator.comparing(PropertyType::key));
-
-    public static @NotNull PropertyRegistry create(@NotNull Element element) {
-        return new ElementPropertyRegistry(element);
-    }
-
-    public <T> void register(@NotNull Property<T> property) {
-        properties.put(property.getType(), property);
-    }
-
-    @Override
-    public void forEach(@NotNull Consumer<@NotNull Property<?>> consumer) {
-        for (Property<?> property : properties.values()) {
-            consumer.accept(property);
-        }
-    }
-
-    @Override
-    @SuppressWarnings("unchecked")
-    public <T> Property<T> getOrNull(@NotNull PropertyType<T> type) {
-        return (Property<T>) properties.get(type);
-    }
-
-    @Override
-    public void commit(@Nullable Component description) {
-    }
+@NullMarked
+@ApiStatus.NonExtendable
+public interface PropertyRegistry extends PropertyContainer {
+    /**
+     * Adds a property, replacing any previous property of the same type.
+     *
+     * @throws UnknownPropertyTypeException If no definition was registered for the type.
+     * @see me.m56738.easyarmorstands.api.property.type.PropertyTypeRegistry#register
+     */
+    <T> void register(PropertyType<T> type, ValueAccessor<T> accessor);
 }

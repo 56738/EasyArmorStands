@@ -4,6 +4,7 @@ import me.m56738.easyarmorstands.api.Axis;
 import me.m56738.easyarmorstands.api.editor.Snapper;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
+import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.util.EasFormat;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
 import me.m56738.easyarmorstands.platform.api.util.Location;
@@ -63,7 +64,7 @@ class LocationPitchRotateTool implements AxisRotateTool {
         }
 
         @Override
-        public void setChange(double change) {
+        public void setChange(double change) throws ValueChangeException {
             originalOffset.rotateAxis(change,
                             direction.x(),
                             direction.y(),
@@ -87,12 +88,12 @@ class LocationPitchRotateTool implements AxisRotateTool {
         }
 
         @Override
-        public void setValue(double value) {
+        public void setValue(double value) throws ValueChangeException {
             setChange(value - Math.toRadians(originalLocation.pitch()));
         }
 
         @Override
-        public void revert() {
+        public void revert() throws ValueChangeException {
             locationProperty.setValue(originalLocation);
         }
 

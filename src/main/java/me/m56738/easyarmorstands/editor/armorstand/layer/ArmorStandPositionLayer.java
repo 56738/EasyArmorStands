@@ -5,6 +5,7 @@ import me.m56738.easyarmorstands.api.editor.context.UpdateContext;
 import me.m56738.easyarmorstands.api.editor.layer.ResettableLayer;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
+import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
 import me.m56738.easyarmorstands.editor.EntityPositionProvider;
 import me.m56738.easyarmorstands.editor.OffsetProvider;
@@ -26,7 +27,7 @@ public class ArmorStandPositionLayer extends ArmorStandLayer implements Resettab
     }
 
     @Override
-    public void reset() {
+    public void reset() throws ValueChangeException {
         Property<Location> locationProperty = properties().get(EntityPropertyTypes.LOCATION);
         locationProperty.setValue(locationProperty.getValue()
                 .withYaw(0)

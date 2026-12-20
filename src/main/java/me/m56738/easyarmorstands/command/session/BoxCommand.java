@@ -4,12 +4,13 @@ import com.mojang.brigadier.Command;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import java.util.Arrays;
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
+import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.DisplayPropertyTypes;
-import me.m56738.easyarmorstands.api.property.type.PropertyFormatter;
 import me.m56738.easyarmorstands.command.CommandDefinition;
 import me.m56738.easyarmorstands.command.selection.SelectionResolver;
 import me.m56738.easyarmorstands.editor.display.layer.DisplayBoxLayer;
@@ -18,17 +19,18 @@ import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
 import me.m56738.easyarmorstands.platform.command.CommandSource;
 import me.m56738.easyarmorstands.platform.reference.Reference;
+import me.m56738.easyarmorstands.property.type.PropertyTypeRegistryImpl;
 import net.kyori.adventure.text.Component;
 
 public class BoxCommand<S> implements CommandDefinition<S> {
     private final CommandAdapter<S> adapter;
     private final SelectionResolver<S> selectionResolver;
-    private final Reference<PropertyFormatter> propertyFormatter;
+    private final Reference<PropertyTypeRegistryImpl> propertyTypeRegistry;
 
-    public BoxCommand(CommandAdapter<S> adapter, SelectionResolver<S> selectionResolver, Reference<PropertyFormatter> propertyFormatter) {
+    public BoxCommand(CommandAdapter<S> adapter, SelectionResolver<S> selectionResolver, Reference<PropertyTypeRegistryImpl> propertyTypeRegistry) {
         this.adapter = adapter;
         this.selectionResolver = selectionResolver;
-        this.propertyFormatter = propertyFormatter;
+        this.propertyTypeRegistry = propertyTypeRegistry;
     }
 
     @Override
@@ -76,17 +78,19 @@ public class BoxCommand<S> implements CommandDefinition<S> {
             source.sendMessage(Message.error("easyarmorstands.error.box-unsupported"));
             return 0;
         }
-        if (!widthProperty.setValue(value)) {
-            source.sendMessage(Message.error("easyarmorstands.error.cannot-change"));
-            return 0;
-        }
         Property<Float> heightProperty = properties.getOrNull(DisplayPropertyTypes.BOX_HEIGHT);
-        if (heightProperty != null && heightProperty.getValue() == 0f) {
-            heightProperty.setValue(value);
+        try {
+            widthProperty.setValue(value);
+            if (heightProperty != null && heightProperty.getValue() == 0f) {
+                heightProperty.setValue(value);
+            }
+        } catch (ValueChangeException e) {
+            source.sendMessage(Message.error(e.getReason()));
+            return 0;
         }
         properties.commit();
         source.sendMessage(Message.success("easyarmorstands.success.changed-box-width",
-                adapter.require(propertyFormatter).format(widthProperty.getType(), value)));
+                adapter.require(propertyTypeRegistry).format(widthProperty.getType(), value)));
         return Command.SINGLE_SUCCESS;
     }
 
@@ -99,17 +103,19 @@ public class BoxCommand<S> implements CommandDefinition<S> {
             source.sendMessage(Message.error("easyarmorstands.error.box-unsupported"));
             return 0;
         }
-        if (!heightProperty.setValue(value)) {
-            source.sendMessage(Message.error("easyarmorstands.error.cannot-change"));
-            return 0;
-        }
         Property<Float> widthProperty = properties.getOrNull(DisplayPropertyTypes.BOX_WIDTH);
-        if (widthProperty != null && widthProperty.getValue() == 0f) {
-            widthProperty.setValue(value);
+        try {
+            heightProperty.setValue(value);
+            if (widthProperty != null && widthProperty.getValue() == 0f) {
+                widthProperty.setValue(value);
+            }
+        } catch (ValueChangeException e) {
+            source.sendMessage(Message.error(e.getReason()));
+            return 0;
         }
         properties.commit();
         source.sendMessage(Message.success("easyarmorstands.success.changed-box-height",
-                adapter.require(propertyFormatter).format(heightProperty.getType(), value)));
+                adapter.require(propertyTypeRegistry).format(heightProperty.getType(), value)));
         return Command.SINGLE_SUCCESS;
     }
 
@@ -118,6 +124,7 @@ public class BoxCommand<S> implements CommandDefinition<S> {
         PropertyContainer properties = selectionResolver.properties(source, selectionResolver.selection(source));
 
         int success = 0;
+        ValueChangeException failure = null;
         Property<Float> widthProperty = properties.getOrNull(DisplayPropertyTypes.BOX_WIDTH);
         Property<Float> heightProperty = properties.getOrNull(DisplayPropertyTypes.BOX_HEIGHT);
         if (widthProperty == null && heightProperty == null) {
@@ -125,15 +132,19 @@ public class BoxCommand<S> implements CommandDefinition<S> {
             return 0;
         }
 
-        if (widthProperty != null && widthProperty.setValue(0f)) {
-            success++;
-        }
-        if (heightProperty != null && heightProperty.setValue(0f)) {
-            success++;
+        for (Property<Float> property : Arrays.asList(widthProperty, heightProperty)) {
+            if (property != null) {
+                try {
+                    property.setValue(0f);
+                    success++;
+                } catch (ValueChangeException e) {
+                    failure = e;
+                }
+            }
         }
 
         if (success == 0) {
-            source.sendMessage(Message.error("easyarmorstands.error.cannot-change"));
+            source.sendMessage(Message.error(failure != null ? failure.getReason() : Message.component("easyarmorstands.error.cannot-change")));
             return 0;
         }
         properties.commit();

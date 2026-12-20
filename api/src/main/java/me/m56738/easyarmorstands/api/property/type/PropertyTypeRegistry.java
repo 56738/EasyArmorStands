@@ -2,19 +2,34 @@ package me.m56738.easyarmorstands.api.property.type;
 
 import me.m56738.easyarmorstands.api.property.UnknownPropertyTypeException;
 import net.kyori.adventure.key.Key;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
+@NullMarked
 public interface PropertyTypeRegistry {
-    void register(@NotNull PropertyType<?> type);
+    /**
+     * Registers the definition of a property type.
+     * A property type must be registered before properties of that type can be added to an element.
+     */
+    <T> void register(PropertyType<T> type, PropertyTypeDefinition<T> definition);
 
-    @Nullable PropertyType<?> getOrNull(@NotNull Key key);
+    @Nullable PropertyType<?> getTypeOrNull(Key key);
 
-    default @NotNull PropertyType<?> get(@NotNull Key key) {
-        PropertyType<?> propertyType = getOrNull(key);
-        if (propertyType == null) {
+    default PropertyType<?> getType(Key key) {
+        PropertyType<?> type = getTypeOrNull(key);
+        if (type == null) {
             throw new UnknownPropertyTypeException(key);
         }
-        return propertyType;
+        return type;
+    }
+
+    <T> @Nullable PropertyTypeDefinition<T> getDefinitionOrNull(PropertyType<T> type);
+
+    default <T> PropertyTypeDefinition<T> getDefinition(PropertyType<T> type) {
+        PropertyTypeDefinition<T> definition = getDefinitionOrNull(type);
+        if (definition == null) {
+            throw new UnknownPropertyTypeException(type.key());
+        }
+        return definition;
     }
 }

@@ -1,11 +1,11 @@
 package me.m56738.easyarmorstands.permission;
 
 import me.m56738.easyarmorstands.api.property.type.PropertyType;
+import me.m56738.easyarmorstands.api.property.type.PropertyTypeDefinition;
 import me.m56738.easyarmorstands.platform.Platform;
 import me.m56738.easyarmorstands.platform.entity.PlatformEntityType;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import me.m56738.easyarmorstands.property.type.PropertyTypeRegistryImpl;
-import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.intellij.lang.annotations.MagicConstant;
 
@@ -163,11 +163,11 @@ public class Permissions {
             register(entityType, EDIT, "editing", registrar);
         }
 
-        for (Key key : propertyTypeRegistry.getKeys()) {
-            PropertyType<?> type = propertyTypeRegistry.get(key);
-            String permission = type.getPermission();
+        for (PropertyType<?> type : propertyTypeRegistry.getTypes()) {
+            PropertyTypeDefinition<?> definition = propertyTypeRegistry.getDefinition(type);
+            String permission = definition.getPermission();
             if (permission != null) {
-                registrar.registerPermission(permission, "Allow editing " + PlainTextComponentSerializer.plainText().serialize(type.getName()), Map.of());
+                registrar.registerPermission(permission, "Allow editing " + PlainTextComponentSerializer.plainText().serialize(definition.getName()), Map.of());
             }
         }
     }
@@ -205,12 +205,12 @@ public class Permissions {
         registrar.registerPermission(name, description, children);
     }
 
-    public static boolean canChange(PlatformPlayer player, PropertyType<?> type) {
-        String permission = type.getPermission();
+    public static boolean canChange(PlatformPlayer player, PropertyTypeDefinition<?> definition) {
+        String permission = definition.getPermission();
         return permission == null || player.hasPermission(permission);
     }
 
-    public static boolean canCopy(PlatformPlayer player, PropertyType<?> type) {
-        return type.isCopyable() && (!type.isCopyCreativeOnly() || player.isCreativeMode());
+    public static boolean canCopy(PlatformPlayer player, PropertyTypeDefinition<?> definition) {
+        return definition.isCopyable() && (!definition.isCopyCreativeOnly() || player.isCreativeMode());
     }
 }

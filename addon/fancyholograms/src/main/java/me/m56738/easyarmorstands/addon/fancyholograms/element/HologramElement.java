@@ -31,7 +31,7 @@ public class HologramElement implements SelectableElement, DestroyableElement, E
     private final HologramManager manager;
     private final Hologram hologram;
     private final FancyHologramsAddon addon;
-    private final PropertyRegistry properties = PropertyRegistry.create(this);
+    private final PropertyRegistry properties;
 
     public HologramElement(EasyArmorStandsPaper eas, HologramElementType type, HologramManager manager, Hologram hologram, FancyHologramsAddon addon) {
         this.eas = eas;
@@ -39,6 +39,7 @@ public class HologramElement implements SelectableElement, DestroyableElement, E
         this.manager = manager;
         this.hologram = hologram;
         this.addon = addon;
+        this.properties = eas.propertyContainerFactory().createRegistry(this);
     }
 
     @Override

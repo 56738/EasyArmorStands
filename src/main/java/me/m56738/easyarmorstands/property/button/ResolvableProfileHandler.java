@@ -4,6 +4,7 @@ import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.menu.button.MenuIcon;
 import me.m56738.easyarmorstands.api.menu.click.MenuClickContext;
 import me.m56738.easyarmorstands.api.property.Property;
+import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.platform.PlatformTypes;
 import me.m56738.easyarmorstands.platform.api.profile.Profile;
@@ -40,10 +41,11 @@ public class ResolvableProfileHandler implements ButtonHandler {
             PlatformItemStack item = player.getItemOnCursor();
             Profile profile = item.getProfile();
             if (profile != null) {
-                if (property.setValue(profile)) {
-                    property.commit();
-                } else {
-                    player.sendMessage(Message.error("easyarmorstands.error.cannot-change"));
+                try {
+                    property.setValue(profile);
+                    eas.historyManager().commit(player, null);
+                } catch (ValueChangeException e) {
+                    player.sendMessage(Message.error(e.getReason()));
                 }
             } else {
                 eas.platform().getScheduler().runTask(() -> {

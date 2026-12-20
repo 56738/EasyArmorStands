@@ -3,12 +3,11 @@ package me.m56738.easyarmorstands.property;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.property.PendingChange;
 import me.m56738.easyarmorstands.api.property.Property;
+import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.PropertyType;
 import me.m56738.easyarmorstands.history.ChangeTracker;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
-import net.kyori.adventure.text.Component;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.Objects;
 
@@ -34,36 +33,24 @@ class TrackedPropertyWrapper<T> implements Property<T> {
     }
 
     @Override
-    public boolean setValue(@NotNull T value) {
+    public void setValue(@NotNull T value) throws ValueChangeException {
         Objects.requireNonNull(value);
         T oldValue = property.getValue();
         if (Objects.equals(oldValue, value)) {
-            return true;
+            return;
         }
-        if (!property.setValue(value)) {
-            return false;
-        }
+        property.setValue(value);
         tracker.recordChange(element, property, oldValue, value);
-        return true;
     }
 
     @Override
-    public @Nullable PendingChange prepareChange(@NotNull T value) {
+    public PendingChange prepareChange(@NotNull T value) throws ValueChangeException {
         PendingChange change = property.prepareChange(value);
-        if (change == null) {
-            return null;
-        }
         return new TrackedPendingChangeWrapper<>(tracker, element, property, value, change);
     }
 
     @Override
     public boolean canChange(@NotNull Player player) {
         return property.canChange(player);
-    }
-
-    @Override
-    public void commit(@Nullable Component description) {
-        tracker.commit(description);
-        property.commit(description);
     }
 }

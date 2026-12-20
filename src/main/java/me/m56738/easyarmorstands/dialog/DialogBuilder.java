@@ -1,5 +1,7 @@
 package me.m56738.easyarmorstands.dialog;
 
+import java.util.function.Consumer;
+import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.platform.dialog.Dialog;
 import me.m56738.easyarmorstands.platform.dialog.DialogBody;
 import me.m56738.easyarmorstands.platform.dialog.DialogFactory;
@@ -19,12 +21,16 @@ import java.util.Set;
 public class DialogBuilder {
     private final DialogFactory factory;
     private final Locale locale;
+    private final Runnable onSave;
+    private final Consumer<Component> onError;
     private final List<DialogEntry> entries = new ArrayList<>();
     private Component title = Component.empty();
 
-    public DialogBuilder(DialogFactory factory, Locale locale) {
+    public DialogBuilder(DialogFactory factory, Locale locale, Runnable onSave, Consumer<Component> onError) {
+        this.onError = onError;
         this.factory = factory;
         this.locale = locale;
+        this.onSave = onSave;
     }
 
     public void setTitle(Component title) {
@@ -67,10 +73,12 @@ public class DialogBuilder {
 
     private void save(DialogResponseView response) {
         for (DialogEntry entry : entries) {
-            entry.save(response);
+            try {
+                entry.save(response);
+            } catch (ValueChangeException e) {
+                onError.accept(e.getReason());
+            }
         }
-        for (DialogEntry entry : entries) {
-            entry.commit();
-        }
+        onSave.run();
     }
 }

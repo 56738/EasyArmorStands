@@ -1,11 +1,13 @@
 package me.m56738.easyarmorstands.color;
 
-import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.menu.button.MenuButton;
 import me.m56738.easyarmorstands.api.menu.button.MenuIcon;
 import me.m56738.easyarmorstands.api.menu.click.MenuClickContext;
+import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.menu.color.ColorPickerContext;
 import me.m56738.easyarmorstands.menu.layout.MenuLayoutRule;
+import me.m56738.easyarmorstands.message.Message;
+import me.m56738.easyarmorstands.platform.PlatformTypes;
 import me.m56738.easyarmorstands.platform.api.color.RGBColor;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
@@ -58,10 +60,14 @@ public class ColorPresetButton implements MenuButton {
 
     @Override
     public void onClick(MenuClickContext context) {
-        if (context.isLeftClick()) {
-            this.context.setColor(color);
-        } else if (context.isRightClick()) {
-            this.context.setColor(mixColors(this.context.getColor(), color));
+        try {
+            if (context.isLeftClick()) {
+                this.context.setColor(color);
+            } else if (context.isRightClick()) {
+                this.context.setColor(mixColors(this.context.getColor(), color));
+            }
+        } catch (ValueChangeException e) {
+            PlatformTypes.internal(context.player()).sendMessage(Message.error(e.getReason()));
         }
         context.updateMenu();
     }

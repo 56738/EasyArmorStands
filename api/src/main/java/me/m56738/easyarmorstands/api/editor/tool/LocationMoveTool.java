@@ -3,6 +3,7 @@ package me.m56738.easyarmorstands.api.editor.tool;
 import me.m56738.easyarmorstands.api.editor.Snapper;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
+import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.util.EasFormat;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
 import me.m56738.easyarmorstands.platform.api.util.Location;
@@ -53,7 +54,7 @@ class LocationMoveTool implements MoveTool {
         }
 
         @Override
-        public void setChange(@NotNull Vector3dc change) {
+        public void setChange(@NotNull Vector3dc change) throws ValueChangeException {
             this.offset.set(change);
             Vector3d position = new Vector3d(originalLocation.position());
             position.add(change.x(), change.y(), change.z());
@@ -73,12 +74,12 @@ class LocationMoveTool implements MoveTool {
         }
 
         @Override
-        public void setPosition(@NotNull Vector3dc position) {
+        public void setPosition(@NotNull Vector3dc position) throws ValueChangeException {
             setChange(position.sub(originalLocation.position(), offset));
         }
 
         @Override
-        public void revert() {
+        public void revert() throws ValueChangeException {
             locationProperty.setValue(originalLocation);
         }
 

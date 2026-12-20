@@ -1,6 +1,7 @@
 package me.m56738.easyarmorstands.group.property;
 
 import me.m56738.easyarmorstands.api.property.PendingChange;
+import me.m56738.easyarmorstands.api.property.ValueChangeException;
 
 import java.util.List;
 
@@ -12,13 +13,19 @@ public class GroupPendingChange implements PendingChange {
     }
 
     @Override
-    public boolean execute() {
+    public void execute() throws ValueChangeException {
+        ValueChangeException failure = null;
         boolean changed = false;
         for (PendingChange change : changes) {
-            if (change.execute()) {
+            try {
+                change.execute();
                 changed = true;
+            } catch (ValueChangeException e) {
+                failure = e;
             }
         }
-        return changed;
+        if (!changed && failure != null) {
+            throw failure;
+        }
     }
 }

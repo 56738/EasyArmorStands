@@ -2,6 +2,7 @@ package me.m56738.easyarmorstands.editor.interaction;
 
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
+import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.DisplayPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
 import me.m56738.easyarmorstands.api.util.BoundingBox;
@@ -67,10 +68,10 @@ public class InteractionBoxEditor implements BoundingBoxEditor {
         }
 
         @Override
-        public boolean setCenter(Vector3dc center) {
+        public void setCenter(Vector3dc center) throws ValueChangeException {
             Vector3d delta = center.sub(0, getHeight() / 2, 0, new Vector3d()).sub(originalLocation.position());
             Location location = originalLocation.withPosition(originalLocation.position().add(delta, new Vector3d()));
-            return locationProperty.setValue(location);
+            locationProperty.setValue(location);
         }
 
         @Override
@@ -79,8 +80,8 @@ public class InteractionBoxEditor implements BoundingBoxEditor {
         }
 
         @Override
-        public boolean setWidth(float width) {
-            return widthProperty.setValue(width);
+        public void setWidth(float width) throws ValueChangeException {
+            widthProperty.setValue(width);
         }
 
         @Override
@@ -89,12 +90,12 @@ public class InteractionBoxEditor implements BoundingBoxEditor {
         }
 
         @Override
-        public boolean setHeight(float height) {
-            return heightProperty.setValue(height);
+        public void setHeight(float height) throws ValueChangeException {
+            heightProperty.setValue(height);
         }
 
         @Override
-        public void revert() {
+        public void revert() throws ValueChangeException {
             locationProperty.setValue(originalLocation);
             widthProperty.setValue(originalWidth);
             heightProperty.setValue(originalHeight);

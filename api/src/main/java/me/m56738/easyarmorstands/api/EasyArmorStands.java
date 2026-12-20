@@ -5,9 +5,9 @@ import me.m56738.easyarmorstands.api.editor.tool.ToolFactory;
 import me.m56738.easyarmorstands.api.element.ElementTypeRegistry;
 import me.m56738.easyarmorstands.api.element.EntityElementProviderRegistry;
 import me.m56738.easyarmorstands.api.element.EntityElementResolver;
+import me.m56738.easyarmorstands.api.formatter.ValueFormatters;
 import me.m56738.easyarmorstands.api.menu.MenuManager;
 import me.m56738.easyarmorstands.api.property.PropertyContainerFactory;
-import me.m56738.easyarmorstands.api.property.type.PropertyFormatter;
 import me.m56738.easyarmorstands.api.property.type.PropertyTypeRegistry;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.key.KeyPattern;
@@ -43,7 +43,7 @@ public interface EasyArmorStands {
     @NotNull ToolFactory toolFactory();
 
     @Contract(pure = true)
-    @NotNull PropertyFormatter propertyFormatter();
+    @NotNull ValueFormatters valueFormatters();
 
     @Contract(pure = true)
     @NotNull MenuManager menuManager();

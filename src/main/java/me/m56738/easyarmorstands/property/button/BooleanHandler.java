@@ -2,6 +2,7 @@ package me.m56738.easyarmorstands.property.button;
 
 import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.property.Property;
+import me.m56738.easyarmorstands.api.property.ValueChangeException;
 
 import java.util.function.Function;
 
@@ -15,7 +16,7 @@ public class BooleanHandler extends ToggleHandler<Boolean> {
     }
 
     @Override
-    protected boolean toggleNextValue() {
-        return property.setValue(!property.getValue());
+    protected void toggleNextValue() throws ValueChangeException {
+        property.setValue(!property.getValue());
     }
 }

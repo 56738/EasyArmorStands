@@ -16,3 +16,9 @@
 * The `EasyArmorStands` object can be obtained using `EasyArmorStandsPaper.getInstance()`,
   `EasyArmorStandsFabric.get()` or `EasyArmorStandsNeoForge.get()`.
     * Those also provide `.adapter()` which can be used to translate between native and EasyArmorStands types.
+* Reworked the property API:
+    * `PropertyType` only identifies a property. Its name, formatter and permission are registered separately as a
+      `PropertyTypeDefinition` in the `PropertyTypeRegistry`.
+    * Elements provide their properties by registering a `ValueAccessor` for each property type.
+    * Changing a property throws a `ValueChangeException` which explains why the change failed.
+    * The built-in value formatters are available from `EasyArmorStands.valueFormatters()`.

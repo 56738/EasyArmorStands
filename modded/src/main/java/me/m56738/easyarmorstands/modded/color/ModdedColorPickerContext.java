@@ -1,6 +1,8 @@
 package me.m56738.easyarmorstands.modded.color;
 
+import java.util.function.Consumer;
 import me.m56738.easyarmorstands.api.property.Property;
+import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.menu.color.ColorPickerContext;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.platform.Platform;
@@ -9,6 +11,7 @@ import me.m56738.easyarmorstands.platform.api.inventory.ItemStack;
 import me.m56738.easyarmorstands.platform.modded.ModdedPlatform;
 import me.m56738.easyarmorstands.platform.modded.inventory.ModdedItemStack;
 import me.m56738.easyarmorstands.util.Util;
+import net.kyori.adventure.text.Component;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.references.ItemIds;
 import net.minecraft.world.item.component.DyedItemColor;
@@ -30,8 +33,10 @@ public class ModdedColorPickerContext implements ColorPickerContext {
 
     private final ModdedPlatform platform;
     private final Property<ItemStack> property;
+    private final Consumer<Component> commit;
 
-    public ModdedColorPickerContext(ModdedPlatform platform, Property<ItemStack> property) {
+    public ModdedColorPickerContext(ModdedPlatform platform, Property<ItemStack> property, Consumer<Component> commit) {
+        this.commit = commit;
         this.platform = platform;
         this.property = property;
     }
@@ -71,13 +76,13 @@ public class ModdedColorPickerContext implements ColorPickerContext {
     }
 
     @Override
-    public void setColor(RGBColor color) {
+    public void setColor(RGBColor color) throws ValueChangeException {
         net.minecraft.world.item.ItemStack item = ModdedItemStack.toNative(property.getValue());
         for (ItemColorAccessor accessor : ACCESSORS) {
             if (accessor.isSupported(item)) {
                 accessor.setColor(item, color);
                 property.setValue(ModdedItemStack.fromNative(platform, item));
-                property.commit(Message.component("easyarmorstands.history.changed-color", Util.formatColor(color)));
+                commit.accept(Message.component("easyarmorstands.history.changed-color", Util.formatColor(color)));
                 return;
             }
         }

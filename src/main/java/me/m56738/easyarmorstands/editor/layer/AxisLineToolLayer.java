@@ -10,6 +10,7 @@ import me.m56738.easyarmorstands.api.editor.context.UpdateContext;
 import me.m56738.easyarmorstands.api.editor.tool.ScalarToolSession;
 import me.m56738.easyarmorstands.api.particle.LineParticle;
 import me.m56738.easyarmorstands.api.particle.ParticleColor;
+import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.util.Cursor3D;
 import me.m56738.easyarmorstands.util.EasMath;
 import me.m56738.easyarmorstands.util.Util;
@@ -90,7 +91,7 @@ public abstract class AxisLineToolLayer extends ToolLayer implements ValueLayer<
         if (!hasManualInput) {
             double offset = EasMath.getOffsetAlongLine(position, direction, cursor.get());
             double change = toolSession.snapChange(getChange(offset, initialOffset), session.snapper());
-            toolSession.setChange(change);
+            applyChange(() -> toolSession.setChange(change));
             updateParticles(offset, scale);
         } else {
             updateParticleScales(scale);
@@ -132,7 +133,7 @@ public abstract class AxisLineToolLayer extends ToolLayer implements ValueLayer<
     }
 
     @Override
-    public void setValue(Double value) {
+    public void setValue(Double value) throws ValueChangeException {
         toolSession.setValue(value);
         hasManualInput = true;
         session.removeParticle(cursorLineParticle);

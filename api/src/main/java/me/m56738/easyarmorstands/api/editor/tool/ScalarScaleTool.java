@@ -3,6 +3,7 @@ package me.m56738.easyarmorstands.api.editor.tool;
 import me.m56738.easyarmorstands.api.editor.Snapper;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
+import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.util.EasFormat;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
 import me.m56738.easyarmorstands.platform.api.util.Location;
@@ -70,7 +71,7 @@ class ScalarScaleTool implements ScaleTool {
             return Math.clamp(0.0625, 16.0, scale);
         }
 
-        private void updatePosition() {
+        private void updatePosition() throws ValueChangeException {
             double delta = getEffectiveScale(scale) / originalEffectiveScale - 1;
             Vector3d position = new Vector3d(originalLocation.position());
             position.add(offset.x() * delta, offset.y() * delta, offset.z() * delta);
@@ -78,7 +79,7 @@ class ScalarScaleTool implements ScaleTool {
         }
 
         @Override
-        public void setChange(double change) {
+        public void setChange(double change) throws ValueChangeException {
             scale = Math.clamp(minScale, maxScale, originalEffectiveScale * change);
             scaleProperty.setValue(scale);
             updatePosition();
@@ -93,14 +94,14 @@ class ScalarScaleTool implements ScaleTool {
         }
 
         @Override
-        public void setValue(double value) {
+        public void setValue(double value) throws ValueChangeException {
             scale = Math.clamp(minScale, maxScale, value);
             scaleProperty.setValue(scale);
             updatePosition();
         }
 
         @Override
-        public void revert() {
+        public void revert() throws ValueChangeException {
             positionProperty.setValue(originalLocation);
             scaleProperty.setValue(originalScale);
         }

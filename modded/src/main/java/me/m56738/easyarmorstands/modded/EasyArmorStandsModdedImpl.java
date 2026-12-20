@@ -88,7 +88,7 @@ public abstract class EasyArmorStandsModdedImpl extends EasyArmorStandsCommon im
 
     @Override
     public Menu createColorPicker(PlatformPlayer player, Property<ItemStack> property) {
-        return ColorPicker.create(this, player, new ModdedColorPickerContext(platform, property));
+        return ColorPicker.create(this, player, new ModdedColorPickerContext(platform, property, description -> historyManager().commit(player, description)));
     }
 
     @Override

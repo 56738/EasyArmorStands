@@ -23,6 +23,7 @@ import me.m56738.easyarmorstands.platform.command.CommandSource;
 import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import me.m56738.easyarmorstands.platform.reference.Reference;
+import me.m56738.easyarmorstands.property.ImmutablePropertyContainer;
 import net.kyori.adventure.text.Component;
 import org.jspecify.annotations.Nullable;
 
@@ -66,7 +67,7 @@ public class CloneCommand<S> implements CommandDefinition<S> {
         List<Element> clones = new ArrayList<>();
         for (Element element : selection.elements()) {
             ElementType type = element.getType();
-            PropertyContainer properties = PropertyContainer.immutable(element.getProperties());
+            PropertyContainer properties = ImmutablePropertyContainer.of(element.getProperties());
             if (accessChecker.canCreate(player, type, properties)) {
                 Element clone;
                 if (element instanceof EntityElement<?> entityElement && player.hasPermission(Permissions.COPY_ENTITY)) {

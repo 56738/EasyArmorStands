@@ -2,6 +2,7 @@ package me.m56738.easyarmorstands.group.tool;
 
 import me.m56738.easyarmorstands.api.editor.tool.Tool;
 import me.m56738.easyarmorstands.api.editor.tool.ToolSession;
+import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import net.kyori.adventure.text.Component;
 import org.jetbrains.annotations.Nullable;
 
@@ -19,7 +20,7 @@ public abstract class GroupToolSession<S extends ToolSession> implements ToolSes
     }
 
     @Override
-    public void revert() {
+    public void revert() throws ValueChangeException {
         for (S session : sessions) {
             session.revert();
         }

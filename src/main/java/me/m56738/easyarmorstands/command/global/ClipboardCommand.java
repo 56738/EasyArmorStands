@@ -5,7 +5,6 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import me.m56738.easyarmorstands.api.property.Property;
-import me.m56738.easyarmorstands.api.property.type.PropertyFormatter;
 import me.m56738.easyarmorstands.api.property.type.PropertyType;
 import me.m56738.easyarmorstands.clipboard.Clipboard;
 import me.m56738.easyarmorstands.clipboard.ClipboardManager;
@@ -16,18 +15,19 @@ import me.m56738.easyarmorstands.platform.command.CommandAdapter;
 import me.m56738.easyarmorstands.platform.command.CommandSource;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import me.m56738.easyarmorstands.platform.reference.Reference;
+import me.m56738.easyarmorstands.property.type.PropertyTypeRegistryImpl;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 
 public class ClipboardCommand<S> implements CommandDefinition<S> {
     private final CommandAdapter<S> adapter;
     private final Reference<ClipboardManager> clipboardManager;
-    private final Reference<PropertyFormatter> propertyFormatter;
+    private final Reference<PropertyTypeRegistryImpl> propertyTypeRegistry;
 
-    public ClipboardCommand(CommandAdapter<S> adapter, Reference<ClipboardManager> clipboardManager, Reference<PropertyFormatter> propertyFormatter) {
+    public ClipboardCommand(CommandAdapter<S> adapter, Reference<ClipboardManager> clipboardManager, Reference<PropertyTypeRegistryImpl> propertyTypeRegistry) {
         this.adapter = adapter;
         this.clipboardManager = clipboardManager;
-        this.propertyFormatter = propertyFormatter;
+        this.propertyTypeRegistry = propertyTypeRegistry;
     }
 
     @Override
@@ -51,7 +51,7 @@ public class ClipboardCommand<S> implements CommandDefinition<S> {
             source.sendMessage(Message.warning("easyarmorstands.warning.clipboard-empty"));
             return 0;
         }
-        PropertyFormatter formatter = adapter.require(propertyFormatter);
+        PropertyTypeRegistryImpl formatter = adapter.require(propertyTypeRegistry);
         source.sendMessage(Message.title("easyarmorstands.title.clipboard"));
         clipboard.getProperties().forEach(property -> source.sendMessage(Component.text()
                 .content("* ")
@@ -79,10 +79,10 @@ public class ClipboardCommand<S> implements CommandDefinition<S> {
         return adapter.require(clipboardManager).getClipboard(player);
     }
 
-    private <T> Component describeProperty(Property<T> property, PropertyFormatter formatter) {
+    private <T> Component describeProperty(Property<T> property, PropertyTypeRegistryImpl formatter) {
         PropertyType<T> type = property.getType();
         return Component.text()
-                .append(type.getName())
+                .append(formatter.name(type))
                 .append(Component.text(": "))
                 .append(formatter.format(type, property.getValue()))
                 .build();

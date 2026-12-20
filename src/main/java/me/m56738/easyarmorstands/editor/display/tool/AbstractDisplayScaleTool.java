@@ -7,6 +7,7 @@ import me.m56738.easyarmorstands.api.editor.tool.ToolContext;
 import me.m56738.easyarmorstands.api.editor.tool.ToolSession;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
+import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.DisplayPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
 import me.m56738.easyarmorstands.editor.tool.AbstractToolSession;
@@ -101,7 +102,7 @@ public abstract class AbstractDisplayScaleTool<S extends ToolSession> implements
             return scaleProperty.getValue();
         }
 
-        public void setScale(Vector3fc scale) {
+        public void setScale(Vector3fc scale) throws ValueChangeException {
             currentScale.set(scale);
             eas.getConfiguration().limits.displayEntity.clampScale(currentScale);
             scaleProperty.setValue(currentScale);
@@ -149,7 +150,7 @@ public abstract class AbstractDisplayScaleTool<S extends ToolSession> implements
         }
 
         @Override
-        public void revert() {
+        public void revert() throws ValueChangeException {
             locationProperty.setValue(originalLocation);
             if (translationProperty != null) {
                 translationProperty.setValue(originalTranslation);

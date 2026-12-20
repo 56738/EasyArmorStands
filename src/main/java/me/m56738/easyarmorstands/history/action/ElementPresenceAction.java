@@ -9,7 +9,6 @@ import me.m56738.easyarmorstands.api.element.EntityElementReference;
 import me.m56738.easyarmorstands.api.element.EntityElementType;
 import me.m56738.easyarmorstands.api.element.ReferenceProvider;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
-import me.m56738.easyarmorstands.api.property.PropertyMap;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
 import me.m56738.easyarmorstands.element.ElementAccessChecker;
 import me.m56738.easyarmorstands.history.HistoryManager;
@@ -18,6 +17,7 @@ import me.m56738.easyarmorstands.platform.PlatformTypes;
 import me.m56738.easyarmorstands.platform.api.entity.Entity;
 import me.m56738.easyarmorstands.platform.entity.PlatformEntitySnapshot;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
+import me.m56738.easyarmorstands.property.PropertyMapImpl;
 import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.Nullable;
 
@@ -35,7 +35,7 @@ abstract class ElementPresenceAction implements Action {
         this.referenceProvider = referenceProvider;
         this.historyManager = historyManager;
         this.accessChecker = accessChecker;
-        this.properties = new PropertyMap(element.getProperties());
+        this.properties = new PropertyMapImpl(element.getProperties());
         this.snapshot = getSnapshot(element);
         this.reference = element.getReference(referenceProvider);
     }

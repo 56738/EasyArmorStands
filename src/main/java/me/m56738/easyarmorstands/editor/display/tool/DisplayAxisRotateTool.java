@@ -8,6 +8,7 @@ import me.m56738.easyarmorstands.api.editor.tool.ToolContext;
 import me.m56738.easyarmorstands.api.property.PendingChange;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
+import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.DisplayPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.PropertyType;
@@ -112,7 +113,7 @@ public class DisplayAxisRotateTool implements AxisRotateTool {
         }
 
         @Override
-        public void setChange(double change) {
+        public void setChange(double change) throws ValueChangeException {
             this.change = change;
 
             originalOffset.rotateAxis(change,
@@ -139,19 +140,11 @@ public class DisplayAxisRotateTool implements AxisRotateTool {
                     .mul(originalRotation);
 
             PendingChange locationChange = locationProperty.prepareChange(location);
-            if (locationChange != null) {
-                PendingChange translationChange = translationProperty.prepareChange(currentTranslation);
-                if (translationChange != null) {
-                    PendingChange rotationChange = rotationProperty.prepareChange(currentRotation);
-                    if (rotationChange != null) {
-                        if (locationChange.execute()) {
-                            if (translationChange.execute()) {
-                                rotationChange.execute();
-                            }
-                        }
-                    }
-                }
-            }
+            PendingChange translationChange = translationProperty.prepareChange(currentTranslation);
+            PendingChange rotationChange = rotationProperty.prepareChange(currentRotation);
+            locationChange.execute();
+            translationChange.execute();
+            rotationChange.execute();
         }
 
         @Override
@@ -160,7 +153,7 @@ public class DisplayAxisRotateTool implements AxisRotateTool {
         }
 
         @Override
-        public void revert() {
+        public void revert() throws ValueChangeException {
             locationProperty.setValue(originalLocation);
             translationProperty.setValue(originalTranslation);
             rotationProperty.setValue(originalRotation);

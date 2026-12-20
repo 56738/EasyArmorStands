@@ -3,7 +3,9 @@ package me.m56738.easyarmorstands.menu.slot;
 import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.menu.button.MenuIcon;
 import me.m56738.easyarmorstands.api.property.Property;
+import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.menu.click.MenuClick;
+import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.platform.PlatformTypes;
 import me.m56738.easyarmorstands.platform.api.inventory.ItemStack;
 import me.m56738.easyarmorstands.platform.inventory.PlatformItemStack;
@@ -33,12 +35,12 @@ public class ItemPropertySlot implements MenuSlot {
         if (item.isEmpty()) {
             return MenuButtonSlot.createItem(
                     MenuIcon.of(eas.platform().getItemType(ItemTypeKeys.GLASS_PANE).createItemStack()),
-                    property.getType().getName(),
+                    eas.propertyTypeRegistry().name(property.getType()),
                     Component.empty(),
                     List.of(),
                     locale);
         } else {
-            return item.withCustomName(MenuButtonSlot.formatCustomName(property.getType().getName(), item.effectiveName(), locale));
+            return item.withCustomName(MenuButtonSlot.formatCustomName(eas.propertyTypeRegistry().name(property.getType()), item.effectiveName(), locale));
         }
     }
 
@@ -62,11 +64,15 @@ public class ItemPropertySlot implements MenuSlot {
             // Event is still cancelled, swap the items ourselves to prevent duplication
             ItemStack itemInCursor = click.cursor();
             ItemStack itemInProperty = property.getValue();
-            if (property.setValue(itemInCursor)) {
-                click.player().setItemOnCursor(itemInProperty);
-                property.commit();
-                click.menu().updateItem(click.index());
+            try {
+                property.setValue(itemInCursor);
+            } catch (ValueChangeException e) {
+                PlatformTypes.internal(click.player()).sendMessage(Message.error(e.getReason()));
+                return;
             }
+            click.player().setItemOnCursor(itemInProperty);
+            eas.historyManager().commit(PlatformTypes.internal(click.player()), null);
+            click.menu().updateItem(click.index());
         });
     }
 }

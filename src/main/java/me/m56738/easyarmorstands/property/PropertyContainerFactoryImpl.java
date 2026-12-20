@@ -4,6 +4,7 @@ import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.api.property.PropertyContainerFactory;
+import me.m56738.easyarmorstands.api.property.PropertyRegistry;
 import me.m56738.easyarmorstands.group.property.GroupPropertyContainer;
 import me.m56738.easyarmorstands.platform.PlatformTypes;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
@@ -37,5 +38,10 @@ public class PropertyContainerFactoryImpl implements PropertyContainerFactory {
         } else {
             return new GroupPropertyContainer(containers);
         }
+    }
+
+    @Override
+    public PropertyRegistry createRegistry(Element element) {
+        return new PropertyRegistryImpl(element, eas.propertyTypeRegistry());
     }
 }

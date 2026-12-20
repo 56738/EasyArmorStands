@@ -33,12 +33,13 @@ public class SimpleEntityElement<E extends PlatformEntity> implements Configurab
     protected final EasyArmorStandsCommon eas;
     private final E entity;
     private final SimpleEntityElementType<E> type;
-    private final PropertyRegistry properties = PropertyRegistry.create(this);
+    private final PropertyRegistry properties;
 
     public SimpleEntityElement(EasyArmorStandsCommon eas, E entity, SimpleEntityElementType<E> type) {
         this.eas = eas;
         this.entity = entity;
         this.type = type;
+        this.properties = eas.propertyContainerFactory().createRegistry(this);
     }
 
     @Override

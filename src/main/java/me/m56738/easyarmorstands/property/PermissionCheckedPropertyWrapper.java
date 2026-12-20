@@ -3,14 +3,13 @@ package me.m56738.easyarmorstands.property;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.property.PendingChange;
 import me.m56738.easyarmorstands.api.property.Property;
+import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.PropertyType;
 import me.m56738.easyarmorstands.element.ElementAccessChecker;
-import me.m56738.easyarmorstands.permission.Permissions;
+import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.platform.PlatformTypes;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
-import net.kyori.adventure.text.Component;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 class PermissionCheckedPropertyWrapper<T> implements Property<T> {
     private final Property<T> property;
@@ -31,7 +30,7 @@ class PermissionCheckedPropertyWrapper<T> implements Property<T> {
             return hasPermissionCache;
         }
 
-        boolean result = Permissions.canChange(PlatformTypes.internal(player), property.getType());
+        boolean result = accessChecker.hasPropertyPermission(PlatformTypes.internal(player), property.getType());
         hasPermissionCache = result;
         return result;
     }
@@ -46,36 +45,26 @@ class PermissionCheckedPropertyWrapper<T> implements Property<T> {
         return property.getValue();
     }
 
-    private boolean isAllowed(T value) {
-        if (!hasPermission()) {
-            return false;
+    private void checkAllowed(T value) throws ValueChangeException {
+        if (!hasPermission() || !accessChecker.canChangeProperty(PlatformTypes.internal(player), element, property, value)) {
+            throw new ValueChangeException(Message.component("easyarmorstands.error.cannot-change"));
         }
-        return accessChecker.canChangeProperty(PlatformTypes.internal(player), element, property, value);
     }
 
     @Override
-    public boolean setValue(@NotNull T value) {
-        if (!isAllowed(value)) {
-            return false;
-        }
-        return property.setValue(value);
+    public void setValue(@NotNull T value) throws ValueChangeException {
+        checkAllowed(value);
+        property.setValue(value);
     }
 
     @Override
-    public @Nullable PendingChange prepareChange(@NotNull T value) {
-        if (!isAllowed(value)) {
-            return null;
-        }
+    public PendingChange prepareChange(@NotNull T value) throws ValueChangeException {
+        checkAllowed(value);
         return property.prepareChange(value);
     }
 
     @Override
     public boolean canChange(@NotNull Player player) {
         return hasPermission();
-    }
-
-    @Override
-    public void commit(@Nullable Component description) {
-        property.commit(description);
     }
 }

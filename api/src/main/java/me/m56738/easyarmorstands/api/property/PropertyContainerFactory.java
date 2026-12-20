@@ -40,4 +40,10 @@ public interface PropertyContainerFactory {
      * @return a property container with permission checks and history tracking
      */
     PropertyContainer create(Collection<Element> elements, Player player);
+
+    /**
+     * Creates the property registry of an element.
+     * The element should hold on to it and return it from {@link Element#getProperties()}.
+     */
+    PropertyRegistry createRegistry(Element element);
 }

@@ -7,14 +7,15 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
+import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
-import me.m56738.easyarmorstands.api.property.type.PropertyFormatter;
 import me.m56738.easyarmorstands.command.CommandDefinition;
 import me.m56738.easyarmorstands.command.selection.SelectionResolver;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
 import me.m56738.easyarmorstands.platform.command.CommandSource;
 import me.m56738.easyarmorstands.platform.reference.Reference;
+import me.m56738.easyarmorstands.property.type.PropertyTypeRegistryImpl;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 
@@ -23,12 +24,12 @@ import java.util.Optional;
 public class NameCommand<S> implements CommandDefinition<S> {
     private final CommandAdapter<S> adapter;
     private final SelectionResolver<S> selectionResolver;
-    private final Reference<PropertyFormatter> propertyFormatter;
+    private final Reference<PropertyTypeRegistryImpl> propertyTypeRegistry;
 
-    public NameCommand(CommandAdapter<S> adapter, SelectionResolver<S> selectionResolver, Reference<PropertyFormatter> propertyFormatter) {
+    public NameCommand(CommandAdapter<S> adapter, SelectionResolver<S> selectionResolver, Reference<PropertyTypeRegistryImpl> propertyTypeRegistry) {
         this.adapter = adapter;
         this.selectionResolver = selectionResolver;
-        this.propertyFormatter = propertyFormatter;
+        this.propertyTypeRegistry = propertyTypeRegistry;
     }
 
     @Override
@@ -61,7 +62,7 @@ public class NameCommand<S> implements CommandDefinition<S> {
             return 0;
         }
         Component text = property.getValue().orElse(null);
-        source.sendMessage(Message.editableText(EntityPropertyTypes.CUSTOM_NAME.getName(), text, "/eas name set"));
+        source.sendMessage(Message.editableText(adapter.require(propertyTypeRegistry).name(EntityPropertyTypes.CUSTOM_NAME), text, "/eas name set"));
         return Command.SINGLE_SUCCESS;
     }
 
@@ -76,12 +77,14 @@ public class NameCommand<S> implements CommandDefinition<S> {
         }
         Property<Boolean> nameVisibleProperty = properties.getOrNull(EntityPropertyTypes.CUSTOM_NAME_VISIBLE);
         boolean hadName = nameProperty.getValue().isPresent();
-        if (!nameProperty.setValue(Optional.of(name))) {
-            source.sendMessage(Message.error("easyarmorstands.error.cannot-change"));
+        try {
+            nameProperty.setValue(Optional.of(name));
+            if (!hadName && nameVisibleProperty != null) {
+                nameVisibleProperty.setValue(true);
+            }
+        } catch (ValueChangeException e) {
+            source.sendMessage(Message.error(e.getReason()));
             return 0;
-        }
-        if (!hadName && nameVisibleProperty != null) {
-            nameVisibleProperty.setValue(true);
         }
         properties.commit();
         source.sendMessage(Message.success("easyarmorstands.success.changed-name", name.colorIfAbsent(NamedTextColor.WHITE)));
@@ -97,12 +100,14 @@ public class NameCommand<S> implements CommandDefinition<S> {
             return 0;
         }
         Property<Boolean> nameVisibleProperty = properties.getOrNull(EntityPropertyTypes.CUSTOM_NAME_VISIBLE);
-        if (!nameProperty.setValue(Optional.empty())) {
-            source.sendMessage(Message.error("easyarmorstands.error.cannot-change"));
+        try {
+            nameProperty.setValue(Optional.empty());
+            if (nameVisibleProperty != null) {
+                nameVisibleProperty.setValue(false);
+            }
+        } catch (ValueChangeException e) {
+            source.sendMessage(Message.error(e.getReason()));
             return 0;
-        }
-        if (nameVisibleProperty != null) {
-            nameVisibleProperty.setValue(false);
         }
         properties.commit();
         source.sendMessage(Message.success("easyarmorstands.success.removed-name"));
@@ -118,12 +123,14 @@ public class NameCommand<S> implements CommandDefinition<S> {
             source.sendMessage(Message.error("easyarmorstands.error.name-unsupported"));
             return 0;
         }
-        if (!property.setValue(visible)) {
-            source.sendMessage(Message.error("easyarmorstands.error.cannot-change"));
+        try {
+            property.setValue(visible);
+        } catch (ValueChangeException e) {
+            source.sendMessage(Message.error(e.getReason()));
             return 0;
         }
         properties.commit();
-        source.sendMessage(Message.success("easyarmorstands.success.changed-name-visibility", adapter.require(propertyFormatter).format(property.getType(), visible)));
+        source.sendMessage(Message.success("easyarmorstands.success.changed-name-visibility", adapter.require(propertyTypeRegistry).format(property.getType(), visible)));
         return Command.SINGLE_SUCCESS;
     }
 }

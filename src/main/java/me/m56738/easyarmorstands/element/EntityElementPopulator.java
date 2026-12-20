@@ -8,8 +8,8 @@ import me.m56738.easyarmorstands.api.element.ConfigurableEntityElement;
 import me.m56738.easyarmorstands.api.element.ElementTypeRegistry;
 import me.m56738.easyarmorstands.api.menu.MenuBuilder;
 import me.m56738.easyarmorstands.api.menu.button.MenuIcon;
-import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyRegistry;
+import me.m56738.easyarmorstands.api.property.ValueAccessor;
 import me.m56738.easyarmorstands.api.property.type.ArmorStandPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.BlockDisplayPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.DisplayPropertyTypes;
@@ -35,19 +35,19 @@ import me.m56738.easyarmorstands.platform.entity.PlatformMannequin;
 import me.m56738.easyarmorstands.platform.entity.PlatformMob;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import me.m56738.easyarmorstands.platform.entity.PlatformTextDisplay;
-import me.m56738.easyarmorstands.property.armorstand.ArmorStandLockProperty;
-import me.m56738.easyarmorstands.property.armorstand.ArmorStandPoseProperty;
-import me.m56738.easyarmorstands.property.display.DisplayLeftRotationProperty;
-import me.m56738.easyarmorstands.property.display.DisplayRightRotationProperty;
-import me.m56738.easyarmorstands.property.display.DisplayScaleProperty;
-import me.m56738.easyarmorstands.property.display.DisplayTranslationProperty;
-import me.m56738.easyarmorstands.property.display.text.TextDisplayBackgroundProperty;
-import me.m56738.easyarmorstands.property.entity.EntityComponentProperty;
-import me.m56738.easyarmorstands.property.entity.EntityEquipmentProperty;
-import me.m56738.easyarmorstands.property.entity.EntityLocationProperty;
-import me.m56738.easyarmorstands.property.entity.EntityOptionalComponentProperty;
-import me.m56738.easyarmorstands.property.entity.EntityScaleProperty;
-import me.m56738.easyarmorstands.property.entity.EntityTagsProperty;
+import me.m56738.easyarmorstands.property.armorstand.ArmorStandLockAccessor;
+import me.m56738.easyarmorstands.property.armorstand.ArmorStandPoseAccessor;
+import me.m56738.easyarmorstands.property.display.DisplayLeftRotationAccessor;
+import me.m56738.easyarmorstands.property.display.DisplayRightRotationAccessor;
+import me.m56738.easyarmorstands.property.display.DisplayScaleAccessor;
+import me.m56738.easyarmorstands.property.display.DisplayTranslationAccessor;
+import me.m56738.easyarmorstands.property.display.text.TextDisplayBackgroundAccessor;
+import me.m56738.easyarmorstands.property.entity.EntityComponentAccessor;
+import me.m56738.easyarmorstands.property.entity.EntityEquipmentAccessor;
+import me.m56738.easyarmorstands.property.entity.EntityLocationAccessor;
+import me.m56738.easyarmorstands.property.entity.EntityOptionalComponentAccessor;
+import me.m56738.easyarmorstands.property.entity.EntityScaleAccessor;
+import me.m56738.easyarmorstands.property.entity.EntityTagsAccessor;
 import me.m56738.easyarmorstands.registry.EntityTypeKeys;
 import me.m56738.easyarmorstands.registry.ItemTypeKeys;
 
@@ -116,25 +116,25 @@ public class EntityElementPopulator {
     }
 
     private void registerEntityProperties(PlatformEntity entity, PropertyRegistry registry) {
-        registry.register(Property.of(EntityPropertyTypes.GLOWING, entity::isGlowing, entity::setGlowing));
-        registry.register(new EntityLocationProperty(entity));
-        registry.register(Property.of(EntityPropertyTypes.SILENT, entity::isSilent, entity::setSilent));
-        registry.register(new EntityTagsProperty(entity));
-        registry.register(new EntityOptionalComponentProperty(EntityPropertyTypes.CUSTOM_NAME, entity, entity::getCustomName, entity::setCustomName));
-        registry.register(Property.of(EntityPropertyTypes.CUSTOM_NAME_VISIBLE, entity::isCustomNameVisible, entity::setCustomNameVisible));
+        registry.register(EntityPropertyTypes.GLOWING, ValueAccessor.of(entity::isGlowing, entity::setGlowing));
+        registry.register(EntityPropertyTypes.LOCATION, new EntityLocationAccessor(entity));
+        registry.register(EntityPropertyTypes.SILENT, ValueAccessor.of(entity::isSilent, entity::setSilent));
+        registry.register(EntityPropertyTypes.TAGS, new EntityTagsAccessor(entity));
+        registry.register(EntityPropertyTypes.CUSTOM_NAME, new EntityOptionalComponentAccessor(EntityPropertyTypes.CUSTOM_NAME, entity, entity::getCustomName, entity::setCustomName));
+        registry.register(EntityPropertyTypes.CUSTOM_NAME_VISIBLE, ValueAccessor.of(entity::isCustomNameVisible, entity::setCustomNameVisible));
     }
 
     private void registerLivingEntityProperties(PlatformLivingEntity entity, PropertyRegistry registry) {
         for (EquipmentSlot slot : EquipmentSlot.values()) {
             if (hasSlot(entity, slot)) {
-                registry.register(new EntityEquipmentProperty(entity, slot));
+                registry.register(EntityPropertyTypes.EQUIPMENT.get(slot), new EntityEquipmentAccessor(entity, slot));
             }
         }
-        registry.register(new EntityScaleProperty(entity));
+        registry.register(EntityPropertyTypes.SCALE, new EntityScaleAccessor(entity));
     }
 
     private void registerMobProperties(PlatformMob entity, PropertyRegistry registry) {
-        registry.register(Property.of(EntityPropertyTypes.AI, entity::hasAI, entity::setAI));
+        registry.register(EntityPropertyTypes.AI, ValueAccessor.of(entity::hasAI, entity::setAI));
     }
 
     private boolean hasSlot(PlatformLivingEntity entity, EquipmentSlot slot) {
@@ -145,81 +145,81 @@ public class EntityElementPopulator {
     }
 
     private void registerArmorStandProperties(PlatformArmorStand entity, PropertyRegistry registry) {
-        registry.register(Property.of(ArmorStandPropertyTypes.ARMS, entity::hasArms, entity::setArms));
-        registry.register(Property.of(ArmorStandPropertyTypes.BASE_PLATE, entity::hasBasePlate, entity::setBasePlate));
-        registry.register(Property.of(ArmorStandPropertyTypes.MARKER, entity::isMarker, entity::setMarker));
-        registry.register(Property.of(ArmorStandPropertyTypes.SIZE,
+        registry.register(ArmorStandPropertyTypes.ARMS, ValueAccessor.of(entity::hasArms, entity::setArms));
+        registry.register(ArmorStandPropertyTypes.BASE_PLATE, ValueAccessor.of(entity::hasBasePlate, entity::setBasePlate));
+        registry.register(ArmorStandPropertyTypes.MARKER, ValueAccessor.of(entity::isMarker, entity::setMarker));
+        registry.register(ArmorStandPropertyTypes.SIZE, ValueAccessor.of(
                 () -> ArmorStandSize.get(entity.isSmall()),
                 size -> entity.setSmall(size.isSmall())));
-        registry.register(Property.of(EntityPropertyTypes.VISIBLE, entity::isVisible, entity::setVisible));
+        registry.register(EntityPropertyTypes.VISIBLE, ValueAccessor.of(entity::isVisible, entity::setVisible));
         if (entity.isCanTickSupported()) {
-            registry.register(Property.of(ArmorStandPropertyTypes.CAN_TICK, entity::canTick, entity::setCanTick));
+            registry.register(ArmorStandPropertyTypes.CAN_TICK, ValueAccessor.of(entity::canTick, entity::setCanTick));
         }
-        registry.register(Property.of(ArmorStandPropertyTypes.GRAVITY, entity::hasGravity, entity::setGravity));
-        registry.register(Property.of(ArmorStandPropertyTypes.INVULNERABLE, entity::isInvulnerable, entity::setInvulnerable));
-        registry.register(new ArmorStandLockProperty(entity));
+        registry.register(ArmorStandPropertyTypes.GRAVITY, ValueAccessor.of(entity::hasGravity, entity::setGravity));
+        registry.register(ArmorStandPropertyTypes.INVULNERABLE, ValueAccessor.of(entity::isInvulnerable, entity::setInvulnerable));
+        registry.register(ArmorStandPropertyTypes.LOCK, new ArmorStandLockAccessor(entity));
         for (ArmorStandPart part : ArmorStandPart.values()) {
-            registry.register(new ArmorStandPoseProperty(entity, part));
+            registry.register(ArmorStandPropertyTypes.POSE.get(part), new ArmorStandPoseAccessor(entity, part));
         }
     }
 
     private void registerMannequinProperties(PlatformMannequin entity, PropertyRegistry registry) {
-        registry.register(Property.of(MannequinPropertyTypes.MAIN_HAND, entity::getMainHand, entity::setMainHand));
-        registry.register(Property.of(MannequinPropertyTypes.PROFILE, entity::getProfile, entity::setProfile));
-        registry.register(Property.of(MannequinPropertyTypes.IMMOVABLE, entity::isImmovable, entity::setImmovable));
-        registry.register(new EntityOptionalComponentProperty(MannequinPropertyTypes.DESCRIPTION, entity, entity::getDescription, entity::setDescription));
-        registry.register(Property.of(MannequinPropertyTypes.POSE, entity::getPose, entity::setPose));
-        registry.register(Property.of(MannequinPropertyTypes.SKIN_PART_VISIBLE.get(SkinPart.CAPE), entity::isCapeVisible, entity::setCapeVisible));
-        registry.register(Property.of(MannequinPropertyTypes.SKIN_PART_VISIBLE.get(SkinPart.JACKET), entity::isJacketVisible, entity::setJacketVisible));
-        registry.register(Property.of(MannequinPropertyTypes.SKIN_PART_VISIBLE.get(SkinPart.LEFT_SLEEVE), entity::isLeftSleeveVisible, entity::setLeftSleeveVisible));
-        registry.register(Property.of(MannequinPropertyTypes.SKIN_PART_VISIBLE.get(SkinPart.RIGHT_SLEEVE), entity::isRightSleeveVisible, entity::setRightSleeveVisible));
-        registry.register(Property.of(MannequinPropertyTypes.SKIN_PART_VISIBLE.get(SkinPart.LEFT_PANTS), entity::isLeftPantsVisible, entity::setLeftPantsVisible));
-        registry.register(Property.of(MannequinPropertyTypes.SKIN_PART_VISIBLE.get(SkinPart.RIGHT_PANTS), entity::isRightPantsVisible, entity::setRightPantsVisible));
-        registry.register(Property.of(MannequinPropertyTypes.SKIN_PART_VISIBLE.get(SkinPart.HAT), entity::isHatVisible, entity::setHatVisible));
+        registry.register(MannequinPropertyTypes.MAIN_HAND, ValueAccessor.of(entity::getMainHand, entity::setMainHand));
+        registry.register(MannequinPropertyTypes.PROFILE, ValueAccessor.of(entity::getProfile, entity::setProfile));
+        registry.register(MannequinPropertyTypes.IMMOVABLE, ValueAccessor.of(entity::isImmovable, entity::setImmovable));
+        registry.register(MannequinPropertyTypes.DESCRIPTION, new EntityOptionalComponentAccessor(MannequinPropertyTypes.DESCRIPTION, entity, entity::getDescription, entity::setDescription));
+        registry.register(MannequinPropertyTypes.POSE, ValueAccessor.of(entity::getPose, entity::setPose));
+        registry.register(MannequinPropertyTypes.SKIN_PART_VISIBLE.get(SkinPart.CAPE), ValueAccessor.of(entity::isCapeVisible, entity::setCapeVisible));
+        registry.register(MannequinPropertyTypes.SKIN_PART_VISIBLE.get(SkinPart.JACKET), ValueAccessor.of(entity::isJacketVisible, entity::setJacketVisible));
+        registry.register(MannequinPropertyTypes.SKIN_PART_VISIBLE.get(SkinPart.LEFT_SLEEVE), ValueAccessor.of(entity::isLeftSleeveVisible, entity::setLeftSleeveVisible));
+        registry.register(MannequinPropertyTypes.SKIN_PART_VISIBLE.get(SkinPart.RIGHT_SLEEVE), ValueAccessor.of(entity::isRightSleeveVisible, entity::setRightSleeveVisible));
+        registry.register(MannequinPropertyTypes.SKIN_PART_VISIBLE.get(SkinPart.LEFT_PANTS), ValueAccessor.of(entity::isLeftPantsVisible, entity::setLeftPantsVisible));
+        registry.register(MannequinPropertyTypes.SKIN_PART_VISIBLE.get(SkinPart.RIGHT_PANTS), ValueAccessor.of(entity::isRightPantsVisible, entity::setRightPantsVisible));
+        registry.register(MannequinPropertyTypes.SKIN_PART_VISIBLE.get(SkinPart.HAT), ValueAccessor.of(entity::isHatVisible, entity::setHatVisible));
     }
 
     private void registerDisplayProperties(PlatformDisplay entity, PropertyRegistry registry) {
-        registry.register(new DisplayTranslationProperty(entity));
-        registry.register(new DisplayLeftRotationProperty(entity));
-        registry.register(new DisplayScaleProperty(entity));
-        registry.register(new DisplayRightRotationProperty(entity));
-        registry.register(Property.of(DisplayPropertyTypes.BILLBOARD, entity::getBillboard, entity::setBillboard));
-        registry.register(Property.ofNullable(DisplayPropertyTypes.BRIGHTNESS, entity::getBrightness, entity::setBrightness));
-        registry.register(Property.of(DisplayPropertyTypes.BOX_WIDTH, entity::getDisplayWidth, entity::setDisplayWidth));
-        registry.register(Property.of(DisplayPropertyTypes.BOX_HEIGHT, entity::getDisplayHeight, entity::setDisplayHeight));
-        registry.register(Property.ofNullable(DisplayPropertyTypes.GLOW_COLOR, entity::getGlowColorOverride, entity::setGlowColorOverride));
-        registry.register(Property.of(DisplayPropertyTypes.VIEW_RANGE, entity::getViewRange, entity::setViewRange));
-        registry.register(Property.of(DisplayPropertyTypes.INTERPOLATION_DURATION, entity::getInterpolationDuration, entity::setInterpolationDuration));
-        registry.register(Property.of(DisplayPropertyTypes.TELEPORT_DURATION, entity::getTeleportDuration, entity::setTeleportDuration));
+        registry.register(DisplayPropertyTypes.TRANSLATION, new DisplayTranslationAccessor(entity));
+        registry.register(DisplayPropertyTypes.LEFT_ROTATION, new DisplayLeftRotationAccessor(entity));
+        registry.register(DisplayPropertyTypes.SCALE, new DisplayScaleAccessor(entity));
+        registry.register(DisplayPropertyTypes.RIGHT_ROTATION, new DisplayRightRotationAccessor(entity));
+        registry.register(DisplayPropertyTypes.BILLBOARD, ValueAccessor.of(entity::getBillboard, entity::setBillboard));
+        registry.register(DisplayPropertyTypes.BRIGHTNESS, ValueAccessor.ofNullable(entity::getBrightness, entity::setBrightness));
+        registry.register(DisplayPropertyTypes.BOX_WIDTH, ValueAccessor.of(entity::getDisplayWidth, entity::setDisplayWidth));
+        registry.register(DisplayPropertyTypes.BOX_HEIGHT, ValueAccessor.of(entity::getDisplayHeight, entity::setDisplayHeight));
+        registry.register(DisplayPropertyTypes.GLOW_COLOR, ValueAccessor.ofNullable(entity::getGlowColorOverride, entity::setGlowColorOverride));
+        registry.register(DisplayPropertyTypes.VIEW_RANGE, ValueAccessor.of(entity::getViewRange, entity::setViewRange));
+        registry.register(DisplayPropertyTypes.INTERPOLATION_DURATION, ValueAccessor.of(entity::getInterpolationDuration, entity::setInterpolationDuration));
+        registry.register(DisplayPropertyTypes.TELEPORT_DURATION, ValueAccessor.of(entity::getTeleportDuration, entity::setTeleportDuration));
     }
 
     private void registerItemDisplayProperties(PlatformItemDisplay entity, PropertyRegistry registry) {
-        registry.register(Property.of(ItemDisplayPropertyTypes.ITEM, entity::getItemStack, entity::setItemStack));
-        registry.register(Property.of(ItemDisplayPropertyTypes.TRANSFORM, entity::getItemDisplayTransform, entity::setItemDisplayTransform));
+        registry.register(ItemDisplayPropertyTypes.ITEM, ValueAccessor.of(entity::getItemStack, entity::setItemStack));
+        registry.register(ItemDisplayPropertyTypes.TRANSFORM, ValueAccessor.of(entity::getItemDisplayTransform, entity::setItemDisplayTransform));
     }
 
     private void registerBlockDisplayProperties(PlatformBlockDisplay entity, PropertyRegistry registry) {
-        registry.register(Property.of(BlockDisplayPropertyTypes.BLOCK, entity::getBlock, entity::setBlock));
+        registry.register(BlockDisplayPropertyTypes.BLOCK, ValueAccessor.of(entity::getBlock, entity::setBlock));
     }
 
     private void registerTextDisplayProperties(PlatformTextDisplay entity, PropertyRegistry registry) {
-        registry.register(Property.of(TextDisplayPropertyTypes.ALIGNMENT, entity::getAlignment, entity::setAlignment));
-        registry.register(new TextDisplayBackgroundProperty(entity));
-        registry.register(Property.of(TextDisplayPropertyTypes.LINE_WIDTH, entity::getLineWidth, entity::setLineWidth));
-        registry.register(Property.of(TextDisplayPropertyTypes.SEE_THROUGH, entity::isSeeThrough, entity::setSeeThrough));
-        registry.register(Property.of(TextDisplayPropertyTypes.SHADOW, entity::isShadowed, entity::setShadowed));
-        registry.register(new EntityComponentProperty(TextDisplayPropertyTypes.TEXT, entity, entity::getText, entity::setText));
+        registry.register(TextDisplayPropertyTypes.ALIGNMENT, ValueAccessor.of(entity::getAlignment, entity::setAlignment));
+        registry.register(TextDisplayPropertyTypes.BACKGROUND, new TextDisplayBackgroundAccessor(entity));
+        registry.register(TextDisplayPropertyTypes.LINE_WIDTH, ValueAccessor.of(entity::getLineWidth, entity::setLineWidth));
+        registry.register(TextDisplayPropertyTypes.SEE_THROUGH, ValueAccessor.of(entity::isSeeThrough, entity::setSeeThrough));
+        registry.register(TextDisplayPropertyTypes.SHADOW, ValueAccessor.of(entity::isShadowed, entity::setShadowed));
+        registry.register(TextDisplayPropertyTypes.TEXT, new EntityComponentAccessor(TextDisplayPropertyTypes.TEXT, entity, entity::getText, entity::setText));
     }
 
     private void registerInteractionProperties(PlatformInteraction entity, PropertyRegistry registry) {
-        registry.register(Property.of(DisplayPropertyTypes.BOX_WIDTH, entity::getInteractionWidth, entity::setInteractionWidth));
-        registry.register(Property.of(DisplayPropertyTypes.BOX_HEIGHT, entity::getInteractionHeight, entity::setInteractionHeight));
-        registry.register(Property.of(InteractionPropertyTypes.RESPONSIVE, entity::isResponsive, entity::setResponsive));
+        registry.register(DisplayPropertyTypes.BOX_WIDTH, ValueAccessor.of(entity::getInteractionWidth, entity::setInteractionWidth));
+        registry.register(DisplayPropertyTypes.BOX_HEIGHT, ValueAccessor.of(entity::getInteractionHeight, entity::setInteractionHeight));
+        registry.register(InteractionPropertyTypes.RESPONSIVE, ValueAccessor.of(entity::isResponsive, entity::setResponsive));
     }
 
     private void registerItemFrameProperties(PlatformItemFrame entity, PropertyRegistry registry) {
-        registry.register(Property.of(ItemFramePropertyTypes.ITEM, entity::getItem, entity::setItem));
-        registry.register(Property.of(ItemFramePropertyTypes.FIXED, entity::isFixed, entity::setFixed));
-        registry.register(Property.of(EntityPropertyTypes.VISIBLE, entity::isVisible, entity::setVisible));
+        registry.register(ItemFramePropertyTypes.ITEM, ValueAccessor.of(entity::getItem, entity::setItem));
+        registry.register(ItemFramePropertyTypes.FIXED, ValueAccessor.of(entity::isFixed, entity::setFixed));
+        registry.register(EntityPropertyTypes.VISIBLE, ValueAccessor.of(entity::isVisible, entity::setVisible));
     }
 }

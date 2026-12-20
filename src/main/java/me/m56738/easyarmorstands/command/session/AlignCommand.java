@@ -7,6 +7,7 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
+import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
 import me.m56738.easyarmorstands.command.CommandDefinition;
 import me.m56738.easyarmorstands.command.selection.SelectionResolver;
@@ -23,7 +24,6 @@ import org.joml.Vector3dc;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Locale;
-
 
 public class AlignCommand<S> implements CommandDefinition<S> {
     private final CommandAdapter<S> adapter;
@@ -72,8 +72,10 @@ public class AlignCommand<S> implements CommandDefinition<S> {
         Location location = property.getValue();
         Vector3dc position = axis.snap(location.position(), value, offsetVector, new Vector3d());
         location = location.withPosition(position);
-        if (!property.setValue(location)) {
-            source.sendMessage(Message.error("easyarmorstands.error.cannot-move"));
+        try {
+            property.setValue(location);
+        } catch (ValueChangeException e) {
+            source.sendMessage(Message.error(e.getReason()));
             return 0;
         }
         properties.commit();

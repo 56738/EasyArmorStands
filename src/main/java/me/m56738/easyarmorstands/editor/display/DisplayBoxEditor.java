@@ -3,6 +3,7 @@ package me.m56738.easyarmorstands.editor.display;
 import me.m56738.easyarmorstands.api.property.PendingChange;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
+import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.DisplayPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
 import me.m56738.easyarmorstands.api.util.BoundingBox;
@@ -76,7 +77,7 @@ public class DisplayBoxEditor implements BoundingBoxEditor {
         }
 
         @Override
-        public boolean setCenter(Vector3dc center) {
+        public void setCenter(Vector3dc center) throws ValueChangeException {
             Vector3d delta = center.sub(0, getHeight() / 2, 0, new Vector3d()).sub(originalLocation.position());
 
             // Move box by modifying the location
@@ -90,13 +91,8 @@ public class DisplayBoxEditor implements BoundingBoxEditor {
             PendingChange translationChange = translationProperty.prepareChange(translation);
 
             // Only execute changes if both are allowed
-            if (locationChange != null && translationChange != null) {
-                if (locationChange.execute()) {
-                    translationChange.execute();
-                    return true;
-                }
-            }
-            return false;
+            locationChange.execute();
+            translationChange.execute();
         }
 
         @Override
@@ -105,8 +101,8 @@ public class DisplayBoxEditor implements BoundingBoxEditor {
         }
 
         @Override
-        public boolean setWidth(float width) {
-            return widthProperty.setValue(width);
+        public void setWidth(float width) throws ValueChangeException {
+            widthProperty.setValue(width);
         }
 
         @Override
@@ -115,12 +111,12 @@ public class DisplayBoxEditor implements BoundingBoxEditor {
         }
 
         @Override
-        public boolean setHeight(float height) {
-            return heightProperty.setValue(height);
+        public void setHeight(float height) throws ValueChangeException {
+            heightProperty.setValue(height);
         }
 
         @Override
-        public void revert() {
+        public void revert() throws ValueChangeException {
             locationProperty.setValue(originalLocation);
             translationProperty.setValue(originalTranslation);
             widthProperty.setValue(originalWidth);

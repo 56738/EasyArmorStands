@@ -9,6 +9,7 @@ import me.m56738.easyarmorstands.api.editor.context.UpdateContext;
 import me.m56738.easyarmorstands.api.editor.tool.ScaleToolSession;
 import me.m56738.easyarmorstands.api.particle.LineParticle;
 import me.m56738.easyarmorstands.api.particle.ParticleColor;
+import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.editor.input.tool.ActivateInput;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.util.Cursor3D;
@@ -75,7 +76,7 @@ public class ScaleToolLayer extends ToolLayer implements ValueLayer<Double> {
         if (active) {
             double change = toolSession.snapChange(distance / initialDistance, session.snapper());
             distance = change * initialDistance;
-            toolSession.setChange(change);
+            applyChange(() -> toolSession.setChange(change));
             delta.normalize(distance); // adjust the length of delta to the snapped value
         } else {
             canActivate = distance > ACTIVATION_DISTANCE;
@@ -131,7 +132,7 @@ public class ScaleToolLayer extends ToolLayer implements ValueLayer<Double> {
     }
 
     @Override
-    public void setValue(Double value) {
+    public void setValue(Double value) throws ValueChangeException {
         toolSession.setValue(value);
         hasManualInput = true;
         cursor.stop();

@@ -9,14 +9,6 @@ import org.jetbrains.annotations.Nullable;
 import java.util.function.Consumer;
 
 public interface PropertyContainer {
-    @Contract(pure = true)
-    static @NotNull PropertyContainer immutable(@NotNull PropertyContainer container) {
-        if (container instanceof ImmutablePropertyContainer) {
-            return container;
-        }
-        return new ImmutablePropertyContainer(container);
-    }
-
     void forEach(@NotNull Consumer<@NotNull Property<?>> consumer);
 
     @Contract(pure = true)

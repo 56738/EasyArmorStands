@@ -6,6 +6,7 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
+import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
 import me.m56738.easyarmorstands.command.CommandDefinition;
 import me.m56738.easyarmorstands.command.selection.SelectionResolver;
@@ -64,8 +65,10 @@ public class PitchCommand<S> implements CommandDefinition<S> {
             source.sendMessage(Message.error("easyarmorstands.error.property-not-supported"));
             return 0;
         }
-        if (!property.setValue(property.getValue().withPitch(value))) {
-            source.sendMessage(Message.error("easyarmorstands.error.cannot-change"));
+        try {
+            property.setValue(property.getValue().withPitch(value));
+        } catch (ValueChangeException e) {
+            source.sendMessage(Message.error(e.getReason()));
             return 0;
         }
         properties.commit();

@@ -8,6 +8,7 @@ import me.m56738.easyarmorstands.api.property.type.PropertyType;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.permission.Permissions;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
+import me.m56738.easyarmorstands.property.PropertyMapImpl;
 import me.m56738.easyarmorstands.property.TrackedPropertyContainer;
 import me.m56738.easyarmorstands.util.PropertyCopier;
 
@@ -16,7 +17,7 @@ import java.util.List;
 
 public class Clipboard {
     private final EasyArmorStandsCommon eas;
-    private final PropertyMap properties = new PropertyMap();
+    private final PropertyMap properties = new PropertyMapImpl();
     private PlatformPlayer player;
 
     Clipboard(EasyArmorStandsCommon eas, PlatformPlayer player) {
@@ -52,10 +53,14 @@ public class Clipboard {
 
     public <T> void handlePropertyShiftClick(Property<T> property) {
         PropertyType<T> type = property.getType();
-        if (player.hasPermission(Permissions.CLIPBOARD) && Permissions.canCopy(player, type)) {
+        if (player.hasPermission(Permissions.CLIPBOARD) && canCopy(type)) {
             properties.put(type, property.getValue());
-            player.sendMessage(Message.success("easyarmorstands.success.property-copied", type.getName()));
+            player.sendMessage(Message.success("easyarmorstands.success.property-copied", eas.propertyTypeRegistry().name(type)));
         }
+    }
+
+    public boolean canCopy(PropertyType<?> type) {
+        return Permissions.canCopy(player, eas.propertyTypeRegistry().getDefinition(type));
     }
 
     private void removeDisallowed() {
@@ -63,7 +68,7 @@ public class Clipboard {
         properties.forEach(property -> types.add(property.getType()));
 
         for (PropertyType<?> type : types) {
-            if (!Permissions.canCopy(player, type)) {
+            if (!canCopy(type)) {
                 properties.remove(type);
             }
         }

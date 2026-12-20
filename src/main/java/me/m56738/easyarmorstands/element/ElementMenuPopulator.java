@@ -75,7 +75,7 @@ public class ElementMenuPopulator {
             ButtonHandler handler = canTickProperty != null
                     ? new GravityHandler(eas, property, canTickProperty)
                     : new BooleanHandler(eas, property);
-            return new PropertyButtonBuilder<>(property, eas.propertyFormatter())
+            return new PropertyButtonBuilder<>(property, eas.propertyTypeRegistry())
                     .icon(MenuIcon.of(eas.platform().getItemType(ItemTypeKeys.FEATHER).createItemStack()))
                     .handler(handler);
         });
@@ -91,7 +91,7 @@ public class ElementMenuPopulator {
             ButtonHandler handler = customNameVisibleProperty != null
                     ? new CustomNameHandler(eas, property, customNameVisibleProperty)
                     : new OptionalComponentHandler(eas, property);
-            return new PropertyButtonBuilder<>(property, eas.propertyFormatter())
+            return new PropertyButtonBuilder<>(property, eas.propertyTypeRegistry())
                     .icon(MenuIcon.of(eas.platform().getItemType(ItemTypeKeys.NAME_TAG).createItemStack()))
                     .handler(handler);
         });
@@ -180,7 +180,7 @@ public class ElementMenuPopulator {
         }
 
         private <T> void addButton(PropertyType<T> type, Function<Property<T>, ? extends ButtonHandler> handlerProvider, MenuIcon icon, Component... description) {
-            addButton(type, property -> new PropertyButtonBuilder<>(property, eas.propertyFormatter())
+            addButton(type, property -> new PropertyButtonBuilder<>(property, eas.propertyTypeRegistry())
                     .icon(icon)
                     .description(description)
                     .handler(handlerProvider.apply(property)));

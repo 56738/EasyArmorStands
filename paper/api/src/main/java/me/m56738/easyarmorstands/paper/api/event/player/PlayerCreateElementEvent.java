@@ -17,7 +17,7 @@ public class PlayerCreateElementEvent extends PlayerEvent implements Cancellable
     public PlayerCreateElementEvent(@NotNull Player who, @NotNull ElementType type, @NotNull PropertyContainer properties) {
         super(who);
         this.type = type;
-        this.properties = PropertyContainer.immutable(properties);
+        this.properties = properties;
     }
 
     public static @NotNull HandlerList getHandlerList() {

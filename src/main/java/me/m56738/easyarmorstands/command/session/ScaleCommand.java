@@ -13,6 +13,7 @@ import me.m56738.easyarmorstands.api.element.EditableElement;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
+import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.DisplayPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
 import me.m56738.easyarmorstands.command.CommandDefinition;
@@ -20,6 +21,8 @@ import me.m56738.easyarmorstands.command.selection.SelectionResolver;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
 import me.m56738.easyarmorstands.platform.command.CommandSource;
+import me.m56738.easyarmorstands.platform.reference.Reference;
+import me.m56738.easyarmorstands.property.type.PropertyTypeRegistryImpl;
 import me.m56738.easyarmorstands.util.Util;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextColor;
@@ -31,10 +34,12 @@ import java.util.Locale;
 public class ScaleCommand<S> implements CommandDefinition<S> {
     private final CommandAdapter<S> adapter;
     private final SelectionResolver<S> selectionResolver;
+    private final Reference<PropertyTypeRegistryImpl> propertyTypeRegistry;
 
-    public ScaleCommand(CommandAdapter<S> adapter, SelectionResolver<S> selectionResolver) {
+    public ScaleCommand(CommandAdapter<S> adapter, SelectionResolver<S> selectionResolver, Reference<PropertyTypeRegistryImpl> propertyTypeRegistry) {
         this.adapter = adapter;
         this.selectionResolver = selectionResolver;
+        this.propertyTypeRegistry = propertyTypeRegistry;
     }
 
     @Override
@@ -73,7 +78,16 @@ public class ScaleCommand<S> implements CommandDefinition<S> {
             return 0;
         }
         ScaleToolSession toolSession = scaleTool.start();
-        toolSession.setValue(value);
+        try {
+            toolSession.setValue(value);
+        } catch (ValueChangeException e) {
+            try {
+                toolSession.revert();
+            } catch (ValueChangeException ignored) {
+            }
+            source.sendMessage(Message.error(e.getReason()));
+            return 0;
+        }
         toolSession.commit(toolSession.getDescription());
         source.sendMessage(Message.success("easyarmorstands.success.changed-scale", Util.formatScale(value)));
         return Command.SINGLE_SUCCESS;
@@ -89,7 +103,7 @@ public class ScaleCommand<S> implements CommandDefinition<S> {
         }
         float value = axis.getValue(property.getValue());
         source.sendMessage(Message.editableValue(
-                property.getType().getName()
+                adapter.require(propertyTypeRegistry).name(property.getType())
                         .append(Component.space())
                         .append(Component.text(axis.getName(), TextColor.color(axis.getColor()))),
                 Util.formatScale(value),
@@ -108,8 +122,10 @@ public class ScaleCommand<S> implements CommandDefinition<S> {
         }
         Vector3f scale = new Vector3f(property.getValue());
         axis.setValue(scale, value);
-        if (!property.setValue(scale)) {
-            source.sendMessage(Message.error("easyarmorstands.error.cannot-change"));
+        try {
+            property.setValue(scale);
+        } catch (ValueChangeException e) {
+            source.sendMessage(Message.error(e.getReason()));
             return 0;
         }
         properties.commit();

@@ -148,6 +148,7 @@
   "easyarmorstands.error.nothing-selected": "You are not editing an entity.",
   "easyarmorstands.error.nothing-to-redo": "No changes left to redo.",
   "easyarmorstands.error.nothing-to-undo": "No changes left to undo.",
+  "easyarmorstands.error.outside-world": "This location is outside of the world.",
   "easyarmorstands.error.plotsquared.deny-create": "Can't spawn this entity here.",
   "easyarmorstands.error.plotsquared.deny-destroy": "Can't delete this entity here.",
   "easyarmorstands.error.plotsquared.deny-select": "Can't select this entity here.",

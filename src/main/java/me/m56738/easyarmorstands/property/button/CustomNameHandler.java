@@ -35,9 +35,9 @@ public class CustomNameHandler implements ButtonHandler {
             context.closeMenu();
             eas.platform().getScheduler().runTask(() -> {
                 DialogBuilder builder = eas.createDialogBuilder(player);
-                builder.setTitle(property.getType().getName());
-                builder.addEntry(new OptionalTextDialogEntry("text", property));
-                builder.addEntry(new BooleanDialogEntry("visible", customNameVisibleProperty));
+                builder.setTitle(eas.propertyTypeRegistry().name(property.getType()));
+                builder.addEntry(new OptionalTextDialogEntry("text", eas.propertyTypeRegistry().name(property.getType()), property));
+                builder.addEntry(new BooleanDialogEntry("visible", eas.propertyTypeRegistry().name(customNameVisibleProperty.getType()), customNameVisibleProperty));
                 player.showDialog(builder.build());
             });
         }

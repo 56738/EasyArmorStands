@@ -2,6 +2,7 @@ package me.m56738.easyarmorstands.property.button;
 
 import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.property.Property;
+import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.platform.api.color.ARGBColor;
 
 import java.util.Optional;
@@ -17,11 +18,11 @@ public class TextBackgroundHandler extends ToggleHandler<Optional<ARGBColor>> {
     }
 
     @Override
-    protected boolean toggleNextValue() {
+    protected void toggleNextValue() throws ValueChangeException {
         if (property.getValue().isPresent()) {
-            return property.setValue(Optional.empty());
+            property.setValue(Optional.empty());
         } else {
-            return property.setValue(Optional.of(ARGBColor.of(0)));
+            property.setValue(Optional.of(ARGBColor.of(0)));
         }
     }
 }

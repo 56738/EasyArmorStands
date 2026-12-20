@@ -15,15 +15,19 @@ import me.m56738.easyarmorstands.element.DisplayElement;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
 import me.m56738.easyarmorstands.platform.command.CommandSource;
+import me.m56738.easyarmorstands.platform.reference.Reference;
+import me.m56738.easyarmorstands.property.type.PropertyTypeRegistryImpl;
 import net.kyori.adventure.text.Component;
 
 public class ShearCommand<S> implements CommandDefinition<S> {
     private final CommandAdapter<S> adapter;
     private final SelectionResolver<S> selectionResolver;
+    private final Reference<PropertyTypeRegistryImpl> propertyTypeRegistry;
 
-    public ShearCommand(CommandAdapter<S> adapter, SelectionResolver<S> selectionResolver) {
+    public ShearCommand(CommandAdapter<S> adapter, SelectionResolver<S> selectionResolver, Reference<PropertyTypeRegistryImpl> propertyTypeRegistry) {
         this.adapter = adapter;
         this.selectionResolver = selectionResolver;
+        this.propertyTypeRegistry = propertyTypeRegistry;
     }
 
     @Override
@@ -47,7 +51,7 @@ public class ShearCommand<S> implements CommandDefinition<S> {
             return 0;
         }
         PropertyContainer properties = selectionResolver.properties(source, element);
-        session.pushLayer(new DisplayShearLayer(session, properties, displayElement));
+        session.pushLayer(new DisplayShearLayer(session, properties, displayElement, adapter.require(propertyTypeRegistry).name(DisplayPropertyTypes.RIGHT_ROTATION)));
         return Command.SINGLE_SUCCESS;
     }
 }

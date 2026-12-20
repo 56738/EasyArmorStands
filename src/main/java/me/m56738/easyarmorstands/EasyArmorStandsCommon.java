@@ -73,6 +73,7 @@ import me.m56738.easyarmorstands.element.ReferenceProviderImpl;
 import me.m56738.easyarmorstands.element.SimpleEntityElementProvider;
 import me.m56738.easyarmorstands.element.TextDisplayElementType;
 import me.m56738.easyarmorstands.event.EventDispatcher;
+import me.m56738.easyarmorstands.formatter.ValueFormattersImpl;
 import me.m56738.easyarmorstands.history.History;
 import me.m56738.easyarmorstands.history.HistoryManager;
 import me.m56738.easyarmorstands.history.action.ActionFactory;
@@ -90,6 +91,7 @@ import me.m56738.easyarmorstands.menu.MenuButtonCollector;
 import me.m56738.easyarmorstands.menu.MenuListener;
 import me.m56738.easyarmorstands.menu.MenuManagerImpl;
 import me.m56738.easyarmorstands.menu.layout.MenuLayout;
+import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.message.MessageManager;
 import me.m56738.easyarmorstands.message.TranslationManager;
 import me.m56738.easyarmorstands.particle.ParticleProviderFactory;
@@ -108,7 +110,6 @@ import me.m56738.easyarmorstands.platform.event.EventType;
 import me.m56738.easyarmorstands.platform.inventory.PlatformItemStack;
 import me.m56738.easyarmorstands.platform.reference.Holder;
 import me.m56738.easyarmorstands.property.PropertyContainerFactoryImpl;
-import me.m56738.easyarmorstands.property.PropertyFormatterImpl;
 import me.m56738.easyarmorstands.property.type.DefaultPropertyTypes;
 import me.m56738.easyarmorstands.property.type.PropertyTypeRegistryImpl;
 import me.m56738.easyarmorstands.registry.EntityTypeKeys;
@@ -152,7 +153,7 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
     private @Nullable PropertyTypeRegistryImpl propertyTypeRegistry;
     private @Nullable EntityElementProviderRegistryImpl entityElementProviderRegistry;
     private @Nullable SessionManagerImpl sessionManager;
-    private final PropertyFormatterImpl propertyFormatter = new PropertyFormatterImpl();
+    private final ValueFormattersImpl valueFormatters = new ValueFormattersImpl();
     private final MenuManagerImpl menuManager = new MenuManagerImpl(this);
     private @Nullable PropertyContainerFactoryImpl propertyContainerFactory;
     private @Nullable ElementAccessChecker elementAccessChecker;
@@ -196,7 +197,8 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
         CommandBuilder<S> builder = new CommandBuilder<>(root);
         SelectionResolver<S> resolver = new SelectionResolver<>(adapter,
                 holder.map(EasyArmorStandsCommon::sessionManager),
-                holder.map(EasyArmorStandsCommon::propertyContainerFactory));
+                holder.map(EasyArmorStandsCommon::propertyContainerFactory),
+                holder.map(EasyArmorStandsCommon::propertyTypeRegistry));
 
         GiveCommand<S> giveCommand = new GiveCommand<>(adapter,
                 holder.map(EasyArmorStandsCommon::sessionManager),
@@ -211,21 +213,21 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
         builder.register(new AlignCommand<>(adapter, resolver));
         builder.register(new RegisterCommand<>(adapter, holder.map(EasyArmorStandsCommon::entityElementResolver)));
         builder.register(new UnregisterCommand<>(adapter, holder.map(EasyArmorStandsCommon::entityElementResolver)));
-        builder.register(new ClipboardCommand<>(adapter, holder.map(EasyArmorStandsCommon::clipboardManager), holder.map(EasyArmorStandsCommon::propertyFormatter)));
+        builder.register(new ClipboardCommand<>(adapter, holder.map(EasyArmorStandsCommon::clipboardManager), holder.map(EasyArmorStandsCommon::propertyTypeRegistry)));
         builder.register(new HistoryCommand<>(adapter, holder.map(EasyArmorStandsCommon::historyManager)));
         builder.register(new UndoCommand<>(adapter, holder.map(EasyArmorStandsCommon::historyManager)));
         builder.register(new RedoCommand<>(adapter, holder.map(EasyArmorStandsCommon::historyManager)));
         builder.register(new OpenCommand<>(adapter, resolver, holder.map(EasyArmorStandsCommon::entityElementResolver)));
         builder.register(new InfoCommand<>(adapter, resolver));
         builder.register(new ResetCommand<>(adapter, resolver));
-        builder.register(new NameCommand<>(adapter, resolver, holder.map(EasyArmorStandsCommon::propertyFormatter)));
-        builder.register(new DescriptionCommand<>(adapter, resolver));
-        builder.register(new CanTickCommand<>(adapter, resolver, holder.map(EasyArmorStandsCommon::propertyFormatter)));
-        builder.register(new ScaleCommand<>(adapter, resolver));
-        builder.register(new PositionCommand<>(adapter, resolver, holder.map(EasyArmorStandsCommon::propertyFormatter)));
+        builder.register(new NameCommand<>(adapter, resolver, holder.map(EasyArmorStandsCommon::propertyTypeRegistry)));
+        builder.register(new DescriptionCommand<>(adapter, resolver, holder.map(EasyArmorStandsCommon::propertyTypeRegistry)));
+        builder.register(new CanTickCommand<>(adapter, resolver, holder.map(EasyArmorStandsCommon::propertyTypeRegistry)));
+        builder.register(new ScaleCommand<>(adapter, resolver, holder.map(EasyArmorStandsCommon::propertyTypeRegistry)));
+        builder.register(new PositionCommand<>(adapter, resolver, holder.map(EasyArmorStandsCommon::propertyTypeRegistry)));
         builder.register(new YawCommand<>(adapter, resolver));
         builder.register(new PitchCommand<>(adapter, resolver));
-        builder.register(new BlockCommand<>(adapter, resolver, holder.map(EasyArmorStandsCommon::propertyFormatter)));
+        builder.register(new BlockCommand<>(adapter, resolver, holder.map(EasyArmorStandsCommon::propertyTypeRegistry)));
         EntityGroupSelector<S> groupSelector = new EntityGroupSelector<>(adapter, resolver,
                 holder.map(EasyArmorStandsCommon::elementAccessChecker),
                 holder.map(EasyArmorStandsCommon::entityElementResolver),
@@ -247,12 +249,12 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
         builder.register(new SetCommand<>(adapter, resolver));
         builder.register(new CopyCommand<>(adapter, resolver, holder.map(EasyArmorStandsCommon::clipboardManager)));
         builder.register(new PasteCommand<>(adapter, resolver, holder.map(EasyArmorStandsCommon::clipboardManager)));
-        builder.register(new BrightnessCommand<>(adapter, resolver, holder.map(EasyArmorStandsCommon::propertyFormatter)));
-        builder.register(new BoxCommand<>(adapter, resolver, holder.map(EasyArmorStandsCommon::propertyFormatter)));
-        builder.register(new TextCommand<>(adapter, resolver, holder.map(EasyArmorStandsCommon::propertyFormatter)));
-        builder.register(new GlowCommand<>(adapter, resolver, holder.map(EasyArmorStandsCommon::propertyFormatter)));
-        builder.register(new ShearCommand<>(adapter, resolver));
-        builder.register(new ViewRangeCommand<>(adapter, resolver, holder.map(EasyArmorStandsCommon::propertyFormatter)));
+        builder.register(new BrightnessCommand<>(adapter, resolver, holder.map(EasyArmorStandsCommon::propertyTypeRegistry)));
+        builder.register(new BoxCommand<>(adapter, resolver, holder.map(EasyArmorStandsCommon::propertyTypeRegistry)));
+        builder.register(new TextCommand<>(adapter, resolver, holder.map(EasyArmorStandsCommon::propertyTypeRegistry)));
+        builder.register(new GlowCommand<>(adapter, resolver, holder.map(EasyArmorStandsCommon::propertyTypeRegistry)));
+        builder.register(new ShearCommand<>(adapter, resolver, holder.map(EasyArmorStandsCommon::propertyTypeRegistry)));
+        builder.register(new ViewRangeCommand<>(adapter, resolver, holder.map(EasyArmorStandsCommon::propertyTypeRegistry)));
         platformCommands.accept(builder, resolver);
 
         registrar.register(builder.build());
@@ -296,7 +298,7 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
         propertyTypeRegistry = new PropertyTypeRegistryImpl();
         entityElementProviderRegistry = new EntityElementProviderRegistryImpl();
 
-        new DefaultPropertyTypes(propertyTypeRegistry);
+        DefaultPropertyTypes.registerAll(propertyTypeRegistry, valueFormatters);
 
         ArmorStandElementType armorStandElementType = new ArmorStandElementType(this);
         elementTypeRegistry.register(armorStandElementType);
@@ -336,8 +338,8 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
         messageManager.load(config);
 
         sessionManager = new SessionManagerImpl(eventDispatcher(), sessionToolProvider(), this);
-        elementAccessChecker = new ElementAccessChecker(eventDispatcher());
-        historyManager = new HistoryManager(referenceProvider(), elementAccessChecker, eventDispatcher(), propertyFormatter);
+        elementAccessChecker = new ElementAccessChecker(eventDispatcher(), propertyTypeRegistry);
+        historyManager = new HistoryManager(referenceProvider(), elementAccessChecker, eventDispatcher(), propertyTypeRegistry);
         clipboardManager = new ClipboardManager(this);
         propertyContainerFactory = new PropertyContainerFactoryImpl(this);
         entityElementResolver = new EntityElementResolverImpl(particleProviderFactory(), entityElementProviderRegistry);
@@ -492,8 +494,8 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
     public abstract boolean isColorPickerSupported(ItemStack item);
 
     @Override
-    public PropertyFormatterImpl propertyFormatter() {
-        return propertyFormatter;
+    public ValueFormattersImpl valueFormatters() {
+        return valueFormatters;
     }
 
     @Override
@@ -549,7 +551,9 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
     }
 
     public DialogBuilder createDialogBuilder(PlatformPlayer player) {
-        return new DialogBuilder(platform.getDialogFactory(), player.locale());
+        return new DialogBuilder(platform.getDialogFactory(), player.locale(),
+                () -> historyManager().commit(player, null),
+                reason -> player.sendMessage(Message.error(reason)));
     }
 
     @SuppressWarnings("PatternValidation")

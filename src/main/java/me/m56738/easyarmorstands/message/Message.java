@@ -54,6 +54,10 @@ public class Message {
         return format(MessageStyle.WARNING, key, args);
     }
 
+    public static Component error(Component component) {
+        return format(MessageStyle.ERROR, component);
+    }
+
     public static Component error(String key) {
         return format(MessageStyle.ERROR, key);
     }

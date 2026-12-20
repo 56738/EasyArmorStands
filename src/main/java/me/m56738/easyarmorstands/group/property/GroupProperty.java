@@ -2,11 +2,10 @@ package me.m56738.easyarmorstands.group.property;
 
 import me.m56738.easyarmorstands.api.property.PendingChange;
 import me.m56738.easyarmorstands.api.property.Property;
+import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.PropertyType;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
-import net.kyori.adventure.text.Component;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -54,28 +53,42 @@ public class GroupProperty<T> implements Property<T> {
         return Objects.requireNonNull(best);
     }
 
+    /**
+     * Succeeds if the value of at least one element was changed.
+     */
     @Override
-    public boolean setValue(@NotNull T value) {
+    public void setValue(@NotNull T value) throws ValueChangeException {
+        ValueChangeException failure = null;
         boolean changed = false;
         for (Property<T> property : properties) {
-            if (property.setValue(value)) {
+            try {
+                property.setValue(value);
                 changed = true;
+            } catch (ValueChangeException e) {
+                failure = e;
             }
         }
-        return changed;
+        if (!changed && failure != null) {
+            throw failure;
+        }
     }
 
+    /**
+     * Prepares the change for every element which allows it.
+     */
     @Override
-    public @Nullable PendingChange prepareChange(@NotNull T value) {
+    public PendingChange prepareChange(@NotNull T value) throws ValueChangeException {
+        ValueChangeException failure = null;
         List<PendingChange> changes = new ArrayList<>(properties.size());
         for (Property<T> property : properties) {
-            PendingChange change = property.prepareChange(value);
-            if (change != null) {
-                changes.add(change);
+            try {
+                changes.add(property.prepareChange(value));
+            } catch (ValueChangeException e) {
+                failure = e;
             }
         }
-        if (changes.isEmpty()) {
-            return null;
+        if (changes.isEmpty() && failure != null) {
+            throw failure;
         }
         return new GroupPendingChange(changes);
     }
@@ -88,12 +101,5 @@ public class GroupProperty<T> implements Property<T> {
             }
         }
         return false;
-    }
-
-    @Override
-    public void commit(@Nullable Component description) {
-        for (Property<T> property : properties) {
-            property.commit(description);
-        }
     }
 }

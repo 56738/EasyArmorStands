@@ -2,6 +2,7 @@ package me.m56738.easyarmorstands.util;
 
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
+import me.m56738.easyarmorstands.api.property.ValueChangeException;
 
 public class PropertyCopier {
     private int successCount;
@@ -17,18 +18,23 @@ public class PropertyCopier {
 
     public void copyProperties(PropertyContainer destination, PropertyContainer source) {
         source.forEach(p -> {
-            if (copyProperty(destination, p)) {
-                successCount++;
-            } else {
+            try {
+                if (copyProperty(destination, p)) {
+                    successCount++;
+                } else {
+                    failureCount++;
+                }
+            } catch (ValueChangeException e) {
                 failureCount++;
             }
         });
     }
 
-    private <T> boolean copyProperty(PropertyContainer destination, Property<T> source) {
+    private <T> boolean copyProperty(PropertyContainer destination, Property<T> source) throws ValueChangeException {
         Property<T> property = destination.getOrNull(source.getType());
         if (property != null) {
-            return property.setValue(source.getValue());
+            property.setValue(source.getValue());
+            return true;
         }
         return false;
     }

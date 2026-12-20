@@ -4,6 +4,9 @@ import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.context.ClickContext;
 import me.m56738.easyarmorstands.api.editor.input.Input;
 import me.m56738.easyarmorstands.api.editor.tool.ToolSession;
+import me.m56738.easyarmorstands.api.property.ValueChangeException;
+import me.m56738.easyarmorstands.message.Message;
+import me.m56738.easyarmorstands.platform.PlatformTypes;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.Style;
@@ -37,7 +40,11 @@ public class AbortInput implements Input {
 
     @Override
     public void execute(@NotNull ClickContext context) {
-        toolSession.revert();
+        try {
+            toolSession.revert();
+        } catch (ValueChangeException e) {
+            PlatformTypes.internal(session.player()).sendMessage(Message.error(e.getReason()));
+        }
         session.popLayer();
     }
 }

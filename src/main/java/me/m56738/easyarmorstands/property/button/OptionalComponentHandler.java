@@ -36,8 +36,8 @@ public class OptionalComponentHandler implements ButtonHandler {
             context.closeMenu();
             eas.platform().getScheduler().runTask(() -> {
                 DialogBuilder builder = eas.createDialogBuilder(player);
-                builder.setTitle(property.getType().getName());
-                builder.addEntry(new OptionalTextDialogEntry("text", property));
+                builder.setTitle(eas.propertyTypeRegistry().name(property.getType()));
+                builder.addEntry(new OptionalTextDialogEntry("text", eas.propertyTypeRegistry().name(property.getType()), property));
                 player.showDialog(builder.build());
             });
         }

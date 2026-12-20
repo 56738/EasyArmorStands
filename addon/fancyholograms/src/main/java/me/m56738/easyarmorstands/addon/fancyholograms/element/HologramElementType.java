@@ -8,23 +8,28 @@ import de.oliver.fancyholograms.api.data.ItemHologramData;
 import de.oliver.fancyholograms.api.data.TextHologramData;
 import de.oliver.fancyholograms.api.hologram.Hologram;
 import me.m56738.easyarmorstands.addon.fancyholograms.FancyHologramsAddon;
-import me.m56738.easyarmorstands.addon.fancyholograms.property.HologramDataProperty;
-import me.m56738.easyarmorstands.addon.fancyholograms.property.HologramLocationProperty;
+import me.m56738.easyarmorstands.addon.fancyholograms.property.HologramDataAccessor;
+import me.m56738.easyarmorstands.addon.fancyholograms.property.HologramLocationAccessor;
 import me.m56738.easyarmorstands.addon.fancyholograms.property.HologramPropertyTypes;
-import me.m56738.easyarmorstands.addon.fancyholograms.property.block.BlockHologramBlockProperty;
-import me.m56738.easyarmorstands.addon.fancyholograms.property.display.DisplayHologramBillboardProperty;
-import me.m56738.easyarmorstands.addon.fancyholograms.property.display.DisplayHologramScaleProperty;
-import me.m56738.easyarmorstands.addon.fancyholograms.property.item.ItemHologramItemProperty;
-import me.m56738.easyarmorstands.addon.fancyholograms.property.text.TextHologramAlignmentProperty;
-import me.m56738.easyarmorstands.addon.fancyholograms.property.text.TextHologramBackgroundProperty;
-import me.m56738.easyarmorstands.addon.fancyholograms.property.text.TextHologramSeeThroughProperty;
-import me.m56738.easyarmorstands.addon.fancyholograms.property.text.TextHologramShadowProperty;
-import me.m56738.easyarmorstands.addon.fancyholograms.property.text.TextHologramTextProperty;
+import me.m56738.easyarmorstands.addon.fancyholograms.property.block.BlockHologramBlockAccessor;
+import me.m56738.easyarmorstands.addon.fancyholograms.property.display.DisplayHologramBillboardAccessor;
+import me.m56738.easyarmorstands.addon.fancyholograms.property.display.DisplayHologramScaleAccessor;
+import me.m56738.easyarmorstands.addon.fancyholograms.property.item.ItemHologramItemAccessor;
+import me.m56738.easyarmorstands.addon.fancyholograms.property.text.TextHologramAlignmentAccessor;
+import me.m56738.easyarmorstands.addon.fancyholograms.property.text.TextHologramBackgroundAccessor;
+import me.m56738.easyarmorstands.addon.fancyholograms.property.text.TextHologramSeeThroughAccessor;
+import me.m56738.easyarmorstands.addon.fancyholograms.property.text.TextHologramShadowAccessor;
+import me.m56738.easyarmorstands.addon.fancyholograms.property.text.TextHologramTextAccessor;
 import me.m56738.easyarmorstands.api.EasyArmorStands;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.ElementType;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
+import me.m56738.easyarmorstands.api.property.type.BlockDisplayPropertyTypes;
+import me.m56738.easyarmorstands.api.property.type.DisplayPropertyTypes;
+import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
+import me.m56738.easyarmorstands.api.property.type.ItemDisplayPropertyTypes;
+import me.m56738.easyarmorstands.api.property.type.TextDisplayPropertyTypes;
 import me.m56738.easyarmorstands.paper.api.EasyArmorStandsPaper;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
 import me.m56738.easyarmorstands.platform.paper.api.PaperNativeAdapter;
@@ -50,28 +55,28 @@ public class HologramElementType implements ElementType {
         HologramElement element = new HologramElement(eas, this, manager, hologram, addon);
         HologramData data = hologram.getData();
         PaperNativeAdapter adapter = eas.adapter();
-        element.getProperties().register(new HologramDataProperty(hologram));
-        element.getProperties().register(new HologramLocationProperty(adapter, hologram));
+        element.getProperties().register(HologramPropertyTypes.DATA, new HologramDataAccessor(hologram));
+        element.getProperties().register(EntityPropertyTypes.LOCATION, new HologramLocationAccessor(adapter, hologram));
         if (data instanceof DisplayHologramData) {
             DisplayHologramData displayData = (DisplayHologramData) data;
-            element.getProperties().register(new DisplayHologramScaleProperty(hologram, displayData));
-            element.getProperties().register(new DisplayHologramBillboardProperty(adapter, hologram, displayData));
+            element.getProperties().register(DisplayPropertyTypes.SCALE, new DisplayHologramScaleAccessor(hologram, displayData));
+            element.getProperties().register(DisplayPropertyTypes.BILLBOARD, new DisplayHologramBillboardAccessor(adapter, hologram, displayData));
         }
         if (data instanceof ItemHologramData) {
             ItemHologramData itemData = (ItemHologramData) data;
-            element.getProperties().register(new ItemHologramItemProperty(adapter, hologram, itemData));
+            element.getProperties().register(ItemDisplayPropertyTypes.ITEM, new ItemHologramItemAccessor(adapter, hologram, itemData));
         }
         if (data instanceof BlockHologramData) {
             BlockHologramData blockData = (BlockHologramData) data;
-            element.getProperties().register(new BlockHologramBlockProperty(adapter, hologram, blockData));
+            element.getProperties().register(BlockDisplayPropertyTypes.BLOCK, new BlockHologramBlockAccessor(adapter, hologram, blockData));
         }
         if (data instanceof TextHologramData) {
             TextHologramData textData = (TextHologramData) data;
-            element.getProperties().register(new TextHologramTextProperty(hologram, textData));
-            element.getProperties().register(new TextHologramShadowProperty(hologram, textData));
-            element.getProperties().register(new TextHologramSeeThroughProperty(hologram, textData));
-            element.getProperties().register(new TextHologramAlignmentProperty(adapter, hologram, textData));
-            element.getProperties().register(new TextHologramBackgroundProperty(hologram, textData));
+            element.getProperties().register(HologramPropertyTypes.TEXT, new TextHologramTextAccessor(hologram, textData));
+            element.getProperties().register(TextDisplayPropertyTypes.SHADOW, new TextHologramShadowAccessor(hologram, textData));
+            element.getProperties().register(TextDisplayPropertyTypes.SEE_THROUGH, new TextHologramSeeThroughAccessor(hologram, textData));
+            element.getProperties().register(TextDisplayPropertyTypes.ALIGNMENT, new TextHologramAlignmentAccessor(adapter, hologram, textData));
+            element.getProperties().register(TextDisplayPropertyTypes.BACKGROUND, new TextHologramBackgroundAccessor(hologram, textData));
         }
         return element;
     }

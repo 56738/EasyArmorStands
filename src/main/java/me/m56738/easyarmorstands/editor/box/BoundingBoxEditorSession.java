@@ -1,5 +1,6 @@
 package me.m56738.easyarmorstands.editor.box;
 
+import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.util.BoundingBox;
 import net.kyori.adventure.text.Component;
 import org.jetbrains.annotations.Contract;
@@ -9,17 +10,17 @@ import org.joml.Vector3dc;
 public interface BoundingBoxEditorSession {
     BoundingBox getBoundingBox();
 
-    boolean setCenter(Vector3dc center);
+    void setCenter(Vector3dc center) throws ValueChangeException;
 
     float getWidth();
 
-    boolean setWidth(float width);
+    void setWidth(float width) throws ValueChangeException;
 
     float getHeight();
 
-    boolean setHeight(float height);
+    void setHeight(float height) throws ValueChangeException;
 
-    void revert();
+    void revert() throws ValueChangeException;
 
     void commit(@Nullable Component description);
 

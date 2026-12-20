@@ -6,8 +6,8 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
+import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.BlockDisplayPropertyTypes;
-import me.m56738.easyarmorstands.api.property.type.PropertyFormatter;
 import me.m56738.easyarmorstands.api.property.type.PropertyType;
 import me.m56738.easyarmorstands.command.CommandDefinition;
 import me.m56738.easyarmorstands.command.selection.SelectionResolver;
@@ -16,17 +16,18 @@ import me.m56738.easyarmorstands.platform.api.block.BlockData;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
 import me.m56738.easyarmorstands.platform.command.CommandSource;
 import me.m56738.easyarmorstands.platform.reference.Reference;
+import me.m56738.easyarmorstands.property.type.PropertyTypeRegistryImpl;
 import net.kyori.adventure.text.Component;
 
 public class BlockCommand<S> implements CommandDefinition<S> {
     private final CommandAdapter<S> adapter;
     private final SelectionResolver<S> selectionResolver;
-    private final Reference<PropertyFormatter> propertyFormatter;
+    private final Reference<PropertyTypeRegistryImpl> propertyTypeRegistry;
 
-    public BlockCommand(CommandAdapter<S> adapter, SelectionResolver<S> selectionResolver, Reference<PropertyFormatter> propertyFormatter) {
+    public BlockCommand(CommandAdapter<S> adapter, SelectionResolver<S> selectionResolver, Reference<PropertyTypeRegistryImpl> propertyTypeRegistry) {
         this.adapter = adapter;
         this.selectionResolver = selectionResolver;
-        this.propertyFormatter = propertyFormatter;
+        this.propertyTypeRegistry = propertyTypeRegistry;
     }
 
     @Override
@@ -40,7 +41,7 @@ public class BlockCommand<S> implements CommandDefinition<S> {
 
     @Override
     public Component description() {
-        return Message.component("easyarmorstands.command.description.set-property", BlockDisplayPropertyTypes.BLOCK.getName());
+        return Message.component("easyarmorstands.command.description.set-property", Component.translatable("easyarmorstands.property.block-display.block.name"));
     }
 
     private int show(CommandContext<S> context) throws CommandSyntaxException {
@@ -51,12 +52,13 @@ public class BlockCommand<S> implements CommandDefinition<S> {
             source.sendMessage(Message.error("easyarmorstands.error.property-not-supported"));
             return 0;
         }
+        PropertyTypeRegistryImpl registry = adapter.require(propertyTypeRegistry);
         PropertyType<BlockData> type = property.getType();
         BlockData value = property.getValue();
         source.sendMessage(Message.editableValue(
-                type.getName(),
-                adapter.require(propertyFormatter).format(type, value),
-                "/eas block " + adapter.require(propertyFormatter).formatAsString(type, value)));
+                registry.name(type),
+                registry.format(type, value),
+                "/eas block " + registry.formatAsString(type, value)));
         return Command.SINGLE_SUCCESS;
     }
 
@@ -69,14 +71,17 @@ public class BlockCommand<S> implements CommandDefinition<S> {
             source.sendMessage(Message.error("easyarmorstands.error.property-not-supported"));
             return 0;
         }
-        if (!property.setValue(value)) {
-            source.sendMessage(Message.error("easyarmorstands.error.cannot-change"));
+        try {
+            property.setValue(value);
+        } catch (ValueChangeException e) {
+            source.sendMessage(Message.error(e.getReason()));
             return 0;
         }
         properties.commit();
+        PropertyTypeRegistryImpl registry = adapter.require(propertyTypeRegistry);
         source.sendMessage(Message.success("easyarmorstands.success.changed-property",
-                property.getType().getName(),
-                adapter.require(propertyFormatter).format(property.getType(), value)));
+                registry.name(property.getType()),
+                registry.format(property.getType(), value)));
         return Command.SINGLE_SUCCESS;
     }
 }

@@ -5,6 +5,7 @@ import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.context.UpdateContext;
 import me.m56738.easyarmorstands.api.editor.layer.ResettableLayer;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
+import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.ArmorStandPropertyTypes;
 import me.m56738.easyarmorstands.editor.input.ReturnInput;
 import me.m56738.easyarmorstands.element.ArmorStandElement;
@@ -30,7 +31,7 @@ public class ArmorStandPartLayer extends ArmorStandLayer implements ResettableLa
     }
 
     @Override
-    public void reset() {
+    public void reset() throws ValueChangeException {
         properties().get(ArmorStandPropertyTypes.POSE.get(part)).setValue(Rotations.ZERO);
         properties().commit();
     }

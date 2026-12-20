@@ -3,6 +3,7 @@ package me.m56738.easyarmorstands.property;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.property.PendingChange;
 import me.m56738.easyarmorstands.api.property.Property;
+import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.history.ChangeTracker;
 
 import java.util.Objects;
@@ -23,15 +24,12 @@ class TrackedPendingChangeWrapper<T> implements PendingChange {
     }
 
     @Override
-    public boolean execute() {
+    public void execute() throws ValueChangeException {
         T oldValue = property.getValue();
         if (Objects.equals(oldValue, value)) {
-            return true;
+            return;
         }
-        if (!pendingChange.execute()) {
-            return false;
-        }
+        pendingChange.execute();
         tracker.recordChange(element, property, oldValue, value);
-        return true;
     }
 }

@@ -8,10 +8,10 @@ import me.m56738.easyarmorstands.api.editor.layer.ElementLayer;
 import me.m56738.easyarmorstands.api.editor.layer.ResettableLayer;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.property.Property;
+import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.BlockDisplayPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.DisplayPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
-import me.m56738.easyarmorstands.api.property.type.PropertyFormatter;
 import me.m56738.easyarmorstands.editor.input.OpenElementMenuInput;
 import me.m56738.easyarmorstands.editor.input.ReturnInput;
 import me.m56738.easyarmorstands.element.DisplayElement;
@@ -22,13 +22,14 @@ import me.m56738.easyarmorstands.platform.api.block.BlockData;
 import me.m56738.easyarmorstands.platform.api.util.Location;
 import me.m56738.easyarmorstands.platform.block.PlatformBlock;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
+import me.m56738.easyarmorstands.property.type.PropertyTypeRegistryImpl;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
 public class DisplayRootLayer extends DisplayLayer implements ElementLayer, ResettableLayer {
     private final Session session;
-    private final PropertyFormatter propertyFormatter;
+    private final PropertyTypeRegistryImpl propertyTypeRegistry;
     private final DisplayElement<?> element;
     private final Property<Location> locationProperty;
     private final Property<BlockData> blockDataProperty;
@@ -37,7 +38,7 @@ public class DisplayRootLayer extends DisplayLayer implements ElementLayer, Rese
     public DisplayRootLayer(EasyArmorStandsCommon eas, Session session, DisplayElement<?> element) {
         super(session, eas.propertyContainerFactory().create(element, session.player()));
         this.session = session;
-        this.propertyFormatter = eas.propertyFormatter();
+        this.propertyTypeRegistry = eas.propertyTypeRegistry();
         this.element = element;
         this.locationProperty = properties().get(EntityPropertyTypes.LOCATION);
         this.blockDataProperty = properties().getOrNull(BlockDisplayPropertyTypes.BLOCK);
@@ -55,12 +56,16 @@ public class DisplayRootLayer extends DisplayLayer implements ElementLayer, Rese
             PlatformBlock block = PlatformTypes.internal(context.block());
             if (block != null) {
                 BlockData blockData = block.getBlockData();
-                if (blockDataProperty.setValue(blockData)) {
-                    properties().commit();
-                    player.sendMessage(Message.success("easyarmorstands.success.changed-block",
-                            propertyFormatter.format(blockDataProperty.getType(), blockData)));
+                try {
+                    blockDataProperty.setValue(blockData);
+                } catch (ValueChangeException e) {
+                    player.sendMessage(Message.error(e.getReason()));
                     return true;
                 }
+                properties().commit();
+                player.sendMessage(Message.success("easyarmorstands.success.changed-block",
+                        propertyTypeRegistry.format(blockDataProperty.getType(), blockData)));
+                return true;
             }
         }
         return false;
@@ -81,7 +86,7 @@ public class DisplayRootLayer extends DisplayLayer implements ElementLayer, Rese
     }
 
     @Override
-    public void reset() {
+    public void reset() throws ValueChangeException {
         properties().get(DisplayPropertyTypes.TRANSLATION).setValue(new Vector3f());
         properties().get(DisplayPropertyTypes.LEFT_ROTATION).setValue(new Quaternionf());
         properties().get(DisplayPropertyTypes.SCALE).setValue(new Vector3f(1));
