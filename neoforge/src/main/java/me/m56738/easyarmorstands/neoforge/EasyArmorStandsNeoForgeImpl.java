@@ -1,6 +1,5 @@
 package me.m56738.easyarmorstands.neoforge;
 
-import me.m56738.easyarmorstands.command.sender.EasCommandSender;
 import me.m56738.easyarmorstands.event.EventDispatcher;
 import me.m56738.easyarmorstands.message.TranslationManager;
 import me.m56738.easyarmorstands.modded.EasyArmorStandsModdedImpl;
@@ -11,7 +10,6 @@ import me.m56738.easyarmorstands.platform.modded.ModdedPlatform;
 import me.m56738.gizmo.neoforge.api.NeoForgeServerGizmos;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.loading.FMLPaths;
-import org.incendo.cloud.CommandManager;
 
 import java.nio.file.Path;
 
@@ -19,8 +17,8 @@ public class EasyArmorStandsNeoForgeImpl extends EasyArmorStandsModdedImpl imple
     private final ModContainer modContainer;
     private final NeoForgeEventDispatcher eventDispatcher = new NeoForgeEventDispatcher();
 
-    public EasyArmorStandsNeoForgeImpl(TranslationManager translationManager, ModdedPlatform platform, CommandManager<EasCommandSender> commandManager, ModContainer modContainer) {
-        super(translationManager, platform, commandManager, NeoForgeServerGizmos.create(), EasyArmorStandsNeoForgeImpl.class.getClassLoader());
+    public EasyArmorStandsNeoForgeImpl(TranslationManager translationManager, ModdedPlatform platform, ModContainer modContainer) {
+        super(translationManager, platform, NeoForgeServerGizmos.create(), EasyArmorStandsNeoForgeImpl.class.getClassLoader());
         this.modContainer = modContainer;
     }
 

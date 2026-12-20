@@ -1,5 +1,6 @@
 package me.m56738.easyarmorstands.api.editor;
 
+import me.m56738.easyarmorstands.api.EasyArmorStands;
 import me.m56738.easyarmorstands.api.editor.button.Button;
 import me.m56738.easyarmorstands.api.editor.input.InputProvider;
 import me.m56738.easyarmorstands.api.editor.layer.Layer;
@@ -74,15 +75,9 @@ public interface Session {
     @NotNull EyeRay eyeRay();
 
     /**
-     * Returns the properties of an element, but with added permission checks and history tracking.
-     * <p>
-     * Changes will be performed immediately (if allowed).
-     * History actions are created when any property container tracked by the player is
-     * {@link PropertyContainer#commit() committed}.
-     *
-     * @param element the element whose properties should be returned
-     * @return a property container with permission checks and history tracking
+     * @deprecated Use {@link EasyArmorStands#propertyContainerFactory()}
      */
+    @Deprecated
     @Contract(pure = true)
     @NotNull PropertyContainer properties(@NotNull Element element);
 

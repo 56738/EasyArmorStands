@@ -1,5 +1,9 @@
 package me.m56738.easyarmorstands.paper.command.element.display;
 
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import com.mojang.brigadier.context.CommandContext;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import io.papermc.paper.command.brigadier.CommandSourceStack;
 import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.ArmorStandPart;
 import me.m56738.easyarmorstands.api.ArmorStandSize;
@@ -8,16 +12,16 @@ import me.m56738.easyarmorstands.api.editor.layer.ElementSelectionLayer;
 import me.m56738.easyarmorstands.api.element.EditableElement;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.ElementType;
-import me.m56738.easyarmorstands.api.element.ElementTypeRegistry;
 import me.m56738.easyarmorstands.api.element.SelectableElement;
 import me.m56738.easyarmorstands.api.property.PropertyMap;
 import me.m56738.easyarmorstands.api.property.type.DisplayPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.ItemDisplayPropertyTypes;
-import me.m56738.easyarmorstands.command.requirement.RequireElementSelection;
-import me.m56738.easyarmorstands.command.sender.EasPlayer;
-import me.m56738.easyarmorstands.command.util.ElementSelection;
+import me.m56738.easyarmorstands.command.CommandDefinition;
+import me.m56738.easyarmorstands.command.selection.ElementSelection;
+import me.m56738.easyarmorstands.command.selection.SelectionResolver;
 import me.m56738.easyarmorstands.element.ArmorStandElement;
+import me.m56738.easyarmorstands.element.ElementAccessChecker;
 import me.m56738.easyarmorstands.group.Group;
 import me.m56738.easyarmorstands.group.layer.GroupRootLayer;
 import me.m56738.easyarmorstands.history.action.Action;
@@ -25,9 +29,13 @@ import me.m56738.easyarmorstands.history.action.ElementCreateAction;
 import me.m56738.easyarmorstands.history.action.ElementDestroyAction;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.permission.Permissions;
+import me.m56738.easyarmorstands.platform.command.CommandAdapter;
+import me.m56738.easyarmorstands.platform.command.CommandSource;
+import me.m56738.easyarmorstands.platform.entity.Player;
 import me.m56738.easyarmorstands.platform.paper.PaperAdapter;
 import me.m56738.easyarmorstands.platform.paper.entity.PaperArmorStand;
 import me.m56738.easyarmorstands.platform.paper.inventory.PaperItemStack;
+import me.m56738.easyarmorstands.platform.reference.Reference;
 import me.m56738.easyarmorstands.platform.util.Rotations;
 import me.m56738.easyarmorstands.registry.EntityTypeKeys;
 import me.m56738.easyarmorstands.util.ArmorStandPartInfo;
@@ -39,10 +47,6 @@ import org.bukkit.entity.ItemDisplay;
 import org.bukkit.inventory.EntityEquipment;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.SkullMeta;
-import org.incendo.cloud.annotations.Command;
-import org.incendo.cloud.annotations.CommandDescription;
-import org.incendo.cloud.annotations.Permission;
-import org.incendo.cloud.annotations.processing.CommandContainer;
 import org.joml.Math;
 import org.joml.Matrix4d;
 import org.joml.Matrix4dc;
@@ -53,19 +57,37 @@ import org.joml.Vector3f;
 import java.util.ArrayList;
 import java.util.List;
 
-@CommandContainer
-public class ConvertCommand {
-    @Command("eas convert")
-    @Permission(Permissions.CONVERT)
-    @CommandDescription("easyarmorstands.command.description.convert")
-    @RequireElementSelection
-    public void convert(
-            EasyArmorStandsCommon eas,
-            EasPlayer sender,
-            Session session,
-            ElementSelection selection,
-            ElementTypeRegistry elementTypeRegistry) {
-        ElementType itemDisplayType = elementTypeRegistry.get(EntityTypeKeys.ITEM_DISPLAY);
+public class ConvertCommand implements CommandDefinition<CommandSourceStack> {
+    private final CommandAdapter<CommandSourceStack> adapter;
+    private final SelectionResolver<CommandSourceStack> selectionResolver;
+    private final Reference<EasyArmorStandsCommon> common;
+
+    public ConvertCommand(CommandAdapter<CommandSourceStack> adapter, SelectionResolver<CommandSourceStack> selectionResolver, Reference<EasyArmorStandsCommon> common) {
+        this.adapter = adapter;
+        this.selectionResolver = selectionResolver;
+        this.common = common;
+    }
+
+    @Override
+    public LiteralArgumentBuilder<CommandSourceStack> create() {
+        return LiteralArgumentBuilder.<CommandSourceStack>literal("convert")
+                .requires(adapter.permission(Permissions.CONVERT))
+                .executes(this::run);
+    }
+
+    @Override
+    public Component description() {
+        return Component.translatable("easyarmorstands.command.description.convert");
+    }
+
+    private int run(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+        CommandSource source = adapter.mapSource(context.getSource());
+        Player player = adapter.requireExecutorPlayer(source);
+        EasyArmorStandsCommon common = adapter.require(this.common);
+        Session session = selectionResolver.session(context);
+        ElementSelection selection = selectionResolver.selection(context);
+        ElementAccessChecker accessChecker = common.elementAccessChecker();
+        ElementType itemDisplayType = common.elementTypeRegistry().get(EntityTypeKeys.ITEM_DISPLAY);
 
         List<Element> createdElements = new ArrayList<>();
         List<Action> allActions = new ArrayList<>();
@@ -112,29 +134,29 @@ public class ConvertCommand {
             }
 
             List<Action> actions = new ArrayList<>();
-            convert(eas, sender, entity, equipment.getHelmet(), ArmorStandPart.HEAD, ItemDisplay.ItemDisplayTransform.HEAD, headMatrix, actions, createdElements, itemDisplayType);
-            convert(eas, sender, entity, equipment.getItemInMainHand(), ArmorStandPart.RIGHT_ARM, ItemDisplay.ItemDisplayTransform.THIRDPERSON_RIGHTHAND, rightMatrix, actions, createdElements, itemDisplayType);
-            convert(eas, sender, entity, equipment.getItemInOffHand(), ArmorStandPart.LEFT_ARM, ItemDisplay.ItemDisplayTransform.THIRDPERSON_LEFTHAND, leftMatrix, actions, createdElements, itemDisplayType);
+            convert(common, accessChecker, player, entity, equipment.getHelmet(), ArmorStandPart.HEAD, ItemDisplay.ItemDisplayTransform.HEAD, headMatrix, actions, createdElements, itemDisplayType);
+            convert(common, accessChecker, player, entity, equipment.getItemInMainHand(), ArmorStandPart.RIGHT_ARM, ItemDisplay.ItemDisplayTransform.THIRDPERSON_RIGHTHAND, rightMatrix, actions, createdElements, itemDisplayType);
+            convert(common, accessChecker, player, entity, equipment.getItemInOffHand(), ArmorStandPart.LEFT_ARM, ItemDisplay.ItemDisplayTransform.THIRDPERSON_LEFTHAND, leftMatrix, actions, createdElements, itemDisplayType);
             if (!actions.isEmpty()) {
-                actions.add(new ElementDestroyAction(eas, element));
+                actions.add(new ElementDestroyAction(common, element));
                 entity.remove();
                 count++;
             }
             allActions.addAll(actions);
         }
 
-        sender.history().push(allActions, Message.component("easyarmorstands.history.converted-armor-stand"));
+        common.getHistory(player).push(allActions, Message.component("easyarmorstands.history.converted-armor-stand"));
 
         if (!foundArmorStand) {
             // None of the elements are armor stands
-            sender.sendMessage(Message.error("easyarmorstands.error.convert-unsupported"));
+            source.sendMessage(Message.error("easyarmorstands.error.convert-unsupported"));
         } else if (count == 0) {
             // Nothing happened
-            sender.sendMessage(Message.error("easyarmorstands.error.cannot-convert"));
+            source.sendMessage(Message.error("easyarmorstands.error.cannot-convert"));
         } else if (count == 1) {
-            sender.sendMessage(Message.success("easyarmorstands.success.armor-stand-converted"));
+            source.sendMessage(Message.success("easyarmorstands.success.armor-stand-converted"));
         } else {
-            sender.sendMessage(Message.success("easyarmorstands.success.armor-stand-converted.multiple", Component.text(count)));
+            source.sendMessage(Message.success("easyarmorstands.success.armor-stand-converted.multiple", Component.text(count)));
         }
 
         GroupRootLayer groupRootLayer = session.findLayer(GroupRootLayer.class);
@@ -144,7 +166,7 @@ public class ConvertCommand {
             session.returnToLayer(groupRootLayer);
             for (Element element : createdElements) {
                 if (element instanceof EditableElement editableElement) {
-                    if (sender.canEditElement(editableElement)) {
+                    if (accessChecker.canEdit(player, editableElement)) {
                         group.addMember(editableElement);
                     }
                 }
@@ -159,13 +181,14 @@ public class ConvertCommand {
                         .toList());
             }
         }
+        return count;
     }
 
     private boolean isSkull(ItemStack item) {
         return item != null && item.getItemMeta() instanceof SkullMeta;
     }
 
-    private void convert(EasyArmorStandsCommon eas, EasPlayer sender, ArmorStand entity, ItemStack item, ArmorStandPart part, ItemDisplay.ItemDisplayTransform itemTransform, Matrix4dc matrix, List<Action> actions, List<Element> elements, ElementType itemDisplayType) {
+    private void convert(EasyArmorStandsCommon common, ElementAccessChecker accessChecker, Player player, ArmorStand entity, ItemStack item, ArmorStandPart part, ItemDisplay.ItemDisplayTransform itemTransform, Matrix4dc matrix, List<Action> actions, List<Element> elements, ElementType itemDisplayType) {
         if (item == null || item.getType().isAir()) {
             return;
         }
@@ -192,7 +215,7 @@ public class ConvertCommand {
         properties.put(DisplayPropertyTypes.LEFT_ROTATION, transform.getUnnormalizedRotation(new Quaternionf()));
         properties.put(DisplayPropertyTypes.SCALE, transform.getScale(new Vector3d()).get(new Vector3f()));
 
-        if (!sender.canCreateElement(itemDisplayType, properties)) {
+        if (!accessChecker.canCreate(player, itemDisplayType, properties)) {
             return;
         }
 
@@ -201,7 +224,7 @@ public class ConvertCommand {
             return;
         }
 
-        actions.add(new ElementCreateAction(eas, element));
+        actions.add(new ElementCreateAction(common, element));
         elements.add(element);
     }
 }

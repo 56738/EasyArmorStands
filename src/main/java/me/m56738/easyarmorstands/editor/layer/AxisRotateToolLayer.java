@@ -1,5 +1,7 @@
 package me.m56738.easyarmorstands.editor.layer;
 
+import com.mojang.brigadier.arguments.ArgumentType;
+import com.mojang.brigadier.arguments.DoubleArgumentType;
 import me.m56738.easyarmorstands.api.Axis;
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.context.EnterContext;
@@ -9,12 +11,9 @@ import me.m56738.easyarmorstands.api.editor.tool.AxisRotateToolSession;
 import me.m56738.easyarmorstands.api.particle.CircleParticle;
 import me.m56738.easyarmorstands.api.particle.LineParticle;
 import me.m56738.easyarmorstands.api.particle.ParticleColor;
-import me.m56738.easyarmorstands.platform.command.CommandSender;
 import me.m56738.easyarmorstands.util.Cursor2D;
 import me.m56738.easyarmorstands.util.Util;
 import net.kyori.adventure.text.Component;
-import org.incendo.cloud.parser.ArgumentParser;
-import org.incendo.cloud.parser.standard.DoubleParser;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Quaterniondc;
 import org.joml.Vector3d;
@@ -129,8 +128,8 @@ public class AxisRotateToolLayer extends ToolLayer implements ValueLayer<Double>
     }
 
     @Override
-    public ArgumentParser<CommandSender, Double> getParser() {
-        return new DoubleParser<>(-360, 360);
+    public ArgumentType<Double> getArgumentType() {
+        return DoubleArgumentType.doubleArg(-360, 360);
     }
 
     @Override

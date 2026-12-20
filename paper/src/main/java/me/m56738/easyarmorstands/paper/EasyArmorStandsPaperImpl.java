@@ -3,7 +3,6 @@ package me.m56738.easyarmorstands.paper;
 import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.color.ColorPicker;
-import me.m56738.easyarmorstands.command.sender.EasCommandSender;
 import me.m56738.easyarmorstands.menu.Menu;
 import me.m56738.easyarmorstands.message.TranslationManager;
 import me.m56738.easyarmorstands.paper.addon.AddonManager;
@@ -28,7 +27,6 @@ import me.m56738.easyarmorstands.session.SessionToolProvider;
 import me.m56738.gizmo.bukkit.api.BukkitGizmos;
 import net.kyori.adventure.text.logger.slf4j.ComponentLogger;
 import org.bukkit.plugin.Plugin;
-import org.incendo.cloud.paper.PaperCommandManager;
 import org.jspecify.annotations.Nullable;
 
 import java.nio.file.Path;
@@ -43,8 +41,8 @@ public class EasyArmorStandsPaperImpl extends EasyArmorStandsCommon implements E
     private @Nullable ParticleProviderFactory particleProviderFactory;
     private @Nullable UpdateManager updateManager;
 
-    public EasyArmorStandsPaperImpl(Plugin plugin, TranslationManager translationManager, PaperPlatform platform, PaperCommandManager<EasCommandSender> commandManager) {
-        super(translationManager, platform, commandManager);
+    public EasyArmorStandsPaperImpl(Plugin plugin, TranslationManager translationManager, PaperPlatform platform) {
+        super(translationManager, platform);
         this.plugin = plugin;
         this.sessionToolProvider = new PaperSessionToolProvider(this);
         this.regionPrivilegeManager = new RegionListenerManager();

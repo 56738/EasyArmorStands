@@ -19,6 +19,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.Locale;
 
+@Deprecated
 public class EasPlayer extends EasCommandSender {
     private final @NotNull EasyArmorStandsCommon eas;
     private final @NotNull Player player;
@@ -69,37 +70,22 @@ public class EasPlayer extends EasCommandSender {
     }
 
     public boolean canCreateElement(ElementType type, PropertyContainer properties) {
-        if (!type.canSpawn(player)) {
-            return false;
-        }
-        return getEventDispatcher().dispatchCreateElement(player, type, properties);
+        return eas.elementAccessChecker().canCreate(player, type, properties);
     }
 
     public boolean canDestroyElement(DestroyableElement element) {
-        if (!element.canDestroy(player)) {
-            return false;
-        }
-        return getEventDispatcher().dispatchDestroyElement(player, element);
+        return eas.elementAccessChecker().canDestroy(player, element);
     }
 
     public boolean canEditElement(EditableElement element) {
-        if (!element.canEdit(player)) {
-            return false;
-        }
-        return getEventDispatcher().dispatchEditElement(player, element);
+        return eas.elementAccessChecker().canEdit(player, element);
     }
 
     public boolean canDiscoverElement(EditableElement element) {
-        if (!element.canEdit(player)) {
-            return false;
-        }
-        return getEventDispatcher().dispatchDiscoverElement(player, element);
+        return eas.elementAccessChecker().canDiscover(player, element);
     }
 
     public <T> boolean canChangeProperty(Element element, Property<T> property, T value) {
-        if (!element.isValid()) {
-            return false;
-        }
-        return getEventDispatcher().dispatchEditProperty(player, element, property, property.getValue(), value);
+        return eas.elementAccessChecker().canChangeProperty(player, element, property, value);
     }
 }

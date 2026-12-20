@@ -6,8 +6,8 @@ import me.m56738.easyarmorstands.api.element.ElementReference;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.api.property.type.PropertyType;
-import me.m56738.easyarmorstands.command.sender.EasPlayer;
 import me.m56738.easyarmorstands.message.Message;
+import me.m56738.easyarmorstands.platform.entity.Player;
 import me.m56738.easyarmorstands.property.PermissionCheckedPropertyContainer;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -31,16 +31,16 @@ public class PropertyAction<T> implements Action {
     }
 
     @Override
-    public boolean execute(EasPlayer player) {
+    public boolean execute(Player player) {
         return tryChange(newValue, player);
     }
 
     @Override
-    public boolean undo(EasPlayer player) {
+    public boolean undo(Player player) {
         return tryChange(oldValue, player);
     }
 
-    private boolean tryChange(T value, EasPlayer player) {
+    private boolean tryChange(T value, Player player) {
         Element element = elementReference.getElement();
         if (element == null) {
             return false;

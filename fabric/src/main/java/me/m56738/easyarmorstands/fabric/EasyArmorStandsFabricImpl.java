@@ -1,6 +1,5 @@
 package me.m56738.easyarmorstands.fabric;
 
-import me.m56738.easyarmorstands.command.sender.EasCommandSender;
 import me.m56738.easyarmorstands.event.EventDispatcher;
 import me.m56738.easyarmorstands.fabric.api.EasyArmorStandsFabric;
 import me.m56738.easyarmorstands.fabric.event.FabricEventDispatcher;
@@ -13,15 +12,14 @@ import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.ModContainer;
 import net.fabricmc.loader.api.Version;
 import net.fabricmc.loader.api.metadata.ModMetadata;
-import org.incendo.cloud.fabric.FabricServerCommandManager;
 
 import java.nio.file.Path;
 
 public class EasyArmorStandsFabricImpl extends EasyArmorStandsModdedImpl implements EasyArmorStandsFabric {
     private final FabricEventDispatcher eventDispatcher = new FabricEventDispatcher();
 
-    public EasyArmorStandsFabricImpl(TranslationManager translationManager, ModdedPlatform platform, FabricServerCommandManager<EasCommandSender> commandManager) {
-        super(translationManager, platform, commandManager, FabricServerGizmos.create(), EasyArmorStandsFabricImpl.class.getClassLoader());
+    public EasyArmorStandsFabricImpl(TranslationManager translationManager, ModdedPlatform platform) {
+        super(translationManager, platform, FabricServerGizmos.create(), EasyArmorStandsFabricImpl.class.getClassLoader());
     }
 
     @Override

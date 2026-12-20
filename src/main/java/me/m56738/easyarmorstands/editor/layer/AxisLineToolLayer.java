@@ -1,5 +1,7 @@
 package me.m56738.easyarmorstands.editor.layer;
 
+import com.mojang.brigadier.arguments.ArgumentType;
+import com.mojang.brigadier.arguments.DoubleArgumentType;
 import me.m56738.easyarmorstands.api.Axis;
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.context.EnterContext;
@@ -8,13 +10,10 @@ import me.m56738.easyarmorstands.api.editor.context.UpdateContext;
 import me.m56738.easyarmorstands.api.editor.tool.ScalarToolSession;
 import me.m56738.easyarmorstands.api.particle.LineParticle;
 import me.m56738.easyarmorstands.api.particle.ParticleColor;
-import me.m56738.easyarmorstands.platform.command.CommandSender;
 import me.m56738.easyarmorstands.util.Cursor3D;
 import me.m56738.easyarmorstands.util.EasMath;
 import me.m56738.easyarmorstands.util.Util;
 import net.kyori.adventure.text.Component;
-import org.incendo.cloud.parser.ArgumentParser;
-import org.incendo.cloud.parser.standard.DoubleParser;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Quaterniond;
 import org.joml.Quaterniondc;
@@ -123,8 +122,8 @@ public abstract class AxisLineToolLayer extends ToolLayer implements ValueLayer<
     }
 
     @Override
-    public ArgumentParser<CommandSender, Double> getParser() {
-        return new DoubleParser<>(Double.NEGATIVE_INFINITY, Double.POSITIVE_INFINITY);
+    public ArgumentType<Double> getArgumentType() {
+        return DoubleArgumentType.doubleArg();
     }
 
     @Override

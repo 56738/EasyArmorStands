@@ -10,16 +10,13 @@ plugins {
 dependencies {
     api(project(":easyarmorstands-neoforge-api"))
     api(project(":easyarmorstands-modded"))
-    api(libs.cloud.neoforge)
     api(libs.adventure.platform.neoforge)
     api(libs.gizmo.neoforge)
 
     accessTransformers(project(":easyarmorstands-platform-modded"))
 
     jarJar(libs.adventure.platform.neoforge)
-    jarJar(libs.cloud.annotations)
-    jarJar(libs.cloud.minecraft.extras)
-    jarJar(libs.cloud.neoforge)
+    jarJar(libs.geantyref)
     jarJar(libs.gizmo.neoforge)
     jarJar(project(":"))
     jarJar(project(":easyarmorstands-api"))
@@ -91,9 +88,6 @@ neoForgeModsToml {
         authors = "56738"
         description = "Armor stand and display entity editor"
         dependencies {
-            required("cloud", "[${libs.versions.cloud.minecraft.modded.get()},)") {
-                ordering = DependencyOrdering.AFTER
-            }
             required("gizmo", "[${libs.versions.gizmo.modded.get()},)") {
                 ordering = DependencyOrdering.AFTER
             }

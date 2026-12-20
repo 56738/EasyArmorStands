@@ -1,0 +1,41 @@
+package me.m56738.easyarmorstands.property;
+
+import me.m56738.easyarmorstands.EasyArmorStandsCommon;
+import me.m56738.easyarmorstands.api.element.Element;
+import me.m56738.easyarmorstands.api.property.PropertyContainer;
+import me.m56738.easyarmorstands.api.property.PropertyContainerFactory;
+import me.m56738.easyarmorstands.command.sender.EasPlayer;
+import me.m56738.easyarmorstands.group.property.GroupPropertyContainer;
+import me.m56738.easyarmorstands.platform.entity.Player;
+import org.jspecify.annotations.NullMarked;
+
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+
+@NullMarked
+public class PropertyContainerFactoryImpl implements PropertyContainerFactory {
+    private final EasyArmorStandsCommon eas;
+
+    public PropertyContainerFactoryImpl(EasyArmorStandsCommon eas) {
+        this.eas = eas;
+    }
+
+    @Override
+    public PropertyContainer create(Element element, Player player) {
+        return new TrackedPropertyContainer(eas, element, new EasPlayer(eas, player));
+    }
+
+    @Override
+    public PropertyContainer create(Collection<Element> elements, Player player) {
+        List<PropertyContainer> containers = new ArrayList<>(elements.size());
+        for (Element element : elements) {
+            containers.add(create(element, player));
+        }
+        if (containers.size() == 1) {
+            return containers.getFirst();
+        } else {
+            return new GroupPropertyContainer(containers);
+        }
+    }
+}

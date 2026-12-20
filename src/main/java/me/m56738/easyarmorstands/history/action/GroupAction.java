@@ -1,6 +1,6 @@
 package me.m56738.easyarmorstands.history.action;
 
-import me.m56738.easyarmorstands.command.sender.EasPlayer;
+import me.m56738.easyarmorstands.platform.entity.Player;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.TextComponent;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -20,7 +20,7 @@ public class GroupAction implements Action {
     }
 
     @Override
-    public boolean execute(EasPlayer player) {
+    public boolean execute(Player player) {
         boolean ok = true;
         for (Action action : actions) {
             ok &= action.execute(player);
@@ -29,7 +29,7 @@ public class GroupAction implements Action {
     }
 
     @Override
-    public boolean undo(EasPlayer player) {
+    public boolean undo(Player player) {
         boolean ok = true;
         for (int i = actions.length - 1; i >= 0; i--) {
             ok &= actions[i].undo(player);

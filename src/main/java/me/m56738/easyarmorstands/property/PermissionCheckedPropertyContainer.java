@@ -4,7 +4,7 @@ import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyWrapperContainer;
-import me.m56738.easyarmorstands.command.sender.EasPlayer;
+import me.m56738.easyarmorstands.platform.entity.Player;
 import net.kyori.adventure.text.Component;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -15,9 +15,9 @@ import org.jetbrains.annotations.Nullable;
 public class PermissionCheckedPropertyContainer extends PropertyWrapperContainer {
     private final EasyArmorStandsCommon eas;
     private final Element element;
-    private final EasPlayer player;
+    private final Player player;
 
-    public PermissionCheckedPropertyContainer(EasyArmorStandsCommon eas, Element element, EasPlayer player) {
+    public PermissionCheckedPropertyContainer(EasyArmorStandsCommon eas, Element element, Player player) {
         super(element.getProperties());
         this.eas = eas;
         this.element = element;
@@ -26,12 +26,12 @@ public class PermissionCheckedPropertyContainer extends PropertyWrapperContainer
 
     @Override
     protected @NotNull <T> Property<T> wrap(@NotNull Property<T> property) {
-        return new PermissionCheckedPropertyWrapper<>(property, element, player);
+        return new PermissionCheckedPropertyWrapper<>(property, element, player, eas.elementAccessChecker());
     }
 
     @Override
     public void commit(@Nullable Component description) {
         super.commit(description);
-        eas.eventDispatcher().dispatchCommitElement(player.get(), element);
+        eas.eventDispatcher().dispatchCommitElement(player, element);
     }
 }

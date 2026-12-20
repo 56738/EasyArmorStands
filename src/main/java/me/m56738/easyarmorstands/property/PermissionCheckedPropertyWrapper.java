@@ -4,7 +4,7 @@ import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.property.PendingChange;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.type.PropertyType;
-import me.m56738.easyarmorstands.command.sender.EasPlayer;
+import me.m56738.easyarmorstands.element.ElementAccessChecker;
 import me.m56738.easyarmorstands.platform.entity.Player;
 import net.kyori.adventure.text.Component;
 import org.jetbrains.annotations.NotNull;
@@ -13,13 +13,15 @@ import org.jetbrains.annotations.Nullable;
 class PermissionCheckedPropertyWrapper<T> implements Property<T> {
     private final Property<T> property;
     private final Element element;
-    private final EasPlayer player;
+    private final Player player;
+    private final ElementAccessChecker accessChecker;
     private Boolean hasPermissionCache;
 
-    PermissionCheckedPropertyWrapper(Property<T> property, Element element, EasPlayer player) {
+    PermissionCheckedPropertyWrapper(Property<T> property, Element element, Player player, ElementAccessChecker accessChecker) {
         this.property = property;
         this.element = element;
         this.player = player;
+        this.accessChecker = accessChecker;
     }
 
     private boolean hasPermission() {
@@ -27,7 +29,7 @@ class PermissionCheckedPropertyWrapper<T> implements Property<T> {
             return hasPermissionCache;
         }
 
-        boolean result = property.getType().canChange(player.get());
+        boolean result = property.getType().canChange(player);
         hasPermissionCache = result;
         return result;
     }
@@ -46,7 +48,7 @@ class PermissionCheckedPropertyWrapper<T> implements Property<T> {
         if (!hasPermission()) {
             return false;
         }
-        return player.canChangeProperty(element, property, value);
+        return accessChecker.canChangeProperty(player, element, property, value);
     }
 
     @Override

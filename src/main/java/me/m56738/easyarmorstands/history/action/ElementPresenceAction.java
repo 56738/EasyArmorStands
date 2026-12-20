@@ -11,10 +11,10 @@ import me.m56738.easyarmorstands.api.element.EntityElementType;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.api.property.PropertyMap;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
-import me.m56738.easyarmorstands.command.sender.EasPlayer;
 import me.m56738.easyarmorstands.permission.Permissions;
 import me.m56738.easyarmorstands.platform.entity.Entity;
 import me.m56738.easyarmorstands.platform.entity.EntitySnapshot;
+import me.m56738.easyarmorstands.platform.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.Nullable;
 
@@ -41,14 +41,14 @@ abstract class ElementPresenceAction implements Action {
         }
     }
 
-    protected boolean create(EasPlayer player) {
+    protected boolean create(Player player) {
         ElementType type = reference.getType();
-        if (!player.canCreateElement(type, properties)) {
+        if (!eas.elementAccessChecker().canCreate(player, type, properties)) {
             return false;
         }
 
         Element element = null;
-        if (type instanceof EntityElementType<?> entityElementType && player.get().hasPermission(Permissions.COPY_ENTITY)) {
+        if (type instanceof EntityElementType<?> entityElementType && player.hasPermission(Permissions.COPY_ENTITY)) {
             element = createEntity(entityElementType);
         }
         if (element == null) {
@@ -68,7 +68,7 @@ abstract class ElementPresenceAction implements Action {
         return true;
     }
 
-    protected boolean destroy(EasPlayer player) {
+    protected boolean destroy(Player player) {
         if (reference == null) {
             return false;
         }
@@ -78,7 +78,7 @@ abstract class ElementPresenceAction implements Action {
             return false;
         }
 
-        if (!player.canDestroyElement(destroyableElement)) {
+        if (!eas.elementAccessChecker().canDestroy(player, destroyableElement)) {
             return false;
         }
 

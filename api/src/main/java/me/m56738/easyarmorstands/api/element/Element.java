@@ -1,5 +1,6 @@
 package me.m56738.easyarmorstands.api.element;
 
+import me.m56738.easyarmorstands.api.EasyArmorStands;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
@@ -24,7 +25,7 @@ public interface Element {
      * Changes to these properties will be performed immediately without any permission checks or history tracking.
      *
      * @return the properties of the element
-     * @see me.m56738.easyarmorstands.api.editor.Session#properties(Element) Permission checks and history tracking
+     * @see EasyArmorStands#propertyContainerFactory() Permission checks and history tracking
      */
     @Contract(pure = true)
     @NotNull PropertyContainer getProperties();

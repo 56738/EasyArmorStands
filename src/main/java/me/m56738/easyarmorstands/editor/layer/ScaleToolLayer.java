@@ -1,5 +1,7 @@
 package me.m56738.easyarmorstands.editor.layer;
 
+import com.mojang.brigadier.arguments.ArgumentType;
+import com.mojang.brigadier.arguments.DoubleArgumentType;
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.context.EnterContext;
 import me.m56738.easyarmorstands.api.editor.context.ExitContext;
@@ -9,12 +11,9 @@ import me.m56738.easyarmorstands.api.particle.LineParticle;
 import me.m56738.easyarmorstands.api.particle.ParticleColor;
 import me.m56738.easyarmorstands.editor.input.tool.ActivateInput;
 import me.m56738.easyarmorstands.message.Message;
-import me.m56738.easyarmorstands.platform.command.CommandSender;
 import me.m56738.easyarmorstands.util.Cursor3D;
 import me.m56738.easyarmorstands.util.Util;
 import net.kyori.adventure.text.Component;
-import org.incendo.cloud.parser.ArgumentParser;
-import org.incendo.cloud.parser.standard.DoubleParser;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3d;
 import org.joml.Vector3dc;
@@ -122,8 +121,8 @@ public class ScaleToolLayer extends ToolLayer implements ValueLayer<Double> {
     }
 
     @Override
-    public ArgumentParser<CommandSender, Double> getParser() {
-        return new DoubleParser<>(0, Double.POSITIVE_INFINITY);
+    public ArgumentType<Double> getArgumentType() {
+        return DoubleArgumentType.doubleArg(0);
     }
 
     @Override

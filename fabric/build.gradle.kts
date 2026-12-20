@@ -8,15 +8,12 @@ plugins {
 dependencies {
     api(project(":easyarmorstands-fabric-api"))
     api(project(":easyarmorstands-modded"))
-    api(libs.cloud.fabric)
     api(libs.gizmo.fabric)
     minecraft(libs.minecraft)
 
     include(libs.adventure.platform.fabric)
     include(libs.fabric.permissions.api)
-    include(libs.cloud.annotations)
-    include(libs.cloud.minecraft.extras)
-    include(libs.cloud.fabric)
+    include(libs.geantyref)
     include(libs.gizmo.fabric)
     include(project(":"))
     include(project(":easyarmorstands-api"))
@@ -90,7 +87,6 @@ fabricModJson {
         issues = "https://github.com/56738/EasyArmorStands/issues"
     }
     depends("easyarmorstands-platform-fabric", project.version.toString())
-    depends("cloud", "*")
     depends("gizmo", "*")
     depends("java", ">=" + java.toolchain.languageVersion.get().asInt())
     depends("minecraft", "~" + libs.versions.minecraft.get())

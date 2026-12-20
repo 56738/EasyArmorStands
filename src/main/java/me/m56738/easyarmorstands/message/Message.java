@@ -1,10 +1,12 @@
 package me.m56738.easyarmorstands.message;
 
+import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.ComponentLike;
 import net.kyori.adventure.text.event.ClickEvent;
 import net.kyori.adventure.text.event.HoverEventSource;
 import net.kyori.adventure.text.format.TextDecoration;
+import org.jspecify.annotations.Nullable;
 
 public class Message {
     static MessageManager messageManager;
@@ -122,6 +124,40 @@ public class Message {
                 .decorate(TextDecoration.UNDERLINED)
                 .clickEvent(ClickEvent.runCommand(command))
                 .hoverEvent(hover("easyarmorstands.click-to-run", Component.text(command)))
+                .build();
+    }
+
+    public static Component editableValue(Component name, Component value, String command) {
+        return Component.text()
+                .append(title(name))
+                .append(Component.space())
+                .append(value)
+                .append(Component.space())
+                .append(chatButton("easyarmorstands.button.edit")
+                        .hoverEvent(hover("easyarmorstands.click-to-edit"))
+                        .clickEvent(ClickEvent.suggestCommand(command)))
+                .build();
+    }
+
+    public static Component editableText(Component name, @Nullable Component text, String command) {
+        String serialized = EasyArmorStandsCommon.miniMessage().serializeOr(text, "")
+                .replace("\n", "<br>");
+        return Component.text()
+                .append(title(name))
+                .append(Component.space())
+                .append(chatButton("easyarmorstands.button.text.edit")
+                        .hoverEvent(hover("easyarmorstands.click-to-edit"))
+                        .clickEvent(ClickEvent.suggestCommand(command + " " + serialized)))
+                .append(Component.space())
+                .append(chatButton("easyarmorstands.button.text.copy")
+                        .hoverEvent(hover("easyarmorstands.click-to-copy"))
+                        .clickEvent(ClickEvent.copyToClipboard(serialized)))
+                .append(Component.space())
+                .append(chatButton("easyarmorstands.button.text.syntax-help")
+                        .hoverEvent(hover("easyarmorstands.click-to-open-minimessage"))
+                        .clickEvent(ClickEvent.openUrl("https://docs.papermc.io/adventure/minimessage/format/")))
+                .appendNewline()
+                .append(text != null ? text : hint("easyarmorstands.hint.not-set"))
                 .build();
     }
 }

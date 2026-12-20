@@ -7,6 +7,7 @@ import me.m56738.easyarmorstands.api.element.ElementType;
 import me.m56738.easyarmorstands.api.element.ElementTypeRegistry;
 import me.m56738.easyarmorstands.api.element.EntityElementProvider;
 import me.m56738.easyarmorstands.api.element.EntityElementProviderRegistry;
+import me.m56738.easyarmorstands.api.property.PropertyContainerFactory;
 import me.m56738.easyarmorstands.api.property.type.PropertyTypeRegistry;
 import me.m56738.easyarmorstands.platform.Platform;
 import me.m56738.easyarmorstands.platform.entity.Entity;
@@ -37,6 +38,9 @@ public interface EasyArmorStands {
 
     @Contract(pure = true)
     @NotNull SessionManager sessionManager();
+
+    @Contract(pure = true)
+    @NotNull PropertyContainerFactory propertyContainerFactory();
 
     @Contract(pure = true)
     @NotNull ElementSpawnRequest elementSpawnRequest(ElementType type);

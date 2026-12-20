@@ -17,7 +17,6 @@ dependencies {
     api(project(":"))
 
     api(libs.bstats)
-    api(libs.cloud.paper)
     api(libs.gizmo.bukkit)
 
     runtimeOnly(project(":easyarmorstands-bentobox"))
@@ -45,7 +44,6 @@ tasks {
 
     shadowJar {
         val prefix = "me.m56738.easyarmorstands.lib"
-        relocate("org.incendo.cloud", "$prefix.cloud")
         relocate("io.leangen.geantyref", "$prefix.geantyref")
         relocate("me.m56738.gizmo", "$prefix.gizmo")
         relocate("org.bstats", "$prefix.bstats")

@@ -1,0 +1,123 @@
+package me.m56738.easyarmorstands.command.session;
+
+import com.mojang.brigadier.Command;
+import com.mojang.brigadier.arguments.DoubleArgumentType;
+import com.mojang.brigadier.arguments.FloatArgumentType;
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import com.mojang.brigadier.builder.RequiredArgumentBuilder;
+import com.mojang.brigadier.context.CommandContext;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import me.m56738.easyarmorstands.api.Axis;
+import me.m56738.easyarmorstands.api.editor.tool.ScaleTool;
+import me.m56738.easyarmorstands.api.editor.tool.ScaleToolSession;
+import me.m56738.easyarmorstands.api.editor.tool.ToolContext;
+import me.m56738.easyarmorstands.api.editor.tool.ToolProvider;
+import me.m56738.easyarmorstands.api.element.EditableElement;
+import me.m56738.easyarmorstands.api.element.Element;
+import me.m56738.easyarmorstands.api.property.Property;
+import me.m56738.easyarmorstands.api.property.PropertyContainer;
+import me.m56738.easyarmorstands.api.property.type.DisplayPropertyTypes;
+import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
+import me.m56738.easyarmorstands.command.CommandDefinition;
+import me.m56738.easyarmorstands.command.selection.SelectionResolver;
+import me.m56738.easyarmorstands.message.Message;
+import me.m56738.easyarmorstands.platform.command.CommandAdapter;
+import me.m56738.easyarmorstands.platform.command.CommandSource;
+import me.m56738.easyarmorstands.util.Util;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.TextColor;
+import org.joml.Vector3f;
+import org.joml.Vector3fc;
+
+import java.util.Locale;
+
+public class ScaleCommand<S> implements CommandDefinition<S> {
+    private final CommandAdapter<S> adapter;
+    private final SelectionResolver<S> selectionResolver;
+
+    public ScaleCommand(CommandAdapter<S> adapter, SelectionResolver<S> selectionResolver) {
+        this.adapter = adapter;
+        this.selectionResolver = selectionResolver;
+    }
+
+    @Override
+    public LiteralArgumentBuilder<S> create() {
+        LiteralArgumentBuilder<S> builder = LiteralArgumentBuilder.<S>literal("scale")
+                .then(RequiredArgumentBuilder.<S, Double>argument("value", DoubleArgumentType.doubleArg())
+                        .requires(selectionResolver.propertyPermission(EntityPropertyTypes.SCALE))
+                        .executes(this::run));
+        for (Axis axis : Axis.values()) {
+            builder.then(LiteralArgumentBuilder.<S>literal(axis.getName().toLowerCase(Locale.ROOT))
+                    .requires(selectionResolver.propertyPermission(DisplayPropertyTypes.SCALE))
+                    .executes(context -> showAxis(context, axis))
+                    .then(RequiredArgumentBuilder.<S, Float>argument("value", FloatArgumentType.floatArg(0))
+                            .executes(context -> setAxis(context, axis))));
+        }
+        return builder;
+    }
+
+    @Override
+    public Component description() {
+        return Component.translatable("easyarmorstands.command.description.scale.set");
+    }
+
+    private int run(CommandContext<S> context) throws CommandSyntaxException {
+        CommandSource source = adapter.mapSource(context.getSource());
+        double value = DoubleArgumentType.getDouble(context, "value");
+        Element element = selectionResolver.element(context);
+        ScaleTool scaleTool = null;
+        if (element instanceof EditableElement editableElement) {
+            PropertyContainer properties = selectionResolver.properties(context, element);
+            ToolProvider tools = editableElement.getTools(properties);
+            scaleTool = tools.scale(ToolContext.of(tools.position(), tools.rotation()));
+        }
+        if (scaleTool == null) {
+            source.sendMessage(Message.error("easyarmorstands.error.scale-unsupported"));
+            return 0;
+        }
+        ScaleToolSession toolSession = scaleTool.start();
+        toolSession.setValue(value);
+        toolSession.commit(toolSession.getDescription());
+        source.sendMessage(Message.success("easyarmorstands.success.changed-scale", Util.formatScale(value)));
+        return Command.SINGLE_SUCCESS;
+    }
+
+    private int showAxis(CommandContext<S> context, Axis axis) throws CommandSyntaxException {
+        CommandSource source = adapter.mapSource(context.getSource());
+        PropertyContainer properties = selectionResolver.properties(context, selectionResolver.selection(context));
+        Property<Vector3fc> property = properties.getOrNull(DisplayPropertyTypes.SCALE);
+        if (property == null) {
+            source.sendMessage(Message.error("easyarmorstands.error.scale-unsupported"));
+            return 0;
+        }
+        float value = axis.getValue(property.getValue());
+        source.sendMessage(Message.editableValue(
+                property.getType().getName()
+                        .append(Component.space())
+                        .append(Component.text(axis.getName(), TextColor.color(axis.getColor()))),
+                Util.formatScale(value),
+                "/eas scale " + axis.getName().toLowerCase(Locale.ROOT) + " " + value));
+        return Command.SINGLE_SUCCESS;
+    }
+
+    private int setAxis(CommandContext<S> context, Axis axis) throws CommandSyntaxException {
+        CommandSource source = adapter.mapSource(context.getSource());
+        float value = FloatArgumentType.getFloat(context, "value");
+        PropertyContainer properties = selectionResolver.properties(context, selectionResolver.selection(context));
+        Property<Vector3fc> property = properties.getOrNull(DisplayPropertyTypes.SCALE);
+        if (property == null) {
+            source.sendMessage(Message.error("easyarmorstands.error.scale-unsupported"));
+            return 0;
+        }
+        Vector3f scale = new Vector3f(property.getValue());
+        axis.setValue(scale, value);
+        if (!property.setValue(scale)) {
+            source.sendMessage(Message.error("easyarmorstands.error.cannot-change"));
+            return 0;
+        }
+        properties.commit();
+        source.sendMessage(Message.success("easyarmorstands.success.changed-scale.axis",
+                Component.text(axis.getName()), Util.formatScale(value)));
+        return Command.SINGLE_SUCCESS;
+    }
+}

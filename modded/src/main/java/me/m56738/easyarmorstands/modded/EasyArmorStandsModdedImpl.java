@@ -3,7 +3,6 @@ package me.m56738.easyarmorstands.modded;
 import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.color.ColorPicker;
-import me.m56738.easyarmorstands.command.sender.EasCommandSender;
 import me.m56738.easyarmorstands.menu.Menu;
 import me.m56738.easyarmorstands.message.TranslationManager;
 import me.m56738.easyarmorstands.modded.api.EasyArmorStandsModded;
@@ -28,7 +27,6 @@ import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.component.TypedEntityData;
 import net.minecraft.world.level.storage.TagValueOutput;
-import org.incendo.cloud.CommandManager;
 
 public abstract class EasyArmorStandsModdedImpl extends EasyArmorStandsCommon implements EasyArmorStandsModded {
     public static final ComponentLogger LOGGER = ComponentLogger.logger("EasyArmorStands");
@@ -39,8 +37,8 @@ public abstract class EasyArmorStandsModdedImpl extends EasyArmorStandsCommon im
     private final ParticleProviderFactory particleProviderFactory;
     private final ModdedSessionToolProvider sessionToolProvider;
 
-    public EasyArmorStandsModdedImpl(TranslationManager translationManager, ModdedPlatform platform, CommandManager<EasCommandSender> commandManager, ModdedServerGizmos gizmos, ClassLoader classLoader) {
-        super(translationManager, platform, commandManager);
+    public EasyArmorStandsModdedImpl(TranslationManager translationManager, ModdedPlatform platform, ModdedServerGizmos gizmos, ClassLoader classLoader) {
+        super(translationManager, platform);
         this.platform = platform;
         this.classLoader = classLoader;
         this.gizmos = gizmos;

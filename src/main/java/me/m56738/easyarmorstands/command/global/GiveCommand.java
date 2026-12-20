@@ -1,89 +1,120 @@
 package me.m56738.easyarmorstands.command.global;
 
+import com.mojang.brigadier.Command;
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import com.mojang.brigadier.context.CommandContext;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import me.m56738.easyarmorstands.EasyArmorStandsCommon;
-import me.m56738.easyarmorstands.command.sender.EasCommandSender;
-import me.m56738.easyarmorstands.command.sender.EasPlayer;
-import me.m56738.easyarmorstands.command.util.MultiplePlayerSelector;
+import me.m56738.easyarmorstands.command.CommandDefinition;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.permission.Permissions;
+import me.m56738.easyarmorstands.platform.command.CommandAdapter;
+import me.m56738.easyarmorstands.platform.command.CommandSource;
 import me.m56738.easyarmorstands.platform.entity.Player;
 import me.m56738.easyarmorstands.platform.inventory.ItemStack;
 import me.m56738.easyarmorstands.platform.inventory.PlayerInventory;
+import me.m56738.easyarmorstands.platform.reference.Reference;
 import net.kyori.adventure.audience.Audience;
-import org.incendo.cloud.annotations.Argument;
-import org.incendo.cloud.annotations.Command;
-import org.incendo.cloud.annotations.CommandDescription;
-import org.incendo.cloud.annotations.Permission;
-import org.incendo.cloud.annotations.processing.CommandContainer;
+import net.kyori.adventure.text.Component;
 
 import java.util.HashMap;
 
-@CommandContainer
-public class GiveCommand {
-    @Command("eas give <player>")
-    @Permission(Permissions.GIVE_OTHER)
-    @CommandDescription("easyarmorstands.command.description.give.other")
-    public void give(EasCommandSender sender, EasyArmorStandsCommon eas,
-                     @Argument("player") MultiplePlayerSelector selector) {
-        for (Player player : selector.values()) {
-            HashMap<Integer, ItemStack> failed = player.getInventory().addItem(eas.sessionToolProvider().createTool(player.locale()));
+public class GiveCommand<S> implements CommandDefinition<S> {
+    private final CommandAdapter<S> adapter;
+    private final Reference<EasyArmorStandsCommon> common;
+
+    public GiveCommand(CommandAdapter<S> adapter, Reference<EasyArmorStandsCommon> common) {
+        this.adapter = adapter;
+        this.common = common;
+    }
+
+    @Override
+    public LiteralArgumentBuilder<S> create() {
+        return LiteralArgumentBuilder.<S>literal("give")
+                .requires(adapter.permission(Permissions.GIVE))
+                .executes(this::legacyGiveSelf)
+                .then(adapter.playersArgument("player")
+                        .requires(adapter.permission(Permissions.GIVE_OTHER))
+                        .executes(this::giveOther));
+    }
+
+    @Override
+    public Component description() {
+        return Component.translatable("easyarmorstands.command.description.give");
+    }
+
+    public int giveSelf(CommandContext<S> context) throws CommandSyntaxException {
+        CommandSource source = adapter.mapSource(context.getSource());
+        if (!source.hasPermission(Permissions.GIVE)) {
+            // also called by "/eas", which doesn't check the permission itself
+            throw CommandSyntaxException.BUILT_IN_EXCEPTIONS.dispatcherUnknownCommand().create();
+        }
+        Player player = adapter.requireExecutorPlayer(source);
+        EasyArmorStandsCommon common = adapter.require(this.common);
+        give(common, source, player);
+        return Command.SINGLE_SUCCESS;
+    }
+
+    private int legacyGiveSelf(CommandContext<S> context) throws CommandSyntaxException {
+        int result = giveSelf(context);
+        adapter.mapSource(context.getSource())
+                .sendMessage(Message.hint("easyarmorstands.hint.give-tool", Message.command("/eas")));
+        return result;
+    }
+
+    private int giveOther(CommandContext<S> context) throws CommandSyntaxException {
+        EasyArmorStandsCommon common = adapter.require(this.common);
+        CommandSource source = adapter.mapSource(context.getSource());
+        int count = 0;
+        for (Player player : adapter.getPlayers(context, "player")) {
+            HashMap<Integer, ItemStack> failed = player.getInventory().addItem(common.sessionToolProvider().createTool(player.locale()));
             for (ItemStack item : failed.values()) {
                 player.dropItem(item);
             }
-            sendAddedOther(sender, player);
+            sendAddedOther(source, player);
+            count++;
         }
+        return count;
     }
 
-    @Command("eas give")
-    @Permission(Permissions.GIVE)
-    @CommandDescription("easyarmorstands.command.description.give")
-    public void legacyGive(EasPlayer sender, EasyArmorStandsCommon eas) {
-        give(sender, eas);
-        sender.sendMessage(Message.hint("easyarmorstands.hint.give-tool", Message.command("/eas")));
-    }
-
-    @Command("eas")
-    @Permission(Permissions.GIVE)
-    @CommandDescription("easyarmorstands.command.description.give")
-    public void give(EasPlayer sender, EasyArmorStandsCommon eas) {
-        Player player = sender.get();
+    private void give(EasyArmorStandsCommon common, CommandSource source, Player player) {
         PlayerInventory inventory = player.getInventory();
 
         // if tool is already selected: do nothing
-        if (eas.sessionManager().isHoldingTool(player)) {
-            sendSelected(sender);
-            eas.sessionManager().updateHeldItem(player);
+        if (common.sessionManager().isHoldingTool(player)) {
+            sendSelected(source);
+            common.sessionManager().updateHeldItem(player);
             return;
         }
 
         // attempt to select a tool which is already in the inventory
-        if (selectExistingTool(inventory, eas)) {
-            sendSelected(sender);
-            eas.sessionManager().updateHeldItem(player);
+        if (selectExistingTool(common, inventory)) {
+            sendSelected(source);
+            common.sessionManager().updateHeldItem(player);
             return;
         }
 
         if (inventory.getItemInMainHand().isEmpty()) {
             // put the tool into the selected slot
-            inventory.setItemInMainHand(eas.sessionToolProvider().createTool(sender.locale()));
+            inventory.setItemInMainHand(common.sessionToolProvider().createTool(player.locale()));
         } else {
             // put the tool into any slot
-            HashMap<Integer, ItemStack> failed = inventory.addItem(eas.sessionToolProvider().createTool(sender.locale()));
+            HashMap<Integer, ItemStack> failed = inventory.addItem(common.sessionToolProvider().createTool(player.locale()));
             if (!failed.isEmpty()) {
-                sendFull(sender);
+                sendFull(source);
                 return;
             }
-            selectExistingTool(inventory, eas);
+            selectExistingTool(common, inventory);
         }
 
-        sendAdded(sender);
-        eas.sessionManager().updateHeldItem(player);
+        sendAdded(source);
+        common.sessionManager().updateHeldItem(player);
     }
 
-    private boolean selectExistingTool(PlayerInventory inventory, EasyArmorStandsCommon eas) {
+    private boolean selectExistingTool(EasyArmorStandsCommon common, PlayerInventory inventory) {
         for (int i = 0; i < inventory.getSize(); i++) {
             ItemStack item = inventory.getItem(i);
-            if (!eas.sessionToolProvider().isTool(item)) {
+            if (!common.sessionToolProvider().isTool(item)) {
                 continue;
             }
 
@@ -102,7 +133,7 @@ public class GiveCommand {
 
             for (int j = 0; j < 9; j++) {
                 ItemStack existingItem = inventory.getItem(j);
-                if (existingItem != null && !existingItem.isEmpty()) {
+                if (!existingItem.isEmpty()) {
                     continue;
                 }
                 // found an empty hotbar slot, move the tool into it

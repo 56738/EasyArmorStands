@@ -9,13 +9,8 @@ dependencies {
     api(project(":easyarmorstands-api"))
     api(project(":easyarmorstands-dependencies", configuration = "shadow"))
     api(project(":easyarmorstands-platform"))
-    api(libs.cloud.annotations)
-    api(libs.cloud.minecraft.extras) {
-        exclude("net.kyori")
-    }
-    api(libs.cloud.core)
+    api(libs.geantyref)
     api(libs.gizmo.common)
-    annotationProcessor(libs.cloud.annotations)
 }
 
 tasks {
