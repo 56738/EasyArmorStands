@@ -90,7 +90,7 @@ public final class SessionImpl implements Session {
         this.eas = eas;
         this.player = player;
         this.snapper = new SessionSnapper(player);
-        this.particleProvider = eas.particleProviderFactory().createParticleProvider(player);
+        this.particleProvider = eas.particleProviderFactory().get().createParticleProvider(player);
         this.layerProvider = new LayerProviderImpl(eas, this);
         this.inputProvider = new InputProviderImpl(eas, this);
     }

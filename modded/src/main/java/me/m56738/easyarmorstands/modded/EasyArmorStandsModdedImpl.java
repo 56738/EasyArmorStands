@@ -20,6 +20,8 @@ import me.m56738.easyarmorstands.platform.modded.api.ModdedNativeAdapter;
 import me.m56738.easyarmorstands.platform.modded.entity.ModdedEntity;
 import me.m56738.easyarmorstands.platform.modded.entity.ModdedEntitySnapshot;
 import me.m56738.easyarmorstands.platform.modded.inventory.ModdedItemStack;
+import me.m56738.easyarmorstands.platform.reference.Holder;
+import me.m56738.easyarmorstands.platform.reference.Reference;
 import me.m56738.easyarmorstands.session.SessionToolProvider;
 import me.m56738.gizmo.modded.api.ModdedServerGizmos;
 import net.kyori.adventure.text.logger.slf4j.ComponentLogger;
@@ -38,7 +40,7 @@ public abstract class EasyArmorStandsModdedImpl extends EasyArmorStandsCommon im
     private final ModdedNativeAdapter adapter;
     private final ClassLoader classLoader;
     private final ModdedServerGizmos gizmos;
-    private final ParticleProviderFactory particleProviderFactory;
+    private final Holder<ParticleProviderFactory> particleProviderFactory;
     private final ModdedSessionToolProvider sessionToolProvider;
 
     public EasyArmorStandsModdedImpl(TranslationManager translationManager, ModdedPlatform platform, ModdedServerGizmos gizmos, ClassLoader classLoader) {
@@ -47,7 +49,7 @@ public abstract class EasyArmorStandsModdedImpl extends EasyArmorStandsCommon im
         this.adapter = new ModdedNativeAdapterImpl(platform);
         this.classLoader = classLoader;
         this.gizmos = gizmos;
-        this.particleProviderFactory = new ModdedParticleProviderFactory(gizmos);
+        this.particleProviderFactory = Holder.of(new ModdedParticleProviderFactory(gizmos));
         this.sessionToolProvider = new ModdedSessionToolProvider(this);
     }
 
@@ -67,7 +69,7 @@ public abstract class EasyArmorStandsModdedImpl extends EasyArmorStandsCommon im
     }
 
     @Override
-    public ParticleProviderFactory particleProviderFactory() {
+    public Reference<ParticleProviderFactory> particleProviderFactory() {
         return particleProviderFactory;
     }
 

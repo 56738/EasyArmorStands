@@ -109,6 +109,8 @@ import me.m56738.easyarmorstands.platform.entity.PlatformTextDisplay;
 import me.m56738.easyarmorstands.platform.event.EventType;
 import me.m56738.easyarmorstands.platform.inventory.PlatformItemStack;
 import me.m56738.easyarmorstands.platform.reference.Holder;
+import me.m56738.easyarmorstands.platform.reference.Holder;
+import me.m56738.easyarmorstands.platform.reference.Reference;
 import me.m56738.easyarmorstands.property.PropertyContainerFactoryImpl;
 import me.m56738.easyarmorstands.property.type.DefaultPropertyTypes;
 import me.m56738.easyarmorstands.property.type.PropertyTypeRegistryImpl;
@@ -131,7 +133,6 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
-import java.util.Objects;
 import java.util.concurrent.Callable;
 import java.util.function.BiConsumer;
 
@@ -147,19 +148,19 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
     private final ToolFactory toolFactory = new ToolFactoryImpl(this);
     private EasConfig config = new EasConfig();
     private ConfigurationNode configNode = BasicConfigurationNode.root();
-    private @Nullable MessageManager messageManager;
-    private @Nullable ReferenceProvider referenceProvider;
-    private @Nullable ElementTypeRegistryImpl elementTypeRegistry;
-    private @Nullable PropertyTypeRegistryImpl propertyTypeRegistry;
-    private @Nullable EntityElementProviderRegistryImpl entityElementProviderRegistry;
-    private @Nullable SessionManagerImpl sessionManager;
+    private final Holder<MessageManager> messageManager = new Holder<>();
+    private final Holder<ReferenceProvider> referenceProvider = new Holder<>();
+    private final Holder<ElementTypeRegistryImpl> elementTypeRegistry = new Holder<>();
+    private final Holder<PropertyTypeRegistryImpl> propertyTypeRegistry = new Holder<>();
+    private final Holder<EntityElementProviderRegistryImpl> entityElementProviderRegistry = new Holder<>();
+    private final Holder<SessionManagerImpl> sessionManager = new Holder<>();
     private final ValueFormattersImpl valueFormatters = new ValueFormattersImpl();
     private final MenuManagerImpl menuManager = new MenuManagerImpl(this);
-    private @Nullable PropertyContainerFactoryImpl propertyContainerFactory;
-    private @Nullable ElementAccessChecker elementAccessChecker;
-    private @Nullable EntityElementResolverImpl entityElementResolver;
-    private @Nullable HistoryManager historyManager;
-    private @Nullable ClipboardManager clipboardManager;
+    private final Holder<PropertyContainerFactoryImpl> propertyContainerFactory = new Holder<>();
+    private final Holder<ElementAccessChecker> elementAccessChecker = new Holder<>();
+    private final Holder<EntityElementResolverImpl> entityElementResolver = new Holder<>();
+    private final Holder<HistoryManager> historyManager = new Holder<>();
+    private final Holder<ClipboardManager> clipboardManager = new Holder<>();
 
     public EasyArmorStandsCommon(
             TranslationManager translationManager,
@@ -262,7 +263,7 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
 
     public abstract String getVersion();
 
-    public abstract ParticleProviderFactory particleProviderFactory();
+    public abstract Reference<ParticleProviderFactory> particleProviderFactory();
 
     public abstract SessionToolProvider sessionToolProvider();
 
@@ -275,10 +276,7 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
     public abstract EventDispatcher eventDispatcher();
 
     public ClipboardManager clipboardManager() {
-        if (clipboardManager == null) {
-            throw new IllegalStateException();
-        }
-        return clipboardManager;
+        return clipboardManager.get();
     }
 
     public static MiniMessage miniMessage() {
@@ -293,56 +291,56 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
         EntityTypeKeys.validate(platform);
         ItemTypeKeys.validate(platform);
 
-        referenceProvider = new ReferenceProviderImpl(platform);
-        elementTypeRegistry = new ElementTypeRegistryImpl(this);
-        propertyTypeRegistry = new PropertyTypeRegistryImpl();
-        entityElementProviderRegistry = new EntityElementProviderRegistryImpl();
+        referenceProvider.set(new ReferenceProviderImpl(platform));
+        elementTypeRegistry.set(new ElementTypeRegistryImpl(this));
+        propertyTypeRegistry.set(new PropertyTypeRegistryImpl());
+        entityElementProviderRegistry.set(new EntityElementProviderRegistryImpl());
 
-        DefaultPropertyTypes.registerAll(propertyTypeRegistry, valueFormatters);
+        DefaultPropertyTypes.registerAll(propertyTypeRegistry.get(), valueFormatters);
 
         ArmorStandElementType armorStandElementType = new ArmorStandElementType(this);
-        elementTypeRegistry.register(armorStandElementType);
-        entityElementProviderRegistry.register(new SimpleEntityElementProvider<>(this, armorStandElementType));
+        elementTypeRegistry.get().register(armorStandElementType);
+        entityElementProviderRegistry.get().register(new SimpleEntityElementProvider<>(this, armorStandElementType));
 
         MannequinElementType mannequinElementType = new MannequinElementType(this);
-        elementTypeRegistry.register(mannequinElementType);
-        entityElementProviderRegistry.register(new SimpleEntityElementProvider<>(this, mannequinElementType));
+        elementTypeRegistry.get().register(mannequinElementType);
+        entityElementProviderRegistry.get().register(new SimpleEntityElementProvider<>(this, mannequinElementType));
 
         DisplayElementType<PlatformItemDisplay> itemDisplayType = new DisplayElementType<>(this, platform.getEntityType(EntityTypeKeys.ITEM_DISPLAY), PlatformItemDisplay.class);
-        elementTypeRegistry.register(itemDisplayType);
-        entityElementProviderRegistry.register(new SimpleEntityElementProvider<>(this, itemDisplayType));
+        elementTypeRegistry.get().register(itemDisplayType);
+        entityElementProviderRegistry.get().register(new SimpleEntityElementProvider<>(this, itemDisplayType));
 
         DisplayElementType<PlatformBlockDisplay> blockDisplayType = new DisplayElementType<>(this, platform.getEntityType(EntityTypeKeys.BLOCK_DISPLAY), PlatformBlockDisplay.class);
-        elementTypeRegistry.register(blockDisplayType);
-        entityElementProviderRegistry.register(new SimpleEntityElementProvider<>(this, blockDisplayType));
+        elementTypeRegistry.get().register(blockDisplayType);
+        entityElementProviderRegistry.get().register(new SimpleEntityElementProvider<>(this, blockDisplayType));
 
         DisplayElementType<PlatformTextDisplay> textDisplayType = new TextDisplayElementType(this);
-        elementTypeRegistry.register(textDisplayType);
-        entityElementProviderRegistry.register(new SimpleEntityElementProvider<>(this, textDisplayType));
+        elementTypeRegistry.get().register(textDisplayType);
+        entityElementProviderRegistry.get().register(new SimpleEntityElementProvider<>(this, textDisplayType));
 
         InteractionElementType interactionType = new InteractionElementType(this);
-        elementTypeRegistry.register(interactionType);
-        entityElementProviderRegistry.register(new SimpleEntityElementProvider<>(this, interactionType));
+        elementTypeRegistry.get().register(interactionType);
+        entityElementProviderRegistry.get().register(new SimpleEntityElementProvider<>(this, interactionType));
 
         for (PlatformEntityType entityType : platform.getEntityTypes()) {
-            if (elementTypeRegistry.getOrNull(entityType.key()) != null) {
+            if (elementTypeRegistry.get().getOrNull(entityType.key()) != null) {
                 continue;
             }
             DefaultEntityElementType<PlatformEntity> type = new DefaultEntityElementType<>(this, entityType, PlatformEntity.class);
-            elementTypeRegistry.register(type);
-            entityElementProviderRegistry.register(new DefaultEntityElementProvider<>(this, type));
+            elementTypeRegistry.get().register(type);
+            entityElementProviderRegistry.get().register(new DefaultEntityElementProvider<>(this, type));
         }
 
         loadConfig();
-        messageManager = new MessageManager();
-        messageManager.load(config);
+        messageManager.set(new MessageManager());
+        messageManager.get().load(config);
 
-        sessionManager = new SessionManagerImpl(eventDispatcher(), sessionToolProvider(), this);
-        elementAccessChecker = new ElementAccessChecker(eventDispatcher(), propertyTypeRegistry);
-        historyManager = new HistoryManager(referenceProvider(), elementAccessChecker, eventDispatcher(), propertyTypeRegistry);
-        clipboardManager = new ClipboardManager(this);
-        propertyContainerFactory = new PropertyContainerFactoryImpl(this);
-        entityElementResolver = new EntityElementResolverImpl(particleProviderFactory(), entityElementProviderRegistry);
+        sessionManager.set(new SessionManagerImpl(eventDispatcher(), sessionToolProvider(), this));
+        elementAccessChecker.set(new ElementAccessChecker(eventDispatcher(), propertyTypeRegistry.get()));
+        historyManager.set(new HistoryManager(referenceProvider(), elementAccessChecker.get(), eventDispatcher(), propertyTypeRegistry.get()));
+        clipboardManager.set(new ClipboardManager(this));
+        propertyContainerFactory.set(new PropertyContainerFactoryImpl(this));
+        entityElementResolver.set(new EntityElementResolverImpl(particleProviderFactory(), entityElementProviderRegistry.get()));
     }
 
     private Callable<BufferedReader> getDefaultConfigSource(String name) {
@@ -356,14 +354,14 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
     }
 
     public void onDisable() {
-        sessionManager.stopAllSessions();
+        sessionManager.get().stopAllSessions();
     }
 
     public void reload() {
         loadConfig();
-        messageManager.load(config);
+        messageManager.get().load(config);
         translationManager.load(getConfigFolder(), getLogger());
-        for (SessionImpl session : sessionManager.getAllSessions()) {
+        for (SessionImpl session : sessionManager.get().getAllSessions()) {
             if (session.getLayer() instanceof ElementSelectionLayerImpl layer) {
                 layer.refresh();
             }
@@ -462,15 +460,15 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
     }
 
     public History getHistory(PlatformPlayer player) {
-        return historyManager.getHistory(player);
+        return historyManager.get().getHistory(player);
     }
 
     public Clipboard getClipboard(PlatformPlayer player) {
-        return clipboardManager.getClipboard(player);
+        return clipboardManager.get().getClipboard(player);
     }
 
     public HistoryManager historyManager() {
-        return historyManager;
+        return historyManager.get();
     }
 
     public ConfigurationNode getConfigurationNode() {
@@ -505,21 +503,21 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
 
     @Override
     public EntityElementProviderRegistryImpl entityElementProviderRegistry() {
-        return entityElementProviderRegistry;
+        return entityElementProviderRegistry.get();
     }
 
     @Override
     public SessionManagerImpl sessionManager() {
-        return Objects.requireNonNull(sessionManager);
+        return sessionManager.get();
     }
 
     @Override
     public PropertyContainerFactory propertyContainerFactory() {
-        return Objects.requireNonNull(propertyContainerFactory);
+        return propertyContainerFactory.get();
     }
 
     public ElementAccessChecker elementAccessChecker() {
-        return Objects.requireNonNull(elementAccessChecker);
+        return elementAccessChecker.get();
     }
 
     public ActionFactory actionFactory() {
@@ -528,7 +526,7 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
 
     @Override
     public EntityElementResolver entityElementResolver() {
-        return Objects.requireNonNull(entityElementResolver);
+        return entityElementResolver.get();
     }
 
     @Override
@@ -538,16 +536,16 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
 
     @Override
     public ElementTypeRegistry elementTypeRegistry() {
-        return elementTypeRegistry;
+        return elementTypeRegistry.get();
     }
 
     @Override
     public PropertyTypeRegistryImpl propertyTypeRegistry() {
-        return Objects.requireNonNull(propertyTypeRegistry);
+        return propertyTypeRegistry.get();
     }
 
     public ReferenceProvider referenceProvider() {
-        return referenceProvider;
+        return referenceProvider.get();
     }
 
     public DialogBuilder createDialogBuilder(PlatformPlayer player) {
@@ -562,21 +560,21 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
     public abstract boolean isIgnored(PlatformEntity entity);
 
     public void update() {
-        if (sessionManager != null) {
-            sessionManager.update();
+        if (sessionManager.isValid()) {
+            sessionManager.get().update();
         }
     }
 
     public boolean handleClick(PlatformPlayer player, ClickContext.Type type, @Nullable PlatformEntity entity, @Nullable Block block) {
-        if (sessionManager == null) {
+        if (!sessionManager.isValid()) {
             return false;
         }
-        SessionImpl session = sessionManager.getSession(player);
+        SessionImpl session = sessionManager.get().getSession(player);
         if (session != null) {
             return session.handleClick(new ClickContextImpl(session.eyeRay(), type, entity, block));
         }
-        if (type == ClickContext.Type.RIGHT_CLICK && sessionManager.isHoldingTool(player)) {
-            session = sessionManager.startSession(player);
+        if (type == ClickContext.Type.RIGHT_CLICK && sessionManager.get().isHoldingTool(player)) {
+            session = sessionManager.get().startSession(player);
             session.setToolRequired(true);
             return true;
         }
@@ -584,10 +582,10 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
     }
 
     public void handleSwitchSlot(PlatformPlayer player) {
-        if (sessionManager == null) {
+        if (!sessionManager.isValid()) {
             return;
         }
-        sessionManager.updateHeldItem(player);
+        sessionManager.get().updateHeldItem(player);
     }
 
     private interface ConfigProcessor {

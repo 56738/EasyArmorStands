@@ -26,11 +26,12 @@ import me.m56738.easyarmorstands.platform.paper.PaperPlatform;
 import me.m56738.easyarmorstands.platform.paper.api.PaperNativeAdapter;
 import me.m56738.easyarmorstands.platform.paper.entity.PaperEntity;
 import me.m56738.easyarmorstands.platform.paper.inventory.PaperItemStack;
+import me.m56738.easyarmorstands.platform.reference.Holder;
+import me.m56738.easyarmorstands.platform.reference.Reference;
 import me.m56738.easyarmorstands.session.SessionToolProvider;
 import me.m56738.gizmo.bukkit.api.BukkitGizmos;
 import net.kyori.adventure.text.logger.slf4j.ComponentLogger;
 import org.bukkit.plugin.Plugin;
-import org.jspecify.annotations.Nullable;
 
 import java.nio.file.Path;
 
@@ -41,9 +42,9 @@ public class EasyArmorStandsPaperImpl extends EasyArmorStandsCommon implements E
     private final AddonManager addonManager;
     private final PaperEventDispatcher eventDispatcher;
     private final PaperNativeAdapter adapter = new PaperNativeAdapterImpl();
-    private @Nullable BukkitGizmos gizmos;
-    private @Nullable ParticleProviderFactory particleProviderFactory;
-    private @Nullable UpdateManager updateManager;
+    private final Holder<BukkitGizmos> gizmos = new Holder<>();
+    private final Holder<ParticleProviderFactory> particleProviderFactory = new Holder<>();
+    private final Holder<UpdateManager> updateManager = new Holder<>();
 
     public EasyArmorStandsPaperImpl(Plugin plugin, TranslationManager translationManager, PaperPlatform platform) {
         super(translationManager, platform);
@@ -84,10 +85,7 @@ public class EasyArmorStandsPaperImpl extends EasyArmorStandsCommon implements E
     }
 
     @Override
-    public ParticleProviderFactory particleProviderFactory() {
-        if (particleProviderFactory == null) {
-            throw new IllegalStateException();
-        }
+    public Reference<ParticleProviderFactory> particleProviderFactory() {
         return particleProviderFactory;
     }
 
@@ -113,8 +111,8 @@ public class EasyArmorStandsPaperImpl extends EasyArmorStandsCommon implements E
     }
 
     public void onEnable() {
-        gizmos = BukkitGizmos.create(plugin);
-        particleProviderFactory = new PaperGizmoParticleProviderFactory(gizmos);
+        gizmos.set(BukkitGizmos.create(plugin));
+        particleProviderFactory.set(new PaperGizmoParticleProviderFactory(gizmos.get()));
         addonManager.enable();
         try {
             loadUpdateChecker();
@@ -128,13 +126,14 @@ public class EasyArmorStandsPaperImpl extends EasyArmorStandsCommon implements E
         super.onDisable();
         addonManager.disable();
         regionPrivilegeManager.unregisterAll();
-        if (gizmos != null) {
-            gizmos.close();
-            gizmos = null;
+        if (gizmos.isValid()) {
+            gizmos.get().close();
+            gizmos.clear();
         }
-        particleProviderFactory = null;
-        if (updateManager != null) {
-            updateManager.unregister();
+        particleProviderFactory.clear();
+        if (updateManager.isValid()) {
+            updateManager.get().unregister();
+            updateManager.clear();
         }
     }
 
@@ -166,13 +165,13 @@ public class EasyArmorStandsPaperImpl extends EasyArmorStandsCommon implements E
 
     private void loadUpdateChecker() {
         if (getConfiguration().updateCheck.enabled) {
-            if (updateManager == null) {
-                updateManager = new UpdateManager(plugin, Permissions.UPDATE_NOTIFY);
+            if (!updateManager.isValid()) {
+                updateManager.set(new UpdateManager(plugin, Permissions.UPDATE_NOTIFY));
             }
         } else {
-            if (updateManager != null) {
-                updateManager.unregister();
-                updateManager = null;
+            if (updateManager.isValid()) {
+                updateManager.get().unregister();
+                updateManager.clear();
             }
         }
     }

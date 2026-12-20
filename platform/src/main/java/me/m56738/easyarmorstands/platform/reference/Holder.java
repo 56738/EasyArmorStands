@@ -9,6 +9,12 @@ import java.util.Objects;
 public final class Holder<T> implements Reference<T> {
     private @Nullable T value;
 
+    public static <T> Holder<T> of(T value) {
+        Holder<T> holder = new Holder<>();
+        holder.set(value);
+        return holder;
+    }
+
     @Override
     public boolean isValid() {
         return value != null;
