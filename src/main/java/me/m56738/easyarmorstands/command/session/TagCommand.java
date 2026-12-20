@@ -7,10 +7,9 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.suggestion.Suggestions;
 import com.mojang.brigadier.suggestion.SuggestionsBuilder;
-import me.m56738.easyarmorstands.EasyArmorStandsCommon;
-import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.element.EditableElement;
 import me.m56738.easyarmorstands.api.element.Element;
+import me.m56738.easyarmorstands.api.element.EntityElementResolver;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
@@ -37,12 +36,16 @@ import java.util.concurrent.CompletableFuture;
 public class TagCommand<S> implements CommandDefinition<S> {
     private final CommandAdapter<S> adapter;
     private final SelectionResolver<S> selectionResolver;
-    private final Reference<EasyArmorStandsCommon> common;
+    private final Reference<ElementAccessChecker> accessChecker;
+    private final Reference<EntityElementResolver> entityElementResolver;
+    private final EntityGroupSelector<S> groupSelector;
 
-    public TagCommand(CommandAdapter<S> adapter, SelectionResolver<S> selectionResolver, Reference<EasyArmorStandsCommon> common) {
+    public TagCommand(CommandAdapter<S> adapter, SelectionResolver<S> selectionResolver, Reference<ElementAccessChecker> accessChecker, Reference<EntityElementResolver> entityElementResolver, EntityGroupSelector<S> groupSelector) {
         this.adapter = adapter;
         this.selectionResolver = selectionResolver;
-        this.common = common;
+        this.accessChecker = accessChecker;
+        this.entityElementResolver = entityElementResolver;
+        this.groupSelector = groupSelector;
     }
 
     @Override
@@ -153,26 +156,29 @@ public class TagCommand<S> implements CommandDefinition<S> {
     }
 
     private int select(CommandContext<S> context) throws CommandSyntaxException {
-        CommandSource source = adapter.mapSource(context.getSource());
-        Player player = adapter.requireExecutorPlayer(source);
-        EasyArmorStandsCommon common = adapter.require(this.common);
-        Session session = selectionResolver.session(context);
+        Player player = adapter.requireExecutorPlayer(adapter.mapSource(context.getSource()));
         String tag = StringArgumentType.getString(context, "value");
-        return SelectCommand.selectGroup(common, source, player, session, player.world().getEntities(), e -> e.getScoreboardTags().contains(tag));
+        List<Entity> entities = new ArrayList<>();
+        for (Entity entity : player.world().getEntities()) {
+            if (entity.getScoreboardTags().contains(tag)) {
+                entities.add(entity);
+            }
+        }
+        return groupSelector.select(context, entities);
     }
 
     private CompletableFuture<Suggestions> suggestDiscoverableTags(CommandContext<S> context, SuggestionsBuilder builder) {
         Player player = adapter.mapSource(context.getSource()).executorPlayer();
-        if (player == null || !common.isValid()) {
+        if (player == null || !accessChecker.isValid() || !entityElementResolver.isValid()) {
             return builder.buildFuture();
         }
-        EasyArmorStandsCommon common = this.common.get();
-        ElementAccessChecker accessChecker = common.elementAccessChecker();
+        ElementAccessChecker accessChecker = this.accessChecker.get();
+        EntityElementResolver entityElementResolver = this.entityElementResolver.get();
         Set<String> tags = new TreeSet<>();
         for (Entity entity : player.world().getEntities()) {
             Set<String> entityTags = entity.getScoreboardTags();
             if (!tags.containsAll(entityTags)) {
-                Element element = common.entityElementResolver().resolve(entity);
+                Element element = entityElementResolver.resolve(entity);
                 if (element instanceof EditableElement editableElement) {
                     if (accessChecker.canDiscover(player, editableElement)) {
                         tags.addAll(entityTags);

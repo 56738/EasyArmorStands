@@ -38,6 +38,7 @@ import me.m56738.easyarmorstands.command.session.CloneCommand;
 import me.m56738.easyarmorstands.command.session.CopyCommand;
 import me.m56738.easyarmorstands.command.session.DescriptionCommand;
 import me.m56738.easyarmorstands.command.session.DestroyCommand;
+import me.m56738.easyarmorstands.command.session.EntityGroupSelector;
 import me.m56738.easyarmorstands.command.session.GlowCommand;
 import me.m56738.easyarmorstands.command.session.InfoCommand;
 import me.m56738.easyarmorstands.command.session.NameCommand;
@@ -225,8 +226,15 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
         builder.register(new YawCommand<>(adapter, resolver));
         builder.register(new PitchCommand<>(adapter, resolver));
         builder.register(new BlockCommand<>(adapter, resolver));
-        builder.register(new TagCommand<>(adapter, resolver, holder));
-        builder.register(new SelectCommand<>(adapter, resolver, holder));
+        EntityGroupSelector<S> groupSelector = new EntityGroupSelector<>(adapter, resolver,
+                holder.map(EasyArmorStandsCommon::elementAccessChecker),
+                holder.map(EasyArmorStandsCommon::entityElementResolver),
+                holder.map(EasyArmorStandsCommon::getConfiguration));
+        builder.register(new TagCommand<>(adapter, resolver,
+                holder.map(EasyArmorStandsCommon::elementAccessChecker),
+                holder.map(EasyArmorStandsCommon::entityElementResolver),
+                groupSelector));
+        builder.register(new SelectCommand<>(adapter, groupSelector));
         builder.register(new CloneCommand<>(adapter, resolver,
                 holder.map(EasyArmorStandsCommon::elementAccessChecker),
                 holder.map(EasyArmorStandsCommon::historyManager),
