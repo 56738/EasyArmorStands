@@ -9,6 +9,7 @@ import me.m56738.easyarmorstands.api.editor.tool.ToolProvider;
 import me.m56738.easyarmorstands.api.element.ConfigurableEntityElement;
 import me.m56738.easyarmorstands.api.element.DestroyableElement;
 import me.m56738.easyarmorstands.api.element.EditableElement;
+import me.m56738.easyarmorstands.api.element.ElementSelector;
 import me.m56738.easyarmorstands.api.element.MenuElement;
 import me.m56738.easyarmorstands.api.element.SelectableElement;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
@@ -85,7 +86,11 @@ public class SimpleEntityElement<E extends PlatformEntity> implements Configurab
     }
 
     @Override
-    public @NotNull Button createButton(@NotNull Session session) {
+    public @NotNull ElementSelector createSelector(@NotNull Session session) {
+        return session.createElementSelector(this, createButton(session));
+    }
+
+    protected Button createButton(Session session) {
         return new BoundingBoxButton(session, this,
                 new EntityPositionProvider(properties),
                 RotationProvider.identity());

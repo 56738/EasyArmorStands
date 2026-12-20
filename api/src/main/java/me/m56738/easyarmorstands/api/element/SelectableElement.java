@@ -1,9 +1,7 @@
 package me.m56738.easyarmorstands.api.element;
 
 import me.m56738.easyarmorstands.api.editor.Session;
-import me.m56738.easyarmorstands.api.editor.button.Button;
 import me.m56738.easyarmorstands.api.editor.layer.Layer;
-import me.m56738.easyarmorstands.api.editor.node.Node;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 
@@ -12,24 +10,14 @@ import org.jetbrains.annotations.NotNull;
  */
 public interface SelectableElement extends EditableElement, NamedElement {
     /**
-     * Creates a button which allows selecting the element.
+     * Creates the selector which shows the element in the element selection layer of the session.
      *
      * @param session the session
-     * @return a button
+     * @return a selector
+     * @see Session#createElementSelector(SelectableElement, me.m56738.easyarmorstands.api.editor.button.Button)
      */
     @Contract(pure = true)
-    @NotNull Button createButton(@NotNull Session session);
-
-    /**
-     * Creates a node which allows selecting the element.
-     *
-     * @param session the session
-     * @return a node
-     */
-    @Contract(pure = true)
-    default @NotNull Node createNode(@NotNull Session session) {
-        return session.createElementNode(this, createButton(session));
-    }
+    @NotNull ElementSelector createSelector(@NotNull Session session);
 
     /**
      * Creates a layer which allows editing the element.

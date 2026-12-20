@@ -5,9 +5,9 @@ import me.m56738.easyarmorstands.api.editor.button.Button;
 import me.m56738.easyarmorstands.api.editor.input.InputProvider;
 import me.m56738.easyarmorstands.api.editor.layer.Layer;
 import me.m56738.easyarmorstands.api.editor.layer.LayerProvider;
-import me.m56738.easyarmorstands.api.editor.node.Node;
 import me.m56738.easyarmorstands.api.editor.node.NodeProvider;
 import me.m56738.easyarmorstands.api.element.Element;
+import me.m56738.easyarmorstands.api.element.ElementSelector;
 import me.m56738.easyarmorstands.api.element.SelectableElement;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
@@ -98,5 +98,10 @@ public interface Session {
     @Contract(pure = true)
     @NotNull Snapper snapper();
 
-    @NotNull Node createElementNode(SelectableElement element, Button button);
+    /**
+     * Creates a selector which shows a single button. Clicking it opens the element's layer, or adds the element to
+     * the group in group mode.
+     */
+    @Contract(pure = true)
+    @NotNull ElementSelector createElementSelector(@NotNull SelectableElement element, @NotNull Button button);
 }

@@ -14,15 +14,14 @@ import me.m56738.easyarmorstands.api.editor.input.InputProvider;
 import me.m56738.easyarmorstands.api.editor.layer.ElementLayer;
 import me.m56738.easyarmorstands.api.editor.layer.Layer;
 import me.m56738.easyarmorstands.api.editor.layer.LayerProvider;
-import me.m56738.easyarmorstands.api.editor.node.ButtonNode;
-import me.m56738.easyarmorstands.api.editor.node.Node;
 import me.m56738.easyarmorstands.api.editor.node.NodeProvider;
 import me.m56738.easyarmorstands.api.element.Element;
+import me.m56738.easyarmorstands.api.element.ElementSelector;
 import me.m56738.easyarmorstands.api.element.SelectableElement;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.config.EasConfig;
 import me.m56738.easyarmorstands.config.InputHintsConfig;
-import me.m56738.easyarmorstands.editor.button.ElementButtonHandler;
+import me.m56738.easyarmorstands.editor.layer.ButtonElementSelector;
 import me.m56738.easyarmorstands.group.GroupMember;
 import me.m56738.easyarmorstands.group.layer.GroupRootLayer;
 import me.m56738.easyarmorstands.platform.PlatformTypes;
@@ -504,8 +503,8 @@ public final class SessionImpl implements Session {
     }
 
     @Override
-    public @NotNull Node createElementNode(SelectableElement element, Button button) {
-        return new ButtonNode(button, new ElementButtonHandler(eas, this, element));
+    public @NotNull ElementSelector createElementSelector(@NotNull SelectableElement element, @NotNull Button button) {
+        return new ButtonElementSelector(this, element, button);
     }
 
     public boolean isToolRequired() {

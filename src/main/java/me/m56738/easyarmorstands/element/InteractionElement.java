@@ -23,7 +23,7 @@ public class InteractionElement extends SimpleEntityElement<PlatformInteraction>
     }
 
     @Override
-    public @NotNull Button createButton(@NotNull Session session) {
+    protected Button createButton(Session session) {
         PropertyContainer properties = getProperties();
         return new BoundingBoxButton(session, this,
                 new EntityPositionProvider(properties),

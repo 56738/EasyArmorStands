@@ -8,7 +8,7 @@ import org.jspecify.annotations.NullMarked;
  * <p>
  * Each button has its own scope: its shapes are matched separately from the shapes of its layer and of other
  * buttons. The scope is identified by the button's position in the scope it was added in, see
- * {@link LayerContext#button}.
+ * {@link InteractiveDrawContext#button}.
  */
 @NullMarked
 @ApiStatus.NonExtendable

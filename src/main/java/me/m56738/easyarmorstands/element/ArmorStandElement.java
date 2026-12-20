@@ -6,14 +6,15 @@ import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.button.BoundingBoxButton;
 import me.m56738.easyarmorstands.api.editor.button.Button;
 import me.m56738.easyarmorstands.api.editor.layer.Layer;
-import me.m56738.easyarmorstands.api.editor.node.Node;
 import me.m56738.easyarmorstands.api.editor.tool.ToolProvider;
+import me.m56738.easyarmorstands.api.element.ElementSelector;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.api.property.PropertyRegistry;
 import me.m56738.easyarmorstands.api.util.BoundingBox;
 import me.m56738.easyarmorstands.editor.EntityPositionProvider;
 import me.m56738.easyarmorstands.editor.armorstand.ArmorStandOffsetProvider;
 import me.m56738.easyarmorstands.editor.armorstand.ArmorStandRotationProvider;
+import me.m56738.easyarmorstands.editor.armorstand.ArmorStandSelector;
 import me.m56738.easyarmorstands.editor.armorstand.layer.ArmorStandRootLayer;
 import me.m56738.easyarmorstands.editor.node.ArmorStandNode;
 import me.m56738.easyarmorstands.platform.entity.PlatformArmorStand;
@@ -29,7 +30,7 @@ public class ArmorStandElement extends SimpleEntityElement<PlatformArmorStand> {
     }
 
     @Override
-    public @NotNull Button createButton(@NotNull Session session) {
+    protected Button createButton(Session session) {
         PropertyRegistry properties = getProperties();
         return new BoundingBoxButton(session, this,
                 new EntityPositionProvider(properties, new ArmorStandOffsetProvider(this, properties)),
@@ -37,11 +38,11 @@ public class ArmorStandElement extends SimpleEntityElement<PlatformArmorStand> {
     }
 
     @Override
-    public @NotNull Node createNode(@NotNull Session session) {
+    public @NotNull ElementSelector createSelector(@NotNull Session session) {
         if (eas.getConfiguration().editor.flattenArmorStands) {
-            return new ArmorStandNode(eas, session, this);
+            return new ArmorStandSelector(new ArmorStandNode(eas, session, this), createButton(session));
         }
-        return super.createNode(session);
+        return super.createSelector(session);
     }
 
     @Override

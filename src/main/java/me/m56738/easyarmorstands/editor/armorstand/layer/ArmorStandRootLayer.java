@@ -26,7 +26,7 @@ public class ArmorStandRootLayer extends ArmorStandLayer implements ElementLayer
     private final Component name;
 
     public ArmorStandRootLayer(EasyArmorStandsCommon eas, Session session, PlatformArmorStand entity, ArmorStandElement element) {
-        super(session, session.properties(element), element, new ArmorStandNode(eas, session, element));
+        super(session, session.properties(element), element, new ArmorStandNode(eas, session, element)::update);
         this.session = session;
         this.entity = entity;
         this.name = Message.component("easyarmorstands.node.select-bone");

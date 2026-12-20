@@ -3,17 +3,15 @@ package me.m56738.easyarmorstands.editor.layer;
 import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.editor.EyeRay;
 import me.m56738.easyarmorstands.api.editor.Session;
-import me.m56738.easyarmorstands.api.editor.button.Button;
 import me.m56738.easyarmorstands.api.editor.button.ButtonHandler;
 import me.m56738.easyarmorstands.api.editor.button.ButtonHandlerContext;
 import me.m56738.easyarmorstands.api.editor.context.LayerContext;
 import me.m56738.easyarmorstands.api.editor.context.ScopeKey;
 import me.m56738.easyarmorstands.api.editor.layer.ElementSelectionLayer;
 import me.m56738.easyarmorstands.api.editor.layer.Layer;
-import me.m56738.easyarmorstands.api.editor.node.ButtonNode;
-import me.m56738.easyarmorstands.api.editor.node.Node;
 import me.m56738.easyarmorstands.api.element.ElementDiscoveryEntry;
 import me.m56738.easyarmorstands.api.element.ElementDiscoverySource;
+import me.m56738.easyarmorstands.api.element.ElementSelector;
 import me.m56738.easyarmorstands.api.element.SelectableElement;
 import me.m56738.easyarmorstands.api.shape.ShapeColor;
 import me.m56738.easyarmorstands.api.util.BoundingBox;
@@ -236,9 +234,10 @@ public class ElementSelectionLayerImpl implements ElementSelectionLayer {
             context.input(new SelectGroupInput(session, groupMembers.values()));
         }
 
+        boolean groupMode = isGroupMode();
         for (Entry entry : entries.values()) {
             // Elements appear and disappear, so keep the buttons of each element in their own scope
-            context.scope(entry.key, () -> entry.update(context));
+            context.scope(entry.key, () -> entry.update(context, groupMode));
         }
 
         if (selectionBox != null) {
@@ -270,6 +269,15 @@ public class ElementSelectionLayerImpl implements ElementSelectionLayer {
             }
             context.actionBar(status);
         }
+    }
+
+    private boolean isGroupMode() {
+        if (!allowGroups) {
+            return false;
+        }
+        return selectionBox != null
+                || !groupMembers.isEmpty()
+                || PlatformTypes.internal(session.player()).isSneaking();
     }
 
     private boolean isButtonLimitReached() {
@@ -354,42 +362,25 @@ public class ElementSelectionLayerImpl implements ElementSelectionLayer {
             this.discoveryEntry = discoveryEntry;
         }
 
-        public void update(LayerContext context) {
+        public void update(LayerContext context, boolean groupMode) {
         }
     }
 
     private class ElementEntry extends Entry {
-        private static final ScopeKey NODE_SCOPE = ScopeKey.unique("element node");
-        private static final ScopeKey GROUP_NODE_SCOPE = ScopeKey.unique("element group node");
-        private final Node node;
-        private final Node groupNode;
         private final SelectableElement element;
+        private final ElementSelector selector;
+        private final ButtonHandler groupHandler;
 
         private ElementEntry(ElementDiscoveryEntry discoveryEntry, SelectableElement element) {
             super(discoveryEntry);
             this.element = element;
-            this.node = element.createNode(session);
-            Button button = element.createButton(session);
-            this.groupNode = new ButtonNode(button, new GroupButtonHandler(discoveryEntry, element));
+            this.selector = element.createSelector(session);
+            this.groupHandler = new GroupButtonHandler(discoveryEntry, element);
         }
 
         @Override
-        public void update(LayerContext context) {
-            // Separate scopes, so the buttons of the two nodes don't take over each other's shapes
-            if (shouldShowGroup()) {
-                context.scope(GROUP_NODE_SCOPE, () -> groupNode.update(context));
-            } else {
-                context.scope(NODE_SCOPE, () -> node.update(context));
-            }
-        }
-
-        private boolean shouldShowGroup() {
-            if (!allowGroups) {
-                return false;
-            }
-            return selectionBox != null
-                    || !groupMembers.isEmpty()
-                    || PlatformTypes.internal(session.player()).isSneaking();
+        public void update(LayerContext context, boolean groupMode) {
+            selector.update(new ElementSelectionContextImpl(context, groupMode, groupHandler));
         }
     }
 

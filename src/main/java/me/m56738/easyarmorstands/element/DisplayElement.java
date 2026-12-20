@@ -27,7 +27,7 @@ public class DisplayElement<T extends PlatformDisplay> extends SimpleEntityEleme
     }
 
     @Override
-    public @NotNull Button createButton(@NotNull Session session) {
+    protected Button createButton(Session session) {
         PropertyContainer properties = getProperties();
         return new BoundingBoxButton(session, this,
                 new EntityPositionProvider(properties, getOffsetProvider(properties)),

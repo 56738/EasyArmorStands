@@ -1,7 +1,5 @@
 package me.m56738.easyarmorstands.api.editor.context;
 
-import me.m56738.easyarmorstands.api.editor.button.Button;
-import me.m56738.easyarmorstands.api.editor.button.ButtonHandler;
 import me.m56738.easyarmorstands.api.editor.input.Input;
 import net.kyori.adventure.text.ComponentLike;
 import org.jetbrains.annotations.ApiStatus;
@@ -15,17 +13,11 @@ import org.jspecify.annotations.NullMarked;
  */
 @NullMarked
 @ApiStatus.NonExtendable
-public interface LayerContext extends DrawContext {
+public interface LayerContext extends InteractiveDrawContext {
     /**
      * Whether the layer is on the top of the stack.
      */
     boolean isActive();
-
-    /**
-     * Adds a button. If the player looks at it, the inputs of its handler are added at this point, so the order of
-     * buttons and inputs determines which input handles a click.
-     */
-    void button(Button button, ButtonHandler handler);
 
     /**
      * Adds an input. If multiple inputs use the same click type, the first one is used.
