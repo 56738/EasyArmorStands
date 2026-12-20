@@ -1,11 +1,8 @@
 package me.m56738.easyarmorstands.api.element;
 
-import me.m56738.easyarmorstands.api.history.EntityReplacementListener;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-
-import java.util.UUID;
 
 /**
  * Stable reference which can find an element even after it was deleted and recreated or
@@ -13,7 +10,7 @@ import java.util.UUID;
  *
  * @see EntityElementReference
  */
-public interface ElementReference extends EntityReplacementListener {
+public interface ElementReference {
     /**
      * Returns the type of the element.
      *
@@ -31,8 +28,4 @@ public interface ElementReference extends EntityReplacementListener {
      */
     @Contract(pure = true)
     @Nullable Element getElement();
-
-    @Override
-    default void onEntityReplaced(@NotNull UUID oldId, @NotNull UUID newId) {
-    }
 }

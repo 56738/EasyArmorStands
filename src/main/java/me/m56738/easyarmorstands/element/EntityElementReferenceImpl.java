@@ -3,6 +3,7 @@ package me.m56738.easyarmorstands.element;
 import me.m56738.easyarmorstands.api.element.EntityElement;
 import me.m56738.easyarmorstands.api.element.EntityElementReference;
 import me.m56738.easyarmorstands.api.element.EntityElementType;
+import me.m56738.easyarmorstands.history.EntityReplacementListener;
 import me.m56738.easyarmorstands.platform.Platform;
 import me.m56738.easyarmorstands.platform.PlatformTypes;
 import me.m56738.easyarmorstands.platform.api.entity.Entity;
@@ -16,7 +17,7 @@ import org.joml.Vector3dc;
 
 import java.util.UUID;
 
-public class EntityElementReferenceImpl<E extends Entity> implements EntityElementReference<E> {
+public class EntityElementReferenceImpl<E extends Entity> implements EntityElementReference<E>, EntityReplacementListener {
     private final Platform platform;
     private final EntityElementType<E> type;
     private final Key worldKey;

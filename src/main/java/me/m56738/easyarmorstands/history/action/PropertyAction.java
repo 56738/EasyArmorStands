@@ -8,6 +8,7 @@ import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.PropertyType;
 import me.m56738.easyarmorstands.element.ElementAccessChecker;
 import me.m56738.easyarmorstands.event.EventDispatcher;
+import me.m56738.easyarmorstands.history.EntityReplacementListener;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import me.m56738.easyarmorstands.property.PermissionCheckedPropertyContainer;
@@ -76,6 +77,8 @@ public class PropertyAction<T> implements Action {
 
     @Override
     public void onEntityReplaced(@NotNull UUID oldId, @NotNull UUID newId) {
-        elementReference.onEntityReplaced(oldId, newId);
+        if (elementReference instanceof EntityReplacementListener listener) {
+            listener.onEntityReplaced(oldId, newId);
+        }
     }
 }

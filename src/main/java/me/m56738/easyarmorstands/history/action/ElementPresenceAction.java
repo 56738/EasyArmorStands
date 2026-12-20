@@ -11,6 +11,7 @@ import me.m56738.easyarmorstands.api.element.ReferenceProvider;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
 import me.m56738.easyarmorstands.element.ElementAccessChecker;
+import me.m56738.easyarmorstands.history.EntityReplacementListener;
 import me.m56738.easyarmorstands.history.HistoryManager;
 import me.m56738.easyarmorstands.permission.Permissions;
 import me.m56738.easyarmorstands.platform.PlatformTypes;
@@ -103,8 +104,8 @@ abstract class ElementPresenceAction implements Action {
 
     @Override
     public void onEntityReplaced(@NotNull UUID oldId, @NotNull UUID newId) {
-        if (reference != null) {
-            reference.onEntityReplaced(oldId, newId);
+        if (reference instanceof EntityReplacementListener listener) {
+            listener.onEntityReplaced(oldId, newId);
         }
     }
 

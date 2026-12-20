@@ -1,9 +1,10 @@
-package me.m56738.easyarmorstands.api.history;
+package me.m56738.easyarmorstands.history;
 
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NullMarked;
 
 import java.util.UUID;
 
+@NullMarked
 public interface EntityReplacementListener {
     /**
      * When an entity is spawned, it has a random UUID.
@@ -13,5 +14,5 @@ public interface EntityReplacementListener {
      * @param oldId The UUID of the entity which was replaced.
      * @param newId The UUID of the replacement.
      */
-    void onEntityReplaced(@NotNull UUID oldId, @NotNull UUID newId);
+    void onEntityReplaced(UUID oldId, UUID newId);
 }
