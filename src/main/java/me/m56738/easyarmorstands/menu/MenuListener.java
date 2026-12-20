@@ -2,7 +2,6 @@ package me.m56738.easyarmorstands.menu;
 
 import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.editor.Session;
-import me.m56738.easyarmorstands.command.sender.EasPlayer;
 import me.m56738.easyarmorstands.menu.click.MenuClick;
 import me.m56738.easyarmorstands.menu.click.MenuClickInterceptor;
 import me.m56738.easyarmorstands.menu.slot.MenuSlot;
@@ -46,13 +45,15 @@ public class MenuListener implements MenuClickCallback, MenuDragCallback {
         private final Menu menu;
         private final @Nullable MenuSlot slot;
         private final int index;
-        private final EasPlayer player;
+        private final Player player;
+        private final @Nullable Session session;
 
         private Click(EasyArmorStandsCommon eas, Player player, Menu menu, int index) {
             this.menu = menu;
             this.slot = menu.getSlot(index);
             this.index = index;
-            this.player = new EasPlayer(eas, player);
+            this.player = player;
+            this.session = eas.sessionManager().getSession(player);
         }
 
         @Override
@@ -72,22 +73,22 @@ public class MenuListener implements MenuClickCallback, MenuDragCallback {
 
         @Override
         public Player player() {
-            return player.get();
+            return player;
         }
 
         @Override
         public ItemStack cursor() {
-            return player.get().getItemOnCursor();
+            return player.getItemOnCursor();
         }
 
         @Override
         public @Nullable Session session() {
-            return player.session();
+            return session;
         }
 
         @Override
         public void close() {
-            queueTask(() -> menu.close(player.get()));
+            queueTask(() -> menu.close(player));
         }
 
         @Override

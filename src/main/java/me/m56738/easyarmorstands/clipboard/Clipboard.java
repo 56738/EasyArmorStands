@@ -5,7 +5,6 @@ import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyMap;
 import me.m56738.easyarmorstands.api.property.type.PropertyType;
-import me.m56738.easyarmorstands.command.sender.EasPlayer;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.permission.Permissions;
 import me.m56738.easyarmorstands.platform.entity.Player;
@@ -41,7 +40,7 @@ public class Clipboard {
         }
 
         PropertyCopier copier = new PropertyCopier();
-        TrackedPropertyContainer properties = new TrackedPropertyContainer(eas, element, new EasPlayer(eas, player));
+        TrackedPropertyContainer properties = new TrackedPropertyContainer(eas, element, player);
         copier.copyProperties(properties, this.properties);
         properties.commit(Message.component("easyarmorstands.history.clipboard-pasted-automatically"));
 

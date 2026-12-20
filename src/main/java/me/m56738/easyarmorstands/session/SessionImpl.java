@@ -19,7 +19,6 @@ import me.m56738.easyarmorstands.api.element.SelectableElement;
 import me.m56738.easyarmorstands.api.particle.Particle;
 import me.m56738.easyarmorstands.api.particle.ParticleProvider;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
-import me.m56738.easyarmorstands.command.sender.EasPlayer;
 import me.m56738.easyarmorstands.config.EasConfig;
 import me.m56738.easyarmorstands.config.InputHintsConfig;
 import me.m56738.easyarmorstands.editor.button.ElementButtonHandler;
@@ -75,7 +74,7 @@ public final class SessionImpl implements Session {
     private final LayerProvider layerProvider;
     private final InputProvider inputProvider;
     private final List<Input> inputs = new ArrayList<>();
-    private EasPlayer player;
+    private Player player;
     private int clickTicks = 5;
     private boolean valid = true;
     private Component currentTitle = Component.empty();
@@ -86,11 +85,11 @@ public final class SessionImpl implements Session {
     private Category inputCategory = Category.PRIMARY;
     private boolean hasSecondaryInputs;
 
-    public SessionImpl(EasyArmorStandsCommon eas, EasPlayer player) {
+    public SessionImpl(EasyArmorStandsCommon eas, Player player) {
         this.eas = eas;
         this.player = player;
-        this.snapper = new SessionSnapper(player.get());
-        this.particleProvider = eas.particleProviderFactory().createParticleProvider(player.get());
+        this.snapper = new SessionSnapper(player);
+        this.particleProvider = eas.particleProviderFactory().createParticleProvider(player);
         this.layerProvider = new LayerProviderImpl(eas, this);
         this.inputProvider = new InputProviderImpl(eas, this);
     }
@@ -118,7 +117,7 @@ public final class SessionImpl implements Session {
     @Override
     public double getScale(Vector3dc position) {
         EasConfig config = eas.getConfiguration();
-        Vector3dc eyePosition = player.get().eyeLocation().position();
+        Vector3dc eyePosition = player.eyeLocation().position();
         double minDistance = config.editor.scale.minDistance;
         double maxDistance = config.editor.scale.maxDistance;
         if (maxDistance <= minDistance) {
@@ -271,7 +270,7 @@ public final class SessionImpl implements Session {
         }
 
         inputCategory = Category.PRIMARY;
-        if (player.get().isSneaking() && hasSecondaryInputs) {
+        if (player.isSneaking() && hasSecondaryInputs) {
             inputCategory = Category.SECONDARY;
         }
 
@@ -283,7 +282,7 @@ public final class SessionImpl implements Session {
 
         updateOverlay(context, pendingActionBar);
 
-        return player.get().isValid();
+        return player.isValid();
     }
 
     private void updateOverlay(UpdateContextImpl context, Component pendingActionBar) {
@@ -416,12 +415,12 @@ public final class SessionImpl implements Session {
     }
 
     public void setPlayer(Player player) {
-        this.player = new EasPlayer(eas, player);
+        this.player = player;
     }
 
     @Override
     public @NotNull Player player() {
-        return player.get();
+        return player;
     }
 
     @Override
@@ -432,14 +431,14 @@ public final class SessionImpl implements Session {
     @Override
     public @NotNull EyeRay eyeRay() {
         double length = getRange();
-        Location eyeLocation = player.get().eyeLocation();
+        Location eyeLocation = player.eyeLocation();
         double threshold = getLookThreshold();
         return new EyeRayImpl(eyeLocation.world(), eyeLocation, length, threshold);
     }
 
     public @NotNull EyeRay eyeRay(Vector2dc cursor) {
         double length = getRange();
-        Location eyeLocation = player.get().eyeLocation();
+        Location eyeLocation = player.eyeLocation();
         Matrix4dc eyeMatrix = eyeMatrix(eyeLocation);
         Vector3d origin = eyeMatrix.transformPosition(cursor.x(), cursor.y(), 0, new Vector3d());
         Location location = eyeLocation.withPosition(origin);

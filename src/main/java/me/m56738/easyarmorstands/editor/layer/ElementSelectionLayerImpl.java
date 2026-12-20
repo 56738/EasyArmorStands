@@ -19,7 +19,6 @@ import me.m56738.easyarmorstands.api.element.SelectableElement;
 import me.m56738.easyarmorstands.api.particle.BoundingBoxParticle;
 import me.m56738.easyarmorstands.api.particle.ParticleColor;
 import me.m56738.easyarmorstands.api.util.BoundingBox;
-import me.m56738.easyarmorstands.command.sender.EasPlayer;
 import me.m56738.easyarmorstands.config.EditorConfig;
 import me.m56738.easyarmorstands.editor.input.OpenSpawnMenuInput;
 import me.m56738.easyarmorstands.editor.input.selection.AddElementToGroupInput;
@@ -29,19 +28,20 @@ import me.m56738.easyarmorstands.editor.input.selection.SelectGroupInput;
 import me.m56738.easyarmorstands.editor.input.selection.box.CancelBoxSelectionInput;
 import me.m56738.easyarmorstands.editor.input.selection.box.ConfirmBoxSelectionInput;
 import me.m56738.easyarmorstands.editor.input.selection.box.StartBoxSelectionInput;
+import me.m56738.easyarmorstands.element.ElementAccessChecker;
 import me.m56738.easyarmorstands.group.Group;
 import me.m56738.easyarmorstands.group.layer.GroupRootLayer;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.message.MessageStyle;
 import me.m56738.easyarmorstands.permission.Permissions;
 import net.kyori.adventure.text.Component;
-import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Unmodifiable;
 import org.joml.Vector3d;
 import org.joml.Vector3dc;
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
@@ -51,9 +51,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+@NullMarked
 public class ElementSelectionLayerImpl extends AbstractLayer implements ElementSelectionLayer {
-    private final EasyArmorStandsCommon eas;
     private final Session session;
+    private final ElementAccessChecker accessChecker;
     private final Map<ElementDiscoveryEntry, Entry> entries = new HashMap<>();
     private final Component name;
     private final Set<ElementDiscoverySource> sources = new LinkedHashSet<>();
@@ -65,7 +66,7 @@ public class ElementSelectionLayerImpl extends AbstractLayer implements ElementS
     private final OpenSpawnMenuInput openSpawnMenuInput;
     private final boolean allowGroups;
     private final boolean allowSpawn;
-    private BoundingBox selectionBox;
+    private @Nullable BoundingBox selectionBox;
     private boolean selectionBoxEditing;
     private double range;
     private double boxSizeLimit;
@@ -75,8 +76,8 @@ public class ElementSelectionLayerImpl extends AbstractLayer implements ElementS
 
     public ElementSelectionLayerImpl(EasyArmorStandsCommon eas, Session session) {
         super(session);
-        this.eas = eas;
         this.session = session;
+        this.accessChecker = eas.elementAccessChecker();
         this.name = Message.component("easyarmorstands.node.select-entity");
         this.selectionBoxParticle = session.particleProvider().createAxisAlignedBox();
         this.openSpawnMenuInput = new OpenSpawnMenuInput(eas, session);
@@ -101,18 +102,18 @@ public class ElementSelectionLayerImpl extends AbstractLayer implements ElementS
     }
 
     @Override
-    public void addSource(@NotNull ElementDiscoverySource source) {
+    public void addSource(ElementDiscoverySource source) {
         sources.add(source);
     }
 
     @Override
-    public void removeSource(@NotNull ElementDiscoverySource source) {
+    public void removeSource(ElementDiscoverySource source) {
         sources.remove(source);
     }
 
     @Override
-    public @Unmodifiable @NotNull Iterable<ElementDiscoverySource> getSources() {
-        return Collections.unmodifiableSet(new HashSet<>(sources));
+    public @Unmodifiable Iterable<ElementDiscoverySource> getSources() {
+        return Set.copyOf(sources);
     }
 
     public void startBoxSelection(EyeRay eyeRay) {
@@ -166,7 +167,7 @@ public class ElementSelectionLayerImpl extends AbstractLayer implements ElementS
     }
 
     @Override
-    public void onUpdate(@NotNull UpdateContext context) {
+    public void onUpdate(UpdateContext context) {
         if (selectionBoxEditing) {
             Vector3dc cursor = context.eyeRay().point(selectionCursorOffset);
             selectionBox = BoundingBox.of(selectionBoxOrigin, cursor);
@@ -285,7 +286,7 @@ public class ElementSelectionLayerImpl extends AbstractLayer implements ElementS
     }
 
     @Override
-    public void refreshEntry(@NotNull ElementDiscoveryEntry entry) {
+    public void refreshEntry(ElementDiscoveryEntry entry) {
         entries.computeIfPresent(entry, (e, elementEntry) -> {
             removeEntry(elementEntry);
             return addEntry(e);
@@ -294,8 +295,7 @@ public class ElementSelectionLayerImpl extends AbstractLayer implements ElementS
 
     private Entry addEntry(ElementDiscoveryEntry entry) {
         SelectableElement element = entry.getElement();
-        EasPlayer player = new EasPlayer(eas, session.player());
-        if (element == null || !player.canDiscoverElement(element)) {
+        if (element == null || !accessChecker.canDiscover(session.player(), element)) {
             return new Entry(entry);
         }
         buttonCount++;
@@ -312,7 +312,7 @@ public class ElementSelectionLayerImpl extends AbstractLayer implements ElementS
     }
 
     @Override
-    public void onExit(@NotNull ExitContext context) {
+    public void onExit(ExitContext context) {
         super.onExit(context);
         for (Entry entry : entries.values()) {
             entry.hide();
@@ -328,9 +328,8 @@ public class ElementSelectionLayerImpl extends AbstractLayer implements ElementS
     }
 
     @Override
-    public boolean selectElement(@NotNull SelectableElement element) {
-        EasPlayer player = new EasPlayer(eas, session.player());
-        if (!player.canEditElement(element)) {
+    public boolean selectElement(SelectableElement element) {
+        if (!accessChecker.canEdit(session.player(), element)) {
             return false;
         }
 
@@ -341,15 +340,14 @@ public class ElementSelectionLayerImpl extends AbstractLayer implements ElementS
     }
 
     @Override
-    public boolean selectElements(@NotNull List<? extends SelectableElement> elements) {
+    public boolean selectElements(List<? extends SelectableElement> elements) {
         if (elements.size() == 1) {
-            return selectElement(elements.get(0));
+            return selectElement(elements.getFirst());
         }
 
         Group group = new Group(session);
-        EasPlayer player = new EasPlayer(eas, session.player());
         for (SelectableElement element : elements) {
-            if (player.canEditElement(element)) {
+            if (accessChecker.canEdit(session.player(), element)) {
                 group.addMember(element);
             }
         }
@@ -362,10 +360,10 @@ public class ElementSelectionLayerImpl extends AbstractLayer implements ElementS
         return true;
     }
 
-    private class Entry {
-        protected final @NotNull ElementDiscoveryEntry discoveryEntry;
+    private static class Entry {
+        protected final ElementDiscoveryEntry discoveryEntry;
 
-        private Entry(@NotNull ElementDiscoveryEntry discoveryEntry) {
+        private Entry(ElementDiscoveryEntry discoveryEntry) {
             this.discoveryEntry = discoveryEntry;
         }
 
@@ -380,12 +378,12 @@ public class ElementSelectionLayerImpl extends AbstractLayer implements ElementS
     }
 
     private class ElementEntry extends Entry {
-        private final @NotNull Node node;
-        private final @NotNull Node groupNode;
-        private final @NotNull SelectableElement element;
+        private final Node node;
+        private final Node groupNode;
+        private final SelectableElement element;
         private boolean showingGroup;
 
-        private ElementEntry(@NotNull ElementDiscoveryEntry discoveryEntry, @NotNull SelectableElement element) {
+        private ElementEntry(ElementDiscoveryEntry discoveryEntry, SelectableElement element) {
             super(discoveryEntry);
             this.element = element;
             this.node = element.createNode(session);
@@ -466,7 +464,7 @@ public class ElementSelectionLayerImpl extends AbstractLayer implements ElementS
         }
 
         @Override
-        public @NotNull Component getName() {
+        public Component getName() {
             return element.getName();
         }
 

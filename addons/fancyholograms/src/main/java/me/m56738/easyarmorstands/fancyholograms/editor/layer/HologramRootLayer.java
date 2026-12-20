@@ -7,7 +7,6 @@ import me.m56738.easyarmorstands.api.editor.context.UpdateContext;
 import me.m56738.easyarmorstands.api.editor.layer.ElementLayer;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.type.BlockDisplayPropertyTypes;
-import me.m56738.easyarmorstands.command.sender.EasPlayer;
 import me.m56738.easyarmorstands.editor.input.OpenElementMenuInput;
 import me.m56738.easyarmorstands.editor.input.ReturnInput;
 import me.m56738.easyarmorstands.editor.layer.PropertyLayer;
@@ -48,7 +47,7 @@ public class HologramRootLayer extends PropertyLayer implements ElementLayer {
                 BlockData blockData = block.getBlockData();
                 if (blockDataProperty.setValue(blockData)) {
                     properties().commit();
-                    new EasPlayer(eas, player).sendMessage(Message.success("easyarmorstands.success.changed-block",
+                    player.sendMessage(Message.success("easyarmorstands.success.changed-block",
                             blockDataProperty.getType().getValueComponent(blockData)));
                     return true;
                 }

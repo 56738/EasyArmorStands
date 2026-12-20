@@ -4,7 +4,6 @@ import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.SessionManager;
 import me.m56738.easyarmorstands.api.editor.layer.ElementSelectionLayer;
-import me.m56738.easyarmorstands.command.sender.EasPlayer;
 import me.m56738.easyarmorstands.editor.layer.ElementSelectionLayerImpl;
 import me.m56738.easyarmorstands.editor.layer.EntityElementDiscoverySource;
 import me.m56738.easyarmorstands.event.EventDispatcher;
@@ -45,7 +44,7 @@ public class SessionManagerImpl implements SessionManager {
 
     @Override
     public @NotNull SessionImpl startSession(@NotNull Player player) {
-        SessionImpl session = new SessionImpl(eas, new EasPlayer(eas, player));
+        SessionImpl session = new SessionImpl(eas, player);
         ElementSelectionLayer layer = new ElementSelectionLayerImpl(eas, session);
         layer.addSource(new EntityElementDiscoverySource(eas, player));
         session.pushLayer(layer);

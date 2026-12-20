@@ -29,7 +29,6 @@ import me.m56738.easyarmorstands.command.global.UndoCommand;
 import me.m56738.easyarmorstands.command.global.UnregisterCommand;
 import me.m56738.easyarmorstands.command.global.VersionCommand;
 import me.m56738.easyarmorstands.command.selection.SelectionResolver;
-import me.m56738.easyarmorstands.command.sender.EasPlayer;
 import me.m56738.easyarmorstands.command.session.AlignCommand;
 import me.m56738.easyarmorstands.command.session.BlockCommand;
 import me.m56738.easyarmorstands.command.session.BoxCommand;
@@ -112,7 +111,6 @@ import me.m56738.easyarmorstands.platform.inventory.EquipmentSlot;
 import me.m56738.easyarmorstands.platform.inventory.ItemStack;
 import me.m56738.easyarmorstands.platform.reference.Holder;
 import me.m56738.easyarmorstands.property.PropertyContainerFactoryImpl;
-import me.m56738.easyarmorstands.property.TrackedPropertyContainer;
 import me.m56738.easyarmorstands.property.type.DefaultPropertyTypes;
 import me.m56738.easyarmorstands.property.type.PropertyTypeRegistryImpl;
 import me.m56738.easyarmorstands.registry.EntityTypeKeys;
@@ -474,7 +472,7 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
 
     public void openElementMenu(Player player, Element element) {
         MenuButtonCollector collector = new MenuButtonCollector();
-        PropertyContainer properties = new TrackedPropertyContainer(this, element, new EasPlayer(this, player));
+        PropertyContainer properties = propertyContainerFactory().create(element, player);
         new ElementMenuPopulator(this).populateMenu(element, collector, player, properties);
         eventDispatcher().dispatchElementMenuOpen(player, element, collector, properties);
         MenuLayout layout;

@@ -3,7 +3,6 @@ package me.m56738.easyarmorstands.session;
 import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.editor.context.ClickContext;
 import me.m56738.easyarmorstands.api.element.Element;
-import me.m56738.easyarmorstands.command.sender.EasPlayer;
 import me.m56738.easyarmorstands.history.action.ElementCreateAction;
 import me.m56738.easyarmorstands.history.action.ElementDestroyAction;
 import me.m56738.easyarmorstands.platform.block.Block;
@@ -156,11 +155,10 @@ public class SessionListener implements
         if (!(entity instanceof ArmorStand)) {
             return;
         }
-        EasPlayer context = new EasPlayer(eas, player);
         Element element = eas.getElement(entity);
         if (element != null) {
-            context.history().push(new ElementCreateAction(eas, element));
-            context.clipboard().handleAutoApply(element);
+            eas.historyManager().getHistory(player).push(new ElementCreateAction(eas, element));
+            eas.clipboardManager().getClipboard(player).handleAutoApply(element);
         }
     }
 

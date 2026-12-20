@@ -11,7 +11,6 @@ import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.type.BlockDisplayPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.DisplayPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
-import me.m56738.easyarmorstands.command.sender.EasPlayer;
 import me.m56738.easyarmorstands.editor.input.OpenElementMenuInput;
 import me.m56738.easyarmorstands.editor.input.ReturnInput;
 import me.m56738.easyarmorstands.element.DisplayElement;
@@ -26,7 +25,6 @@ import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
 public class DisplayRootLayer extends DisplayLayer implements ElementLayer, ResettableLayer {
-    private final EasyArmorStandsCommon eas;
     private final Session session;
     private final DisplayElement<?> element;
     private final Property<Location> locationProperty;
@@ -34,8 +32,7 @@ public class DisplayRootLayer extends DisplayLayer implements ElementLayer, Rese
     private final boolean allowMenu;
 
     public DisplayRootLayer(EasyArmorStandsCommon eas, Session session, DisplayElement<?> element) {
-        super(session, session.properties(element));
-        this.eas = eas;
+        super(session, eas.propertyContainerFactory().create(element, session.player()));
         this.session = session;
         this.element = element;
         this.locationProperty = properties().get(EntityPropertyTypes.LOCATION);
@@ -56,7 +53,7 @@ public class DisplayRootLayer extends DisplayLayer implements ElementLayer, Rese
                 BlockData blockData = block.getBlockData();
                 if (blockDataProperty.setValue(blockData)) {
                     properties().commit();
-                    new EasPlayer(eas, player).sendMessage(Message.success("easyarmorstands.success.changed-block",
+                    player.sendMessage(Message.success("easyarmorstands.success.changed-block",
                             blockDataProperty.getType().getValueComponent(blockData)));
                     return true;
                 }

@@ -7,7 +7,6 @@ import me.m56738.easyarmorstands.api.element.ElementSpawnRequest;
 import me.m56738.easyarmorstands.api.element.ElementType;
 import me.m56738.easyarmorstands.api.property.PropertyMap;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
-import me.m56738.easyarmorstands.command.sender.EasPlayer;
 import me.m56738.easyarmorstands.history.action.ElementCreateAction;
 import me.m56738.easyarmorstands.platform.entity.Player;
 import me.m56738.easyarmorstands.platform.util.Location;
@@ -20,7 +19,7 @@ public class ElementSpawnRequestImpl implements ElementSpawnRequest {
     private final EasyArmorStandsCommon eas;
     private final PropertyMap properties = new PropertyMap();
     private final ElementType type;
-    private EasPlayer player;
+    private Player player;
 
     public ElementSpawnRequestImpl(EasyArmorStandsCommon eas, ElementType type) {
         this.eas = eas;
@@ -34,12 +33,12 @@ public class ElementSpawnRequestImpl implements ElementSpawnRequest {
 
     @Override
     public @Nullable Player getPlayer() {
-        return player != null ? player.get() : null;
+        return player;
     }
 
     @Override
     public void setPlayer(@Nullable Player player) {
-        this.player = player != null ? new EasPlayer(eas, player) : null;
+        this.player = player;
     }
 
     @Override
@@ -53,18 +52,18 @@ public class ElementSpawnRequestImpl implements ElementSpawnRequest {
         if (player != null) {
             Location originLocation;
             if (type.isSpawnedAtEyeHeight()) {
-                originLocation = player.get().eyeLocation();
+                originLocation = player.eyeLocation();
             } else {
-                originLocation = player.get().location();
+                originLocation = player.location();
             }
             Vector3d offset = EasMath.getDirection(originLocation).mul(2);
-            if (!player.get().isFlying()) {
+            if (!player.isFlying()) {
                 offset.y = 0;
             }
             Location location = originLocation
                     .withPosition(originLocation.position().add(offset, new Vector3d()))
                     .withYaw(originLocation.yaw() + 180);
-            Session session = player.session();
+            Session session = eas.sessionManager().getSession(player);
             if (session != null) {
                 Vector3d position = new Vector3d(location.position());
                 session.snapper().snapPosition(position);
@@ -78,7 +77,7 @@ public class ElementSpawnRequestImpl implements ElementSpawnRequest {
         type.applyDefaultProperties(properties);
         properties.putAll(this.properties);
 
-        if (player != null && !player.canCreateElement(type, properties)) {
+        if (player != null && !eas.elementAccessChecker().canCreate(player, type, properties)) {
             return null;
         }
 
@@ -88,8 +87,8 @@ public class ElementSpawnRequestImpl implements ElementSpawnRequest {
         }
 
         if (player != null) {
-            player.history().push(new ElementCreateAction(eas, element));
-            player.clipboard().handleAutoApply(element);
+            eas.historyManager().getHistory(player).push(new ElementCreateAction(eas, element));
+            eas.clipboardManager().getClipboard(player).handleAutoApply(element);
         }
         return element;
     }
