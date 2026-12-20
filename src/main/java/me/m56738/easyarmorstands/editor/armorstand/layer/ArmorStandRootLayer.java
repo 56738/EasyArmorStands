@@ -3,7 +3,7 @@ package me.m56738.easyarmorstands.editor.armorstand.layer;
 import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.ArmorStandPart;
 import me.m56738.easyarmorstands.api.editor.Session;
-import me.m56738.easyarmorstands.api.editor.context.UpdateContext;
+import me.m56738.easyarmorstands.api.editor.context.LayerContext;
 import me.m56738.easyarmorstands.api.editor.layer.ElementLayer;
 import me.m56738.easyarmorstands.api.editor.layer.ResettableLayer;
 import me.m56738.easyarmorstands.api.property.Property;
@@ -26,23 +26,17 @@ public class ArmorStandRootLayer extends ArmorStandLayer implements ElementLayer
     private final Component name;
 
     public ArmorStandRootLayer(EasyArmorStandsCommon eas, Session session, PlatformArmorStand entity, ArmorStandElement element) {
-        super(session, session.properties(element), element);
+        super(session, session.properties(element), element, new ArmorStandNode(eas, session, element));
         this.session = session;
         this.entity = entity;
         this.name = Message.component("easyarmorstands.node.select-bone");
-        addNode(new ArmorStandNode(eas, session, element));
     }
 
     @Override
-    public void onUpdate(@NotNull UpdateContext context) {
-        super.onUpdate(context);
-        context.setActionBar(name);
-        context.addInput(new ReturnInput(session));
-    }
-
-    @Override
-    public void onInactiveUpdate(@NotNull UpdateContext context) {
-        super.onInactiveUpdate(context);
+    public void update(@NotNull LayerContext context) {
+        super.update(context);
+        context.actionBar(name);
+        context.input(new ReturnInput(session));
     }
 
     @Override

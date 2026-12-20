@@ -1,81 +1,48 @@
 package me.m56738.easyarmorstands.api.editor.layer;
 
-import me.m56738.easyarmorstands.api.editor.context.AddContext;
 import me.m56738.easyarmorstands.api.editor.context.ClickContext;
-import me.m56738.easyarmorstands.api.editor.context.EnterContext;
-import me.m56738.easyarmorstands.api.editor.context.ExitContext;
-import me.m56738.easyarmorstands.api.editor.context.LateUpdateContext;
-import me.m56738.easyarmorstands.api.editor.context.RemoveContext;
-import me.m56738.easyarmorstands.api.editor.context.UpdateContext;
-import org.jetbrains.annotations.NotNull;
+import me.m56738.easyarmorstands.api.editor.context.LayerContext;
+import org.jspecify.annotations.NullMarked;
 
+/**
+ * A mode of the editor. The layers of a session form a stack, the top layer is active.
+ * <p>
+ * Constructors should not have side effects, acquire resources in {@link #onOpen()} instead.
+ * A layer can be pushed again after it was removed, but it can't be on the stack twice,
+ * and it must only be pushed to the session it was created for.
+ */
+@NullMarked
 public interface Layer {
     /**
-     * Called when the layer is entered (activated).
-     * This layer is now on the top of the stack.
-     * A layer can only be entered after it was {@link #onAdd(AddContext) added} to the stack.
-     *
-     * @param context Contains accessors for relevant data.
+     * Called when the layer is pushed onto the stack.
      */
-    void onEnter(@NotNull EnterContext context);
-
-    /**
-     * Called when the layer is exited (deactivated).
-     * This layer is no longer on the top of the stack.
-     * The layer may be {@link #onRemove(RemoveContext) removed} from the stack after being exited.
-     *
-     * @param context Contains accessors for relevant data.
-     */
-    void onExit(@NotNull ExitContext context);
-
-    /**
-     * Called when the layer is added to the stack.
-     *
-     * @param context Contains accessors for relevant data.
-     */
-    default void onAdd(@NotNull AddContext context) {
+    default void onOpen() {
     }
 
     /**
-     * Called when the layer is removed from the stack.
-     *
-     * @param context Contains accessors for relevant data.
+     * Called exactly once after each {@link #onOpen()} when the layer leaves the stack, for any reason:
+     * it was popped, the stack was cleared, it became invalid or the session ended.
+     * Release anything acquired in {@link #onOpen()} or commit pending changes here.
      */
-    default void onRemove(@NotNull RemoveContext context) {
+    default void onClose() {
     }
 
     /**
-     * Called every tick while this layer is active (on the top of the stack).
-     *
-     * @param context Contains accessors for relevant data.
+     * Called every tick for every layer on the stack, see {@link LayerContext#isActive()}.
      */
-    void onUpdate(@NotNull UpdateContext context);
+    void update(LayerContext context);
 
     /**
-     * Called after {@link #onUpdate}.
+     * Called when the player clicks while this layer is active, before the inputs are checked.
      *
-     * @param context Contains accessors for relevant data.
+     * @return whether the click was handled
      */
-    default void onLateUpdate(@NotNull LateUpdateContext context) {
-    }
-
-    /**
-     * Called every tick while this layer is inactive (not on the top of the stack).
-     *
-     * @param context Contains accessors for relevant data.
-     */
-    default void onInactiveUpdate(@NotNull UpdateContext context) {
-    }
-
-    /**
-     * Called when the user clicks.
-     *
-     * @param context Contains accessors for relevant data.
-     * @return Whether the click was handled.
-     */
-    default boolean onClick(@NotNull ClickContext context) {
+    default boolean onClick(ClickContext context) {
         return false;
     }
 
+    /**
+     * Invalid layers are removed from the stack.
+     */
     boolean isValid();
 }

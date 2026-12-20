@@ -4,18 +4,16 @@ import com.mojang.brigadier.arguments.ArgumentType;
 import com.mojang.brigadier.arguments.DoubleArgumentType;
 import me.m56738.easyarmorstands.api.Axis;
 import me.m56738.easyarmorstands.api.editor.Session;
-import me.m56738.easyarmorstands.api.editor.context.EnterContext;
-import me.m56738.easyarmorstands.api.editor.context.ExitContext;
-import me.m56738.easyarmorstands.api.editor.context.UpdateContext;
+import me.m56738.easyarmorstands.api.editor.context.LayerContext;
 import me.m56738.easyarmorstands.api.editor.tool.ScalarToolSession;
-import me.m56738.easyarmorstands.api.particle.LineParticle;
-import me.m56738.easyarmorstands.api.particle.ParticleColor;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
+import me.m56738.easyarmorstands.api.shape.ShapeColor;
 import me.m56738.easyarmorstands.util.Cursor3D;
 import me.m56738.easyarmorstands.util.EasMath;
 import me.m56738.easyarmorstands.util.Util;
 import net.kyori.adventure.text.Component;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import org.joml.Quaterniond;
 import org.joml.Quaterniondc;
 import org.joml.Vector3d;
@@ -29,16 +27,21 @@ public abstract class AxisLineToolLayer extends ToolLayer implements ValueLayer<
     private final Quaterniondc rotation;
     private final Axis axis;
     private final Vector3dc direction;
-    private final LineParticle particle;
-    private final LineParticle cursorLineParticle;
+    private final ShapeColor color;
+    private final Vector3d lineCenter = new Vector3d();
+    private double lineLength;
+    private double lineOffset;
+    private double lineWidth;
     private final Cursor3D cursor;
     private final Vector3d initialCursor = new Vector3d();
+    private final @Nullable Vector3dc clickedCursor;
     private final Vector3d temp = new Vector3d();
     private double initialOffset;
     private boolean hasManualInput;
 
-    public AxisLineToolLayer(Session session, ScalarToolSession toolSession, Component name, ParticleColor color, double length, Vector3dc position, Quaterniondc rotation, Axis axis) {
+    public AxisLineToolLayer(Session session, ScalarToolSession toolSession, Component name, ShapeColor color, double length, Vector3dc position, Quaterniondc rotation, Axis axis, @Nullable Vector3dc cursor) {
         super(session, toolSession, name);
+        this.clickedCursor = cursor != null ? new Vector3d(cursor) : null;
         this.session = session;
         this.toolSession = toolSession;
         this.length = length;
@@ -46,9 +49,7 @@ public abstract class AxisLineToolLayer extends ToolLayer implements ValueLayer<
         this.rotation = new Quaterniond(rotation);
         this.axis = axis;
         this.direction = axis.getDirection().rotate(rotation, new Vector3d());
-        this.particle = session.particleProvider().createLine();
-        this.particle.setColor(color);
-        this.cursorLineParticle = session.particleProvider().createLine();
+        this.color = color;
         this.cursor = new Cursor3D(session);
     }
 
@@ -57,62 +58,63 @@ public abstract class AxisLineToolLayer extends ToolLayer implements ValueLayer<
     }
 
     @Override
-    public void onEnter(@NotNull EnterContext context) {
-        initialCursor.set(context.cursorOrDefault(this::getDefaultCursor));
+    public void onOpen() {
+        initialCursor.set(clickedCursor != null ? clickedCursor : getDefaultCursor());
         initialOffset = EasMath.getOffsetAlongLine(position, direction, initialCursor);
-        cursor.start(context, initialCursor);
+        cursor.start(initialCursor);
 
         double scale = session.getScale(position);
-        particle.setRotation(rotation);
-        particle.setAxis(axis);
 
-        updateParticles(initialOffset, scale);
-
-        session.addParticle(particle);
-        session.addParticle(cursorLineParticle);
+        updateShapes(initialOffset, scale);
 
         hasManualInput = false;
     }
 
     @Override
-    public void onExit(@NotNull ExitContext context) {
-        super.onExit(context);
-        cursor.stop();
-        session.removeParticle(cursorLineParticle);
-        session.removeParticle(particle);
-    }
+    public void update(@NotNull LayerContext context) {
+        if (context.isActive()) {
+            cursor.update();
 
-    @Override
-    public void onUpdate(@NotNull UpdateContext context) {
-        cursor.update(context);
+            double scale = session.getScale(EasMath.getClosestPointOnLine(position, direction, session.eyeRay().origin(), temp));
 
-        double scale = session.getScale(EasMath.getClosestPointOnLine(position, direction, context.eyeRay().origin(), temp));
-
-        if (!hasManualInput) {
-            double offset = EasMath.getOffsetAlongLine(position, direction, cursor.get());
-            double change = toolSession.snapChange(getChange(offset, initialOffset), session.snapper());
-            applyChange(() -> toolSession.setChange(change));
-            updateParticles(offset, scale);
-        } else {
-            updateParticleScales(scale);
+            if (!hasManualInput) {
+                double offset = EasMath.getOffsetAlongLine(position, direction, cursor.get());
+                double change = toolSession.snapChange(getChange(offset, initialOffset), session.snapper());
+                applyChange(() -> toolSession.setChange(change));
+                updateShapes(offset, scale);
+            } else {
+                updateShapeScales(scale);
+            }
         }
 
-        super.onUpdate(context);
+        context.line()
+                .setCenter(lineCenter)
+                .setRotation(rotation)
+                .setAxis(axis)
+                .setLength(lineLength)
+                .setOffset(lineOffset)
+                .setWidth(lineWidth)
+                .setColor(color);
+        if (!hasManualInput) {
+            cursor.draw(context);
+            context.line()
+                    .setFromTo(lineCenter, cursor.get())
+                    .setWidth(lineWidth);
+        }
+        super.update(context);
     }
 
-    private void updateParticles(double offset, double scale) {
+    private void updateShapes(double offset, double scale) {
         double min = Math.min(0, offset) - length / 2 * scale;
         double max = Math.max(0, offset) + length / 2 * scale;
-        particle.setCenter(position.fma(offset, direction, temp));
-        particle.setLength(max - min);
-        particle.setOffset(min - offset + (max - min) / 2);
-        cursorLineParticle.setFromTo(position.fma(offset, direction, temp), cursor.get());
-        updateParticleScales(scale);
+        position.fma(offset, direction, lineCenter);
+        lineLength = max - min;
+        lineOffset = min - offset + (max - min) / 2;
+        updateShapeScales(scale);
     }
 
-    private void updateParticleScales(double scale) {
-        particle.setWidth(Util.LINE_WIDTH * scale);
-        cursorLineParticle.setWidth(Util.LINE_WIDTH * scale);
+    private void updateShapeScales(double scale) {
+        lineWidth = Util.LINE_WIDTH * scale;
     }
 
     protected abstract double getChange(double currentOffset, double initialOffset);
@@ -136,7 +138,5 @@ public abstract class AxisLineToolLayer extends ToolLayer implements ValueLayer<
     public void setValue(Double value) throws ValueChangeException {
         toolSession.setValue(value);
         hasManualInput = true;
-        session.removeParticle(cursorLineParticle);
-        cursor.stop();
     }
 }

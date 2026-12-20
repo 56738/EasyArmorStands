@@ -4,7 +4,7 @@ import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.node.tool.MoveToolNodeBuilder;
 import me.m56738.easyarmorstands.api.editor.node.tool.ToolNode;
 import me.m56738.easyarmorstands.api.editor.tool.MoveTool;
-import me.m56738.easyarmorstands.api.particle.ParticleColor;
+import me.m56738.easyarmorstands.api.shape.ShapeColor;
 import me.m56738.easyarmorstands.message.Message;
 import net.kyori.adventure.text.Component;
 import org.jspecify.annotations.Nullable;
@@ -13,7 +13,7 @@ public class MoveToolNodeBuilderImpl implements MoveToolNodeBuilder {
     private final Session session;
     private @Nullable MoveTool tool;
     private Component name = Message.component("easyarmorstands.node.move");
-    private ParticleColor color = ParticleColor.WHITE;
+    private ShapeColor color = ShapeColor.WHITE;
     private int priority;
 
     public MoveToolNodeBuilderImpl(Session session) {
@@ -33,7 +33,7 @@ public class MoveToolNodeBuilderImpl implements MoveToolNodeBuilder {
     }
 
     @Override
-    public MoveToolNodeBuilder setColor(ParticleColor color) {
+    public MoveToolNodeBuilder setColor(ShapeColor color) {
         this.color = color;
         return this;
     }

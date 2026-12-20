@@ -4,18 +4,17 @@ import com.mojang.brigadier.arguments.ArgumentType;
 import com.mojang.brigadier.arguments.DoubleArgumentType;
 import me.m56738.easyarmorstands.api.Axis;
 import me.m56738.easyarmorstands.api.editor.Session;
-import me.m56738.easyarmorstands.api.editor.context.EnterContext;
-import me.m56738.easyarmorstands.api.editor.context.ExitContext;
-import me.m56738.easyarmorstands.api.editor.context.UpdateContext;
+import me.m56738.easyarmorstands.api.editor.context.LayerContext;
+import me.m56738.easyarmorstands.api.editor.tool.AxisRotateTool;
 import me.m56738.easyarmorstands.api.editor.tool.AxisRotateToolSession;
-import me.m56738.easyarmorstands.api.particle.CircleParticle;
-import me.m56738.easyarmorstands.api.particle.LineParticle;
-import me.m56738.easyarmorstands.api.particle.ParticleColor;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
+import me.m56738.easyarmorstands.api.shape.ShapeColor;
 import me.m56738.easyarmorstands.util.Cursor2D;
 import me.m56738.easyarmorstands.util.Util;
 import net.kyori.adventure.text.Component;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+import org.joml.Quaterniond;
 import org.joml.Quaterniondc;
 import org.joml.Vector3d;
 import org.joml.Vector3dc;
@@ -25,75 +24,86 @@ public class AxisRotateToolLayer extends ToolLayer implements ValueLayer<Double>
     private final AxisRotateToolSession toolSession;
     private final double radius;
     private final double length;
-    private final CircleParticle circleParticle;
-    private final LineParticle axisParticle;
-    private final LineParticle cursorLineParticle;
+    private final AxisRotateTool tool;
+    private final ShapeColor color;
+    private final Quaterniondc rotation;
+    private final Vector3d currentNormal = new Vector3d();
+    private final Quaterniond currentRotation = new Quaterniond();
+    private final Axis axis;
     private final Cursor2D cursor;
     private final Vector3dc position;
+    private final @Nullable Vector3dc initialCursor;
     private final Vector3dc direction;
     private final Vector3d initialOffset = new Vector3d();
     private final Vector3d currentOffset = new Vector3d();
     private final Vector3d snappedCursor = new Vector3d();
+    private double scale;
     private boolean valid;
     private boolean hasManualInput;
 
-    public AxisRotateToolLayer(Session session, AxisRotateToolSession toolSession, double radius, double length, Component name, ParticleColor color, Vector3dc position, Quaterniondc rotation, Axis axis) {
+    public AxisRotateToolLayer(Session session, AxisRotateTool tool, AxisRotateToolSession toolSession, double radius, double length, Component name, ShapeColor color, @Nullable Vector3dc cursor) {
         super(session, toolSession, name);
+        this.initialCursor = cursor != null ? new Vector3d(cursor) : null;
         this.session = session;
         this.toolSession = toolSession;
         this.radius = radius;
         this.length = length;
-        double scale = session.getScale(position);
-        this.circleParticle = session.particleProvider().createCircle();
-        this.circleParticle.setColor(color);
-        this.circleParticle.setRadius(radius * scale);
-        this.circleParticle.setCenter(position);
-        this.circleParticle.setRotation(rotation);
-        this.circleParticle.setAxis(axis);
-        this.circleParticle.setWidth(Util.LINE_WIDTH * scale);
-        this.axisParticle = session.particleProvider().createLine();
-        this.axisParticle.setColor(color);
-        this.axisParticle.setLength(length * scale);
-        this.axisParticle.setCenter(position);
-        this.axisParticle.setRotation(rotation);
-        this.axisParticle.setAxis(axis);
-        this.axisParticle.setWidth(Util.LINE_WIDTH * scale);
-        this.cursorLineParticle = session.particleProvider().createLine();
+        this.color = color;
+        this.tool = tool;
+        this.rotation = new Quaterniond(tool.getRotation());
+        this.axis = tool.getAxis();
         this.cursor = new Cursor2D(session);
-        this.position = new Vector3d(position);
+        this.position = new Vector3d(tool.getPosition());
         this.direction = axis.getDirection().rotate(rotation, new Vector3d());
     }
 
     @Override
-    public void onEnter(@NotNull EnterContext context) {
-        cursor.start(context, position, context.cursorOrDefault(position), direction);
-        cursorLineParticle.setFromTo(position, cursor.get());
-        session.addParticle(circleParticle);
-        session.addParticle(axisParticle);
-        session.addParticle(cursorLineParticle);
+    public void onOpen() {
+        cursor.start(position, initialCursor != null ? initialCursor : position, direction);
+        snappedCursor.set(cursor.get());
+        scale = session.getScale(position);
         valid = false;
         hasManualInput = false;
     }
 
     @Override
-    public void onExit(@NotNull ExitContext context) {
-        super.onExit(context);
-        cursor.stop();
-        session.removeParticle(cursorLineParticle);
-        session.removeParticle(axisParticle);
-        session.removeParticle(circleParticle);
+    public void update(@NotNull LayerContext context) {
+        if (context.isActive()) {
+            updateTool();
+        }
+        // Follow tilts of the circle, but not the spin around its axis, which looks odd with fast rotations.
+        // The button draws the full rotation once this layer is closed.
+        Vector3dc currentPosition = tool.getPosition();
+        axis.getDirection().rotate(tool.getRotation(), currentNormal);
+        currentRotation.rotationTo(direction, currentNormal).mul(rotation);
+        double width = Util.LINE_WIDTH * scale;
+        context.circle()
+                .setCenter(currentPosition)
+                .setRotation(currentRotation)
+                .setAxis(axis)
+                .setRadius(radius * scale)
+                .setWidth(width)
+                .setColor(color);
+        context.line()
+                .setCenter(currentPosition)
+                .setRotation(currentRotation)
+                .setAxis(axis)
+                .setLength(length * scale)
+                .setWidth(width)
+                .setColor(color);
+        if (!hasManualInput) {
+            cursor.draw(context);
+            context.line()
+                    .setFromTo(position, snappedCursor)
+                    .setWidth(width);
+        }
+        super.update(context);
     }
 
-    @Override
-    public void onUpdate(@NotNull UpdateContext context) {
-        cursor.update(context);
+    private void updateTool() {
+        cursor.update();
 
-        double scale = session.getScale(position);
-        circleParticle.setRadius(radius * scale);
-        circleParticle.setWidth(Util.LINE_WIDTH * scale);
-        axisParticle.setLength(length * scale);
-        axisParticle.setWidth(Util.LINE_WIDTH * scale);
-        cursorLineParticle.setWidth(Util.LINE_WIDTH * scale);
+        scale = session.getScale(position);
 
         if (!hasManualInput) {
             Vector3dc cursorPosition = cursor.get();
@@ -118,10 +128,7 @@ public class AxisRotateToolLayer extends ToolLayer implements ValueLayer<Double>
 
             double finalAngle = angle;
             applyChange(() -> toolSession.setChange(finalAngle));
-            cursorLineParticle.setFromTo(position, snappedCursor);
         }
-
-        super.onUpdate(context);
     }
 
     @Override
@@ -143,7 +150,5 @@ public class AxisRotateToolLayer extends ToolLayer implements ValueLayer<Double>
     public void setValue(Double value) throws ValueChangeException {
         toolSession.setValue(Math.toRadians(value));
         hasManualInput = true;
-        session.removeParticle(cursorLineParticle);
-        cursor.stop();
     }
 }

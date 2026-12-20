@@ -22,3 +22,14 @@
     * Elements provide their properties by registering a `ValueAccessor` for each property type.
     * Changing a property throws a `ValueChangeException` which explains why the change failed.
     * The built-in value formatters are available from `EasyArmorStands.valueFormatters()`.
+* Reworked the editor API:
+    * Layers are updated every tick with a `LayerContext` and add their shapes, buttons, inputs and text to it.
+      Anything that isn't added again is removed automatically.
+    * `Layer.update` replaces `onUpdate`, `onLateUpdate` and `onInactiveUpdate`. `onOpen` and `onClose` replace
+      `onAdd`, `onRemove`, `onEnter` and `onExit`. `AbstractLayer` and `NodeLayer` were removed.
+    * Particles were renamed to shapes (`me.m56738.easyarmorstands.api.shape`). Shapes are drawn using the context
+      instead of being created and shown manually.
+    * `Node` was removed. Layers add buttons directly, and the handles of tools are created using
+      `Session.toolHandleProvider()`.
+    * Selectable elements implement `createSelector`, which decides how the element is shown in the selection layer.
+      `Session.createElementSelector` creates the default selector consisting of a single button.

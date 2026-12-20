@@ -1,7 +1,7 @@
 package me.m56738.easyarmorstands.api.editor.node.tool;
 
 import me.m56738.easyarmorstands.api.editor.tool.AxisMoveTool;
-import me.m56738.easyarmorstands.api.particle.ParticleColor;
+import me.m56738.easyarmorstands.api.shape.ShapeColor;
 import net.kyori.adventure.text.Component;
 import org.jetbrains.annotations.ApiStatus;
 
@@ -13,7 +13,7 @@ public interface AxisMoveToolNodeBuilder {
 
     AxisMoveToolNodeBuilder setName(Component name);
 
-    AxisMoveToolNodeBuilder setColor(ParticleColor color);
+    AxisMoveToolNodeBuilder setColor(ShapeColor color);
 
     ToolNode build();
 }

@@ -2,6 +2,7 @@ package me.m56738.easyarmorstands.api.editor.node;
 
 import me.m56738.easyarmorstands.api.editor.button.Button;
 import me.m56738.easyarmorstands.api.editor.button.ButtonHandler;
+import me.m56738.easyarmorstands.api.editor.context.LayerContext;
 
 public class ButtonNode implements Node {
     private final Button button;
@@ -13,7 +14,7 @@ public class ButtonNode implements Node {
     }
 
     @Override
-    public void onShow(NodeShowContext context) {
-        context.addButton(button, handler);
+    public void update(LayerContext context) {
+        context.button(button, handler);
     }
 }

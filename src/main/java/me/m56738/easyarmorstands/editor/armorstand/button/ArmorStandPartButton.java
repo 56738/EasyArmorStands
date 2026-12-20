@@ -7,12 +7,12 @@ import me.m56738.easyarmorstands.api.editor.EyeRay;
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.button.Button;
 import me.m56738.easyarmorstands.api.editor.button.ButtonResult;
-import me.m56738.easyarmorstands.api.particle.LineParticle;
-import me.m56738.easyarmorstands.api.particle.ParticleColor;
+import me.m56738.easyarmorstands.api.editor.context.ButtonDrawContext;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.api.property.type.ArmorStandPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
+import me.m56738.easyarmorstands.api.shape.ShapeColor;
 import me.m56738.easyarmorstands.element.ArmorStandElement;
 import me.m56738.easyarmorstands.platform.api.util.Location;
 import me.m56738.easyarmorstands.platform.api.util.Rotations;
@@ -33,7 +33,6 @@ public class ArmorStandPartButton implements Button {
     private final Vector3d end = new Vector3d();
     private final Vector3d center = new Vector3d();
     private final Quaterniond rotation = new Quaterniond();
-    private final LineParticle particle;
     private final Property<Location> locationProperty;
     private final Property<Rotations> poseProperty;
     private final Property<ArmorStandSize> sizeProperty;
@@ -43,15 +42,12 @@ public class ArmorStandPartButton implements Button {
         this.session = session;
         this.partInfo = ArmorStandPartInfo.of(part);
         this.element = element;
-        this.particle = session.particleProvider().createLine();
-        this.particle.setAxis(Axis.Y);
         this.locationProperty = container.get(EntityPropertyTypes.LOCATION);
         this.poseProperty = container.get(ArmorStandPropertyTypes.POSE.get(part));
         this.sizeProperty = container.get(ArmorStandPropertyTypes.SIZE);
     }
 
-    @Override
-    public void update() {
+    private void update() {
         Location location = locationProperty.getValue();
         Vector3dc position = location.position();
         ArmorStandSize size = sizeProperty.getValue();
@@ -74,6 +70,7 @@ public class ArmorStandPartButton implements Button {
 
     @Override
     public void intersect(EyeRay ray, Consumer<ButtonResult> results) {
+        update();
         Vector3dc intersection = ray.intersectLine(start, end, scale);
         if (intersection != null) {
             results.accept(ButtonResult.of(intersection));
@@ -81,21 +78,13 @@ public class ArmorStandPartButton implements Button {
     }
 
     @Override
-    public void updatePreview(boolean focused, boolean selected) {
-        particle.setRotation(rotation);
-        particle.setCenter(center);
-        particle.setLength(center.distance(end) * 2);
-        particle.setWidth(Util.LINE_WIDTH * scale);
-        particle.setColor(Button.color(focused, selected, ParticleColor.WHITE));
-    }
-
-    @Override
-    public void showPreview() {
-        session.addParticle(particle);
-    }
-
-    @Override
-    public void hidePreview() {
-        session.removeParticle(particle);
+    public void draw(ButtonDrawContext context) {
+        context.line()
+                .setRotation(rotation)
+                .setCenter(center)
+                .setAxis(Axis.Y)
+                .setLength(center.distance(end) * 2)
+                .setWidth(Util.LINE_WIDTH * scale)
+                .setColor(Button.color(context, ShapeColor.WHITE));
     }
 }

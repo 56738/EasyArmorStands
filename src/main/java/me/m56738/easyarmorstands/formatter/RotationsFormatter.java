@@ -1,8 +1,8 @@
 package me.m56738.easyarmorstands.formatter;
 
 import me.m56738.easyarmorstands.api.formatter.ValueFormatter;
-import me.m56738.easyarmorstands.api.util.EasFormat;
 import me.m56738.easyarmorstands.platform.api.util.Rotations;
+import me.m56738.easyarmorstands.util.EasFormat;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 

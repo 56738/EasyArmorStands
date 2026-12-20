@@ -5,9 +5,9 @@ import me.m56738.easyarmorstands.api.editor.EyeRay;
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.button.Button;
 import me.m56738.easyarmorstands.api.editor.button.ButtonResult;
+import me.m56738.easyarmorstands.api.editor.context.ButtonDrawContext;
 import me.m56738.easyarmorstands.api.editor.tool.AxisTool;
-import me.m56738.easyarmorstands.api.particle.LineParticle;
-import me.m56738.easyarmorstands.api.particle.ParticleColor;
+import me.m56738.easyarmorstands.api.shape.ShapeColor;
 import me.m56738.easyarmorstands.util.Util;
 import org.joml.Quaterniond;
 import org.joml.Quaterniondc;
@@ -24,23 +24,20 @@ public class AxisToolButton implements Button {
     private final Vector3d direction = new Vector3d();
     private final Vector3d negativeEnd = new Vector3d();
     private final Vector3d positiveEnd = new Vector3d();
-    private final LineParticle particle;
     private final double length;
-    private final ParticleColor color;
+    private final ShapeColor color;
     private double scale;
     private Axis axis;
 
-    public AxisToolButton(Session session, AxisTool<?> tool, double length, ParticleColor color) {
+    public AxisToolButton(Session session, AxisTool<?> tool, double length, ShapeColor color) {
         this.session = session;
         this.tool = tool;
         this.length = length;
-        this.particle = session.particleProvider().createLine();
         this.color = color;
         this.axis = tool.getAxis();
     }
 
-    @Override
-    public void update() {
+    private void update() {
         position.set(tool.getPosition());
         rotation.set(tool.getRotation());
         axis = tool.getAxis();
@@ -52,6 +49,7 @@ public class AxisToolButton implements Button {
 
     @Override
     public void intersect(EyeRay ray, Consumer<ButtonResult> results) {
+        update();
         Vector3dc intersection = ray.intersectLine(negativeEnd, positiveEnd, scale);
         if (intersection != null) {
             results.accept(ButtonResult.of(intersection));
@@ -59,23 +57,14 @@ public class AxisToolButton implements Button {
     }
 
     @Override
-    public void updatePreview(boolean focused, boolean selected) {
-        particle.setCenter(position);
-        particle.setRotation(rotation);
-        particle.setAxis(axis);
-        particle.setColor(Button.color(focused, selected, color));
-        particle.setLength(length * scale);
-        particle.setWidth(Util.LINE_WIDTH * scale);
-    }
-
-    @Override
-    public void showPreview() {
-        session.addParticle(particle);
-    }
-
-    @Override
-    public void hidePreview() {
-        session.removeParticle(particle);
+    public void draw(ButtonDrawContext context) {
+        context.line()
+                .setCenter(position)
+                .setRotation(rotation)
+                .setAxis(axis)
+                .setColor(Button.color(context, color))
+                .setLength(length * scale)
+                .setWidth(Util.LINE_WIDTH * scale);
     }
 
     public Session getSession() {
@@ -94,7 +83,7 @@ public class AxisToolButton implements Button {
         return axis;
     }
 
-    public ParticleColor getColor() {
+    public ShapeColor getColor() {
         return color;
     }
 

@@ -1,8 +1,7 @@
 package me.m56738.easyarmorstands.editor.layer;
 
 import me.m56738.easyarmorstands.api.editor.Session;
-import me.m56738.easyarmorstands.api.editor.context.ExitContext;
-import me.m56738.easyarmorstands.api.editor.context.UpdateContext;
+import me.m56738.easyarmorstands.api.editor.context.LayerContext;
 import me.m56738.easyarmorstands.api.editor.layer.Layer;
 import me.m56738.easyarmorstands.api.editor.tool.ToolSession;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
@@ -27,20 +26,20 @@ public abstract class ToolLayer implements Layer {
     }
 
     @Override
-    public void onExit(@NotNull ExitContext context) {
+    public void onClose() {
         toolSession.commit(toolSession.getDescription());
     }
 
     @Override
-    public void onUpdate(@NotNull UpdateContext context) {
+    public void update(@NotNull LayerContext context) {
         updateActionBar(context);
         if (canConfirm()) {
-            context.addInput(new ConfirmInput(session));
+            context.input(new ConfirmInput(session));
         }
-        context.addInput(new AbortInput(session, toolSession));
+        context.input(new AbortInput(session, toolSession));
     }
 
-    protected void updateActionBar(@NotNull UpdateContext context) {
+    protected void updateActionBar(@NotNull LayerContext context) {
         TextComponent.Builder builder = Component.text();
         builder.append(name);
         Component state = toolSession.getStatus();
@@ -52,7 +51,7 @@ public abstract class ToolLayer implements Layer {
             builder.append(Component.text(" - "));
             builder.append(error.colorIfAbsent(NamedTextColor.RED));
         }
-        context.setActionBar(builder);
+        context.actionBar(builder);
     }
 
     /**

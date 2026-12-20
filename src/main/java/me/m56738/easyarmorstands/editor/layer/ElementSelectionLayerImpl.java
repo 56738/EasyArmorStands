@@ -6,9 +6,8 @@ import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.button.Button;
 import me.m56738.easyarmorstands.api.editor.button.ButtonHandler;
 import me.m56738.easyarmorstands.api.editor.button.ButtonHandlerContext;
-import me.m56738.easyarmorstands.api.editor.context.ExitContext;
-import me.m56738.easyarmorstands.api.editor.context.UpdateContext;
-import me.m56738.easyarmorstands.api.editor.layer.AbstractLayer;
+import me.m56738.easyarmorstands.api.editor.context.LayerContext;
+import me.m56738.easyarmorstands.api.editor.context.ScopeKey;
 import me.m56738.easyarmorstands.api.editor.layer.ElementSelectionLayer;
 import me.m56738.easyarmorstands.api.editor.layer.Layer;
 import me.m56738.easyarmorstands.api.editor.node.ButtonNode;
@@ -16,8 +15,7 @@ import me.m56738.easyarmorstands.api.editor.node.Node;
 import me.m56738.easyarmorstands.api.element.ElementDiscoveryEntry;
 import me.m56738.easyarmorstands.api.element.ElementDiscoverySource;
 import me.m56738.easyarmorstands.api.element.SelectableElement;
-import me.m56738.easyarmorstands.api.particle.BoundingBoxParticle;
-import me.m56738.easyarmorstands.api.particle.ParticleColor;
+import me.m56738.easyarmorstands.api.shape.ShapeColor;
 import me.m56738.easyarmorstands.api.util.BoundingBox;
 import me.m56738.easyarmorstands.config.EditorConfig;
 import me.m56738.easyarmorstands.editor.input.OpenSpawnMenuInput;
@@ -53,7 +51,7 @@ import java.util.Map;
 import java.util.Set;
 
 @NullMarked
-public class ElementSelectionLayerImpl extends AbstractLayer implements ElementSelectionLayer {
+public class ElementSelectionLayerImpl implements ElementSelectionLayer {
     private final Session session;
     private final ElementAccessChecker accessChecker;
     private final Map<ElementDiscoveryEntry, Entry> entries = new HashMap<>();
@@ -63,7 +61,6 @@ public class ElementSelectionLayerImpl extends AbstractLayer implements ElementS
     private final Map<ElementDiscoveryEntry, SelectableElement> selectionBoxMembers = new LinkedHashMap<>();
     private final Vector3d selectionBoxOrigin = new Vector3d();
     private final double selectionCursorOffset = 2.0;
-    private final BoundingBoxParticle selectionBoxParticle;
     private final OpenSpawnMenuInput openSpawnMenuInput;
     private final boolean allowGroups;
     private final boolean allowSpawn;
@@ -76,11 +73,9 @@ public class ElementSelectionLayerImpl extends AbstractLayer implements ElementS
     private int buttonCount;
 
     public ElementSelectionLayerImpl(EasyArmorStandsCommon eas, Session session) {
-        super(session);
         this.session = session;
         this.accessChecker = eas.elementAccessChecker();
         this.name = Message.component("easyarmorstands.node.select-entity");
-        this.selectionBoxParticle = session.particleProvider().createAxisAlignedBox();
         this.openSpawnMenuInput = new OpenSpawnMenuInput(eas, session);
         this.allowGroups = PlatformTypes.internal(session.player()).hasPermission(Permissions.GROUP);
         this.allowSpawn = PlatformTypes.internal(session.player()).hasPermission(Permissions.SPAWN);
@@ -117,23 +112,16 @@ public class ElementSelectionLayerImpl extends AbstractLayer implements ElementS
         return Set.copyOf(sources);
     }
 
-    public void startBoxSelection(EyeRay eyeRay) {
-        selectionBoxOrigin.set(eyeRay.point(selectionCursorOffset));
-        if (selectionBox != null) {
-            session.removeParticle(selectionBoxParticle);
-        }
+    public void startBoxSelection() {
+        selectionBoxOrigin.set(session.eyeRay().point(selectionCursorOffset));
         selectionBox = BoundingBox.of(selectionBoxOrigin);
-        selectionBoxParticle.setBoundingBox(selectionBox);
-        selectionBoxParticle.setColor(ParticleColor.YELLOW);
         selectionBoxEditing = true;
-        session.addParticle(selectionBoxParticle);
     }
 
     public void finishBoxSelection() {
         selectionBoxEditing = false;
         groupMembers.putAll(selectionBoxMembers);
         selectionBoxMembers.clear();
-        selectionBoxParticle.setColor(ParticleColor.GRAY);
         // keep box visible
     }
 
@@ -143,7 +131,6 @@ public class ElementSelectionLayerImpl extends AbstractLayer implements ElementS
         }
         selectionBoxEditing = false;
         selectionBox = null;
-        session.removeParticle(selectionBoxParticle);
         selectionBoxMembers.clear();
     }
 
@@ -168,9 +155,17 @@ public class ElementSelectionLayerImpl extends AbstractLayer implements ElementS
     }
 
     @Override
-    public void onUpdate(UpdateContext context) {
+    public void update(LayerContext context) {
+        if (!context.isActive()) {
+            // Another layer was opened, discard the state
+            entries.clear();
+            buttonCount = 0;
+            cancelBoxSelection();
+            return;
+        }
+
         if (selectionBoxEditing) {
-            Vector3dc cursor = context.eyeRay().point(selectionCursorOffset);
+            Vector3dc cursor = session.eyeRay().point(selectionCursorOffset);
             selectionBox = BoundingBox.of(selectionBoxOrigin, cursor);
             Vector3d size = selectionBox.getSize(new Vector3d());
             double maxSize = size.get(size.maxComponent());
@@ -179,7 +174,7 @@ public class ElementSelectionLayerImpl extends AbstractLayer implements ElementS
             }
         }
 
-        EyeRay eyeRay = context.eyeRay();
+        EyeRay eyeRay = session.eyeRay();
         BoundingBox box = getDiscoveryBox(eyeRay);
 
         Set<ElementDiscoveryEntry> foundEntries = new HashSet<>(groupMembers.keySet());
@@ -205,7 +200,6 @@ public class ElementSelectionLayerImpl extends AbstractLayer implements ElementS
         }
 
         if (selectionBox != null) {
-            selectionBoxParticle.setBoundingBox(selectionBox);
             selectionBoxMembers.values().removeIf(e -> !e.isValid() || !e.getBoundingBox().overlaps(selectionBox));
             for (Entry entry : entries.values()) {
                 if (entry instanceof ElementEntry elementEntry) {
@@ -229,47 +223,52 @@ public class ElementSelectionLayerImpl extends AbstractLayer implements ElementS
 
         groupMembers.values().removeIf(e -> !e.isValid());
 
+        if (selectionBox != null) {
+            context.box()
+                    .setBoundingBox(selectionBox)
+                    .setColor(selectionBoxEditing ? ShapeColor.YELLOW : ShapeColor.GRAY);
+        }
+
         if (selectionBoxEditing) {
-            context.addInput(new ConfirmBoxSelectionInput(this));
+            context.input(new ConfirmBoxSelectionInput(this));
         }
         if (!groupMembers.isEmpty()) {
-            context.addInput(new SelectGroupInput(session, groupMembers.values()));
+            context.input(new SelectGroupInput(session, groupMembers.values()));
         }
 
         for (Entry entry : entries.values()) {
-            entry.update();
+            // Elements appear and disappear, so keep the buttons of each element in their own scope
+            context.scope(entry.key, () -> entry.update(context));
         }
-
-        super.onUpdate(context);
 
         if (selectionBox != null) {
-            context.addInput(new CancelBoxSelectionInput(this));
+            context.input(new CancelBoxSelectionInput(this));
         }
         if (!groupMembers.isEmpty()) {
-            context.addInput(new ClearGroupSelectionInput(this));
+            context.input(new ClearGroupSelectionInput(this));
         }
         if (groupMembers.isEmpty() && selectionBox == null && allowSpawn) {
-            context.addInput(openSpawnMenuInput);
+            context.input(openSpawnMenuInput);
         }
         if (selectionBox == null && allowGroups) {
-            context.addInput(new StartBoxSelectionInput(this));
+            context.input(new StartBoxSelectionInput(this));
         }
 
         int groupSize = groupMembers.size() + selectionBoxMembers.size();
         if (groupSize == 0) {
             if (isButtonLimitReached()) {
-                context.setActionBar(Message.error("easyarmorstands.node.select-entity.limit-reached"));
+                context.actionBar(Message.error("easyarmorstands.node.select-entity.limit-reached"));
             } else {
-                context.setActionBar(name);
+                context.actionBar(name);
             }
         } else if (groupSize == 1) {
-            context.setActionBar(Message.component("easyarmorstands.node.group-selected.single"));
+            context.actionBar(Message.component("easyarmorstands.node.group-selected.single"));
         } else {
             Component status = Message.component("easyarmorstands.node.group-selected", Component.text(groupSize));
             if (groupSize >= groupLimit) {
                 status = Message.format(MessageStyle.ERROR, status);
             }
-            context.setActionBar(status);
+            context.actionBar(status);
         }
     }
 
@@ -300,27 +299,13 @@ public class ElementSelectionLayerImpl extends AbstractLayer implements ElementS
             return new Entry(entry);
         }
         buttonCount++;
-        Entry elementEntry = new ElementEntry(entry, element);
-        elementEntry.show();
-        return elementEntry;
+        return new ElementEntry(entry, element);
     }
 
     private void removeEntry(Entry entry) {
-        entry.hide();
         if (entry instanceof ElementEntry) {
             buttonCount--;
         }
-    }
-
-    @Override
-    public void onExit(ExitContext context) {
-        super.onExit(context);
-        for (Entry entry : entries.values()) {
-            entry.hide();
-        }
-        entries.clear();
-        buttonCount = 0;
-        cancelBoxSelection();
     }
 
     @Override
@@ -363,26 +348,22 @@ public class ElementSelectionLayerImpl extends AbstractLayer implements ElementS
 
     private static class Entry {
         protected final ElementDiscoveryEntry discoveryEntry;
+        private final ScopeKey key = ScopeKey.unique("element selection entry");
 
         private Entry(ElementDiscoveryEntry discoveryEntry) {
             this.discoveryEntry = discoveryEntry;
         }
 
-        public void show() {
-        }
-
-        public void hide() {
-        }
-
-        public void update() {
+        public void update(LayerContext context) {
         }
     }
 
     private class ElementEntry extends Entry {
+        private static final ScopeKey NODE_SCOPE = ScopeKey.unique("element node");
+        private static final ScopeKey GROUP_NODE_SCOPE = ScopeKey.unique("element group node");
         private final Node node;
         private final Node groupNode;
         private final SelectableElement element;
-        private boolean showingGroup;
 
         private ElementEntry(ElementDiscoveryEntry discoveryEntry, SelectableElement element) {
             super(discoveryEntry);
@@ -393,37 +374,12 @@ public class ElementSelectionLayerImpl extends AbstractLayer implements ElementS
         }
 
         @Override
-        public void show() {
-            showingGroup = shouldShowGroup();
-            if (showingGroup) {
-                addNode(groupNode);
+        public void update(LayerContext context) {
+            // Separate scopes, so the buttons of the two nodes don't take over each other's shapes
+            if (shouldShowGroup()) {
+                context.scope(GROUP_NODE_SCOPE, () -> groupNode.update(context));
             } else {
-                addNode(node);
-            }
-        }
-
-        @Override
-        public void hide() {
-            if (showingGroup) {
-                removeNode(groupNode);
-            } else {
-                removeNode(node);
-            }
-        }
-
-        @Override
-        public void update() {
-            if (showingGroup == shouldShowGroup()) {
-                return;
-            }
-            if (showingGroup) {
-                showingGroup = false;
-                removeNode(groupNode);
-                addNode(node);
-            } else {
-                showingGroup = true;
-                removeNode(node);
-                addNode(groupNode);
+                context.scope(NODE_SCOPE, () -> node.update(context));
             }
         }
 

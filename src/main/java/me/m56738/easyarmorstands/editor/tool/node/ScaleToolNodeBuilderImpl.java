@@ -4,7 +4,7 @@ import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.node.tool.ScaleToolNodeBuilder;
 import me.m56738.easyarmorstands.api.editor.node.tool.ToolNode;
 import me.m56738.easyarmorstands.api.editor.tool.ScaleTool;
-import me.m56738.easyarmorstands.api.particle.ParticleColor;
+import me.m56738.easyarmorstands.api.shape.ShapeColor;
 import me.m56738.easyarmorstands.message.Message;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextColor;
@@ -14,7 +14,7 @@ public class ScaleToolNodeBuilderImpl implements ScaleToolNodeBuilder {
     private final Session session;
     private @Nullable ScaleTool tool;
     private @Nullable Component name;
-    private ParticleColor color = ParticleColor.AQUA;
+    private ShapeColor color = ShapeColor.AQUA;
     private int priority;
 
     public ScaleToolNodeBuilderImpl(Session session) {
@@ -34,7 +34,7 @@ public class ScaleToolNodeBuilderImpl implements ScaleToolNodeBuilder {
     }
 
     @Override
-    public ScaleToolNodeBuilder setColor(ParticleColor color) {
+    public ScaleToolNodeBuilder setColor(ShapeColor color) {
         this.color = color;
         return this;
     }

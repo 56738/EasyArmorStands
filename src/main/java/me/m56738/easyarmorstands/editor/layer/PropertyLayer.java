@@ -1,16 +1,14 @@
 package me.m56738.easyarmorstands.editor.layer;
 
-import me.m56738.easyarmorstands.api.editor.Session;
-import me.m56738.easyarmorstands.api.editor.layer.AbstractLayer;
+import me.m56738.easyarmorstands.api.editor.layer.Layer;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 
-public class PropertyLayer extends AbstractLayer {
+public abstract class PropertyLayer implements Layer {
     private final PropertyContainer properties;
 
-    public PropertyLayer(Session session, PropertyContainer properties) {
-        super(session);
+    public PropertyLayer(PropertyContainer properties) {
         this.properties = properties;
     }
 

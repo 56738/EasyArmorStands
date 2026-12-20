@@ -1,22 +1,24 @@
 package me.m56738.easyarmorstands.api.editor.button;
 
 import me.m56738.easyarmorstands.api.editor.EyeRay;
-import me.m56738.easyarmorstands.api.particle.ParticleColor;
-import org.jetbrains.annotations.NotNull;
+import me.m56738.easyarmorstands.api.editor.context.ButtonDrawContext;
+import me.m56738.easyarmorstands.api.shape.ShapeColor;
+import org.jspecify.annotations.NullMarked;
 
 import java.util.function.Consumer;
 
+@NullMarked
 public interface Button {
-    static ParticleColor color(boolean focused, boolean selected, ParticleColor defaultColor) {
-        if (selected) {
-            if (focused) {
-                return ParticleColor.AQUA;
+    static ShapeColor color(ButtonDrawContext context, ShapeColor defaultColor) {
+        if (context.isSelected()) {
+            if (context.isFocused()) {
+                return ShapeColor.AQUA;
             } else {
-                return ParticleColor.BLUE;
+                return ShapeColor.BLUE;
             }
         } else {
-            if (focused) {
-                return ParticleColor.YELLOW;
+            if (context.isFocused()) {
+                return ShapeColor.YELLOW;
             } else {
                 return defaultColor;
             }
@@ -24,40 +26,11 @@ public interface Button {
     }
 
     /**
-     * Updates internal properties of the button.
-     */
-    void update();
-
-    /**
-     * Tests whether the provided eye ray intersects with this button.
+     * Reports where the ray hits this button.
      * <p>
-     * Called after {@link #update()}.
-     *
-     * @param ray     The eye ray.
-     * @param results A consumer which should be called with each intersection.
+     * Called once per tick before {@link #draw}, so this is also the place to update the button's state.
      */
-    void intersect(@NotNull EyeRay ray, @NotNull Consumer<@NotNull ButtonResult> results);
+    void intersect(EyeRay ray, Consumer<ButtonResult> results);
 
-    /**
-     * Updates the preview.
-     * <p>
-     * Called after {@link #update()}.
-     *
-     * @param focused  Whether the player is looking at this button.
-     * @param selected Whether the button is currently selected.
-     */
-    void updatePreview(boolean focused, boolean selected);
-
-    /**
-     * Makes the preview visible.
-     * <p>
-     * Called after {@link #updatePreview}.
-     * The preview should remain visible until {@link #hidePreview} is called.
-     */
-    void showPreview();
-
-    /**
-     * Makes the preview invisible.
-     */
-    void hidePreview();
+    void draw(ButtonDrawContext context);
 }

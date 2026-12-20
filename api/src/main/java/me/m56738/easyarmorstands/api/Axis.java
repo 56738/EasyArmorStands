@@ -1,6 +1,6 @@
 package me.m56738.easyarmorstands.api;
 
-import me.m56738.easyarmorstands.api.particle.ParticleColor;
+import me.m56738.easyarmorstands.api.shape.ShapeColor;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3d;
 import org.joml.Vector3dc;
@@ -8,7 +8,7 @@ import org.joml.Vector3f;
 import org.joml.Vector3fc;
 
 public enum Axis {
-    X("X", ParticleColor.RED, new Vector3d(1, 0, 0)) {
+    X("X", ShapeColor.RED, new Vector3d(1, 0, 0)) {
         @Override
         public float getValue(@NotNull Vector3fc source) {
             return source.x();
@@ -29,7 +29,7 @@ public enum Axis {
             target.x = value;
         }
     },
-    Y("Y", ParticleColor.GREEN, new Vector3d(0, 1, 0)) {
+    Y("Y", ShapeColor.GREEN, new Vector3d(0, 1, 0)) {
         @Override
         public float getValue(@NotNull Vector3fc source) {
             return source.y();
@@ -50,7 +50,7 @@ public enum Axis {
             target.y = value;
         }
     },
-    Z("Z", ParticleColor.BLUE, new Vector3d(0, 0, 1)) {
+    Z("Z", ShapeColor.BLUE, new Vector3d(0, 0, 1)) {
         @Override
         public float getValue(@NotNull Vector3fc source) {
             return source.z();
@@ -73,10 +73,10 @@ public enum Axis {
     };
 
     private final String name;
-    private final ParticleColor color;
+    private final ShapeColor color;
     private final Vector3dc direction;
 
-    Axis(String name, ParticleColor color, Vector3dc direction) {
+    Axis(String name, ShapeColor color, Vector3dc direction) {
         this.name = name;
         this.color = color;
         this.direction = direction;
@@ -86,7 +86,7 @@ public enum Axis {
         return name;
     }
 
-    public @NotNull ParticleColor getColor() {
+    public @NotNull ShapeColor getColor() {
         return color;
     }
 

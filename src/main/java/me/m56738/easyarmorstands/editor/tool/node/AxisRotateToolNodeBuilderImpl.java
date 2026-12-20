@@ -5,7 +5,7 @@ import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.node.tool.AxisRotateToolNodeBuilder;
 import me.m56738.easyarmorstands.api.editor.node.tool.ToolNode;
 import me.m56738.easyarmorstands.api.editor.tool.AxisRotateTool;
-import me.m56738.easyarmorstands.api.particle.ParticleColor;
+import me.m56738.easyarmorstands.api.shape.ShapeColor;
 import me.m56738.easyarmorstands.message.Message;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextColor;
@@ -16,7 +16,7 @@ public class AxisRotateToolNodeBuilderImpl implements AxisRotateToolNodeBuilder 
     private @Nullable AxisRotateTool tool;
     private double radius = 1;
     private double length = 3;
-    private @Nullable ParticleColor color;
+    private @Nullable ShapeColor color;
     private @Nullable Component name;
 
     public AxisRotateToolNodeBuilderImpl(Session session) {
@@ -48,7 +48,7 @@ public class AxisRotateToolNodeBuilderImpl implements AxisRotateToolNodeBuilder 
     }
 
     @Override
-    public AxisRotateToolNodeBuilder setColor(ParticleColor color) {
+    public AxisRotateToolNodeBuilder setColor(ShapeColor color) {
         this.color = color;
         return this;
     }
@@ -67,7 +67,7 @@ public class AxisRotateToolNodeBuilderImpl implements AxisRotateToolNodeBuilder 
                     Component.text(axis.getName())
             ).color(textColor);
         }
-        ParticleColor color = this.color;
+        ShapeColor color = this.color;
         if (color == null) {
             color = axis.getColor();
         }

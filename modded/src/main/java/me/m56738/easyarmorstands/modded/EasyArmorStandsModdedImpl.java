@@ -7,9 +7,8 @@ import me.m56738.easyarmorstands.menu.Menu;
 import me.m56738.easyarmorstands.message.TranslationManager;
 import me.m56738.easyarmorstands.modded.api.EasyArmorStandsModded;
 import me.m56738.easyarmorstands.modded.color.ModdedColorPickerContext;
-import me.m56738.easyarmorstands.modded.particle.ModdedParticleProviderFactory;
 import me.m56738.easyarmorstands.modded.session.ModdedSessionToolProvider;
-import me.m56738.easyarmorstands.particle.ParticleProviderFactory;
+import me.m56738.easyarmorstands.modded.shape.ModdedShapeProviderFactory;
 import me.m56738.easyarmorstands.platform.api.inventory.ItemStack;
 import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
@@ -23,6 +22,7 @@ import me.m56738.easyarmorstands.platform.modded.inventory.ModdedItemStack;
 import me.m56738.easyarmorstands.platform.reference.Holder;
 import me.m56738.easyarmorstands.platform.reference.Reference;
 import me.m56738.easyarmorstands.session.SessionToolProvider;
+import me.m56738.easyarmorstands.shape.ShapeProviderFactory;
 import me.m56738.gizmo.modded.api.ModdedServerGizmos;
 import net.kyori.adventure.text.logger.slf4j.ComponentLogger;
 import net.minecraft.core.component.DataComponentGetter;
@@ -40,7 +40,7 @@ public abstract class EasyArmorStandsModdedImpl extends EasyArmorStandsCommon im
     private final ModdedNativeAdapter adapter;
     private final ClassLoader classLoader;
     private final ModdedServerGizmos gizmos;
-    private final Holder<ParticleProviderFactory> particleProviderFactory;
+    private final Holder<ShapeProviderFactory> shapeProviderFactory;
     private final ModdedSessionToolProvider sessionToolProvider;
 
     public EasyArmorStandsModdedImpl(TranslationManager translationManager, ModdedPlatform platform, ModdedServerGizmos gizmos, ClassLoader classLoader) {
@@ -49,7 +49,7 @@ public abstract class EasyArmorStandsModdedImpl extends EasyArmorStandsCommon im
         this.adapter = new ModdedNativeAdapterImpl(platform);
         this.classLoader = classLoader;
         this.gizmos = gizmos;
-        this.particleProviderFactory = Holder.of(new ModdedParticleProviderFactory(gizmos));
+        this.shapeProviderFactory = Holder.of(new ModdedShapeProviderFactory(gizmos));
         this.sessionToolProvider = new ModdedSessionToolProvider(this);
     }
 
@@ -69,8 +69,8 @@ public abstract class EasyArmorStandsModdedImpl extends EasyArmorStandsCommon im
     }
 
     @Override
-    public Reference<ParticleProviderFactory> particleProviderFactory() {
-        return particleProviderFactory;
+    public Reference<ShapeProviderFactory> shapeProviderFactory() {
+        return shapeProviderFactory;
     }
 
     @Override

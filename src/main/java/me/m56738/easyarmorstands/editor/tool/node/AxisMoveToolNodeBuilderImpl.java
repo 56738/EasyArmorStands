@@ -5,7 +5,7 @@ import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.node.tool.AxisMoveToolNodeBuilder;
 import me.m56738.easyarmorstands.api.editor.node.tool.ToolNode;
 import me.m56738.easyarmorstands.api.editor.tool.AxisMoveTool;
-import me.m56738.easyarmorstands.api.particle.ParticleColor;
+import me.m56738.easyarmorstands.api.shape.ShapeColor;
 import me.m56738.easyarmorstands.message.Message;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextColor;
@@ -16,7 +16,7 @@ public class AxisMoveToolNodeBuilderImpl implements AxisMoveToolNodeBuilder {
     private @Nullable AxisMoveTool tool;
     private double length = 3;
     private @Nullable Component name;
-    private @Nullable ParticleColor color;
+    private @Nullable ShapeColor color;
 
     public AxisMoveToolNodeBuilderImpl(Session session) {
         this.session = session;
@@ -41,7 +41,7 @@ public class AxisMoveToolNodeBuilderImpl implements AxisMoveToolNodeBuilder {
     }
 
     @Override
-    public AxisMoveToolNodeBuilder setColor(ParticleColor color) {
+    public AxisMoveToolNodeBuilder setColor(ShapeColor color) {
         this.color = color;
         return this;
     }
@@ -60,7 +60,7 @@ public class AxisMoveToolNodeBuilderImpl implements AxisMoveToolNodeBuilder {
                     Component.text(axis.getName())
             ).color(textColor);
         }
-        ParticleColor color = this.color;
+        ShapeColor color = this.color;
         if (color == null) {
             color = axis.getColor();
         }

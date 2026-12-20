@@ -4,9 +4,9 @@ import me.m56738.easyarmorstands.addon.api.MessageFormatter;
 import me.m56738.easyarmorstands.addon.fancyholograms.element.HologramElement;
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.context.ClickContext;
-import me.m56738.easyarmorstands.api.editor.context.UpdateContext;
-import me.m56738.easyarmorstands.api.editor.layer.AbstractLayer;
+import me.m56738.easyarmorstands.api.editor.context.LayerContext;
 import me.m56738.easyarmorstands.api.editor.layer.ElementLayer;
+import me.m56738.easyarmorstands.api.editor.node.Node;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
@@ -18,7 +18,7 @@ import net.kyori.adventure.text.Component;
 import org.bukkit.entity.Player;
 import org.jspecify.annotations.Nullable;
 
-public class HologramRootLayer extends AbstractLayer implements ElementLayer {
+public class HologramRootLayer implements ElementLayer {
     private static final String OPEN_PERMISSION = "easyarmorstands.open";
 
     private final EasyArmorStandsPaper eas;
@@ -28,9 +28,9 @@ public class HologramRootLayer extends AbstractLayer implements ElementLayer {
     private final PropertyContainer properties;
     private final @Nullable Property<BlockData> blockDataProperty;
     private final boolean allowMenu;
+    private final Node tools;
 
     public HologramRootLayer(EasyArmorStandsPaper eas, MessageFormatter messageFormatter, Session session, HologramElement element) {
-        super(session);
         this.eas = eas;
         this.messageFormatter = messageFormatter;
         this.session = session;
@@ -38,14 +38,11 @@ public class HologramRootLayer extends AbstractLayer implements ElementLayer {
         this.properties = eas.propertyContainerFactory().create(element, session.player());
         this.blockDataProperty = properties.getOrNull(BlockDisplayPropertyTypes.BLOCK);
         this.allowMenu = eas.adapter().toNative(session.player()).hasPermission(OPEN_PERMISSION);
-        addNode(session.nodeProvider().tools(element.getTools(properties)));
+        this.tools = session.nodeProvider().tools(element.getTools(properties));
     }
 
     @Override
     public boolean onClick(ClickContext context) {
-        if (super.onClick(context)) {
-            return true;
-        }
         Player player = eas.adapter().toNative(session.player());
         if (blockDataProperty != null && context.type() == ClickContext.Type.LEFT_CLICK && player.isSneaking()) {
             Block block = context.block();
@@ -68,12 +65,12 @@ public class HologramRootLayer extends AbstractLayer implements ElementLayer {
     }
 
     @Override
-    public void onUpdate(UpdateContext context) {
+    public void update(LayerContext context) {
         if (allowMenu) {
-            context.addInput(session.inputProvider().openElementMenuInput(element));
+            context.input(session.inputProvider().openElementMenuInput(element));
         }
-        super.onUpdate(context);
-        context.addInput(session.inputProvider().returnInput());
+        tools.update(context);
+        context.input(session.inputProvider().returnInput());
     }
 
     @Override

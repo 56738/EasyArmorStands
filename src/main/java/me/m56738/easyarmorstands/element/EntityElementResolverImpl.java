@@ -3,20 +3,20 @@ package me.m56738.easyarmorstands.element;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.EntityElementProvider;
 import me.m56738.easyarmorstands.api.element.EntityElementResolver;
-import me.m56738.easyarmorstands.particle.ParticleProviderFactory;
 import me.m56738.easyarmorstands.platform.PlatformTypes;
 import me.m56738.easyarmorstands.platform.api.entity.Entity;
 import me.m56738.easyarmorstands.platform.reference.Reference;
+import me.m56738.easyarmorstands.shape.ShapeProviderFactory;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 @NullMarked
 public class EntityElementResolverImpl implements EntityElementResolver {
-    private final Reference<ParticleProviderFactory> particleProviderFactory;
+    private final Reference<ShapeProviderFactory> shapeProviderFactory;
     private final EntityElementProviderRegistryImpl entityElementProviderRegistry;
 
-    public EntityElementResolverImpl(Reference<ParticleProviderFactory> particleProviderFactory, EntityElementProviderRegistryImpl entityElementProviderRegistry) {
-        this.particleProviderFactory = particleProviderFactory;
+    public EntityElementResolverImpl(Reference<ShapeProviderFactory> shapeProviderFactory, EntityElementProviderRegistryImpl entityElementProviderRegistry) {
+        this.shapeProviderFactory = shapeProviderFactory;
         this.entityElementProviderRegistry = entityElementProviderRegistry;
     }
 
@@ -25,7 +25,7 @@ public class EntityElementResolverImpl implements EntityElementResolver {
         if (!PlatformTypes.internal(entity).isValid()) {
             return null;
         }
-        if (particleProviderFactory.get().isParticle(PlatformTypes.internal(entity))) {
+        if (shapeProviderFactory.get().isShape(PlatformTypes.internal(entity))) {
             return null;
         }
         return entityElementProviderRegistry.getElement(PlatformTypes.internal(entity));

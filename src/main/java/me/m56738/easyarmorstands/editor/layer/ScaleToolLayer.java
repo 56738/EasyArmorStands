@@ -3,19 +3,17 @@ package me.m56738.easyarmorstands.editor.layer;
 import com.mojang.brigadier.arguments.ArgumentType;
 import com.mojang.brigadier.arguments.DoubleArgumentType;
 import me.m56738.easyarmorstands.api.editor.Session;
-import me.m56738.easyarmorstands.api.editor.context.EnterContext;
-import me.m56738.easyarmorstands.api.editor.context.ExitContext;
-import me.m56738.easyarmorstands.api.editor.context.UpdateContext;
+import me.m56738.easyarmorstands.api.editor.context.LayerContext;
 import me.m56738.easyarmorstands.api.editor.tool.ScaleToolSession;
-import me.m56738.easyarmorstands.api.particle.LineParticle;
-import me.m56738.easyarmorstands.api.particle.ParticleColor;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
+import me.m56738.easyarmorstands.api.shape.ShapeColor;
 import me.m56738.easyarmorstands.editor.input.tool.ActivateInput;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.util.Cursor3D;
 import me.m56738.easyarmorstands.util.Util;
 import net.kyori.adventure.text.Component;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3d;
 import org.joml.Vector3dc;
 
@@ -24,22 +22,24 @@ public class ScaleToolLayer extends ToolLayer implements ValueLayer<Double> {
     protected final Session session;
     protected final ScaleToolSession toolSession;
     private final Vector3dc position;
-    private final ParticleColor color;
+    private final @Nullable Vector3dc initialCursor;
+    private final ShapeColor color;
     private final Cursor3D cursor;
     private final Vector3d delta = new Vector3d();
-    private final LineParticle cursorLineParticle;
+    private final Vector3d cursorLineEnd = new Vector3d();
+    private ShapeColor cursorLineColor = ShapeColor.GRAY;
     private double distance;
     private double initialDistance;
     private boolean canActivate;
     private boolean active;
     private boolean hasManualInput;
 
-    public ScaleToolLayer(Session session, ScaleToolSession toolSession, Component name, ParticleColor color, Vector3dc position) {
+    public ScaleToolLayer(Session session, ScaleToolSession toolSession, Component name, ShapeColor color, Vector3dc position, @Nullable Vector3dc cursor) {
         super(session, toolSession, name);
         this.session = session;
         this.toolSession = toolSession;
-        this.cursorLineParticle = session.particleProvider().createLine();
         this.position = new Vector3d(position);
+        this.initialCursor = cursor != null ? new Vector3d(cursor) : null;
         this.color = color;
         this.cursor = new Cursor3D(session);
     }
@@ -48,28 +48,31 @@ public class ScaleToolLayer extends ToolLayer implements ValueLayer<Double> {
         initialDistance = distance;
         active = true;
         canActivate = false;
-        cursorLineParticle.setColor(color);
+        cursorLineColor = color;
     }
 
     @Override
-    public void onEnter(@NotNull EnterContext context) {
-        cursor.start(context, context.cursorOrDefault(() -> context.eyeRay().point(1)));
+    public void onOpen() {
+        cursor.start(initialCursor != null ? initialCursor : session.eyeRay().point(1));
         distance = cursor.get().distance(position);
 
-        cursorLineParticle.setColor(ParticleColor.GRAY);
-        cursorLineParticle.setFromTo(position, cursor.get());
-
-        session.addParticle(cursorLineParticle);
+        cursorLineColor = ShapeColor.GRAY;
+        cursorLineEnd.set(cursor.get());
     }
 
     @Override
-    public void onUpdate(@NotNull UpdateContext context) {
+    public void update(@NotNull LayerContext context) {
         if (hasManualInput) {
-            super.onUpdate(context);
+            super.update(context);
             return;
         }
 
-        cursor.update(context);
+        if (!context.isActive()) {
+            draw(context);
+            return;
+        }
+
+        cursor.update();
         cursor.get().sub(position, delta);
         distance = delta.length();
 
@@ -80,24 +83,32 @@ public class ScaleToolLayer extends ToolLayer implements ValueLayer<Double> {
             delta.normalize(distance); // adjust the length of delta to the snapped value
         } else {
             canActivate = distance > ACTIVATION_DISTANCE;
-            cursorLineParticle.setColor(canActivate ? ParticleColor.GRAY : ParticleColor.RED);
+            cursorLineColor = canActivate ? ShapeColor.GRAY : ShapeColor.RED;
         }
 
         if (canActivate) {
-            context.addInput(new ActivateInput(this));
+            context.input(new ActivateInput(this));
         }
 
-        cursorLineParticle.setFromTo(position, delta.add(position));
-        super.onUpdate(context);
+        delta.add(position, cursorLineEnd);
+        draw(context);
+        super.update(context);
+    }
+
+    private void draw(LayerContext context) {
+        cursor.draw(context);
+        context.line()
+                .setFromTo(position, cursorLineEnd)
+                .setColor(cursorLineColor);
     }
 
     @Override
-    protected void updateActionBar(@NotNull UpdateContext context) {
+    protected void updateActionBar(@NotNull LayerContext context) {
         if (!active && !hasManualInput) {
             if (canActivate) {
-                context.setActionBar(Message.component("easyarmorstands.node.scale.right-click"));
+                context.actionBar(Message.component("easyarmorstands.node.scale.right-click"));
             } else {
-                context.setActionBar(Message.error("easyarmorstands.node.scale.too-close"));
+                context.actionBar(Message.error("easyarmorstands.node.scale.too-close"));
             }
             return;
         }
@@ -107,13 +118,6 @@ public class ScaleToolLayer extends ToolLayer implements ValueLayer<Double> {
     @Override
     protected boolean canConfirm() {
         return active;
-    }
-
-    @Override
-    public void onExit(@NotNull ExitContext context) {
-        super.onExit(context);
-        cursor.stop();
-        session.removeParticle(cursorLineParticle);
     }
 
     @Override
@@ -135,7 +139,5 @@ public class ScaleToolLayer extends ToolLayer implements ValueLayer<Double> {
     public void setValue(Double value) throws ValueChangeException {
         toolSession.setValue(value);
         hasManualInput = true;
-        cursor.stop();
-        session.removeParticle(cursorLineParticle);
     }
 }

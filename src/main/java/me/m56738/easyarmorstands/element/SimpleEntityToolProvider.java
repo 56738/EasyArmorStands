@@ -15,6 +15,10 @@ import me.m56738.easyarmorstands.api.util.RotationProvider;
 import me.m56738.easyarmorstands.config.LimitScaleConfig;
 import me.m56738.easyarmorstands.editor.EntityPositionProvider;
 import me.m56738.easyarmorstands.editor.EntityRotationProvider;
+import me.m56738.easyarmorstands.editor.tool.LocationMoveTool;
+import me.m56738.easyarmorstands.editor.tool.LocationPitchRotateTool;
+import me.m56738.easyarmorstands.editor.tool.LocationYawRotateTool;
+import me.m56738.easyarmorstands.editor.tool.ScalarScaleTool;
 import me.m56738.easyarmorstands.platform.api.util.Location;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -48,16 +52,16 @@ public class SimpleEntityToolProvider implements ToolProvider {
 
     @Override
     public @Nullable MoveTool move(@NotNull ToolContext context) {
-        return MoveTool.of(context, properties, locationProperty);
+        return new LocationMoveTool(context, properties, locationProperty);
     }
 
     @Override
     public @Nullable AxisRotateTool rotate(@NotNull ToolContext context, @NotNull Axis axis) {
         if (axis == Axis.Y && context.rotation() == RotationProvider.identity()) {
-            return AxisRotateTool.ofYaw(context, properties, locationProperty);
+            return new LocationYawRotateTool(context, properties, locationProperty);
         }
         if (axis == Axis.X && context.rotation() == rotation()) {
-            return AxisRotateTool.ofPitch(context, properties, locationProperty);
+            return new LocationPitchRotateTool(context, properties, locationProperty);
         }
         return null;
     }
@@ -66,7 +70,7 @@ public class SimpleEntityToolProvider implements ToolProvider {
     public @Nullable ScaleTool scale(@NotNull ToolContext context) {
         if (scaleProperty != null) {
             LimitScaleConfig limits = eas.getConfiguration().limits.entity;
-            return ScaleTool.of(context, properties, locationProperty, scaleProperty, limits.minScale, limits.maxScale);
+            return new ScalarScaleTool(context, properties, locationProperty, scaleProperty, limits.minScale, limits.maxScale);
         }
         return ToolProvider.super.scale(context);
     }

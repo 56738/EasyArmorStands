@@ -3,9 +3,10 @@ package me.m56738.easyarmorstands.editor.display.layer;
 import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.context.ClickContext;
-import me.m56738.easyarmorstands.api.editor.context.UpdateContext;
+import me.m56738.easyarmorstands.api.editor.context.LayerContext;
 import me.m56738.easyarmorstands.api.editor.layer.ElementLayer;
 import me.m56738.easyarmorstands.api.editor.layer.ResettableLayer;
+import me.m56738.easyarmorstands.api.editor.node.Node;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
@@ -34,6 +35,7 @@ public class DisplayRootLayer extends DisplayLayer implements ElementLayer, Rese
     private final Property<Location> locationProperty;
     private final Property<BlockData> blockDataProperty;
     private final boolean allowMenu;
+    private final Node tools;
 
     public DisplayRootLayer(EasyArmorStandsCommon eas, Session session, DisplayElement<?> element) {
         super(session, eas.propertyContainerFactory().create(element, session.player()));
@@ -43,14 +45,11 @@ public class DisplayRootLayer extends DisplayLayer implements ElementLayer, Rese
         this.locationProperty = properties().get(EntityPropertyTypes.LOCATION);
         this.blockDataProperty = properties().getOrNull(BlockDisplayPropertyTypes.BLOCK);
         this.allowMenu = PlatformTypes.internal(session.player()).hasPermission(Permissions.OPEN);
-        addNode(session.nodeProvider().tools(element.getTools(properties())));
+        this.tools = session.nodeProvider().tools(element.getTools(properties()));
     }
 
     @Override
     public boolean onClick(@NotNull ClickContext context) {
-        if (super.onClick(context)) {
-            return true;
-        }
         PlatformPlayer player = PlatformTypes.internal(session.player());
         if (blockDataProperty != null && context.type() == ClickContext.Type.LEFT_CLICK && player.isSneaking()) {
             PlatformBlock block = PlatformTypes.internal(context.block());
@@ -72,12 +71,13 @@ public class DisplayRootLayer extends DisplayLayer implements ElementLayer, Rese
     }
 
     @Override
-    public void onUpdate(@NotNull UpdateContext context) {
+    public void update(@NotNull LayerContext context) {
         if (allowMenu) {
-            context.addInput(new OpenElementMenuInput(session, element));
+            context.input(new OpenElementMenuInput(session, element));
         }
-        super.onUpdate(context);
-        context.addInput(new ReturnInput(session));
+        super.update(context);
+        tools.update(context);
+        context.input(new ReturnInput(session));
     }
 
     @Override

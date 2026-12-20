@@ -6,6 +6,7 @@ import me.m56738.easyarmorstands.api.editor.button.ButtonHandlerContext;
 import me.m56738.easyarmorstands.api.editor.node.tool.ToolNode;
 import me.m56738.easyarmorstands.editor.input.SelectLayerInput;
 import net.kyori.adventure.text.Component;
+import org.joml.Vector3dc;
 
 public class ToolMenuButton implements ButtonHandler {
     private final Session session;
@@ -25,6 +26,7 @@ public class ToolMenuButton implements ButtonHandler {
 
     @Override
     public void onUpdate(ButtonHandlerContext context) {
-        context.addInput(new SelectLayerInput(session, node::createLayer, context.cursor()));
+        Vector3dc cursor = context.cursor();
+        context.addInput(new SelectLayerInput(session, () -> node.createLayer(cursor)));
     }
 }

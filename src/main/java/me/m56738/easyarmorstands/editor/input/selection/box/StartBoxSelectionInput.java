@@ -40,6 +40,6 @@ public class StartBoxSelectionInput implements Input {
 
     @Override
     public void execute(@NotNull ClickContext context) {
-        layer.startBoxSelection(context.eyeRay());
+        layer.startBoxSelection();
     }
 }

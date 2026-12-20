@@ -5,19 +5,20 @@ import me.m56738.easyarmorstands.api.editor.button.ButtonHandler;
 import me.m56738.easyarmorstands.api.editor.button.ButtonHandlerContext;
 import me.m56738.easyarmorstands.api.editor.layer.Layer;
 import me.m56738.easyarmorstands.api.editor.tool.AxisMoveTool;
-import me.m56738.easyarmorstands.api.particle.ParticleColor;
+import me.m56738.easyarmorstands.api.shape.ShapeColor;
 import me.m56738.easyarmorstands.editor.input.SelectLayerInput;
 import me.m56738.easyarmorstands.editor.layer.AxisMoveToolLayer;
 import net.kyori.adventure.text.Component;
 import org.jetbrains.annotations.NotNull;
+import org.joml.Vector3dc;
 
 public class BoxResizeButtonHandler implements ButtonHandler {
     private final Session session;
     private final Component name;
-    private final ParticleColor color;
+    private final ShapeColor color;
     private final AxisMoveTool tool;
 
-    public BoxResizeButtonHandler(Session session, Component name, ParticleColor color, AxisMoveTool tool) {
+    public BoxResizeButtonHandler(Session session, Component name, ShapeColor color, AxisMoveTool tool) {
         this.session = session;
         this.name = name;
         this.color = color;
@@ -31,10 +32,11 @@ public class BoxResizeButtonHandler implements ButtonHandler {
 
     @Override
     public void onUpdate(ButtonHandlerContext context) {
-        context.addInput(new SelectLayerInput(session, this::createLayer, context.cursor()));
+        Vector3dc cursor = context.cursor();
+        context.addInput(new SelectLayerInput(session, () -> createLayer(cursor)));
     }
 
-    private Layer createLayer() {
-        return new AxisMoveToolLayer(session, tool.start(), name, color, 3, tool.getPosition(), tool.getRotation(), tool.getAxis());
+    private Layer createLayer(Vector3dc cursor) {
+        return new AxisMoveToolLayer(session, tool.start(), name, color, 3, tool.getPosition(), tool.getRotation(), tool.getAxis(), cursor);
     }
 }

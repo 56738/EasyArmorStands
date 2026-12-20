@@ -1,7 +1,7 @@
 package me.m56738.easyarmorstands.editor.armorstand.layer;
 
 import me.m56738.easyarmorstands.api.editor.Session;
-import me.m56738.easyarmorstands.api.editor.context.UpdateContext;
+import me.m56738.easyarmorstands.api.editor.context.LayerContext;
 import me.m56738.easyarmorstands.api.editor.layer.ResettableLayer;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
@@ -19,11 +19,10 @@ public class ArmorStandPositionLayer extends ArmorStandLayer implements Resettab
     private final Session session;
 
     public ArmorStandPositionLayer(Session session, PropertyContainer properties, OffsetProvider offsetProvider, ArmorStandElement element) {
-        super(session, properties, element);
-        this.session = session;
-        addNode(session.nodeProvider().tools(new DelegateToolProvider(element.getTools(properties),
+        super(session, properties, element, session.nodeProvider().tools(new DelegateToolProvider(element.getTools(properties),
                 new EntityPositionProvider(properties, offsetProvider),
                 null)));
+        this.session = session;
     }
 
     @Override
@@ -36,8 +35,8 @@ public class ArmorStandPositionLayer extends ArmorStandLayer implements Resettab
     }
 
     @Override
-    public void onUpdate(@NotNull UpdateContext context) {
-        super.onUpdate(context);
-        context.addInput(new ReturnInput(session));
+    public void update(@NotNull LayerContext context) {
+        super.update(context);
+        context.input(new ReturnInput(session));
     }
 }

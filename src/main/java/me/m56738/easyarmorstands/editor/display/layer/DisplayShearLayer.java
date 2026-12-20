@@ -1,8 +1,9 @@
 package me.m56738.easyarmorstands.editor.display.layer;
 
 import me.m56738.easyarmorstands.api.editor.Session;
-import me.m56738.easyarmorstands.api.editor.context.UpdateContext;
+import me.m56738.easyarmorstands.api.editor.context.LayerContext;
 import me.m56738.easyarmorstands.api.editor.layer.ResettableLayer;
+import me.m56738.easyarmorstands.api.editor.node.Node;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
@@ -20,6 +21,7 @@ public class DisplayShearLayer extends DisplayLayer implements ResettableLayer {
     private final Session session;
     private final Component name;
     private final Property<Quaternionfc> rightRotationProperty;
+    private final Node tools;
 
     public DisplayShearLayer(Session session, PropertyContainer properties, DisplayElement<?> element, Component name) {
         super(session, properties);
@@ -27,14 +29,15 @@ public class DisplayShearLayer extends DisplayLayer implements ResettableLayer {
         this.name = name.color(NamedTextColor.GOLD);
         this.rightRotationProperty = properties.get(DisplayPropertyTypes.RIGHT_ROTATION);
         DisplayShearToolProvider tools = element.getShearTools(properties);
-        addNode(session.nodeProvider().tools(tools));
+        this.tools = session.nodeProvider().tools(tools);
     }
 
     @Override
-    public void onUpdate(@NotNull UpdateContext context) {
-        super.onUpdate(context);
-        context.setActionBar(name);
-        context.addInput(new ReturnInput(session));
+    public void update(@NotNull LayerContext context) {
+        super.update(context);
+        this.tools.update(context);
+        context.actionBar(name);
+        context.input(new ReturnInput(session));
     }
 
     @Override

@@ -9,23 +9,23 @@ import me.m56738.easyarmorstands.api.editor.node.Node;
 import me.m56738.easyarmorstands.api.editor.node.NodeProvider;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.SelectableElement;
-import me.m56738.easyarmorstands.api.particle.Particle;
-import me.m56738.easyarmorstands.api.particle.ParticleProvider;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.joml.Vector2dc;
 import org.joml.Vector3dc;
 
 import java.util.Collection;
 
 @ApiStatus.NonExtendable
 public interface Session {
+    /**
+     * @throws IllegalStateException if the layer is already on the stack
+     */
     void pushLayer(@NotNull Layer layer);
-
-    void pushLayer(@NotNull Layer layer, @Nullable Vector3dc cursor);
 
     void popLayer();
 
@@ -64,15 +64,20 @@ public interface Session {
     @Contract(pure = true)
     double getScale(Vector3dc position);
 
-    void addParticle(@NotNull Particle particle);
-
-    void removeParticle(@NotNull Particle particle);
-
     @Contract(pure = true)
     @NotNull Player player();
 
     @Contract(pure = true)
+    /**
+     * The ray from the player's eyes. Captured at the start of each tick and before each click, so all layers,
+     * nodes and buttons see the same ray.
+     */
     @NotNull EyeRay eyeRay();
+
+    /**
+     * Like {@link #eyeRay()}, but starting at a point offset from the eye position in the player's view plane.
+     */
+    @NotNull EyeRay eyeRay(@NotNull Vector2dc cursor);
 
     /**
      * @deprecated Use {@link EasyArmorStands#propertyContainerFactory()}
@@ -80,9 +85,6 @@ public interface Session {
     @Deprecated
     @Contract(pure = true)
     @NotNull PropertyContainer properties(@NotNull Element element);
-
-    @Contract(pure = true)
-    @NotNull ParticleProvider particleProvider();
 
     @Contract(pure = true)
     @NotNull NodeProvider nodeProvider();

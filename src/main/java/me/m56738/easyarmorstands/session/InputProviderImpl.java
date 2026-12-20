@@ -42,6 +42,6 @@ public class InputProviderImpl implements InputProvider {
 
     @Override
     public Input selectLayerInput(Supplier<Layer> layerSupplier) {
-        return new SelectLayerInput(session, layerSupplier::get, null);
+        return new SelectLayerInput(session, layerSupplier::get);
     }
 }

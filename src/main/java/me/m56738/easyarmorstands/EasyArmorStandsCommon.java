@@ -94,7 +94,6 @@ import me.m56738.easyarmorstands.menu.layout.MenuLayout;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.message.MessageManager;
 import me.m56738.easyarmorstands.message.TranslationManager;
-import me.m56738.easyarmorstands.particle.ParticleProviderFactory;
 import me.m56738.easyarmorstands.platform.Platform;
 import me.m56738.easyarmorstands.platform.api.block.Block;
 import me.m56738.easyarmorstands.platform.api.inventory.ItemStack;
@@ -109,7 +108,6 @@ import me.m56738.easyarmorstands.platform.entity.PlatformTextDisplay;
 import me.m56738.easyarmorstands.platform.event.EventType;
 import me.m56738.easyarmorstands.platform.inventory.PlatformItemStack;
 import me.m56738.easyarmorstands.platform.reference.Holder;
-import me.m56738.easyarmorstands.platform.reference.Holder;
 import me.m56738.easyarmorstands.platform.reference.Reference;
 import me.m56738.easyarmorstands.property.PropertyContainerFactoryImpl;
 import me.m56738.easyarmorstands.property.type.DefaultPropertyTypes;
@@ -121,6 +119,7 @@ import me.m56738.easyarmorstands.session.SessionListener;
 import me.m56738.easyarmorstands.session.SessionManagerImpl;
 import me.m56738.easyarmorstands.session.SessionToolProvider;
 import me.m56738.easyarmorstands.session.context.ClickContextImpl;
+import me.m56738.easyarmorstands.shape.ShapeProviderFactory;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.logger.slf4j.ComponentLogger;
 import net.kyori.adventure.text.minimessage.MiniMessage;
@@ -263,7 +262,7 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
 
     public abstract String getVersion();
 
-    public abstract Reference<ParticleProviderFactory> particleProviderFactory();
+    public abstract Reference<ShapeProviderFactory> shapeProviderFactory();
 
     public abstract SessionToolProvider sessionToolProvider();
 
@@ -340,7 +339,7 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
         historyManager.set(new HistoryManager(referenceProvider(), elementAccessChecker.get(), eventDispatcher(), propertyTypeRegistry.get()));
         clipboardManager.set(new ClipboardManager(this));
         propertyContainerFactory.set(new PropertyContainerFactoryImpl(this));
-        entityElementResolver.set(new EntityElementResolverImpl(particleProviderFactory(), entityElementProviderRegistry.get()));
+        entityElementResolver.set(new EntityElementResolverImpl(shapeProviderFactory(), entityElementProviderRegistry.get()));
     }
 
     private Callable<BufferedReader> getDefaultConfigSource(String name) {
@@ -572,7 +571,7 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
         }
         SessionImpl session = sessionManager.get().getSession(player);
         if (session != null) {
-            return session.handleClick(new ClickContextImpl(session.eyeRay(), type, entity, block));
+            return session.handleClick(new ClickContextImpl(type, entity, block));
         }
         if (type == ClickContext.Type.RIGHT_CLICK && sessionManager.get().isHoldingTool(player)) {
             session = sessionManager.get().startSession(player);

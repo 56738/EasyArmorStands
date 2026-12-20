@@ -1,9 +1,7 @@
 package me.m56738.easyarmorstands.editor.layer;
 
 import me.m56738.easyarmorstands.api.editor.Session;
-import me.m56738.easyarmorstands.api.editor.context.EnterContext;
-import me.m56738.easyarmorstands.api.editor.context.ExitContext;
-import me.m56738.easyarmorstands.api.editor.context.UpdateContext;
+import me.m56738.easyarmorstands.api.editor.context.LayerContext;
 import me.m56738.easyarmorstands.api.editor.tool.MoveToolSession;
 import me.m56738.easyarmorstands.util.Cursor3D;
 import net.kyori.adventure.text.Component;
@@ -27,22 +25,19 @@ public class MoveToolLayer extends ToolLayer {
     }
 
     @Override
-    public void onEnter(@NotNull EnterContext context) {
-        cursor.start(context, initialPosition);
+    public void onOpen() {
+        cursor.start(initialPosition);
     }
 
     @Override
-    public void onUpdate(@NotNull UpdateContext context) {
-        cursor.update(context);
-        cursor.get().sub(initialPosition, change);
-        toolSession.snapChange(change, session.snapper());
-        applyChange(() -> toolSession.setChange(change));
-        super.onUpdate(context);
-    }
-
-    @Override
-    public void onExit(@NotNull ExitContext context) {
-        super.onExit(context);
-        cursor.stop();
+    public void update(@NotNull LayerContext context) {
+        if (context.isActive()) {
+            cursor.update();
+            cursor.get().sub(initialPosition, change);
+            toolSession.snapChange(change, session.snapper());
+            applyChange(() -> toolSession.setChange(change));
+        }
+        cursor.draw(context);
+        super.update(context);
     }
 }

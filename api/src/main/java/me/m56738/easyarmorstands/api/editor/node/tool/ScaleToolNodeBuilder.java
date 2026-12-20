@@ -1,7 +1,7 @@
 package me.m56738.easyarmorstands.api.editor.node.tool;
 
 import me.m56738.easyarmorstands.api.editor.tool.ScaleTool;
-import me.m56738.easyarmorstands.api.particle.ParticleColor;
+import me.m56738.easyarmorstands.api.shape.ShapeColor;
 import net.kyori.adventure.text.Component;
 import org.jetbrains.annotations.ApiStatus;
 
@@ -11,7 +11,7 @@ public interface ScaleToolNodeBuilder {
 
     ScaleToolNodeBuilder setName(Component name);
 
-    ScaleToolNodeBuilder setColor(ParticleColor color);
+    ScaleToolNodeBuilder setColor(ShapeColor color);
 
     ScaleToolNodeBuilder setPriority(int priority);
 

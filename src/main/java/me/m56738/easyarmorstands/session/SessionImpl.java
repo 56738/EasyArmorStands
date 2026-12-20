@@ -4,7 +4,10 @@ import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.editor.EyeRay;
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.button.Button;
+import me.m56738.easyarmorstands.api.editor.button.ButtonHandlerContext;
+import me.m56738.easyarmorstands.api.editor.button.ButtonResult;
 import me.m56738.easyarmorstands.api.editor.context.ClickContext;
+import me.m56738.easyarmorstands.api.editor.context.ScopeKey;
 import me.m56738.easyarmorstands.api.editor.input.Category;
 import me.m56738.easyarmorstands.api.editor.input.Input;
 import me.m56738.easyarmorstands.api.editor.input.InputProvider;
@@ -16,25 +19,21 @@ import me.m56738.easyarmorstands.api.editor.node.Node;
 import me.m56738.easyarmorstands.api.editor.node.NodeProvider;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.SelectableElement;
-import me.m56738.easyarmorstands.api.particle.Particle;
-import me.m56738.easyarmorstands.api.particle.ParticleProvider;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.config.EasConfig;
 import me.m56738.easyarmorstands.config.InputHintsConfig;
 import me.m56738.easyarmorstands.editor.button.ElementButtonHandler;
 import me.m56738.easyarmorstands.group.GroupMember;
 import me.m56738.easyarmorstands.group.layer.GroupRootLayer;
-import me.m56738.easyarmorstands.particle.EditorParticle;
 import me.m56738.easyarmorstands.platform.PlatformTypes;
 import me.m56738.easyarmorstands.platform.api.util.Location;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import me.m56738.easyarmorstands.property.TrackedPropertyContainer;
-import me.m56738.easyarmorstands.session.context.AddContextImpl;
 import me.m56738.easyarmorstands.session.context.ClickContextImpl;
-import me.m56738.easyarmorstands.session.context.EnterContextImpl;
-import me.m56738.easyarmorstands.session.context.ExitContextImpl;
-import me.m56738.easyarmorstands.session.context.RemoveContextImpl;
-import me.m56738.easyarmorstands.session.context.UpdateContextImpl;
+import me.m56738.easyarmorstands.session.context.LayerContextImpl;
+import me.m56738.easyarmorstands.session.context.LayerContextImpl.ButtonEntry;
+import me.m56738.easyarmorstands.session.context.LayerContextImpl.InputEntry;
+import me.m56738.easyarmorstands.shape.ShapeManager;
 import me.m56738.easyarmorstands.util.Util;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.TextComponent;
@@ -58,8 +57,10 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.EnumSet;
 import java.util.HashSet;
+import java.util.IdentityHashMap;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -67,10 +68,11 @@ import java.util.stream.Collectors;
 public final class SessionImpl implements Session {
     private static final Title.Times titleTimes = Title.Times.times(Duration.ZERO, Duration.ofSeconds(2), Duration.ofSeconds(1));
     private final LinkedList<Layer> layerStack = new LinkedList<>();
+    // Each time a layer is pushed, it draws in a new scope, so it never takes over the shapes of another layer
+    private final Map<Layer, ScopeKey> layerScopes = new IdentityHashMap<>();
     private final EasyArmorStandsCommon eas;
     private final SessionSnapper snapper;
-    private final Set<EditorParticle> particles = new HashSet<>();
-    private final ParticleProvider particleProvider;
+    private final ShapeManager shapes;
     private final NodeProvider nodeProvider = new NodeProviderImpl(this);
     private final LayerProvider layerProvider;
     private final InputProvider inputProvider;
@@ -85,12 +87,13 @@ public final class SessionImpl implements Session {
     private boolean toolRequired;
     private Category inputCategory = Category.PRIMARY;
     private boolean hasSecondaryInputs;
+    private @Nullable EyeRay eyeRay;
 
     public SessionImpl(EasyArmorStandsCommon eas, PlatformPlayer player) {
         this.eas = eas;
         this.player = player;
         this.snapper = new SessionSnapper(player);
-        this.particleProvider = eas.particleProviderFactory().get().createParticleProvider(player);
+        this.shapes = new ShapeManager(eas.shapeProviderFactory().get().createShapeProvider(player));
         this.layerProvider = new LayerProviderImpl(eas, this);
         this.inputProvider = new InputProviderImpl(eas, this);
     }
@@ -130,20 +133,15 @@ public final class SessionImpl implements Session {
 
     @Override
     public void pushLayer(@NotNull Layer layer) {
-        pushLayer(layer, null);
-    }
-
-    @Override
-    public void pushLayer(@NotNull Layer layer, @Nullable Vector3dc cursor) {
         if (!valid) {
             return;
         }
-        if (!layerStack.isEmpty()) {
-            layerStack.peek().onExit(ExitContextImpl.INSTANCE);
+        if (layerStack.contains(layer)) {
+            throw new IllegalStateException("Layer is already on the stack");
         }
         layerStack.push(layer);
-        layer.onAdd(AddContextImpl.INSTANCE);
-        layer.onEnter(new EnterContextImpl(this, cursor));
+        layerScopes.put(layer, ScopeKey.unique(layer.toString()));
+        layer.onOpen();
     }
 
     @Override
@@ -151,12 +149,9 @@ public final class SessionImpl implements Session {
         if (!valid) {
             return;
         }
-        Layer removed = layerStack.pop();
-        removed.onExit(ExitContextImpl.INSTANCE);
-        removed.onRemove(RemoveContextImpl.INSTANCE);
-        if (!layerStack.isEmpty()) {
-            layerStack.peek().onEnter(new EnterContextImpl(this, null));
-        }
+        Layer layer = layerStack.pop();
+        layerScopes.remove(layer);
+        layer.onClose();
     }
 
     @Override
@@ -172,13 +167,16 @@ public final class SessionImpl implements Session {
         if (!valid) {
             return;
         }
-        if (!layerStack.isEmpty()) {
-            layerStack.peek().onExit(ExitContextImpl.INSTANCE);
-        }
-        for (Layer layer : layerStack) {
-            layer.onRemove(RemoveContextImpl.INSTANCE);
-        }
+        closeLayers();
+    }
+
+    private void closeLayers() {
+        List<Layer> layers = new ArrayList<>(layerStack);
         layerStack.clear();
+        layerScopes.clear();
+        for (Layer layer : layers) {
+            layer.onClose();
+        }
     }
 
     private boolean hasClickCooldown(ClickContext.Type type) {
@@ -199,6 +197,7 @@ public final class SessionImpl implements Session {
         }
         clickTicks = 5;
 
+        eyeRay = createEyeRay();
         if (layer.onClick(context)) {
             return true;
         }
@@ -244,23 +243,71 @@ public final class SessionImpl implements Session {
             popLayer();
         }
 
-        UpdateContextImpl context = new UpdateContextImpl(this);
+        eyeRay = createEyeRay();
+
         Layer currentLayer = layerStack.peek();
-        if (currentLayer != null) {
-            currentLayer.onUpdate(context);
-        }
-        for (Layer layer : layerStack) {
+        for (Layer layer : new ArrayList<>(layerStack)) {
             if (layer != currentLayer) {
-                layer.onInactiveUpdate(context);
+                layer.update(new LayerContextImpl(shapes, layerScopes.get(layer), false));
             }
         }
+        LayerContextImpl context = new LayerContextImpl(shapes, currentLayer != null ? layerScopes.get(currentLayer) : null, true);
+        if (currentLayer != null) {
+            currentLayer.update(context);
+        }
 
-        for (EditorParticle particle : particles) {
-            particle.updateGizmo();
+        ButtonEntry focusedButton = null;
+        Vector3dc focusedCursor = null;
+        int bestPriority = Integer.MIN_VALUE;
+        double bestDistance = Double.POSITIVE_INFINITY;
+        EyeRay ray = eyeRay();
+        List<ButtonResult> results = new ArrayList<>();
+        for (LayerContextImpl.Entry entry : context.getEntries()) {
+            if (!(entry instanceof ButtonEntry buttonEntry)) {
+                continue;
+            }
+            buttonEntry.button().intersect(ray, results::add);
+            for (ButtonResult result : results) {
+                Vector3dc position = result.position();
+                int priority = result.priority();
+                if (priority < bestPriority) {
+                    continue;
+                }
+                double distance = position.distanceSquared(ray.origin());
+                if (priority > bestPriority || distance < bestDistance) {
+                    focusedButton = buttonEntry;
+                    focusedCursor = position;
+                    bestPriority = priority;
+                    bestDistance = distance;
+                }
+            }
+            results.clear();
+        }
+
+        List<Input> focusedInputs = new ArrayList<>();
+        if (focusedButton != null) {
+            Vector3dc cursor = focusedCursor;
+            focusedButton.handler().onUpdate(new ButtonHandlerContext() {
+                @Override
+                public void addInput(Input input) {
+                    focusedInputs.add(input);
+                }
+
+                @Override
+                public Vector3dc cursor() {
+                    return cursor;
+                }
+            });
         }
 
         inputs.clear();
-        inputs.addAll(context.getInputs());
+        for (LayerContextImpl.Entry entry : context.getEntries()) {
+            if (entry instanceof InputEntry(Input input)) {
+                inputs.add(input);
+            } else if (entry == focusedButton) {
+                inputs.addAll(focusedInputs);
+            }
+        }
 
         hasSecondaryInputs = false;
         for (Input input : inputs) {
@@ -275,23 +322,32 @@ public final class SessionImpl implements Session {
             inputCategory = Category.SECONDARY;
         }
 
-        Component pendingActionBar = createActionBar(context.getActionBar(), context.getAvailableInputs());
+        Set<Input> availableInputs = new HashSet<>();
+        Component pendingActionBar = createActionBar(context.getActionBar(), availableInputs);
 
-        if (currentLayer != null) {
-            currentLayer.onLateUpdate(context);
+        // Only highlight the focused button if one of its inputs can be used
+        if (focusedButton != null && focusedInputs.stream().noneMatch(availableInputs::contains)) {
+            focusedButton = null;
         }
 
-        updateOverlay(context, pendingActionBar);
+        for (LayerContextImpl.Entry entry : context.getEntries()) {
+            if (entry instanceof ButtonEntry buttonEntry) {
+                buttonEntry.button().draw(context.createButtonDrawContext(buttonEntry, buttonEntry == focusedButton));
+            }
+        }
+
+        Component pendingSubtitle = focusedButton != null ? focusedButton.handler().getName() : context.getSubtitle();
+
+        shapes.apply();
+
+        updateOverlay(context.getTitle(), pendingSubtitle, pendingActionBar);
 
         return player.isValid();
     }
 
-    private void updateOverlay(UpdateContextImpl context, Component pendingActionBar) {
+    private void updateOverlay(Component pendingTitle, Component pendingSubtitle, Component pendingActionBar) {
         // Resend everything once per second
         // Send changes immediately
-
-        Component pendingTitle = context.getTitle();
-        Component pendingSubtitle = context.getSubtitle();
 
         boolean resendOverlay = overlayTicks <= 0;
         if (resendOverlay) {
@@ -364,20 +420,10 @@ public final class SessionImpl implements Session {
     }
 
     void stop() {
-        Layer currentLayer = layerStack.peek();
-        if (currentLayer != null) {
-            currentLayer.onExit(ExitContextImpl.INSTANCE);
-        }
-        for (Layer layer : layerStack) {
-            layer.onRemove(RemoveContextImpl.INSTANCE);
-        }
-        layerStack.clear();
+        closeLayers();
         player.clearTitle();
         player.sendActionBar(Component.empty());
-        for (EditorParticle particle : particles) {
-            particle.hideGizmo();
-        }
-        particles.clear();
+        shapes.clear();
         valid = false;
     }
 
@@ -387,28 +433,6 @@ public final class SessionImpl implements Session {
 
     public double getLookThreshold() {
         return eas.getConfiguration().editor.button.threshold;
-    }
-
-    @Override
-    public void addParticle(@NotNull Particle particle) {
-        if (!valid) {
-            return;
-        }
-        EditorParticle editorParticle = (EditorParticle) particle;
-        if (particles.add(editorParticle)) {
-            editorParticle.showGizmo();
-        }
-    }
-
-    @Override
-    public void removeParticle(@NotNull Particle particle) {
-        if (!valid) {
-            return;
-        }
-        EditorParticle editorParticle = (EditorParticle) particle;
-        if (particles.remove(editorParticle)) {
-            editorParticle.hideGizmo();
-        }
     }
 
     public boolean isValid() {
@@ -431,13 +455,21 @@ public final class SessionImpl implements Session {
 
     @Override
     public @NotNull EyeRay eyeRay() {
+        if (eyeRay == null) {
+            eyeRay = createEyeRay();
+        }
+        return eyeRay;
+    }
+
+    private EyeRay createEyeRay() {
         double length = getRange();
         Location eyeLocation = player.eyeLocation();
         double threshold = getLookThreshold();
         return new EyeRayImpl(PlatformTypes.internal(eyeLocation.world()), eyeLocation, length, threshold);
     }
 
-    public @NotNull EyeRay eyeRay(Vector2dc cursor) {
+    @Override
+    public @NotNull EyeRay eyeRay(@NotNull Vector2dc cursor) {
         double length = getRange();
         Location eyeLocation = player.eyeLocation();
         Matrix4dc eyeMatrix = eyeMatrix(eyeLocation);
@@ -449,11 +481,6 @@ public final class SessionImpl implements Session {
 
     private Matrix4dc eyeMatrix(Location eyeLocation) {
         return Util.toMatrix4d(eyeLocation);
-    }
-
-    @Override
-    public @NotNull ParticleProvider particleProvider() {
-        return particleProvider;
     }
 
     @Override

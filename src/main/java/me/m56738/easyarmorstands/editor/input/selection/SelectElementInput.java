@@ -15,7 +15,7 @@ public class SelectElementInput extends SelectLayerInput {
     private final SelectableElement element;
 
     public SelectElementInput(EasyArmorStandsCommon eas, Session session, SelectableElement element, LayerFactory layerFactory) {
-        super(session, layerFactory, null);
+        super(session, layerFactory);
         this.eas = eas;
         this.session = session;
         this.element = element;

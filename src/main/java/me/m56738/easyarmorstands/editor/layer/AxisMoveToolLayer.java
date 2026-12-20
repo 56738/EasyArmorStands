@@ -3,18 +3,19 @@ package me.m56738.easyarmorstands.editor.layer;
 import me.m56738.easyarmorstands.api.Axis;
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.tool.AxisMoveToolSession;
-import me.m56738.easyarmorstands.api.particle.ParticleColor;
+import me.m56738.easyarmorstands.api.shape.ShapeColor;
 import me.m56738.easyarmorstands.permission.Permissions;
 import me.m56738.easyarmorstands.platform.PlatformTypes;
 import net.kyori.adventure.text.Component;
+import org.jetbrains.annotations.Nullable;
 import org.joml.Quaterniondc;
 import org.joml.Vector3dc;
 
 public class AxisMoveToolLayer extends AxisLineToolLayer {
     private final Session session;
 
-    public AxisMoveToolLayer(Session session, AxisMoveToolSession toolSession, Component name, ParticleColor color, double length, Vector3dc position, Quaterniondc rotation, Axis axis) {
-        super(session, toolSession, name, color, length, position, rotation, axis);
+    public AxisMoveToolLayer(Session session, AxisMoveToolSession toolSession, Component name, ShapeColor color, double length, Vector3dc position, Quaterniondc rotation, Axis axis, @Nullable Vector3dc cursor) {
+        super(session, toolSession, name, color, length, position, rotation, axis, cursor);
         this.session = session;
     }
 

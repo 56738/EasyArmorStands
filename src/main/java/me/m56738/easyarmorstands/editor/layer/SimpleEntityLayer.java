@@ -1,9 +1,9 @@
 package me.m56738.easyarmorstands.editor.layer;
 
 import me.m56738.easyarmorstands.api.editor.Session;
-import me.m56738.easyarmorstands.api.editor.context.UpdateContext;
-import me.m56738.easyarmorstands.api.editor.layer.AbstractLayer;
+import me.m56738.easyarmorstands.api.editor.context.LayerContext;
 import me.m56738.easyarmorstands.api.editor.layer.ElementLayer;
+import me.m56738.easyarmorstands.api.editor.node.Node;
 import me.m56738.easyarmorstands.api.element.EditableElement;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.MenuElement;
@@ -13,26 +13,26 @@ import me.m56738.easyarmorstands.permission.Permissions;
 import me.m56738.easyarmorstands.platform.PlatformTypes;
 import org.jetbrains.annotations.NotNull;
 
-public class SimpleEntityLayer extends AbstractLayer implements ElementLayer {
+public class SimpleEntityLayer implements ElementLayer {
     private final Session session;
     private final Element element;
     private final boolean allowMenu;
+    private final Node tools;
 
     public SimpleEntityLayer(Session session, EditableElement element) {
-        super(session);
         this.session = session;
         this.element = element;
         this.allowMenu = PlatformTypes.internal(session.player()).hasPermission(Permissions.OPEN);
-        addNode(session.nodeProvider().tools(element.getTools(session.properties(element))));
+        this.tools = session.nodeProvider().tools(element.getTools(session.properties(element)));
     }
 
     @Override
-    public void onUpdate(@NotNull UpdateContext context) {
+    public void update(@NotNull LayerContext context) {
         if (allowMenu && element instanceof MenuElement) {
-            context.addInput(new OpenElementMenuInput(session, (MenuElement) element));
+            context.input(new OpenElementMenuInput(session, (MenuElement) element));
         }
-        super.onUpdate(context);
-        context.addInput(new ReturnInput(session));
+        tools.update(context);
+        context.input(new ReturnInput(session));
     }
 
     @Override

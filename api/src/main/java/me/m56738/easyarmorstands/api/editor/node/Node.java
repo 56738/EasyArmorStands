@@ -1,5 +1,7 @@
 package me.m56738.easyarmorstands.api.editor.node;
 
+import me.m56738.easyarmorstands.api.editor.context.LayerContext;
+
 import java.util.Collection;
 import java.util.List;
 
@@ -21,12 +23,8 @@ public interface Node {
         }
     }
 
-    default void onShow(NodeShowContext context) {
-    }
-
-    default void onHide(NodeHideContext context) {
-    }
-
-    default void onUpdate(NodeUpdateContext context) {
-    }
+    /**
+     * Called every tick while the layer which contains this node is updated.
+     */
+    void update(LayerContext context);
 }
