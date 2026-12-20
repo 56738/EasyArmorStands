@@ -1,9 +1,18 @@
+# Improvements
+
+* Added support for Fabric and NeoForge.
+* Updated to 26.4.1.
+* Rewrote the commands.
+    * `/eas help` was removed.
+
 # API changes
 
-* Introduced an abstraction layer to enable adding support for other platforms.
-* Plugins should use the `easyarmorstands-paper-api` dependency instead of `easyarmorstands-api`.
-* Most objects can be converted from and to Paper objects using e.g. `PaperPlayer.fromNative(player)` and
-  `PaperPlayer.toNative(player)`.
-    * Other objects can be converted using `PaperAdapter`.
-* The `EasyArmorStands` object can be obtained using `EasyArmorStandsPaper.getInstance()`.
+* Introduced an abstraction layer to support other platforms.
 * Moved the API to a new Maven repository: `https://repo.56738.me/repository/maven-public/`
+* The API is split into multiple modules:
+    * `easyarmorstands-paper-api`: Paper API. Plugins should depend on this instead of `easyarmorstands-api`.
+    * `easyarmorstands-fabric-api` and `easyarmorstands-neoforge-api`: Fabric and NeoForge API.
+    * `easyarmorstands-api`: platform-independent API. The platform-specific API modules include this automatically.
+* The `EasyArmorStands` object can be obtained using `EasyArmorStandsPaper.getInstance()`,
+  `EasyArmorStandsFabric.get()` or `EasyArmorStandsNeoForge.get()`.
+    * Those also provide `.adapter()` which can be used to translate between native and EasyArmorStands types.
