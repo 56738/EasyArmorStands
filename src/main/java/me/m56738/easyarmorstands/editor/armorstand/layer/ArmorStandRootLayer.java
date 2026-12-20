@@ -10,8 +10,8 @@ import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.ArmorStandPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
+import me.m56738.easyarmorstands.editor.armorstand.ArmorStandButtons;
 import me.m56738.easyarmorstands.editor.input.ReturnInput;
-import me.m56738.easyarmorstands.editor.node.ArmorStandNode;
 import me.m56738.easyarmorstands.element.ArmorStandElement;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.platform.api.util.Location;
@@ -24,16 +24,19 @@ public class ArmorStandRootLayer extends ArmorStandLayer implements ElementLayer
     private final Session session;
     private final PlatformArmorStand entity;
     private final Component name;
+    private final ArmorStandButtons buttons;
 
     public ArmorStandRootLayer(EasyArmorStandsCommon eas, Session session, PlatformArmorStand entity, ArmorStandElement element) {
-        super(session, session.properties(element), element, new ArmorStandNode(eas, session, element)::update);
+        super(session, session.properties(element), element);
         this.session = session;
         this.entity = entity;
         this.name = Message.component("easyarmorstands.node.select-bone");
+        this.buttons = new ArmorStandButtons(eas, session, element);
     }
 
     @Override
     public void update(@NotNull LayerContext context) {
+        buttons.update(context);
         super.update(context);
         context.actionBar(name);
         context.input(new ReturnInput(session));

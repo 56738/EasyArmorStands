@@ -2,8 +2,8 @@ package me.m56738.easyarmorstands.editor.layer;
 
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.context.LayerContext;
+import me.m56738.easyarmorstands.api.editor.handle.ToolHandleSet;
 import me.m56738.easyarmorstands.api.editor.layer.ElementLayer;
-import me.m56738.easyarmorstands.api.editor.node.Node;
 import me.m56738.easyarmorstands.api.element.EditableElement;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.MenuElement;
@@ -17,13 +17,13 @@ public class SimpleEntityLayer implements ElementLayer {
     private final Session session;
     private final Element element;
     private final boolean allowMenu;
-    private final Node tools;
+    private final ToolHandleSet tools;
 
     public SimpleEntityLayer(Session session, EditableElement element) {
         this.session = session;
         this.element = element;
         this.allowMenu = PlatformTypes.internal(session.player()).hasPermission(Permissions.OPEN);
-        this.tools = session.nodeProvider().tools(element.getTools(session.properties(element)));
+        this.tools = session.toolHandleProvider().tools(element.getTools(session.properties(element)));
     }
 
     @Override

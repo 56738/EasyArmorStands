@@ -12,11 +12,11 @@ import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.api.property.PropertyRegistry;
 import me.m56738.easyarmorstands.api.util.BoundingBox;
 import me.m56738.easyarmorstands.editor.EntityPositionProvider;
+import me.m56738.easyarmorstands.editor.armorstand.ArmorStandButtons;
 import me.m56738.easyarmorstands.editor.armorstand.ArmorStandOffsetProvider;
 import me.m56738.easyarmorstands.editor.armorstand.ArmorStandRotationProvider;
 import me.m56738.easyarmorstands.editor.armorstand.ArmorStandSelector;
 import me.m56738.easyarmorstands.editor.armorstand.layer.ArmorStandRootLayer;
-import me.m56738.easyarmorstands.editor.node.ArmorStandNode;
 import me.m56738.easyarmorstands.platform.entity.PlatformArmorStand;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3dc;
@@ -40,7 +40,7 @@ public class ArmorStandElement extends SimpleEntityElement<PlatformArmorStand> {
     @Override
     public @NotNull ElementSelector createSelector(@NotNull Session session) {
         if (eas.getConfiguration().editor.flattenArmorStands) {
-            return new ArmorStandSelector(new ArmorStandNode(eas, session, this), createButton(session));
+            return new ArmorStandSelector(new ArmorStandButtons(eas, session, this), createButton(session));
         }
         return super.createSelector(session);
     }

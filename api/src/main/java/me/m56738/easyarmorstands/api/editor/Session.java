@@ -2,10 +2,10 @@ package me.m56738.easyarmorstands.api.editor;
 
 import me.m56738.easyarmorstands.api.EasyArmorStands;
 import me.m56738.easyarmorstands.api.editor.button.Button;
+import me.m56738.easyarmorstands.api.editor.handle.ToolHandleProvider;
 import me.m56738.easyarmorstands.api.editor.input.InputProvider;
 import me.m56738.easyarmorstands.api.editor.layer.Layer;
 import me.m56738.easyarmorstands.api.editor.layer.LayerProvider;
-import me.m56738.easyarmorstands.api.editor.node.NodeProvider;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.ElementSelector;
 import me.m56738.easyarmorstands.api.element.SelectableElement;
@@ -69,8 +69,8 @@ public interface Session {
 
     @Contract(pure = true)
     /**
-     * The ray from the player's eyes. Captured at the start of each tick and before each click, so all layers,
-     * nodes and buttons see the same ray.
+     * The ray from the player's eyes. Captured at the start of each tick and before each click, so all layers and
+     * buttons see the same ray.
      */
     @NotNull EyeRay eyeRay();
 
@@ -87,7 +87,7 @@ public interface Session {
     @NotNull PropertyContainer properties(@NotNull Element element);
 
     @Contract(pure = true)
-    @NotNull NodeProvider nodeProvider();
+    @NotNull ToolHandleProvider toolHandleProvider();
 
     @Contract(pure = true)
     @NotNull LayerProvider layerProvider();

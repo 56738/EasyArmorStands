@@ -2,8 +2,8 @@ package me.m56738.easyarmorstands.group.layer;
 
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.context.LayerContext;
+import me.m56738.easyarmorstands.api.editor.handle.ToolHandleSet;
 import me.m56738.easyarmorstands.api.editor.layer.Layer;
-import me.m56738.easyarmorstands.api.editor.node.Node;
 import me.m56738.easyarmorstands.api.shape.ShapeColor;
 import me.m56738.easyarmorstands.api.util.BoundingBox;
 import me.m56738.easyarmorstands.editor.input.ReturnInput;
@@ -16,12 +16,12 @@ import org.jspecify.annotations.Nullable;
 public class GroupRootLayer implements Layer {
     private final Session session;
     private final Group group;
-    private final Node tools;
+    private final ToolHandleSet tools;
 
     public GroupRootLayer(Group group) {
         this.session = group.getSession();
         this.group = group;
-        this.tools = session.nodeProvider().tools(new GroupToolProvider(group));
+        this.tools = session.toolHandleProvider().tools(new GroupToolProvider(group));
     }
 
     private @Nullable BoundingBox getBox() {

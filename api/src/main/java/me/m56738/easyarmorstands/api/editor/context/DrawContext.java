@@ -33,7 +33,7 @@ public interface DrawContext {
      * Runs the action in a scope identified by the key.
      * <p>
      * Shapes and buttons added during the action are matched by the key and their order within the scope, instead
-     * of their order within the whole node, layer or button. A scope doesn't affect the order of anything outside
+     * of their order within the whole layer or button. A scope doesn't affect the order of anything outside
      * of it, even if nothing is added to it.
      *
      * @param key    Identifies the scope, must be unique within the enclosing scope.

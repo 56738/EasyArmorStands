@@ -4,7 +4,6 @@ import me.m56738.easyarmorstands.api.editor.button.Button;
 import me.m56738.easyarmorstands.api.editor.context.ElementSelectionContext;
 import me.m56738.easyarmorstands.api.editor.context.ScopeKey;
 import me.m56738.easyarmorstands.api.element.ElementSelector;
-import me.m56738.easyarmorstands.editor.node.ArmorStandNode;
 import org.jspecify.annotations.NullMarked;
 
 /**
@@ -13,23 +12,23 @@ import org.jspecify.annotations.NullMarked;
  */
 @NullMarked
 public class ArmorStandSelector implements ElementSelector {
-    private static final ScopeKey NODE_SCOPE = ScopeKey.unique("armor stand node");
+    private static final ScopeKey BUTTONS_SCOPE = ScopeKey.unique("armor stand buttons");
     private static final ScopeKey GROUP_SCOPE = ScopeKey.unique("armor stand group button");
-    private final ArmorStandNode node;
+    private final ArmorStandButtons buttons;
     private final Button groupButton;
 
-    public ArmorStandSelector(ArmorStandNode node, Button groupButton) {
-        this.node = node;
+    public ArmorStandSelector(ArmorStandButtons buttons, Button groupButton) {
+        this.buttons = buttons;
         this.groupButton = groupButton;
     }
 
     @Override
     public void update(ElementSelectionContext context) {
-        // Separate scopes, so the group button and the node don't take over each other's shapes
+        // Separate scopes, so the group button and the other buttons don't take over each other's shapes
         if (context.isGroupMode()) {
             context.scope(GROUP_SCOPE, () -> context.button(groupButton, context.groupHandler()));
         } else {
-            context.scope(NODE_SCOPE, () -> node.update(context));
+            context.scope(BUTTONS_SCOPE, () -> buttons.update(context));
         }
     }
 }

@@ -5,8 +5,8 @@ import me.m56738.easyarmorstands.addon.fancyholograms.element.HologramElement;
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.context.ClickContext;
 import me.m56738.easyarmorstands.api.editor.context.LayerContext;
+import me.m56738.easyarmorstands.api.editor.handle.ToolHandleSet;
 import me.m56738.easyarmorstands.api.editor.layer.ElementLayer;
-import me.m56738.easyarmorstands.api.editor.node.Node;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
@@ -28,7 +28,7 @@ public class HologramRootLayer implements ElementLayer {
     private final PropertyContainer properties;
     private final @Nullable Property<BlockData> blockDataProperty;
     private final boolean allowMenu;
-    private final Node tools;
+    private final ToolHandleSet tools;
 
     public HologramRootLayer(EasyArmorStandsPaper eas, MessageFormatter messageFormatter, Session session, HologramElement element) {
         this.eas = eas;
@@ -38,7 +38,7 @@ public class HologramRootLayer implements ElementLayer {
         this.properties = eas.propertyContainerFactory().create(element, session.player());
         this.blockDataProperty = properties.getOrNull(BlockDisplayPropertyTypes.BLOCK);
         this.allowMenu = eas.adapter().toNative(session.player()).hasPermission(OPEN_PERMISSION);
-        this.tools = session.nodeProvider().tools(element.getTools(properties));
+        this.tools = session.toolHandleProvider().tools(element.getTools(properties));
     }
 
     @Override

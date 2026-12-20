@@ -1,11 +1,13 @@
 package me.m56738.easyarmorstands.editor.tool.mode;
 
-import me.m56738.easyarmorstands.api.editor.node.Node;
-import me.m56738.easyarmorstands.api.editor.node.NodeProvider;
+import me.m56738.easyarmorstands.api.editor.handle.ToolHandle;
+import me.m56738.easyarmorstands.api.editor.handle.ToolHandleProvider;
 import me.m56738.easyarmorstands.api.editor.tool.ToolContext;
 import me.m56738.easyarmorstands.api.editor.tool.ToolProvider;
 import me.m56738.easyarmorstands.api.util.RotationProvider;
 import net.kyori.adventure.text.Component;
+
+import java.util.List;
 
 public class LocalToolMode extends AbstractDefaultToolMode {
     private static final Component NAME = Component.translatable("easyarmorstands.node.local");
@@ -21,10 +23,10 @@ public class LocalToolMode extends AbstractDefaultToolMode {
     }
 
     @Override
-    public Node createNode(NodeProvider nodeProvider, ToolProvider toolProvider) {
+    public List<ToolHandle> createHandles(ToolHandleProvider toolHandleProvider, ToolProvider toolProvider) {
         if (toolProvider.rotation() == RotationProvider.identity()) {
-            return Node.empty();
+            return List.of();
         }
-        return super.createNode(nodeProvider, toolProvider);
+        return super.createHandles(toolHandleProvider, toolProvider);
     }
 }

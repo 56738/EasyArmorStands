@@ -8,13 +8,13 @@ import me.m56738.easyarmorstands.api.editor.button.ButtonHandlerContext;
 import me.m56738.easyarmorstands.api.editor.button.ButtonResult;
 import me.m56738.easyarmorstands.api.editor.context.ClickContext;
 import me.m56738.easyarmorstands.api.editor.context.ScopeKey;
+import me.m56738.easyarmorstands.api.editor.handle.ToolHandleProvider;
 import me.m56738.easyarmorstands.api.editor.input.Category;
 import me.m56738.easyarmorstands.api.editor.input.Input;
 import me.m56738.easyarmorstands.api.editor.input.InputProvider;
 import me.m56738.easyarmorstands.api.editor.layer.ElementLayer;
 import me.m56738.easyarmorstands.api.editor.layer.Layer;
 import me.m56738.easyarmorstands.api.editor.layer.LayerProvider;
-import me.m56738.easyarmorstands.api.editor.node.NodeProvider;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.ElementSelector;
 import me.m56738.easyarmorstands.api.element.SelectableElement;
@@ -72,7 +72,7 @@ public final class SessionImpl implements Session {
     private final EasyArmorStandsCommon eas;
     private final SessionSnapper snapper;
     private final ShapeManager shapes;
-    private final NodeProvider nodeProvider = new NodeProviderImpl(this);
+    private final ToolHandleProvider toolHandleProvider = new ToolHandleProviderImpl(this);
     private final LayerProvider layerProvider;
     private final InputProvider inputProvider;
     private final List<Input> inputs = new ArrayList<>();
@@ -483,8 +483,8 @@ public final class SessionImpl implements Session {
     }
 
     @Override
-    public @NotNull NodeProvider nodeProvider() {
-        return nodeProvider;
+    public @NotNull ToolHandleProvider toolHandleProvider() {
+        return toolHandleProvider;
     }
 
     @Override

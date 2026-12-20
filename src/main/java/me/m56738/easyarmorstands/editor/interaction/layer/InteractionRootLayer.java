@@ -2,18 +2,18 @@ package me.m56738.easyarmorstands.editor.interaction.layer;
 
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.context.LayerContext;
+import me.m56738.easyarmorstands.api.editor.handle.ToolHandleSet;
 import me.m56738.easyarmorstands.api.editor.layer.ElementLayer;
-import me.m56738.easyarmorstands.api.editor.node.Node;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.type.DisplayPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
 import me.m56738.easyarmorstands.api.shape.ShapeColor;
 import me.m56738.easyarmorstands.api.util.BoundingBox;
+import me.m56738.easyarmorstands.editor.box.BoxResizeButtons;
 import me.m56738.easyarmorstands.editor.input.OpenElementMenuInput;
 import me.m56738.easyarmorstands.editor.input.ReturnInput;
 import me.m56738.easyarmorstands.editor.interaction.InteractionBoxEditor;
 import me.m56738.easyarmorstands.editor.layer.PropertyLayer;
-import me.m56738.easyarmorstands.editor.node.BoxResizeNode;
 import me.m56738.easyarmorstands.element.InteractionElement;
 import me.m56738.easyarmorstands.permission.Permissions;
 import me.m56738.easyarmorstands.platform.PlatformTypes;
@@ -28,8 +28,8 @@ public class InteractionRootLayer extends PropertyLayer implements ElementLayer 
     private final Property<Float> widthProperty;
     private final Property<Float> heightProperty;
     private final boolean allowMenu;
-    private final Node tools;
-    private final Node resizeButtons;
+    private final ToolHandleSet tools;
+    private final BoxResizeButtons resizeButtons;
 
     public InteractionRootLayer(Session session, InteractionElement element) {
         super(session.properties(element));
@@ -39,8 +39,8 @@ public class InteractionRootLayer extends PropertyLayer implements ElementLayer 
         this.widthProperty = properties().get(DisplayPropertyTypes.BOX_WIDTH);
         this.heightProperty = properties().get(DisplayPropertyTypes.BOX_HEIGHT);
         this.allowMenu = PlatformTypes.internal(session.player()).hasPermission(Permissions.OPEN);
-        this.tools = session.nodeProvider().tools(element.getTools(properties()));
-        this.resizeButtons = new BoxResizeNode(session, new InteractionBoxEditor(properties()));
+        this.tools = session.toolHandleProvider().tools(element.getTools(properties()));
+        this.resizeButtons = new BoxResizeButtons(session, new InteractionBoxEditor(properties()));
     }
 
     @Override

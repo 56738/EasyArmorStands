@@ -3,6 +3,7 @@ package me.m56738.easyarmorstands.editor.armorstand.layer;
 import me.m56738.easyarmorstands.api.ArmorStandPart;
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.context.LayerContext;
+import me.m56738.easyarmorstands.api.editor.handle.ToolHandleSet;
 import me.m56738.easyarmorstands.api.editor.layer.ResettableLayer;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
@@ -16,15 +17,18 @@ import org.jetbrains.annotations.NotNull;
 public class ArmorStandPartLayer extends ArmorStandLayer implements ResettableLayer {
     private final Session session;
     private final ArmorStandPart part;
+    private final ToolHandleSet tools;
 
     public ArmorStandPartLayer(Session session, PropertyContainer container, ArmorStandPart part, ArmorStandElement element) {
-        super(session, container, element, session.nodeProvider().tools(new ArmorStandPartToolProvider(container, part, element, element.getTools(container))));
+        super(session, container, element);
         this.session = session;
         this.part = part;
+        this.tools = session.toolHandleProvider().tools(new ArmorStandPartToolProvider(container, part, element, element.getTools(container)));
     }
 
     @Override
     public void update(@NotNull LayerContext context) {
+        tools.update(context);
         super.update(context);
         context.input(new ReturnInput(session));
     }
