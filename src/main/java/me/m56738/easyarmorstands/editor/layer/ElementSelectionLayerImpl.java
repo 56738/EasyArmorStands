@@ -13,6 +13,7 @@ import me.m56738.easyarmorstands.api.element.ElementDiscoveryEntry;
 import me.m56738.easyarmorstands.api.element.ElementDiscoverySource;
 import me.m56738.easyarmorstands.api.element.ElementSelector;
 import me.m56738.easyarmorstands.api.element.SelectableElement;
+import me.m56738.easyarmorstands.api.property.PropertyContainerFactory;
 import me.m56738.easyarmorstands.api.shape.ShapeColor;
 import me.m56738.easyarmorstands.api.util.BoundingBox;
 import me.m56738.easyarmorstands.config.EditorConfig;
@@ -52,6 +53,7 @@ import java.util.Set;
 public class ElementSelectionLayerImpl implements ElementSelectionLayer {
     private final Session session;
     private final ElementAccessChecker accessChecker;
+    private final PropertyContainerFactory propertyContainerFactory;
     private final Map<ElementDiscoveryEntry, Entry> entries = new HashMap<>();
     private final Component name;
     private final Set<ElementDiscoverySource> sources = new LinkedHashSet<>();
@@ -73,6 +75,7 @@ public class ElementSelectionLayerImpl implements ElementSelectionLayer {
     public ElementSelectionLayerImpl(EasyArmorStandsCommon eas, Session session) {
         this.session = session;
         this.accessChecker = eas.elementAccessChecker();
+        this.propertyContainerFactory = eas.propertyContainerFactory();
         this.name = Message.component("easyarmorstands.node.select-entity");
         this.openSpawnMenuInput = new OpenSpawnMenuInput(eas, session);
         this.allowGroups = PlatformTypes.internal(session.player()).hasPermission(Permissions.GROUP);
@@ -231,7 +234,7 @@ public class ElementSelectionLayerImpl implements ElementSelectionLayer {
             context.input(new ConfirmBoxSelectionInput(this));
         }
         if (!groupMembers.isEmpty()) {
-            context.input(new SelectGroupInput(session, groupMembers.values()));
+            context.input(new SelectGroupInput(propertyContainerFactory, session, groupMembers.values()));
         }
 
         boolean groupMode = isGroupMode();
@@ -339,7 +342,7 @@ public class ElementSelectionLayerImpl implements ElementSelectionLayer {
             return selectElement(elements.getFirst());
         }
 
-        Group group = new Group(session);
+        Group group = new Group(propertyContainerFactory, session);
         for (SelectableElement element : elements) {
             if (accessChecker.canEdit(PlatformTypes.internal(session.player()), element)) {
                 group.addMember(element);

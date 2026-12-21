@@ -231,7 +231,8 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
         EntityGroupSelector<S> groupSelector = new EntityGroupSelector<>(adapter, resolver,
                 holder.map(EasyArmorStandsCommon::elementAccessChecker),
                 holder.map(EasyArmorStandsCommon::entityElementResolver),
-                holder.map(EasyArmorStandsCommon::getConfiguration));
+                holder.map(EasyArmorStandsCommon::getConfiguration),
+                holder.map(EasyArmorStandsCommon::propertyContainerFactory));
         builder.register(new TagCommand<>(adapter, resolver,
                 holder.map(EasyArmorStandsCommon::elementAccessChecker),
                 holder.map(EasyArmorStandsCommon::entityElementResolver),

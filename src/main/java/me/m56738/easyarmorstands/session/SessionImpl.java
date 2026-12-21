@@ -18,7 +18,6 @@ import me.m56738.easyarmorstands.api.editor.layer.LayerProvider;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.ElementSelector;
 import me.m56738.easyarmorstands.api.element.SelectableElement;
-import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.config.EasConfig;
 import me.m56738.easyarmorstands.config.InputHintsConfig;
 import me.m56738.easyarmorstands.editor.layer.ButtonElementSelector;
@@ -27,7 +26,6 @@ import me.m56738.easyarmorstands.group.layer.GroupRootLayer;
 import me.m56738.easyarmorstands.platform.PlatformTypes;
 import me.m56738.easyarmorstands.platform.api.util.Location;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
-import me.m56738.easyarmorstands.property.TrackedPropertyContainer;
 import me.m56738.easyarmorstands.session.context.ButtonHitContextImpl;
 import me.m56738.easyarmorstands.session.context.ClickContextImpl;
 import me.m56738.easyarmorstands.session.context.LayerContextImpl;
@@ -445,11 +443,6 @@ public final class SessionImpl implements Session {
     @Override
     public @NotNull PlatformPlayer player() {
         return player;
-    }
-
-    @Override
-    public @NotNull PropertyContainer properties(@NotNull Element element) {
-        return new TrackedPropertyContainer(eas, element, player);
     }
 
     @Override

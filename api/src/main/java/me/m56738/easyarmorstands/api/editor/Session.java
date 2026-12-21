@@ -1,6 +1,5 @@
 package me.m56738.easyarmorstands.api.editor;
 
-import me.m56738.easyarmorstands.api.EasyArmorStands;
 import me.m56738.easyarmorstands.api.editor.button.Button;
 import me.m56738.easyarmorstands.api.editor.button.ButtonProvider;
 import me.m56738.easyarmorstands.api.editor.handle.ToolHandleProvider;
@@ -10,7 +9,6 @@ import me.m56738.easyarmorstands.api.editor.layer.LayerProvider;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.ElementSelector;
 import me.m56738.easyarmorstands.api.element.SelectableElement;
-import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Contract;
@@ -79,13 +77,6 @@ public interface Session {
      * Like {@link #eyeRay()}, but starting at a point offset from the eye position in the player's view plane.
      */
     @NotNull EyeRay eyeRay(@NotNull Vector2dc cursor);
-
-    /**
-     * @deprecated Use {@link EasyArmorStands#propertyContainerFactory()}
-     */
-    @Deprecated
-    @Contract(pure = true)
-    @NotNull PropertyContainer properties(@NotNull Element element);
 
     @Contract(pure = true)
     @NotNull ButtonProvider buttonProvider();

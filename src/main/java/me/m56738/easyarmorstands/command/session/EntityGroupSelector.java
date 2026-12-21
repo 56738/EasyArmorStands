@@ -8,6 +8,7 @@ import me.m56738.easyarmorstands.api.editor.layer.Layer;
 import me.m56738.easyarmorstands.api.element.EditableElement;
 import me.m56738.easyarmorstands.api.element.EntityElementResolver;
 import me.m56738.easyarmorstands.api.element.SelectableElement;
+import me.m56738.easyarmorstands.api.property.PropertyContainerFactory;
 import me.m56738.easyarmorstands.command.selection.SelectionResolver;
 import me.m56738.easyarmorstands.config.EasConfig;
 import me.m56738.easyarmorstands.element.ElementAccessChecker;
@@ -28,13 +29,15 @@ public class EntityGroupSelector<S> {
     private final Reference<ElementAccessChecker> accessChecker;
     private final Reference<EntityElementResolver> entityElementResolver;
     private final Reference<EasConfig> config;
+    private final Reference<PropertyContainerFactory> propertyContainerFactory;
 
-    public EntityGroupSelector(CommandAdapter<S> adapter, SelectionResolver<S> selectionResolver, Reference<ElementAccessChecker> accessChecker, Reference<EntityElementResolver> entityElementResolver, Reference<EasConfig> config) {
+    public EntityGroupSelector(CommandAdapter<S> adapter, SelectionResolver<S> selectionResolver, Reference<ElementAccessChecker> accessChecker, Reference<EntityElementResolver> entityElementResolver, Reference<EasConfig> config, Reference<PropertyContainerFactory> propertyContainerFactory) {
         this.adapter = adapter;
         this.selectionResolver = selectionResolver;
         this.accessChecker = accessChecker;
         this.entityElementResolver = entityElementResolver;
         this.config = config;
+        this.propertyContainerFactory = propertyContainerFactory;
     }
 
     public int select(CommandContext<S> context, Iterable<PlatformEntity> entities) throws CommandSyntaxException {
@@ -44,7 +47,7 @@ public class EntityGroupSelector<S> {
         ElementAccessChecker accessChecker = adapter.require(this.accessChecker);
         EntityElementResolver entityElementResolver = adapter.require(this.entityElementResolver);
         int limit = adapter.require(config).editor.selection.group.limit;
-        Group group = new Group(session);
+        Group group = new Group(adapter.require(propertyContainerFactory), session);
         for (PlatformEntity entity : entities) {
             if (!(entityElementResolver.resolve(entity) instanceof EditableElement element)) {
                 continue;

@@ -1,5 +1,6 @@
 package me.m56738.easyarmorstands.editor.layer;
 
+import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.context.LayerContext;
 import me.m56738.easyarmorstands.api.editor.handle.ToolHandleSet;
@@ -19,11 +20,11 @@ public class SimpleEntityLayer implements ElementLayer {
     private final boolean allowMenu;
     private final ToolHandleSet tools;
 
-    public SimpleEntityLayer(Session session, EditableElement element) {
+    public SimpleEntityLayer(EasyArmorStandsCommon eas, Session session, EditableElement element) {
         this.session = session;
         this.element = element;
         this.allowMenu = PlatformTypes.internal(session.player()).hasPermission(Permissions.OPEN);
-        this.tools = session.toolHandleProvider().tools(element.getTools(session.properties(element)));
+        this.tools = session.toolHandleProvider().tools(element.getTools(eas.propertyContainerFactory().create(element, session.player())));
     }
 
     @Override

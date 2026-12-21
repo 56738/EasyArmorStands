@@ -1,5 +1,6 @@
 package me.m56738.easyarmorstands.editor.interaction.layer;
 
+import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.context.LayerContext;
 import me.m56738.easyarmorstands.api.editor.handle.ToolHandleSet;
@@ -31,8 +32,8 @@ public class InteractionRootLayer extends PropertyLayer implements ElementLayer 
     private final ToolHandleSet tools;
     private final BoxResizeButtons resizeButtons;
 
-    public InteractionRootLayer(Session session, InteractionElement element) {
-        super(session.properties(element));
+    public InteractionRootLayer(EasyArmorStandsCommon eas, Session session, InteractionElement element) {
+        super(eas.propertyContainerFactory().create(element, session.player()));
         this.session = session;
         this.element = element;
         this.locationProperty = properties().get(EntityPropertyTypes.LOCATION);

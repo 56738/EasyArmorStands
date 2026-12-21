@@ -2,6 +2,7 @@ package me.m56738.easyarmorstands.group;
 
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.element.EditableElement;
+import me.m56738.easyarmorstands.api.property.PropertyContainerFactory;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.UnmodifiableView;
 import org.joml.Vector3d;
@@ -12,15 +13,17 @@ import java.util.LinkedHashSet;
 import java.util.Set;
 
 public class Group {
+    private final PropertyContainerFactory propertyContainerFactory;
     private final Session session;
     private final Set<GroupMember> members = new LinkedHashSet<>();
 
-    public Group(Session session) {
+    public Group(PropertyContainerFactory propertyContainerFactory, Session session) {
+        this.propertyContainerFactory = propertyContainerFactory;
         this.session = session;
     }
 
     public void addMember(EditableElement element) {
-        addMember(new GroupMember(session, element));
+        addMember(new GroupMember(session, element, propertyContainerFactory.create(element, session.player())));
     }
 
     public void addMember(GroupMember member) {

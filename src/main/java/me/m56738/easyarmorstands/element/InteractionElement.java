@@ -31,7 +31,7 @@ public class InteractionElement extends SimpleEntityElement<PlatformInteraction>
 
     @Override
     public @NotNull Layer createLayer(@NotNull Session session) {
-        return new InteractionRootLayer(session, this);
+        return new InteractionRootLayer(eas, session, this);
     }
 
     @Override

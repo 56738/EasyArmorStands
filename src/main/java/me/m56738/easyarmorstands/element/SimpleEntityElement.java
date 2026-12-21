@@ -97,7 +97,7 @@ public class SimpleEntityElement<E extends PlatformEntity> implements Configurab
 
     @Override
     public @NotNull Layer createLayer(@NotNull Session session) {
-        return new SimpleEntityLayer(session, this);
+        return new SimpleEntityLayer(eas, session, this);
     }
 
     @Override
