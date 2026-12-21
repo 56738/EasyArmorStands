@@ -37,22 +37,22 @@ public class TrainCartsModelListingButton implements MenuButton {
 
     @SuppressWarnings("UnstableApiUsage")
     @Override
-    public MenuIcon icon() {
-        return MenuIcon.of(eas.adapter().fromNative(ItemType.BOOK.createItemStack()));
+    public MenuIcon getIcon() {
+        return MenuIcon.of(eas.getAdapter().fromNative(ItemType.BOOK.createItemStack()));
     }
 
     @Override
-    public MenuButtonCategory category() {
+    public MenuButtonCategory getCategory() {
         return MenuButtonCategory.HEADER;
     }
 
     @Override
-    public Component name() {
+    public Component getName() {
         return Component.translatable("easyarmorstands.menu.traincarts.model-browser.open");
     }
 
     @Override
-    public List<Component> description() {
+    public List<Component> getDescription() {
         return List.of(Component.translatable("easyarmorstands.menu.traincarts.model-browser.description"));
     }
 
@@ -61,7 +61,7 @@ public class TrainCartsModelListingButton implements MenuButton {
         if (!context.isLeftClick()) {
             return;
         }
-        Player player = eas.adapter().toNative(context.player());
+        Player player = eas.getAdapter().toNative(context.getPlayer());
         Bukkit.getScheduler().runTask(plugin, () -> {
             player.setItemOnCursor(null);
             TrainCarts.plugin.getModelListing().buildDialog(player, plugin)
@@ -70,9 +70,9 @@ public class TrainCartsModelListingButton implements MenuButton {
                     .thenAccept(result -> {
                         if (element instanceof MenuElement menuElement) {
                             if (result.cancelledWithRootRightClick()) {
-                                menuElement.openMenu(context.player());
+                                menuElement.openMenu(context.getPlayer());
                             } else if (result.success()) {
-                                menuElement.openMenu(context.player());
+                                menuElement.openMenu(context.getPlayer());
                                 player.setItemOnCursor(result.selectedItem());
                             }
                         }

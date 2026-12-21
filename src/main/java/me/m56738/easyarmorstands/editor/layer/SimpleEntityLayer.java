@@ -23,8 +23,8 @@ public class SimpleEntityLayer implements ElementLayer {
     public SimpleEntityLayer(EasyArmorStandsCommon eas, Session session, EditableElement element) {
         this.session = session;
         this.element = element;
-        this.allowMenu = PlatformTypes.internal(session.player()).hasPermission(Permissions.OPEN);
-        this.tools = session.toolHandleProvider().tools(element.getTools(eas.propertyContainerFactory().create(element, session.player())));
+        this.allowMenu = PlatformTypes.internal(session.getPlayer()).hasPermission(Permissions.OPEN);
+        this.tools = session.getToolHandleProvider().tools(element.getTools(eas.getPropertyContainerFactory().create(element, session.getPlayer())));
     }
 
     @Override

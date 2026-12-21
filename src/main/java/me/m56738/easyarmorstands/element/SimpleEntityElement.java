@@ -39,7 +39,7 @@ public class SimpleEntityElement<E extends PlatformEntity> implements Configurab
         this.eas = eas;
         this.entity = entity;
         this.type = type;
-        this.properties = eas.propertyContainerFactory().createRegistry(this);
+        this.properties = eas.getPropertyContainerFactory().createRegistry(this);
     }
 
     @Override
@@ -90,7 +90,7 @@ public class SimpleEntityElement<E extends PlatformEntity> implements Configurab
     }
 
     protected Button createButton(Session session) {
-        return session.buttonProvider().boundingBox(this,
+        return session.getButtonProvider().boundingBox(this,
                 new EntityPositionProvider(properties),
                 RotationProvider.identity());
     }
@@ -102,7 +102,7 @@ public class SimpleEntityElement<E extends PlatformEntity> implements Configurab
 
     @Override
     public void openMenu(@NotNull Player player) {
-        eas.menuManager().openElementMenu(player, this);
+        eas.getMenuManager().openElementMenu(player, this);
     }
 
     @Override

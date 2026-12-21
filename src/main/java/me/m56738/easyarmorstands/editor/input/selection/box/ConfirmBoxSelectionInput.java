@@ -18,17 +18,17 @@ public class ConfirmBoxSelectionInput implements Input {
     }
 
     @Override
-    public @NotNull Component name() {
+    public @NotNull Component getName() {
         return NAME;
     }
 
     @Override
-    public @NotNull Style style() {
+    public @NotNull Style getStyle() {
         return STYLE;
     }
 
     @Override
-    public ClickContext.@NotNull Type clickType() {
+    public ClickContext.@NotNull Type getClickType() {
         return ClickContext.Type.RIGHT_CLICK;
     }
 

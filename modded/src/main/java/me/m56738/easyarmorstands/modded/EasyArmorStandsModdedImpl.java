@@ -64,7 +64,7 @@ public abstract class EasyArmorStandsModdedImpl extends EasyArmorStandsCommon im
     }
 
     @Override
-    public ModdedNativeAdapter adapter() {
+    public ModdedNativeAdapter getAdapter() {
         return adapter;
     }
 

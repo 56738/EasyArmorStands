@@ -72,7 +72,7 @@ public class SessionListener implements
     }
 
     private void scheduleUpdateHeldItem(PlatformPlayer player) {
-        eas.platform().getScheduler().runTask(() -> eas.sessionManager().updateHeldItem(player));
+        eas.platform().getScheduler().runTask(() -> eas.getSessionManager().updateHeldItem(player));
     }
 
     @Override
@@ -82,14 +82,14 @@ public class SessionListener implements
 
     @Override
     public void onRemovePlayer(PlatformPlayer player) {
-        eas.sessionManager().stopSession(player);
+        eas.getSessionManager().stopSession(player);
         eas.clipboardManager().remove(player);
         eas.historyManager().remove(player);
     }
 
     @Override
     public void onReplacePlayer(PlatformPlayer newPlayer) {
-        eas.sessionManager().replacePlayer(newPlayer);
+        eas.getSessionManager().replacePlayer(newPlayer);
         eas.clipboardManager().replacePlayer(newPlayer);
     }
 
@@ -153,7 +153,7 @@ public class SessionListener implements
         if (!(entity instanceof PlatformArmorStand)) {
             return;
         }
-        Element element = eas.entityElementResolver().resolve(entity);
+        Element element = eas.getEntityElementResolver().resolve(entity);
         if (element != null) {
             eas.historyManager().getHistory(player).push(eas.actionFactory().create(element));
             eas.clipboardManager().getClipboard(player).handleAutoApply(element);
@@ -165,7 +165,7 @@ public class SessionListener implements
         if (!(entity instanceof PlatformArmorStand)) {
             return;
         }
-        Element element = eas.entityElementResolver().resolve(entity);
+        Element element = eas.getEntityElementResolver().resolve(entity);
         if (element == null) {
             return;
         }

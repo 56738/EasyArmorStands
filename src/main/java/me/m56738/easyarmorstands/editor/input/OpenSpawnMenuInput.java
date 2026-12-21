@@ -22,22 +22,22 @@ public class OpenSpawnMenuInput implements Input {
     }
 
     @Override
-    public ClickContext.@NotNull Type clickType() {
+    public ClickContext.@NotNull Type getClickType() {
         return ClickContext.Type.SWAP_HANDS;
     }
 
     @Override
-    public @NotNull Component name() {
+    public @NotNull Component getName() {
         return NAME;
     }
 
     @Override
-    public @NotNull Style style() {
+    public @NotNull Style getStyle() {
         return STYLE;
     }
 
     @Override
     public void execute(@NotNull ClickContext context) {
-        eas.openSpawnMenu(PlatformTypes.internal(session.player()));
+        eas.openSpawnMenu(PlatformTypes.internal(session.getPlayer()));
     }
 }

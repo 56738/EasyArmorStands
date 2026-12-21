@@ -28,7 +28,7 @@ public class OptionalComponentHandler implements ButtonHandler {
 
     @Override
     public void onClick(MenuClickContext context) {
-        PlatformPlayer player = PlatformTypes.internal(context.player());
+        PlatformPlayer player = PlatformTypes.internal(context.getPlayer());
         if (context.isShiftClick()) {
             Clipboard clipboard = eas.getClipboard(player);
             clipboard.handlePropertyShiftClick(property);
@@ -36,8 +36,8 @@ public class OptionalComponentHandler implements ButtonHandler {
             context.closeMenu();
             eas.platform().getScheduler().runTask(() -> {
                 DialogBuilder builder = eas.createDialogBuilder(player);
-                builder.setTitle(eas.propertyTypeRegistry().name(property.getType()));
-                builder.addEntry(new OptionalTextDialogEntry("text", eas.propertyTypeRegistry().name(property.getType()), property));
+                builder.setTitle(eas.getPropertyTypeRegistry().name(property.getType()));
+                builder.addEntry(new OptionalTextDialogEntry("text", eas.getPropertyTypeRegistry().name(property.getType()), property));
                 player.showDialog(builder.build());
             });
         }

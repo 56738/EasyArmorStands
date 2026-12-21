@@ -75,7 +75,7 @@ public class ElementMenuPopulator {
             ButtonHandler handler = canTickProperty != null
                     ? new GravityHandler(eas, property, canTickProperty)
                     : new BooleanHandler(eas, property);
-            return new PropertyButtonBuilder<>(property, eas.propertyTypeRegistry())
+            return new PropertyButtonBuilder<>(property, eas.getPropertyTypeRegistry())
                     .icon(MenuIcon.of(eas.platform().getItemType(ItemTypeKeys.FEATHER).createItemStack()))
                     .handler(handler);
         });
@@ -91,7 +91,7 @@ public class ElementMenuPopulator {
             ButtonHandler handler = customNameVisibleProperty != null
                     ? new CustomNameHandler(eas, property, customNameVisibleProperty)
                     : new OptionalComponentHandler(eas, property);
-            return new PropertyButtonBuilder<>(property, eas.propertyTypeRegistry())
+            return new PropertyButtonBuilder<>(property, eas.getPropertyTypeRegistry())
                     .icon(MenuIcon.of(eas.platform().getItemType(ItemTypeKeys.NAME_TAG).createItemStack()))
                     .handler(handler);
         });
@@ -147,7 +147,7 @@ public class ElementMenuPopulator {
         }
 
         if (element instanceof DisplayElement<?>) {
-            Session session = eas.sessionManager().getSession(player);
+            Session session = eas.getSessionManager().getSession(player);
             if (session != null) {
                 builder.addButton(new DisplayBoxButton(eas, session, new DisplayBoxLayer(session, container)));
             }
@@ -180,7 +180,7 @@ public class ElementMenuPopulator {
         }
 
         private <T> void addButton(PropertyType<T> type, Function<Property<T>, ? extends ButtonHandler> handlerProvider, MenuIcon icon, Component... description) {
-            addButton(type, property -> new PropertyButtonBuilder<>(property, eas.propertyTypeRegistry())
+            addButton(type, property -> new PropertyButtonBuilder<>(property, eas.getPropertyTypeRegistry())
                     .icon(icon)
                     .description(description)
                     .handler(handlerProvider.apply(property)));

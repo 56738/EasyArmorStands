@@ -64,34 +64,34 @@ public interface Session {
     double getScale(Vector3dc position);
 
     @Contract(pure = true)
-    @NotNull Player player();
+    @NotNull Player getPlayer();
 
     @Contract(pure = true)
     /**
      * The ray from the player's eyes. Captured at the start of each tick and before each click, so all layers and
      * buttons see the same ray.
      */
-    @NotNull EyeRay eyeRay();
+    @NotNull EyeRay getEyeRay();
 
     /**
-     * Like {@link #eyeRay()}, but starting at a point offset from the eye position in the player's view plane.
+     * Like {@link #getEyeRay()}, but starting at a point offset from the eye position in the player's view plane.
      */
-    @NotNull EyeRay eyeRay(@NotNull Vector2dc cursor);
+    @NotNull EyeRay getEyeRay(@NotNull Vector2dc cursor);
 
     @Contract(pure = true)
-    @NotNull ButtonProvider buttonProvider();
+    @NotNull ButtonProvider getButtonProvider();
 
     @Contract(pure = true)
-    @NotNull ToolHandleProvider toolHandleProvider();
+    @NotNull ToolHandleProvider getToolHandleProvider();
 
     @Contract(pure = true)
-    @NotNull LayerProvider layerProvider();
+    @NotNull LayerProvider getLayerProvider();
 
     @Contract(pure = true)
-    @NotNull InputProvider inputProvider();
+    @NotNull InputProvider getInputProvider();
 
     @Contract(pure = true)
-    @NotNull Snapper snapper();
+    @NotNull Snapper getSnapper();
 
     /**
      * Creates a selector which shows a single button. Clicking it opens the element's layer, or adds the element to

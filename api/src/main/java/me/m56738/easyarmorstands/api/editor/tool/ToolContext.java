@@ -15,7 +15,7 @@ public interface ToolContext {
         return ToolContext.of(positionProvider, RotationProvider.identity());
     }
 
-    @NotNull PositionProvider position();
+    @NotNull PositionProvider getPosition();
 
-    @NotNull RotationProvider rotation();
+    @NotNull RotationProvider getRotation();
 }

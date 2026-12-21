@@ -75,11 +75,11 @@ public class ElementSelectionLayerImpl implements ElementSelectionLayer {
     public ElementSelectionLayerImpl(EasyArmorStandsCommon eas, Session session) {
         this.session = session;
         this.accessChecker = eas.elementAccessChecker();
-        this.propertyContainerFactory = eas.propertyContainerFactory();
+        this.propertyContainerFactory = eas.getPropertyContainerFactory();
         this.name = Message.component("easyarmorstands.node.select-entity");
         this.openSpawnMenuInput = new OpenSpawnMenuInput(eas, session);
-        this.allowGroups = PlatformTypes.internal(session.player()).hasPermission(Permissions.GROUP);
-        this.allowSpawn = PlatformTypes.internal(session.player()).hasPermission(Permissions.SPAWN);
+        this.allowGroups = PlatformTypes.internal(session.getPlayer()).hasPermission(Permissions.GROUP);
+        this.allowSpawn = PlatformTypes.internal(session.getPlayer()).hasPermission(Permissions.SPAWN);
 
         EditorConfig config = eas.getConfiguration().editor;
         this.range = config.selection.range;
@@ -114,7 +114,7 @@ public class ElementSelectionLayerImpl implements ElementSelectionLayer {
     }
 
     public void startBoxSelection() {
-        selectionBoxOrigin.set(session.eyeRay().point(selectionCursorOffset));
+        selectionBoxOrigin.set(session.getEyeRay().point(selectionCursorOffset));
         selectionBox = BoundingBox.of(selectionBoxOrigin);
         selectionBoxEditing = true;
     }
@@ -166,7 +166,7 @@ public class ElementSelectionLayerImpl implements ElementSelectionLayer {
         }
 
         if (selectionBoxEditing) {
-            Vector3dc cursor = session.eyeRay().point(selectionCursorOffset);
+            Vector3dc cursor = session.getEyeRay().point(selectionCursorOffset);
             selectionBox = BoundingBox.of(selectionBoxOrigin, cursor);
             Vector3d size = selectionBox.getSize(new Vector3d());
             double maxSize = size.get(size.maxComponent());
@@ -175,7 +175,7 @@ public class ElementSelectionLayerImpl implements ElementSelectionLayer {
             }
         }
 
-        EyeRay eyeRay = session.eyeRay();
+        EyeRay eyeRay = session.getEyeRay();
         BoundingBox box = getDiscoveryBox(eyeRay);
 
         Set<ElementDiscoveryEntry> foundEntries = new HashSet<>(groupMembers.keySet());
@@ -280,7 +280,7 @@ public class ElementSelectionLayerImpl implements ElementSelectionLayer {
         }
         return selectionBox != null
                 || !groupMembers.isEmpty()
-                || PlatformTypes.internal(session.player()).isSneaking();
+                || PlatformTypes.internal(session.getPlayer()).isSneaking();
     }
 
     private boolean isButtonLimitReached() {
@@ -306,7 +306,7 @@ public class ElementSelectionLayerImpl implements ElementSelectionLayer {
 
     private Entry addEntry(ElementDiscoveryEntry entry) {
         SelectableElement element = entry.getElement();
-        if (element == null || !accessChecker.canDiscover(PlatformTypes.internal(session.player()), element)) {
+        if (element == null || !accessChecker.canDiscover(PlatformTypes.internal(session.getPlayer()), element)) {
             return new Entry(entry);
         }
         buttonCount++;
@@ -326,7 +326,7 @@ public class ElementSelectionLayerImpl implements ElementSelectionLayer {
 
     @Override
     public boolean selectElement(SelectableElement element) {
-        if (!accessChecker.canEdit(PlatformTypes.internal(session.player()), element)) {
+        if (!accessChecker.canEdit(PlatformTypes.internal(session.getPlayer()), element)) {
             return false;
         }
 
@@ -344,7 +344,7 @@ public class ElementSelectionLayerImpl implements ElementSelectionLayer {
 
         Group group = new Group(propertyContainerFactory, session);
         for (SelectableElement element : elements) {
-            if (accessChecker.canEdit(PlatformTypes.internal(session.player()), element)) {
+            if (accessChecker.canEdit(PlatformTypes.internal(session.getPlayer()), element)) {
                 group.addMember(element);
             }
         }

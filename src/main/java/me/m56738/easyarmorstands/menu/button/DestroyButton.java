@@ -32,22 +32,22 @@ public class DestroyButton implements MenuButton {
     }
 
     @Override
-    public MenuIcon icon() {
+    public MenuIcon getIcon() {
         return MenuIcon.of(eas.platform().getItemType(ItemTypeKeys.TNT).createItemStack());
     }
 
     @Override
-    public Component name() {
+    public Component getName() {
         return Component.translatable("easyarmorstands.menu.destroy");
     }
 
     @Override
-    public List<Component> description() {
+    public List<Component> getDescription() {
         return List.of(Component.translatable("easyarmorstands.menu.destroy.description"));
     }
 
     @Override
-    public MenuButtonCategory category() {
+    public MenuButtonCategory getCategory() {
         return MenuButtonCategory.HEADER;
     }
 
@@ -57,11 +57,11 @@ public class DestroyButton implements MenuButton {
             return;
         }
 
-        if (!eas.elementAccessChecker().canDestroy(PlatformTypes.internal(context.player()), element)) {
+        if (!eas.elementAccessChecker().canDestroy(PlatformTypes.internal(context.getPlayer()), element)) {
             return;
         }
 
-        eas.historyManager().getHistory(PlatformTypes.internal(context.player())).push(eas.actionFactory().destroy(element));
+        eas.historyManager().getHistory(PlatformTypes.internal(context.getPlayer())).push(eas.actionFactory().destroy(element));
         element.destroy();
         context.closeMenu();
     }

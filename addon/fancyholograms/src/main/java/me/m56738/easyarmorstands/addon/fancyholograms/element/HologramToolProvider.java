@@ -28,18 +28,18 @@ class HologramToolProvider implements ToolProvider {
         this.properties = properties;
         this.entityTools = toolFactory.entity(properties);
         this.positionProvider = block
-                ? new BlockHologramPositionProvider(properties, entityTools.rotation())
-                : entityTools.position();
+                ? new BlockHologramPositionProvider(properties, entityTools.getRotation())
+                : entityTools.getPosition();
     }
 
     @Override
-    public PositionProvider position() {
+    public PositionProvider getPosition() {
         return positionProvider;
     }
 
     @Override
-    public RotationProvider rotation() {
-        return entityTools.rotation();
+    public RotationProvider getRotation() {
+        return entityTools.getRotation();
     }
 
     @Override
@@ -64,7 +64,7 @@ class HologramToolProvider implements ToolProvider {
 
     @Override
     public @Nullable AxisScaleTool scale(ToolContext context, Axis axis) {
-        if (context.rotation() == rotation()) {
+        if (context.getRotation() == getRotation()) {
             return toolFactory.displayAxisScale(context, properties, axis);
         }
         return entityTools.scale(context, axis);

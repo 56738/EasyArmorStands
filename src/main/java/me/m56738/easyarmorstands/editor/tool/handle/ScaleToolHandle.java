@@ -19,7 +19,7 @@ public class ScaleToolHandle extends AbstractToolHandle<ScaleTool> {
 
     @Override
     public Button createButton() {
-        return getSession().buttonProvider().point(getTool(), getTool())
+        return getSession().getButtonProvider().point(getTool(), getTool())
                 .setColor(getColor())
                 .setPriority(priority);
     }

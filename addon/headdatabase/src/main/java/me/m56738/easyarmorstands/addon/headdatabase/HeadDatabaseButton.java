@@ -33,22 +33,22 @@ public class HeadDatabaseButton implements MenuButton {
 
     @SuppressWarnings("UnstableApiUsage")
     @Override
-    public MenuIcon icon() {
-        return MenuIcon.of(eas.adapter().fromNative(ItemType.PLAYER_HEAD.createItemStack()));
+    public MenuIcon getIcon() {
+        return MenuIcon.of(eas.getAdapter().fromNative(ItemType.PLAYER_HEAD.createItemStack()));
     }
 
     @Override
-    public MenuButtonCategory category() {
+    public MenuButtonCategory getCategory() {
         return MenuButtonCategory.HEADER;
     }
 
     @Override
-    public Component name() {
+    public Component getName() {
         return Component.translatable("easyarmorstands.menu.headdb.open");
     }
 
     @Override
-    public List<Component> description() {
+    public List<Component> getDescription() {
         return List.of(Component.translatable("easyarmorstands.menu.headdb.description"));
     }
 
@@ -57,7 +57,7 @@ public class HeadDatabaseButton implements MenuButton {
         if (!context.isLeftClick()) {
             return;
         }
-        Player player = eas.adapter().toNative(context.player());
+        Player player = eas.getAdapter().toNative(context.getPlayer());
         Bukkit.getScheduler().runTask(plugin, () -> {
             player.setItemOnCursor(null);
             player.performCommand("headdb");

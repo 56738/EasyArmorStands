@@ -95,12 +95,12 @@ public class EasyArmorStandsPaperImpl extends EasyArmorStandsCommon implements E
     }
 
     @Override
-    public RegionPrivilegeManager regionPrivilegeManager() {
+    public RegionPrivilegeManager getRegionPrivilegeManager() {
         return regionPrivilegeManager;
     }
 
     @Override
-    public PaperNativeAdapter adapter() {
+    public PaperNativeAdapter getAdapter() {
         return adapter;
     }
 

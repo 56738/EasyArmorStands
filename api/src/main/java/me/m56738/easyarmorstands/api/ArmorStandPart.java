@@ -16,7 +16,7 @@ public enum ArmorStandPart {
         this.displayName = displayName;
     }
 
-    public Component displayName() {
+    public Component getDisplayName() {
         return displayName;
     }
 }

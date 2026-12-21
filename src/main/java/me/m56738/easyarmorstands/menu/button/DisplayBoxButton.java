@@ -34,22 +34,22 @@ public class DisplayBoxButton implements MenuButton {
     }
 
     @Override
-    public MenuIcon icon() {
+    public MenuIcon getIcon() {
         return MenuIcon.of(eas.platform().getItemType(ItemTypeKeys.BLACK_STAINED_GLASS).createItemStack());
     }
 
     @Override
-    public MenuButtonCategory category() {
+    public MenuButtonCategory getCategory() {
         return MenuButtonCategory.FOOTER;
     }
 
     @Override
-    public Component name() {
+    public Component getName() {
         return Component.translatable("easyarmorstands.node.display.box");
     }
 
     @Override
-    public List<Component> description() {
+    public List<Component> getDescription() {
         return List.of(
                 Component.translatable("easyarmorstands.node.display.box.description"),
                 Component.translatable("easyarmorstands.menu.node.left-click-to-select"));

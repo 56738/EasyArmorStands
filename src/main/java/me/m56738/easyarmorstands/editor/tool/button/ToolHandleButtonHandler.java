@@ -26,7 +26,7 @@ public class ToolHandleButtonHandler implements ButtonHandler {
 
     @Override
     public void onUpdate(ButtonHandlerContext context) {
-        Vector3dc cursor = context.cursor();
+        Vector3dc cursor = context.getCursor();
         context.addInput(new SelectLayerInput(session, () -> handle.createLayer(cursor)));
     }
 }

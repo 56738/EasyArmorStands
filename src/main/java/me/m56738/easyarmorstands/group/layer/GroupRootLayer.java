@@ -21,7 +21,7 @@ public class GroupRootLayer implements Layer {
     public GroupRootLayer(Group group) {
         this.session = group.getSession();
         this.group = group;
-        this.tools = session.toolHandleProvider().tools(new GroupToolProvider(group));
+        this.tools = session.getToolHandleProvider().tools(new GroupToolProvider(group));
     }
 
     private @Nullable BoundingBox getBox() {

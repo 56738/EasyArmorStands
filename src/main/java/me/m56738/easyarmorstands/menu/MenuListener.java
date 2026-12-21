@@ -53,7 +53,7 @@ public class MenuListener implements MenuClickCallback, MenuDragCallback {
             this.slot = menu.getSlot(index);
             this.index = index;
             this.player = player;
-            this.session = eas.sessionManager().getSession(player);
+            this.session = eas.getSessionManager().getSession(player);
         }
 
         @Override

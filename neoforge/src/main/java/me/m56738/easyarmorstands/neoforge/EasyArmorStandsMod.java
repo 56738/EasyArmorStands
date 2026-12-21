@@ -69,7 +69,7 @@ public class EasyArmorStandsMod {
     }
 
     private void onPermissionGatherNodes(PermissionGatherEvent.Nodes nodes) {
-        Permissions.registerAll(platform, holder.get().propertyTypeRegistry(), new NeoForgePermissionRegistrar(platform.getPermissionManager()));
+        Permissions.registerAll(platform, holder.get().getPropertyTypeRegistry(), new NeoForgePermissionRegistrar(platform.getPermissionManager()));
         nodes.addNodes(platform.getPermissionManager().getAllNodes());
     }
 

@@ -9,7 +9,7 @@ import org.jetbrains.annotations.Contract;
 /**
  * Creates the built-in buttons of a session.
  *
- * @see me.m56738.easyarmorstands.api.editor.Session#buttonProvider()
+ * @see me.m56738.easyarmorstands.api.editor.Session#getButtonProvider()
  */
 @ApiStatus.NonExtendable
 public interface ButtonProvider {

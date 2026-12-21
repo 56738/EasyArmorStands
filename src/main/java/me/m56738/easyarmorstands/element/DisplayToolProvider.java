@@ -42,7 +42,7 @@ public class DisplayToolProvider extends SimpleEntityToolProvider implements Too
 
     @Override
     public @Nullable AxisScaleTool scale(@NotNull ToolContext context, @NotNull Axis axis) {
-        if (context.rotation() == rotation()) {
+        if (context.getRotation() == getRotation()) {
             return new DisplayAxisScaleTool(eas, context, properties, axis);
         }
         return super.scale(context, axis);

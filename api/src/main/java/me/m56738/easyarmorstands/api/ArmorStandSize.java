@@ -40,7 +40,7 @@ public enum ArmorStandSize {
         return height;
     }
 
-    public Component displayName() {
+    public Component getDisplayName() {
         return displayName;
     }
 }

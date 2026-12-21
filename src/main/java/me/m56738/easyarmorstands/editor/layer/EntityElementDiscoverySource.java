@@ -31,7 +31,7 @@ public class EntityElementDiscoverySource implements ElementDiscoverySource {
     }
 
     public @Nullable Element getElement(@NotNull PlatformEntity entity) {
-        return eas.entityElementResolver().resolve(entity);
+        return eas.getEntityElementResolver().resolve(entity);
     }
 
     @Override

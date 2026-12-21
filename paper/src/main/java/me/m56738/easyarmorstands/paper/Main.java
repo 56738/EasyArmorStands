@@ -36,7 +36,7 @@ public class Main extends JavaPlugin {
 
         eas.onLoad();
 
-        Permissions.registerAll(platform, holder.get().propertyTypeRegistry(), permissionRegistrar);
+        Permissions.registerAll(platform, holder.get().getPropertyTypeRegistry(), permissionRegistrar);
     }
 
     @Override

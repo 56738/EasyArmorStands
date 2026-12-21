@@ -38,17 +38,17 @@ public class HologramElement implements SelectableElement, DestroyableElement, E
         this.manager = manager;
         this.hologram = hologram;
         this.addon = addon;
-        this.properties = eas.propertyContainerFactory().createRegistry(this);
+        this.properties = eas.getPropertyContainerFactory().createRegistry(this);
     }
 
     @Override
     public boolean canEdit(Player player) {
-        return eas.adapter().toNative(player).hasPermission(EDIT_PERMISSION);
+        return eas.getAdapter().toNative(player).hasPermission(EDIT_PERMISSION);
     }
 
     @Override
     public boolean canDestroy(Player player) {
-        return eas.adapter().toNative(player).hasPermission(DESTROY_PERMISSION);
+        return eas.getAdapter().toNative(player).hasPermission(DESTROY_PERMISSION);
     }
 
     @Override
@@ -59,7 +59,7 @@ public class HologramElement implements SelectableElement, DestroyableElement, E
     @Override
     public ElementSelector createSelector(Session session) {
         ToolProvider tools = getTools(properties);
-        return session.createElementSelector(this, session.buttonProvider().point(tools.position(), tools.rotation()));
+        return session.createElementSelector(this, session.getButtonProvider().point(tools.getPosition(), tools.getRotation()));
     }
 
     @Override
@@ -69,12 +69,12 @@ public class HologramElement implements SelectableElement, DestroyableElement, E
 
     @Override
     public ToolProvider getTools(PropertyContainer properties) {
-        return new HologramToolProvider(eas.toolFactory(), properties, hologram.getData() instanceof BlockHologramData);
+        return new HologramToolProvider(eas.getToolFactory(), properties, hologram.getData() instanceof BlockHologramData);
     }
 
     @Override
     public void openMenu(Player player) {
-        eas.menuManager().openElementMenu(player, this);
+        eas.getMenuManager().openElementMenu(player, this);
     }
 
     @Override
@@ -104,6 +104,6 @@ public class HologramElement implements SelectableElement, DestroyableElement, E
 
     @Override
     public BoundingBox getBoundingBox() {
-        return BoundingBox.of(eas.adapter().fromNative(hologram.getData().getLocation()).position());
+        return BoundingBox.of(eas.getAdapter().fromNative(hologram.getData().getLocation()).position());
     }
 }

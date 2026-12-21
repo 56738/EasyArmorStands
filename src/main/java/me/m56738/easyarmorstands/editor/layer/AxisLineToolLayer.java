@@ -68,11 +68,11 @@ public abstract class AxisLineToolLayer extends ToolLayer implements ValueLayer<
         if (context.isActive()) {
             cursor.update();
 
-            double scale = session.getScale(EasMath.getClosestPointOnLine(position, direction, session.eyeRay().origin(), temp));
+            double scale = session.getScale(EasMath.getClosestPointOnLine(position, direction, session.getEyeRay().origin(), temp));
 
             if (!hasManualInput) {
                 double offset = EasMath.getOffsetAlongLine(position, direction, cursor.get());
-                double change = toolSession.snapChange(getChange(offset, initialOffset), session.snapper());
+                double change = toolSession.snapChange(getChange(offset, initialOffset), session.getSnapper());
                 applyChange(() -> toolSession.setChange(change));
                 updateShapes(offset, scale);
             } else {
@@ -124,7 +124,7 @@ public abstract class AxisLineToolLayer extends ToolLayer implements ValueLayer<
 
     @Override
     public boolean canSetValue() {
-        return toolSession.canSetValue(session.player());
+        return toolSession.canSetValue(session.getPlayer());
     }
 
     @Override

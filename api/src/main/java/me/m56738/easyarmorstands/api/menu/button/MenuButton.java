@@ -7,17 +7,17 @@ import net.kyori.adventure.text.Component;
 import java.util.List;
 
 public interface MenuButton extends Keyed {
-    MenuIcon icon();
+    MenuIcon getIcon();
 
-    Component name();
+    Component getName();
 
-    default Component value() {
+    default Component getValue() {
         return Component.empty();
     }
 
-    List<Component> description();
+    List<Component> getDescription();
 
-    default MenuButtonCategory category() {
+    default MenuButtonCategory getCategory() {
         return MenuButtonCategory.DEFAULT;
     }
 

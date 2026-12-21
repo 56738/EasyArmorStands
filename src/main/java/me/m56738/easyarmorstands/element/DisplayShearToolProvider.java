@@ -26,19 +26,19 @@ public class DisplayShearToolProvider implements ToolProvider {
     }
 
     @Override
-    public @NotNull PositionProvider position() {
+    public @NotNull PositionProvider getPosition() {
         return positionProvider;
     }
 
     @Override
-    public @NotNull RotationProvider rotation() {
+    public @NotNull RotationProvider getRotation() {
         return rotationProvider;
     }
 
     @Override
     public @Nullable AxisRotateTool rotate(@NotNull ToolContext context, @NotNull Axis axis) {
-        if (context.position() == position() && context.rotation() == rotation()) {
-            return new DisplayAxisRotateTool(context, properties, DisplayPropertyTypes.RIGHT_ROTATION, axis, rotation());
+        if (context.getPosition() == getPosition() && context.getRotation() == getRotation()) {
+            return new DisplayAxisRotateTool(context, properties, DisplayPropertyTypes.RIGHT_ROTATION, axis, getRotation());
         }
         return null;
     }

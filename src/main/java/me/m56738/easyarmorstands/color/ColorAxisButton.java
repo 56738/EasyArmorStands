@@ -35,17 +35,17 @@ public class ColorAxisButton implements MenuButton {
     }
 
     @Override
-    public MenuIcon icon() {
+    public MenuIcon getIcon() {
         return axis.getIcon(context.platform());
     }
 
     @Override
-    public Component name() {
+    public Component getName() {
         return axis.getDisplayName();
     }
 
     @Override
-    public List<Component> description() {
+    public List<Component> getDescription() {
         RGBColor color = context.getColor();
         int value = axis.get(color);
         return List.of(

@@ -48,13 +48,13 @@ public class SnapCommand<S> implements CommandDefinition<S> {
         SessionImpl session = selectionResolver.session(source);
         if (value == null) {
             value = SessionSnapper.DEFAULT_ANGLE_INCREMENT;
-            if (value == session.snapper().getAngleIncrement()) {
+            if (value == session.getSnapper().getAngleIncrement()) {
                 value = 0.0;
             }
         } else {
             value = Math.toRadians(value);
         }
-        session.snapper().setAngleIncrement(value);
+        session.getSnapper().setAngleIncrement(value);
         source.sendMessage(Message.success("easyarmorstands.success.snap-changed.angle", Component.text(Math.toDegrees(value))));
         return Command.SINGLE_SUCCESS;
     }
@@ -64,12 +64,12 @@ public class SnapCommand<S> implements CommandDefinition<S> {
         SessionImpl session = selectionResolver.session(source);
         if (value == null) {
             value = SessionSnapper.DEFAULT_POSITION_INCREMENT;
-            if (value == session.snapper().getPositionIncrement()) {
+            if (value == session.getSnapper().getPositionIncrement()) {
                 value = 0.0;
             }
         }
-        session.snapper().setOffsetIncrement(value);
-        session.snapper().setPositionIncrement(value);
+        session.getSnapper().setOffsetIncrement(value);
+        session.getSnapper().setPositionIncrement(value);
         source.sendMessage(Message.success("easyarmorstands.success.snap-changed.position", Component.text(value)));
         return Command.SINGLE_SUCCESS;
     }

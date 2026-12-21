@@ -23,32 +23,32 @@ public interface EasyArmorStands {
     }
 
     @Contract(pure = true)
-    @NotNull ElementTypeRegistry elementTypeRegistry();
+    @NotNull ElementTypeRegistry getElementTypeRegistry();
 
     @Contract(pure = true)
-    @NotNull PropertyTypeRegistry propertyTypeRegistry();
+    @NotNull PropertyTypeRegistry getPropertyTypeRegistry();
 
     @Contract(pure = true)
-    @NotNull EntityElementProviderRegistry entityElementProviderRegistry();
+    @NotNull EntityElementProviderRegistry getEntityElementProviderRegistry();
 
     @Contract(pure = true)
-    @NotNull SessionManager sessionManager();
+    @NotNull SessionManager getSessionManager();
 
     @Contract(pure = true)
-    @NotNull PropertyContainerFactory propertyContainerFactory();
+    @NotNull PropertyContainerFactory getPropertyContainerFactory();
 
     @Contract(pure = true)
-    @NotNull EntityElementResolver entityElementResolver();
+    @NotNull EntityElementResolver getEntityElementResolver();
 
     @Contract(pure = true)
-    @NotNull ReferenceProvider referenceProvider();
+    @NotNull ReferenceProvider getReferenceProvider();
 
     @Contract(pure = true)
-    @NotNull ToolFactory toolFactory();
+    @NotNull ToolFactory getToolFactory();
 
     @Contract(pure = true)
-    @NotNull ValueFormatters valueFormatters();
+    @NotNull ValueFormatters getValueFormatters();
 
     @Contract(pure = true)
-    @NotNull MenuManager menuManager();
+    @NotNull MenuManager getMenuManager();
 }

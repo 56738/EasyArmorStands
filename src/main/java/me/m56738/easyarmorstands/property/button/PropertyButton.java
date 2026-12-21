@@ -32,22 +32,22 @@ public class PropertyButton<T> implements MenuButton {
     }
 
     @Override
-    public MenuIcon icon() {
+    public MenuIcon getIcon() {
         return handler.modifyIcon(icon);
     }
 
     @Override
-    public Component name() {
+    public Component getName() {
         return propertyTypeRegistry.name(property.getType());
     }
 
     @Override
-    public Component value() {
+    public Component getValue() {
         return propertyTypeRegistry.format(property.getType(), property.getValue());
     }
 
     @Override
-    public List<Component> description() {
+    public List<Component> getDescription() {
         List<Component> description = new ArrayList<>(this.description);
         handler.modifyDescription(description);
         return description;

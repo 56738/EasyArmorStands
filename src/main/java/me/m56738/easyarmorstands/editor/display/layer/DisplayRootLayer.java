@@ -38,21 +38,21 @@ public class DisplayRootLayer extends DisplayLayer implements ElementLayer, Rese
     private final ToolHandleSet tools;
 
     public DisplayRootLayer(EasyArmorStandsCommon eas, Session session, DisplayElement<?> element) {
-        super(session, eas.propertyContainerFactory().create(element, session.player()));
+        super(session, eas.getPropertyContainerFactory().create(element, session.getPlayer()));
         this.session = session;
-        this.propertyTypeRegistry = eas.propertyTypeRegistry();
+        this.propertyTypeRegistry = eas.getPropertyTypeRegistry();
         this.element = element;
         this.locationProperty = properties().get(EntityPropertyTypes.LOCATION);
         this.blockDataProperty = properties().getOrNull(BlockDisplayPropertyTypes.BLOCK);
-        this.allowMenu = PlatformTypes.internal(session.player()).hasPermission(Permissions.OPEN);
-        this.tools = session.toolHandleProvider().tools(element.getTools(properties()));
+        this.allowMenu = PlatformTypes.internal(session.getPlayer()).hasPermission(Permissions.OPEN);
+        this.tools = session.getToolHandleProvider().tools(element.getTools(properties()));
     }
 
     @Override
     public boolean onClick(@NotNull ClickContext context) {
-        PlatformPlayer player = PlatformTypes.internal(session.player());
-        if (blockDataProperty != null && context.type() == ClickContext.Type.LEFT_CLICK && player.isSneaking()) {
-            PlatformBlock block = PlatformTypes.internal(context.block());
+        PlatformPlayer player = PlatformTypes.internal(session.getPlayer());
+        if (blockDataProperty != null && context.getType() == ClickContext.Type.LEFT_CLICK && player.isSneaking()) {
+            PlatformBlock block = PlatformTypes.internal(context.getBlock());
             if (block != null) {
                 BlockData blockData = block.getBlockData();
                 try {

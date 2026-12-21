@@ -11,21 +11,21 @@ public interface Input {
      *
      * @return the name
      */
-    @NotNull Component name();
+    @NotNull Component getName();
 
     /**
      * Returns the style of the input.
      *
      * @return the style
      */
-    @NotNull Style style();
+    @NotNull Style getStyle();
 
     /**
      * The button which triggers this input.
      *
      * @return the button
      */
-    ClickContext.@NotNull Type clickType();
+    ClickContext.@NotNull Type getClickType();
 
     /**
      * The category of this input.
@@ -34,7 +34,7 @@ public interface Input {
      *
      * @return the category
      */
-    default Category category() {
+    default Category getCategory() {
         return Category.PRIMARY;
     }
 

@@ -111,7 +111,7 @@ public class AxisRotateToolLayer extends ToolLayer implements ValueLayer<Double>
             double angle;
             if (valid) {
                 angle = initialOffset.angleSigned(currentOffset, direction);
-                angle = toolSession.snapChange(angle, session.snapper());
+                angle = toolSession.snapChange(angle, session.getSnapper());
             } else {
                 angle = 0;
                 double minOffset = 0.2;
@@ -142,7 +142,7 @@ public class AxisRotateToolLayer extends ToolLayer implements ValueLayer<Double>
 
     @Override
     public boolean canSetValue() {
-        return toolSession.canSetValue(session.player());
+        return toolSession.canSetValue(session.getPlayer());
     }
 
     @Override

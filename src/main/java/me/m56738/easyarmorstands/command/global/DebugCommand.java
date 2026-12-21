@@ -61,7 +61,7 @@ public class DebugCommand<S> implements CommandDefinition<S> {
 
         PlatformPlayer player = source.executorPlayer();
         if (player != null) {
-            SessionImpl session = common.sessionManager().getSession(player);
+            SessionImpl session = common.getSessionManager().getSession(player);
             Element element = null;
             if (session != null) {
                 source.sendMessage(Component.text("Current session:", NamedTextColor.GOLD));
@@ -87,7 +87,7 @@ public class DebugCommand<S> implements CommandDefinition<S> {
                 builder.color(NamedTextColor.GRAY);
                 element.getProperties().forEach(property -> {
                     try {
-                        appendPropertyDebug(builder, property, common.propertyTypeRegistry());
+                        appendPropertyDebug(builder, property, common.getPropertyTypeRegistry());
                     } catch (Exception e) {
                         throw new RuntimeException("Failed to process property: " + property.getType().key(), e);
                     }

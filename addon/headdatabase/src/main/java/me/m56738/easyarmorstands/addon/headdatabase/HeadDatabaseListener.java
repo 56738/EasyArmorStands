@@ -36,8 +36,8 @@ public class HeadDatabaseListener implements Listener {
         if (event.isEconomy() || !player.hasPermission(OPEN_PERMISSION)) {
             return;
         }
-        SessionManager sessionManager = eas.sessionManager();
-        Session session = sessionManager.getSession(eas.adapter().fromNative(player));
+        SessionManager sessionManager = eas.getSessionManager();
+        Session session = sessionManager.getSession(eas.getAdapter().fromNative(player));
         if (session == null) {
             return;
         }
@@ -46,7 +46,7 @@ public class HeadDatabaseListener implements Listener {
             return;
         }
         event.setCancelled(true);
-        ((MenuElement) element).openMenu(eas.adapter().fromNative(player));
+        ((MenuElement) element).openMenu(eas.getAdapter().fromNative(player));
         player.setItemOnCursor(event.getHead());
     }
 }

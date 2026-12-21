@@ -28,7 +28,7 @@ public class BlockDataHandler implements ButtonHandler {
     @Override
     public void onClick(MenuClickContext context) {
         if (context.isShiftClick()) {
-            eas.getClipboard(PlatformTypes.internal(context.player()))
+            eas.getClipboard(PlatformTypes.internal(context.getPlayer()))
                     .handlePropertyShiftClick(property);
         }
     }

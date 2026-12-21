@@ -23,22 +23,22 @@ public class DelegateToolProvider implements ToolProvider {
         if (positionProvider != null) {
             this.positionProvider = positionProvider;
         } else {
-            this.positionProvider = toolProvider.position();
+            this.positionProvider = toolProvider.getPosition();
         }
         if (rotationProvider != null) {
             this.rotationProvider = rotationProvider;
         } else {
-            this.rotationProvider = toolProvider.rotation();
+            this.rotationProvider = toolProvider.getRotation();
         }
     }
 
     @Override
-    public @NotNull PositionProvider position() {
+    public @NotNull PositionProvider getPosition() {
         return positionProvider;
     }
 
     @Override
-    public @NotNull RotationProvider rotation() {
+    public @NotNull RotationProvider getRotation() {
         return rotationProvider;
     }
 

@@ -27,7 +27,7 @@ public class ArmorStandRootLayer extends ArmorStandLayer implements ElementLayer
     private final ArmorStandButtons buttons;
 
     public ArmorStandRootLayer(EasyArmorStandsCommon eas, Session session, PlatformArmorStand entity, ArmorStandElement element) {
-        super(session, eas.propertyContainerFactory().create(element, session.player()), element);
+        super(session, eas.getPropertyContainerFactory().create(element, session.getPlayer()), element);
         this.session = session;
         this.entity = entity;
         this.name = Message.component("easyarmorstands.node.select-bone");

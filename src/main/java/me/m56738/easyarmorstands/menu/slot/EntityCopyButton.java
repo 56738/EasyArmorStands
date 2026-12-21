@@ -40,28 +40,28 @@ public class EntityCopyButton implements MenuButton {
     }
 
     @Override
-    public MenuIcon icon() {
+    public MenuIcon getIcon() {
         return MenuIcon.of(item);
     }
 
     @Override
-    public MenuButtonCategory category() {
+    public MenuButtonCategory getCategory() {
         return MenuButtonCategory.FOOTER;
     }
 
     @Override
-    public Component name() {
+    public Component getName() {
         return Component.translatable("easyarmorstands.menu.copy");
     }
 
     @Override
-    public List<Component> description() {
+    public List<Component> getDescription() {
         return List.of(Component.translatable("easyarmorstands.menu.copy.description"));
     }
 
     @Override
     public void onClick(MenuClickContext context) {
-        PlatformPlayer player = PlatformTypes.internal(context.player());
+        PlatformPlayer player = PlatformTypes.internal(context.getPlayer());
         PlatformItemStack cursor = player.getItemOnCursor();
         if (cursor.isEmpty()) {
             eas.platform().getScheduler().runTask(() -> {

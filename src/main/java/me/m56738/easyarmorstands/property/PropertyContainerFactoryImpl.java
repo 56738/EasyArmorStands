@@ -42,6 +42,6 @@ public class PropertyContainerFactoryImpl implements PropertyContainerFactory {
 
     @Override
     public PropertyRegistry createRegistry(Element element) {
-        return new PropertyRegistryImpl(element, eas.propertyTypeRegistry());
+        return new PropertyRegistryImpl(element, eas.getPropertyTypeRegistry());
     }
 }

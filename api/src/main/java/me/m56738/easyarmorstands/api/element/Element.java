@@ -25,7 +25,7 @@ public interface Element {
      * Changes to these properties will be performed immediately without any permission checks or history tracking.
      *
      * @return the properties of the element
-     * @see EasyArmorStands#propertyContainerFactory() Permission checks and history tracking
+     * @see EasyArmorStands#getPropertyContainerFactory() Permission checks and history tracking
      */
     @Contract(pure = true)
     @NotNull PropertyContainer getProperties();

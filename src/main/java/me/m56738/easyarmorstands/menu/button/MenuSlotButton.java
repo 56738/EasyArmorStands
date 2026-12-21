@@ -49,22 +49,22 @@ public class MenuSlotButton implements MenuButton {
     }
 
     @Override
-    public MenuIcon icon() {
+    public MenuIcon getIcon() {
         throw new UnsupportedOperationException();
     }
 
     @Override
-    public MenuButtonCategory category() {
+    public MenuButtonCategory getCategory() {
         return category;
     }
 
     @Override
-    public Component name() {
+    public Component getName() {
         throw new UnsupportedOperationException();
     }
 
     @Override
-    public List<Component> description() {
+    public List<Component> getDescription() {
         throw new UnsupportedOperationException();
     }
 

@@ -17,7 +17,7 @@ public interface MenuLayoutRule {
     }
 
     static MenuLayoutRule category(MenuButtonCategory category) {
-        return b -> b.category().equals(category);
+        return b -> b.getCategory().equals(category);
     }
 
     static MenuLayoutRule matchAll() {

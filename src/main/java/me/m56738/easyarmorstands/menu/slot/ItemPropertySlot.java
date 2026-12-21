@@ -35,12 +35,12 @@ public class ItemPropertySlot implements MenuSlot {
         if (item.isEmpty()) {
             return MenuButtonSlot.createItem(
                     MenuIcon.of(eas.platform().getItemType(ItemTypeKeys.GLASS_PANE).createItemStack()),
-                    eas.propertyTypeRegistry().name(property.getType()),
+                    eas.getPropertyTypeRegistry().name(property.getType()),
                     Component.empty(),
                     List.of(),
                     locale);
         } else {
-            return item.withCustomName(MenuButtonSlot.formatCustomName(eas.propertyTypeRegistry().name(property.getType()), item.effectiveName(), locale));
+            return item.withCustomName(MenuButtonSlot.formatCustomName(eas.getPropertyTypeRegistry().name(property.getType()), item.effectiveName(), locale));
         }
     }
 

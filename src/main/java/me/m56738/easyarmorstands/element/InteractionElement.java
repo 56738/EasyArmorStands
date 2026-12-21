@@ -24,7 +24,7 @@ public class InteractionElement extends SimpleEntityElement<PlatformInteraction>
     @Override
     protected Button createButton(Session session) {
         PropertyContainer properties = getProperties();
-        return session.buttonProvider().boundingBox(this,
+        return session.getButtonProvider().boundingBox(this,
                 new EntityPositionProvider(properties),
                 RotationProvider.identity());
     }

@@ -15,7 +15,7 @@ import org.jspecify.annotations.NullMarked;
 record ElementSelectionContextImpl(
         InteractiveDrawContext context,
         boolean isGroupMode,
-        ButtonHandler groupHandler
+        ButtonHandler getGroupHandler
 ) implements ElementSelectionContext {
     @Override
     public void button(Button button, ButtonHandler handler) {

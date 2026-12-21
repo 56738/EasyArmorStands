@@ -49,7 +49,7 @@ public class LandsAddon implements Addon {
         try {
             ItemStack icon = config.node("icon").get(ItemStack.class);
             if (icon != null) {
-                flag.setIcon(eas.adapter().toNative(icon));
+                flag.setIcon(eas.getAdapter().toNative(icon));
             }
         } catch (SerializationException e) {
             plugin.getSLF4JLogger().error("Failed to load Lands flag icon", e);
@@ -66,13 +66,13 @@ public class LandsAddon implements Addon {
             throw new IllegalStateException("Lands flag was not registered");
         }
         privilegeChecker = new LandsPrivilegeChecker(integration, flag, context.messageFormatter());
-        eas.regionPrivilegeManager().registerPrivilegeChecker(plugin, privilegeChecker);
+        eas.getRegionPrivilegeManager().registerPrivilegeChecker(plugin, privilegeChecker);
     }
 
     @Override
     public void disable() {
         if (privilegeChecker != null) {
-            eas.regionPrivilegeManager().unregisterPrivilegeChecker(privilegeChecker);
+            eas.getRegionPrivilegeManager().unregisterPrivilegeChecker(privilegeChecker);
             privilegeChecker = null;
         }
     }

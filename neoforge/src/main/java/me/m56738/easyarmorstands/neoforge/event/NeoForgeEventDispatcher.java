@@ -66,13 +66,13 @@ public class NeoForgeEventDispatcher implements EventDispatcher {
 
     @Override
     public void dispatchSessionStop(Session session) {
-        SessionStopEvent event = new SessionStopEvent(toNative(session.player()), session);
+        SessionStopEvent event = new SessionStopEvent(toNative(session.getPlayer()), session);
         NeoForge.EVENT_BUS.post(event);
     }
 
     @Override
     public void dispatchSessionStart(Session session) {
-        SessionStartEvent event = new SessionStartEvent(toNative(session.player()), session);
+        SessionStartEvent event = new SessionStartEvent(toNative(session.getPlayer()), session);
         NeoForge.EVENT_BUS.post(event);
     }
 

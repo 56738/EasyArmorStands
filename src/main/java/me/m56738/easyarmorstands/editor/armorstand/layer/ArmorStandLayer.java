@@ -20,7 +20,7 @@ public class ArmorStandLayer extends PropertyLayer implements ElementLayer {
         super(properties);
         this.session = session;
         this.element = element;
-        this.allowMenu = PlatformTypes.internal(session.player()).hasPermission(Permissions.OPEN);
+        this.allowMenu = PlatformTypes.internal(session.getPlayer()).hasPermission(Permissions.OPEN);
     }
 
     @Override

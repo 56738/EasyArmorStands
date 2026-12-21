@@ -34,7 +34,7 @@ public class MoveToolLayer extends ToolLayer {
         if (context.isActive()) {
             cursor.update();
             cursor.get().sub(initialPosition, change);
-            toolSession.snapChange(change, session.snapper());
+            toolSession.snapChange(change, session.getSnapper());
             applyChange(() -> toolSession.setChange(change));
         }
         cursor.draw(context);

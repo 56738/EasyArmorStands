@@ -41,17 +41,17 @@ public class ColorPresetButton implements MenuButton {
     }
 
     @Override
-    public MenuIcon icon() {
+    public MenuIcon getIcon() {
         return icon;
     }
 
     @Override
-    public Component name() {
+    public Component getName() {
         return name;
     }
 
     @Override
-    public List<Component> description() {
+    public List<Component> getDescription() {
         return List.of(
                 Component.translatable("easyarmorstands.menu.color-picker.left-click-to-select"),
                 Component.translatable("easyarmorstands.menu.color-picker.right-click-to-mix")
@@ -67,7 +67,7 @@ public class ColorPresetButton implements MenuButton {
                 this.context.setColor(mixColors(this.context.getColor(), color));
             }
         } catch (ValueChangeException e) {
-            PlatformTypes.internal(context.player()).sendMessage(Message.error(e.getReason()));
+            PlatformTypes.internal(context.getPlayer()).sendMessage(Message.error(e.getReason()));
         }
         context.updateMenu();
     }

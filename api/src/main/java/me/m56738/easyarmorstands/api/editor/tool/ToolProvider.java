@@ -10,11 +10,11 @@ import org.jetbrains.annotations.Nullable;
 public interface ToolProvider {
     @Contract(pure = true)
     @NotNull
-    PositionProvider position();
+    PositionProvider getPosition();
 
     @Contract(pure = true)
     @NotNull
-    RotationProvider rotation();
+    RotationProvider getRotation();
 
     default @Nullable MoveTool move(@NotNull ToolContext context) {
         return null;

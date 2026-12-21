@@ -85,7 +85,7 @@ public class MenuButtonSlot implements MenuSlot {
         if (button instanceof MenuSlotButton menuSlotButton) {
             return menuSlotButton.getItem(locale);
         }
-        return createItem(button.icon(), button.name(), button.value(), button.description(), locale);
+        return createItem(button.getIcon(), button.getName(), button.getValue(), button.getDescription(), locale);
     }
 
     @Override
@@ -96,7 +96,7 @@ public class MenuButtonSlot implements MenuSlot {
         }
         button.onClick(new MenuClickContext() {
             @Override
-            public PlatformPlayer player() {
+            public PlatformPlayer getPlayer() {
                 return click.player();
             }
 

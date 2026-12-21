@@ -71,7 +71,7 @@ public class ScaleCommand<S> implements CommandDefinition<S> {
         if (element instanceof EditableElement editableElement) {
             PropertyContainer properties = selectionResolver.properties(source, element);
             ToolProvider tools = editableElement.getTools(properties);
-            scaleTool = tools.scale(ToolContext.of(tools.position(), tools.rotation()));
+            scaleTool = tools.scale(ToolContext.of(tools.getPosition(), tools.getRotation()));
         }
         if (scaleTool == null) {
             source.sendMessage(Message.error("easyarmorstands.error.scale-unsupported"));

@@ -6,5 +6,5 @@ import org.jetbrains.annotations.Contract;
 
 public interface EasyArmorStandsModded extends EasyArmorStands {
     @Contract(pure = true)
-    ModdedNativeAdapter adapter();
+    ModdedNativeAdapter getAdapter();
 }

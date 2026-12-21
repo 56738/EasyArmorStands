@@ -16,7 +16,7 @@ public class ScaleToolMode implements ToolMode {
     private static final Component NAME = Component.translatable("easyarmorstands.node.scale");
 
     private ToolContext createContext(ToolProvider provider) {
-        return ToolContext.of(provider.position(), provider.rotation());
+        return ToolContext.of(provider.getPosition(), provider.getRotation());
     }
 
     @Override

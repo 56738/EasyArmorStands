@@ -50,17 +50,17 @@ public class ToolHandleSetImpl implements ToolHandleSet {
         private static final Style STYLE = Style.style(NamedTextColor.AQUA);
 
         @Override
-        public Component name() {
+        public Component getName() {
             return modes.get(index).name();
         }
 
         @Override
-        public Style style() {
+        public Style getStyle() {
             return STYLE;
         }
 
         @Override
-        public ClickContext.Type clickType() {
+        public ClickContext.Type getClickType() {
             return ClickContext.Type.DROP;
         }
 

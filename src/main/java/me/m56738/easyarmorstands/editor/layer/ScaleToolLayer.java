@@ -76,7 +76,7 @@ public class ScaleToolLayer extends ToolLayer implements ValueLayer<Double> {
         distance = delta.length();
 
         if (active) {
-            double change = toolSession.snapChange(distance / initialDistance, session.snapper());
+            double change = toolSession.snapChange(distance / initialDistance, session.getSnapper());
             distance = change * initialDistance;
             applyChange(() -> toolSession.setChange(change));
             delta.normalize(distance); // adjust the length of delta to the snapped value
@@ -131,7 +131,7 @@ public class ScaleToolLayer extends ToolLayer implements ValueLayer<Double> {
 
     @Override
     public boolean canSetValue() {
-        return toolSession.canSetValue(session.player());
+        return toolSession.canSetValue(session.getPlayer());
     }
 
     @Override

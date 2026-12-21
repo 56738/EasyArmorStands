@@ -35,28 +35,28 @@ public class SpawnButton implements MenuButton {
     }
 
     @Override
-    public MenuIcon icon() {
+    public MenuIcon getIcon() {
         return icon;
     }
 
     @Override
-    public Component name() {
+    public Component getName() {
         return type.getDisplayName();
     }
 
     @Override
-    public List<Component> description() {
+    public List<Component> getDescription() {
         return List.of();
     }
 
     @Override
     public void onClick(MenuClickContext context) {
         if (context.isLeftClick()) {
-            ElementSpawnRequest spawnRequest = eas.elementTypeRegistry().spawnRequest(type);
+            ElementSpawnRequest spawnRequest = eas.getElementTypeRegistry().spawnRequest(type);
             spawnRequest.setPlayer(player);
             Element element = spawnRequest.spawn();
 
-            Session session = eas.sessionManager().getSession(player);
+            Session session = eas.getSessionManager().getSession(player);
             if (session != null) {
                 ElementSelectionLayer selectionLayer = session.findLayer(ElementSelectionLayer.class);
                 if (selectionLayer != null) {

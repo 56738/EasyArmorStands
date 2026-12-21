@@ -191,7 +191,7 @@ public final class SessionImpl implements Session {
             return false;
         }
 
-        if (hasClickCooldown(context.type()) && clickTicks > 0) {
+        if (hasClickCooldown(context.getType()) && clickTicks > 0) {
             return true;
         }
         clickTicks = 5;
@@ -202,13 +202,13 @@ public final class SessionImpl implements Session {
         }
 
         for (Input input : inputs) {
-            if (input.category() == inputCategory && input.clickType() == context.type()) {
+            if (input.getCategory() == inputCategory && input.getClickType() == context.getType()) {
                 input.execute(context);
                 return true;
             }
         }
 
-        return context.type() != ClickContext.Type.DROP;
+        return context.getType() != ClickContext.Type.DROP;
     }
 
     @Override
@@ -259,7 +259,7 @@ public final class SessionImpl implements Session {
         Vector3dc focusedCursor = null;
         int bestPriority = Integer.MIN_VALUE;
         double bestDistance = Double.POSITIVE_INFINITY;
-        EyeRay ray = eyeRay();
+        EyeRay ray = getEyeRay();
         List<ButtonHitContextImpl.Hit> hits = new ArrayList<>();
         for (LayerContextImpl.Entry entry : context.getEntries()) {
             if (entry instanceof ButtonEntry buttonEntry) {
@@ -291,7 +291,7 @@ public final class SessionImpl implements Session {
                 }
 
                 @Override
-                public Vector3dc cursor() {
+                public Vector3dc getCursor() {
                     return cursor;
                 }
             });
@@ -308,7 +308,7 @@ public final class SessionImpl implements Session {
 
         hasSecondaryInputs = false;
         for (Input input : inputs) {
-            if (input.category() == Category.SECONDARY) {
+            if (input.getCategory() == Category.SECONDARY) {
                 hasSecondaryInputs = true;
                 break;
             }
@@ -377,14 +377,14 @@ public final class SessionImpl implements Session {
 
         EnumSet<ClickContext.Type> seen = EnumSet.noneOf(ClickContext.Type.class);
         for (Input input : inputs) {
-            if (input.category() != inputCategory) {
+            if (input.getCategory() != inputCategory) {
                 continue;
             }
 
-            ClickContext.Type clickType = input.clickType();
+            ClickContext.Type clickType = input.getClickType();
             if (seen.add(clickType)) {
                 availableInputs.add(input);
-                builder.append(createInput(config, getKey(config, clickType), input.name(), input.style()));
+                builder.append(createInput(config, getKey(config, clickType), input.getName(), input.getStyle()));
             }
         }
 
@@ -441,12 +441,12 @@ public final class SessionImpl implements Session {
     }
 
     @Override
-    public @NotNull PlatformPlayer player() {
+    public @NotNull PlatformPlayer getPlayer() {
         return player;
     }
 
     @Override
-    public @NotNull EyeRay eyeRay() {
+    public @NotNull EyeRay getEyeRay() {
         if (eyeRay == null) {
             eyeRay = createEyeRay();
         }
@@ -461,7 +461,7 @@ public final class SessionImpl implements Session {
     }
 
     @Override
-    public @NotNull EyeRay eyeRay(@NotNull Vector2dc cursor) {
+    public @NotNull EyeRay getEyeRay(@NotNull Vector2dc cursor) {
         double length = getRange();
         Location eyeLocation = player.eyeLocation();
         Matrix4dc eyeMatrix = eyeMatrix(eyeLocation);
@@ -476,27 +476,27 @@ public final class SessionImpl implements Session {
     }
 
     @Override
-    public @NotNull ButtonProvider buttonProvider() {
+    public @NotNull ButtonProvider getButtonProvider() {
         return buttonProvider;
     }
 
     @Override
-    public @NotNull ToolHandleProvider toolHandleProvider() {
+    public @NotNull ToolHandleProvider getToolHandleProvider() {
         return toolHandleProvider;
     }
 
     @Override
-    public @NotNull LayerProvider layerProvider() {
+    public @NotNull LayerProvider getLayerProvider() {
         return layerProvider;
     }
 
     @Override
-    public @NotNull InputProvider inputProvider() {
+    public @NotNull InputProvider getInputProvider() {
         return inputProvider;
     }
 
     @Override
-    public @NotNull SessionSnapper snapper() {
+    public @NotNull SessionSnapper getSnapper() {
         return snapper;
     }
 

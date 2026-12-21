@@ -20,7 +20,7 @@ public class AxisMoveToolLayer extends AxisLineToolLayer {
 
     @Override
     public boolean canSetValue() {
-        return super.canSetValue() && PlatformTypes.internal(session.player()).hasPermission(Permissions.POSITION);
+        return super.canSetValue() && PlatformTypes.internal(session.getPlayer()).hasPermission(Permissions.POSITION);
     }
 
     @Override

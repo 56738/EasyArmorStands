@@ -18,17 +18,17 @@ public class ClickContextImpl implements ClickContext {
     }
 
     @Override
-    public @NotNull Type type() {
+    public @NotNull Type getType() {
         return type;
     }
 
     @Override
-    public @Nullable PlatformEntity entity() {
+    public @Nullable PlatformEntity getEntity() {
         return entity;
     }
 
     @Override
-    public @Nullable Block block() {
+    public @Nullable Block getBlock() {
         return block;
     }
 }

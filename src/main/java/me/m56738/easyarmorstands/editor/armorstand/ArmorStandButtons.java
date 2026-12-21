@@ -30,7 +30,7 @@ public class ArmorStandButtons {
         this.eas = eas;
         this.session = session;
         this.element = element;
-        this.properties = eas.propertyContainerFactory().create(element, session.player());
+        this.properties = eas.getPropertyContainerFactory().create(element, session.getPlayer());
         this.buttons.add(new Entry(createPositionButton(), new ArmorStandPositionButtonHandler(
                 eas,
                 session,
@@ -51,7 +51,7 @@ public class ArmorStandButtons {
     }
 
     private Button createPositionButton() {
-        return session.buttonProvider()
+        return session.getButtonProvider()
                 .point(new EntityPositionProvider(properties, new ArmorStandOffsetProvider(element, properties)),
                         new ArmorStandRotationProvider(properties))
                 .setPriority(1);

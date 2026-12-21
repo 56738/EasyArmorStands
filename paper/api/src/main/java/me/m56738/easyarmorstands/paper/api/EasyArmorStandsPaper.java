@@ -17,8 +17,8 @@ public interface EasyArmorStandsPaper extends EasyArmorStands {
     }
 
     @Contract(pure = true)
-    RegionPrivilegeManager regionPrivilegeManager();
+    RegionPrivilegeManager getRegionPrivilegeManager();
 
     @Contract(pure = true)
-    PaperNativeAdapter adapter();
+    PaperNativeAdapter getAdapter();
 }

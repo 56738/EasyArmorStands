@@ -10,13 +10,13 @@ import org.jetbrains.annotations.Nullable;
 @ApiStatus.NonExtendable
 public interface ClickContext {
     @Contract(pure = true)
-    @NotNull Type type();
+    @NotNull Type getType();
 
     @Contract(pure = true)
-    @Nullable Entity entity();
+    @Nullable Entity getEntity();
 
     @Contract(pure = true)
-    @Nullable Block block();
+    @Nullable Block getBlock();
 
     enum Type {
         LEFT_CLICK,

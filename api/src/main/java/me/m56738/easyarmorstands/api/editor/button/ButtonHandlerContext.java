@@ -9,5 +9,5 @@ public interface ButtonHandlerContext {
     /**
      * The point where the player is looking at the button.
      */
-    Vector3dc cursor();
+    Vector3dc getCursor();
 }

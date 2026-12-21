@@ -23,7 +23,7 @@ public class Group {
     }
 
     public void addMember(EditableElement element) {
-        addMember(new GroupMember(session, element, propertyContainerFactory.create(element, session.player())));
+        addMember(new GroupMember(session, element, propertyContainerFactory.create(element, session.getPlayer())));
     }
 
     public void addMember(GroupMember member) {

@@ -55,12 +55,12 @@ public class Clipboard {
         PropertyType<T> type = property.getType();
         if (player.hasPermission(Permissions.CLIPBOARD) && canCopy(type)) {
             properties.put(type, property.getValue());
-            player.sendMessage(Message.success("easyarmorstands.success.property-copied", eas.propertyTypeRegistry().name(type)));
+            player.sendMessage(Message.success("easyarmorstands.success.property-copied", eas.getPropertyTypeRegistry().name(type)));
         }
     }
 
     public boolean canCopy(PropertyType<?> type) {
-        return Permissions.canCopy(player, eas.propertyTypeRegistry().getDefinition(type));
+        return Permissions.canCopy(player, eas.getPropertyTypeRegistry().getDefinition(type));
     }
 
     private void removeDisallowed() {

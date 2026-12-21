@@ -171,14 +171,14 @@ public final class DefaultPropertyTypes {
                 .build());
         for (ArmorStandPart part : ArmorStandPart.values()) {
             registry.register(ArmorStandPropertyTypes.POSE.get(part), PropertyTypeDefinition.<Rotations>builder()
-                    .name(translatable("easyarmorstands.property.armor-stand.pose.name", part.displayName()))
+                    .name(translatable("easyarmorstands.property.armor-stand.pose.name", part.getDisplayName()))
                     .formatter(f.rotations())
                     .permission("easyarmorstands.property.armorstand.pose." + part.name().toLowerCase(Locale.ROOT).replace("_", ""))
                     .build());
         }
         registry.register(ArmorStandPropertyTypes.SIZE, PropertyTypeDefinition.<ArmorStandSize>builder()
                 .name(translatable("easyarmorstands.property.armor-stand.size.name"))
-                .formatter(ArmorStandSize::displayName)
+                .formatter(ArmorStandSize::getDisplayName)
                 .permission("easyarmorstands.property.armorstand.size")
                 .build());
     }

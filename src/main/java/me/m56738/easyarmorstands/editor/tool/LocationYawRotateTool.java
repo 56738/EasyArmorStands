@@ -31,12 +31,12 @@ public class LocationYawRotateTool implements AxisRotateTool {
 
     @Override
     public @NotNull Vector3dc getPosition() {
-        return context.position().getPosition();
+        return context.getPosition().getPosition();
     }
 
     @Override
     public @NotNull Quaterniondc getRotation() {
-        return context.rotation().getRotation();
+        return context.getRotation().getRotation();
     }
 
     @Override

@@ -48,17 +48,17 @@ public class ColorAxisChangeButton implements MenuButton {
     }
 
     @Override
-    public MenuIcon icon() {
+    public MenuIcon getIcon() {
         return icon;
     }
 
     @Override
-    public Component name() {
+    public Component getName() {
         return axis.getDisplayName();
     }
 
     @Override
-    public List<Component> description() {
+    public List<Component> getDescription() {
         RGBColor color = context.getColor();
         int value = axis.get(color);
         return List.of(
@@ -88,7 +88,7 @@ public class ColorAxisChangeButton implements MenuButton {
         try {
             this.context.setColor(newColor);
         } catch (ValueChangeException e) {
-            PlatformTypes.internal(context.player()).sendMessage(Message.error(e.getReason()));
+            PlatformTypes.internal(context.getPlayer()).sendMessage(Message.error(e.getReason()));
         }
         context.updateMenu();
     }

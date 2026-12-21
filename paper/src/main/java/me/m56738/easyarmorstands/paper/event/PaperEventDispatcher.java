@@ -70,13 +70,13 @@ public class PaperEventDispatcher implements EventDispatcher {
 
     @Override
     public void dispatchSessionStop(Session session) {
-        SessionStopEvent event = new SessionStopEvent(PaperPlayer.toNative(session.player()), session);
+        SessionStopEvent event = new SessionStopEvent(PaperPlayer.toNative(session.getPlayer()), session);
         Bukkit.getPluginManager().callEvent(event);
     }
 
     @Override
     public void dispatchSessionStart(Session session) {
-        SessionStartEvent event = new SessionStartEvent(PaperPlayer.toNative(session.player()), session);
+        SessionStartEvent event = new SessionStartEvent(PaperPlayer.toNative(session.getPlayer()), session);
         Bukkit.getPluginManager().callEvent(event);
     }
 

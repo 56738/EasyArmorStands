@@ -25,22 +25,22 @@ public class AddElementToGroupInput implements Input {
     }
 
     @Override
-    public @NotNull Component name() {
+    public @NotNull Component getName() {
         return NAME;
     }
 
     @Override
-    public @NotNull Style style() {
+    public @NotNull Style getStyle() {
         return STYLE;
     }
 
     @Override
-    public ClickContext.@NotNull Type clickType() {
+    public ClickContext.@NotNull Type getClickType() {
         return ClickContext.Type.RIGHT_CLICK;
     }
 
     @Override
-    public Category category() {
+    public Category getCategory() {
         return Category.SECONDARY;
     }
 

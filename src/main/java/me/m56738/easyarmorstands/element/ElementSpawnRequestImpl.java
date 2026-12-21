@@ -65,14 +65,14 @@ public class ElementSpawnRequestImpl implements ElementSpawnRequest {
             Location location = originLocation
                     .withPosition(originLocation.position().add(offset, new Vector3d()))
                     .withYaw(originLocation.yaw() + 180);
-            Session session = eas.sessionManager().getSession(player);
+            Session session = eas.getSessionManager().getSession(player);
             if (session != null) {
                 Vector3d position = new Vector3d(location.position());
-                session.snapper().snapPosition(position);
+                session.getSnapper().snapPosition(position);
                 location = location
                         .withPosition(position)
-                        .withYaw((float) session.snapper().snapAngle(location.yaw()))
-                        .withPitch((float) session.snapper().snapAngle(location.pitch()));
+                        .withYaw((float) session.getSnapper().snapAngle(location.yaw()))
+                        .withPitch((float) session.getSnapper().snapAngle(location.pitch()));
             }
             properties.put(EntityPropertyTypes.LOCATION, location);
         }

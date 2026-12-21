@@ -39,7 +39,7 @@ public class SessionManagerImpl implements SessionManager {
     }
 
     public void startSession(SessionImpl session) {
-        final SessionImpl old = sessions.put(session.player().uniqueId(), session);
+        final SessionImpl old = sessions.put(session.getPlayer().uniqueId(), session);
         if (old != null) {
             old.stop();
             eventDispatcher.dispatchSessionStop(old);
@@ -61,7 +61,7 @@ public class SessionManagerImpl implements SessionManager {
     @Override
     public void stopSession(@NotNull Session session) {
         SessionImpl s = (SessionImpl) session;
-        if (sessions.remove(s.player().uniqueId(), s)) {
+        if (sessions.remove(s.getPlayer().uniqueId(), s)) {
             s.stop();
             eventDispatcher.dispatchSessionStop(session);
         }
@@ -81,7 +81,7 @@ public class SessionManagerImpl implements SessionManager {
         for (Iterator<SessionImpl> iterator = sessions.values().iterator(); iterator.hasNext(); ) {
             SessionImpl session = iterator.next();
             boolean valid = session.update();
-            if (session.isToolRequired() && !isHoldingTool(session.player())) {
+            if (session.isToolRequired() && !isHoldingTool(session.getPlayer())) {
                 valid = false;
             }
             if (!valid) {
@@ -131,7 +131,7 @@ public class SessionManagerImpl implements SessionManager {
     }
 
     public void updateHeldItem(SessionImpl session) {
-        PlatformPlayer player = session.player();
+        PlatformPlayer player = session.getPlayer();
         if (session.isToolRequired() && !isHoldingTool(player)) {
             stopSession(player);
         }

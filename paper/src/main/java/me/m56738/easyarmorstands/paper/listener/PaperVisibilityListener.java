@@ -36,7 +36,7 @@ public class PaperVisibilityListener implements Listener {
     }
 
     private void updateEntityVisibility(Player player, Entity entity) {
-        SessionImpl session = eas.sessionManager().getSession(PaperPlayer.fromNative(player));
+        SessionImpl session = eas.getSessionManager().getSession(PaperPlayer.fromNative(player));
         if (session == null) {
             return;
         }

@@ -35,19 +35,19 @@ public class HologramRootLayer implements ElementLayer {
         this.messageFormatter = messageFormatter;
         this.session = session;
         this.element = element;
-        this.properties = eas.propertyContainerFactory().create(element, session.player());
+        this.properties = eas.getPropertyContainerFactory().create(element, session.getPlayer());
         this.blockDataProperty = properties.getOrNull(BlockDisplayPropertyTypes.BLOCK);
-        this.allowMenu = eas.adapter().toNative(session.player()).hasPermission(OPEN_PERMISSION);
-        this.tools = session.toolHandleProvider().tools(element.getTools(properties));
+        this.allowMenu = eas.getAdapter().toNative(session.getPlayer()).hasPermission(OPEN_PERMISSION);
+        this.tools = session.getToolHandleProvider().tools(element.getTools(properties));
     }
 
     @Override
     public boolean onClick(ClickContext context) {
-        Player player = eas.adapter().toNative(session.player());
-        if (blockDataProperty != null && context.type() == ClickContext.Type.LEFT_CLICK && player.isSneaking()) {
-            Block block = context.block();
+        Player player = eas.getAdapter().toNative(session.getPlayer());
+        if (blockDataProperty != null && context.getType() == ClickContext.Type.LEFT_CLICK && player.isSneaking()) {
+            Block block = context.getBlock();
             if (block != null) {
-                BlockData blockData = eas.adapter().fromNative(eas.adapter().toNative(block).getBlockData());
+                BlockData blockData = eas.getAdapter().fromNative(eas.getAdapter().toNative(block).getBlockData());
                 try {
                     blockDataProperty.setValue(blockData);
                 } catch (ValueChangeException e) {
@@ -57,7 +57,7 @@ public class HologramRootLayer implements ElementLayer {
                 properties.commit();
                 player.sendMessage(messageFormatter.success(
                         Component.translatable("easyarmorstands.success.changed-block",
-                                eas.propertyTypeRegistry().getDefinition(blockDataProperty.getType()).getFormatter().format(blockData))));
+                                eas.getPropertyTypeRegistry().getDefinition(blockDataProperty.getType()).getFormatter().format(blockData))));
                 return true;
             }
         }
@@ -67,10 +67,10 @@ public class HologramRootLayer implements ElementLayer {
     @Override
     public void update(LayerContext context) {
         if (allowMenu) {
-            context.input(session.inputProvider().openElementMenuInput(element));
+            context.input(session.getInputProvider().openElementMenuInput(element));
         }
         tools.update(context);
-        context.input(session.inputProvider().returnInput());
+        context.input(session.getInputProvider().returnInput());
     }
 
     @Override

@@ -23,7 +23,7 @@ public class ArmorStandPositionLayer extends ArmorStandLayer implements Resettab
     public ArmorStandPositionLayer(Session session, PropertyContainer properties, OffsetProvider offsetProvider, ArmorStandElement element) {
         super(session, properties, element);
         this.session = session;
-        this.tools = session.toolHandleProvider().tools(new DelegateToolProvider(element.getTools(properties),
+        this.tools = session.getToolHandleProvider().tools(new DelegateToolProvider(element.getTools(properties),
                 new EntityPositionProvider(properties, offsetProvider),
                 null));
     }

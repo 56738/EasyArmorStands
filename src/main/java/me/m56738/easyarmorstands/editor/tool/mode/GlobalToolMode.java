@@ -15,6 +15,6 @@ public class GlobalToolMode extends AbstractDefaultToolMode {
 
     @Override
     public ToolContext createContext(ToolProvider provider) {
-        return ToolContext.of(provider.position(), RotationProvider.identity());
+        return ToolContext.of(provider.getPosition(), RotationProvider.identity());
     }
 }

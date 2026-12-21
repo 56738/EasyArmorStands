@@ -32,17 +32,17 @@ public class ColorIndicatorButton implements MenuButton {
     }
 
     @Override
-    public MenuIcon icon() {
+    public MenuIcon getIcon() {
         return MenuIcon.of(context.item());
     }
 
     @Override
-    public Component name() {
+    public Component getName() {
         return Component.empty();
     }
 
     @Override
-    public List<Component> description() {
+    public List<Component> getDescription() {
         return List.of();
     }
 

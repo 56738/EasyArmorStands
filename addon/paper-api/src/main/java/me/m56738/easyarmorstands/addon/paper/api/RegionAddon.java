@@ -22,13 +22,13 @@ public class RegionAddon implements Addon {
     @Override
     public void enable() {
         checker = checkerFactory.get();
-        context.eas().regionPrivilegeManager().registerPrivilegeChecker(context.plugin(), checker);
+        context.eas().getRegionPrivilegeManager().registerPrivilegeChecker(context.plugin(), checker);
     }
 
     @Override
     public void disable() {
         if (checker != null) {
-            context.eas().regionPrivilegeManager().unregisterPrivilegeChecker(checker);
+            context.eas().getRegionPrivilegeManager().unregisterPrivilegeChecker(checker);
             checker = null;
         }
     }

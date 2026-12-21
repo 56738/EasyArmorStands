@@ -19,12 +19,12 @@ public class LocalToolMode extends AbstractDefaultToolMode {
 
     @Override
     public ToolContext createContext(ToolProvider provider) {
-        return ToolContext.of(provider.position(), provider.rotation());
+        return ToolContext.of(provider.getPosition(), provider.getRotation());
     }
 
     @Override
     public List<ToolHandle> createHandles(ToolHandleProvider toolHandleProvider, ToolProvider toolProvider) {
-        if (toolProvider.rotation() == RotationProvider.identity()) {
+        if (toolProvider.getRotation() == RotationProvider.identity()) {
             return List.of();
         }
         return super.createHandles(toolHandleProvider, toolProvider);

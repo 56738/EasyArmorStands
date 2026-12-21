@@ -21,22 +21,22 @@ public class OpenElementMenuInput implements Input {
     }
 
     @Override
-    public ClickContext.@NotNull Type clickType() {
+    public ClickContext.@NotNull Type getClickType() {
         return ClickContext.Type.SWAP_HANDS;
     }
 
     @Override
-    public @NotNull Component name() {
+    public @NotNull Component getName() {
         return NAME;
     }
 
     @Override
-    public @NotNull Style style() {
+    public @NotNull Style getStyle() {
         return STYLE;
     }
 
     @Override
     public void execute(@NotNull ClickContext context) {
-        element.openMenu(session.player());
+        element.openMenu(session.getPlayer());
     }
 }

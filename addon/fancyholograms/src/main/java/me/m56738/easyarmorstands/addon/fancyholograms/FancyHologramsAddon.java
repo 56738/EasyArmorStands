@@ -36,11 +36,11 @@ public class FancyHologramsAddon implements Addon {
 
     @Override
     public void enable() {
-        eas.propertyTypeRegistry().register(HologramPropertyTypes.DATA, PropertyTypeDefinition.<HologramData>builder()
+        eas.getPropertyTypeRegistry().register(HologramPropertyTypes.DATA, PropertyTypeDefinition.<HologramData>builder()
                 .name(Component.text("Data"))
                 .formatter(value -> Component.text(value.getClass().getSimpleName()))
                 .build());
-        eas.propertyTypeRegistry().register(HologramPropertyTypes.TEXT, PropertyTypeDefinition.<List<String>>builder()
+        eas.getPropertyTypeRegistry().register(HologramPropertyTypes.TEXT, PropertyTypeDefinition.<List<String>>builder()
                 .name(Component.translatable("easyarmorstands.property.text-display.text.name"))
                 .formatter(value -> Component.text(String.join("\n", value)))
                 .permission("easyarmorstands.property.fancyholograms.text")
@@ -48,7 +48,7 @@ public class FancyHologramsAddon implements Addon {
 
         HologramManager manager = FancyHologramsPlugin.get().getHologramManager();
         HologramElementType type = new HologramElementType(eas, manager, this);
-        HologramElementDiscoverySource discoverySource = new HologramElementDiscoverySource(eas.adapter(), type, manager);
+        HologramElementDiscoverySource discoverySource = new HologramElementDiscoverySource(eas.getAdapter(), type, manager);
         listener = new FancyHologramsListener(discoverySource);
         plugin.getServer().getPluginManager().registerEvents(listener, plugin);
     }

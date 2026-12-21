@@ -24,13 +24,13 @@ public class Cursor2D {
         this.current.set(cursor);
         this.normal.set(normal);
         Vector3d cursor3 = new Vector3d();
-        session.eyeRay().inverseMatrix().transformPosition(cursor, cursor3);
+        session.getEyeRay().inverseMatrix().transformPosition(cursor, cursor3);
         this.cursor.x = cursor3.x;
         this.cursor.y = cursor3.y;
     }
 
     public void update() {
-        Vector3dc intersection = session.eyeRay(cursor).intersectPlane(origin, normal, Double.POSITIVE_INFINITY);
+        Vector3dc intersection = session.getEyeRay(cursor).intersectPlane(origin, normal, Double.POSITIVE_INFINITY);
         if (intersection != null) {
             current.set(intersection);
         }

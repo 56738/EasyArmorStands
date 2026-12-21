@@ -51,12 +51,12 @@ public class FabricEventDispatcher implements EventDispatcher {
 
     @Override
     public void dispatchSessionStop(Session session) {
-        EasyArmorStandsEvents.SESSION_STOP.invoker().onSessionStop(toNative(session.player()), session);
+        EasyArmorStandsEvents.SESSION_STOP.invoker().onSessionStop(toNative(session.getPlayer()), session);
     }
 
     @Override
     public void dispatchSessionStart(Session session) {
-        EasyArmorStandsEvents.SESSION_START.invoker().onSessionStart(toNative(session.player()), session);
+        EasyArmorStandsEvents.SESSION_START.invoker().onSessionStart(toNative(session.getPlayer()), session);
     }
 
     @Override

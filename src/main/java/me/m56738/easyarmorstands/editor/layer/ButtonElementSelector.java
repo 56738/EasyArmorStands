@@ -18,13 +18,13 @@ public class ButtonElementSelector implements ElementSelector {
 
     public ButtonElementSelector(Session session, SelectableElement element, Button button) {
         this.button = button;
-        Input selectInput = session.inputProvider().selectElementInput(element, () -> element.createLayer(session));
+        Input selectInput = session.getInputProvider().selectElementInput(element, () -> element.createLayer(session));
         this.selectHandler = new SelectHandler(element, selectInput);
     }
 
     @Override
     public void update(ElementSelectionContext context) {
-        context.button(button, context.isGroupMode() ? context.groupHandler() : selectHandler);
+        context.button(button, context.isGroupMode() ? context.getGroupHandler() : selectHandler);
     }
 
     private record SelectHandler(SelectableElement element, Input selectInput) implements ButtonHandler {

@@ -20,7 +20,7 @@ public abstract class ToggleHandler<T> implements ButtonHandler {
 
     @Override
     public void onClick(MenuClickContext context) {
-        PlatformPlayer player = PlatformTypes.internal(context.player());
+        PlatformPlayer player = PlatformTypes.internal(context.getPlayer());
         try {
             if (context.isShiftClick()) {
                 handlePropertyShiftClick(eas.getClipboard(player));

@@ -26,7 +26,7 @@ public class ArmorStandSelector implements ElementSelector {
     public void update(ElementSelectionContext context) {
         // Separate scopes, so the group button and the other buttons don't take over each other's shapes
         if (context.isGroupMode()) {
-            context.scope(GROUP_SCOPE, () -> context.button(groupButton, context.groupHandler()));
+            context.scope(GROUP_SCOPE, () -> context.button(groupButton, context.getGroupHandler()));
         } else {
             context.scope(BUTTONS_SCOPE, () -> buttons.update(context));
         }

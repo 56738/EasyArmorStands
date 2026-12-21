@@ -41,12 +41,12 @@ public class SimpleEntityToolProvider implements ToolProvider {
     }
 
     @Override
-    public final @NotNull PositionProvider position() {
+    public final @NotNull PositionProvider getPosition() {
         return positionProvider;
     }
 
     @Override
-    public final @NotNull RotationProvider rotation() {
+    public final @NotNull RotationProvider getRotation() {
         return rotationProvider;
     }
 
@@ -57,10 +57,10 @@ public class SimpleEntityToolProvider implements ToolProvider {
 
     @Override
     public @Nullable AxisRotateTool rotate(@NotNull ToolContext context, @NotNull Axis axis) {
-        if (axis == Axis.Y && context.rotation() == RotationProvider.identity()) {
+        if (axis == Axis.Y && context.getRotation() == RotationProvider.identity()) {
             return new LocationYawRotateTool(context, properties, locationProperty);
         }
-        if (axis == Axis.X && context.rotation() == rotation()) {
+        if (axis == Axis.X && context.getRotation() == getRotation()) {
             return new LocationPitchRotateTool(context, properties, locationProperty);
         }
         return null;

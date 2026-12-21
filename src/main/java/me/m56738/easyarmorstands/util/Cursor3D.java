@@ -17,12 +17,12 @@ public class Cursor3D {
     }
 
     public void start(Vector3dc cursor) {
-        session.eyeRay().inverseMatrix().transformPosition(cursor, this.cursor);
+        session.getEyeRay().inverseMatrix().transformPosition(cursor, this.cursor);
         this.current.set(cursor);
     }
 
     public void update() {
-        session.eyeRay().matrix().transformPosition(cursor, current);
+        session.getEyeRay().matrix().transformPosition(cursor, current);
     }
 
     public void draw(DrawContext context) {

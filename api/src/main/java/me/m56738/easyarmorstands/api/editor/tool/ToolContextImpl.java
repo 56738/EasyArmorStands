@@ -16,12 +16,12 @@ class ToolContextImpl implements ToolContext {
     }
 
     @Override
-    public @NotNull PositionProvider position() {
+    public @NotNull PositionProvider getPosition() {
         return positionProvider;
     }
 
     @Override
-    public @NotNull RotationProvider rotation() {
+    public @NotNull RotationProvider getRotation() {
         return rotationProvider;
     }
 }

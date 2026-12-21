@@ -70,7 +70,7 @@ public class EntityElementPopulator {
     }
 
     public void populateSpawnMenu(EasyArmorStandsCommon eas, MenuBuilder builder, PlatformPlayer player) {
-        ElementTypeRegistry elementTypeRegistry = eas.elementTypeRegistry();
+        ElementTypeRegistry elementTypeRegistry = eas.getElementTypeRegistry();
         builder.addButton(new SpawnButton(eas, player, elementTypeRegistry.get(EntityTypeKeys.ARMOR_STAND), MenuIcon.of(Objects.requireNonNull(platform.getItemType(ItemTypeKeys.ARMOR_STAND)).createItemStack())));
         builder.addButton(new SpawnButton(eas, player, elementTypeRegistry.get(EntityTypeKeys.ITEM_DISPLAY), MenuIcon.of(Objects.requireNonNull(platform.getItemType(ItemTypeKeys.STICK)).createItemStack())));
         builder.addButton(new SpawnButton(eas, player, elementTypeRegistry.get(EntityTypeKeys.BLOCK_DISPLAY), MenuIcon.of(Objects.requireNonNull(platform.getItemType(ItemTypeKeys.STONE)).createItemStack())));

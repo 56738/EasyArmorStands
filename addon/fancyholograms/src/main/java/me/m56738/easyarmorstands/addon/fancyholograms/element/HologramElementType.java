@@ -54,7 +54,7 @@ public class HologramElementType implements ElementType {
     public HologramElement getElement(Hologram hologram) {
         HologramElement element = new HologramElement(eas, this, manager, hologram, addon);
         HologramData data = hologram.getData();
-        PaperNativeAdapter adapter = eas.adapter();
+        PaperNativeAdapter adapter = eas.getAdapter();
         element.getProperties().register(HologramPropertyTypes.DATA, new HologramDataAccessor(hologram));
         element.getProperties().register(EntityPropertyTypes.LOCATION, new HologramLocationAccessor(adapter, hologram));
         if (data instanceof DisplayHologramData) {
@@ -83,7 +83,7 @@ public class HologramElementType implements ElementType {
 
     @Override
     public boolean canSpawn(Player player) {
-        return eas.adapter().toNative(player).hasPermission(SPAWN_PERMISSION);
+        return eas.getAdapter().toNative(player).hasPermission(SPAWN_PERMISSION);
     }
 
     @Override

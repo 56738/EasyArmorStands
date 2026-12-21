@@ -23,7 +23,7 @@ public class SelectElementInput extends SelectLayerInput {
 
     @Override
     public void execute(@NotNull ClickContext context) {
-        if (!eas.elementAccessChecker().canEdit(PlatformTypes.internal(session.player()), element)) {
+        if (!eas.elementAccessChecker().canEdit(PlatformTypes.internal(session.getPlayer()), element)) {
             return;
         }
         super.execute(context);

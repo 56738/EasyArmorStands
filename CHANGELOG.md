@@ -14,14 +14,14 @@
     * `easyarmorstands-fabric-api` and `easyarmorstands-neoforge-api`: Fabric and NeoForge API.
     * `easyarmorstands-api`: platform-independent API. The platform-specific API modules include this automatically.
 * The `EasyArmorStands` object can be obtained using `EasyArmorStandsPaper.getInstance()`,
-  `EasyArmorStandsFabric.get()` or `EasyArmorStandsNeoForge.get()`.
-    * Those also provide `.adapter()` which can be used to translate between native and EasyArmorStands types.
+  `EasyArmorStandsFabric.getInstance()` or `EasyArmorStandsNeoForge.getInstance()`.
+    * Those also provide `getAdapter()` which can be used to translate between native and EasyArmorStands types.
 * Reworked the property API:
     * `PropertyType` only identifies a property. Its name, formatter and permission are registered separately as a
       `PropertyTypeDefinition` in the `PropertyTypeRegistry`.
     * Elements provide their properties by registering a `ValueAccessor` for each property type.
     * Changing a property throws a `ValueChangeException` which explains why the change failed.
-    * The built-in value formatters are available from `EasyArmorStands.valueFormatters()`.
+    * The built-in value formatters are available from `EasyArmorStands.getValueFormatters()`.
 * Reworked the editor API:
     * Layers are updated every tick with a `LayerContext` and add their shapes, buttons, inputs and text to it.
       Anything that isn't added again is removed automatically.
@@ -30,6 +30,6 @@
     * Particles were renamed to shapes (`me.m56738.easyarmorstands.api.shape`). Shapes are drawn using the context
       instead of being created and shown manually.
     * `Node` was removed. Layers add buttons directly, and the handles of tools are created using
-      `Session.toolHandleProvider()`.
+      `Session.getToolHandleProvider()`.
     * Selectable elements implement `createSelector`, which decides how the element is shown in the selection layer.
       `Session.createElementSelector` creates the default selector consisting of a single button.

@@ -34,7 +34,7 @@ public class ResolvableProfileHandler implements ButtonHandler {
 
     @Override
     public void onClick(MenuClickContext context) {
-        PlatformPlayer player = PlatformTypes.internal(context.player());
+        PlatformPlayer player = PlatformTypes.internal(context.getPlayer());
         if (context.isShiftClick()) {
             eas.getClipboard(player).handlePropertyShiftClick(property);
         } else if (context.isLeftClick()) {
