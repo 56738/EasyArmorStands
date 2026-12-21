@@ -6,8 +6,8 @@ import me.m56738.easyarmorstands.api.Axis;
 import me.m56738.easyarmorstands.api.editor.EyeRay;
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.button.Button;
-import me.m56738.easyarmorstands.api.editor.button.ButtonResult;
 import me.m56738.easyarmorstands.api.editor.context.ButtonDrawContext;
+import me.m56738.easyarmorstands.api.editor.context.ButtonHitContext;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.api.property.type.ArmorStandPropertyTypes;
@@ -22,8 +22,6 @@ import org.joml.Math;
 import org.joml.Quaterniond;
 import org.joml.Vector3d;
 import org.joml.Vector3dc;
-
-import java.util.function.Consumer;
 
 public class ArmorStandPartButton implements Button {
     private final Session session;
@@ -69,11 +67,11 @@ public class ArmorStandPartButton implements Button {
     }
 
     @Override
-    public void intersect(EyeRay ray, Consumer<ButtonResult> results) {
+    public void intersect(EyeRay ray, ButtonHitContext hits) {
         update();
         Vector3dc intersection = ray.intersectLine(start, end, scale);
         if (intersection != null) {
-            results.accept(ButtonResult.of(intersection));
+            hits.hit(intersection);
         }
     }
 
@@ -85,6 +83,6 @@ public class ArmorStandPartButton implements Button {
                 .setAxis(Axis.Y)
                 .setLength(center.distance(end) * 2)
                 .setWidth(Util.LINE_WIDTH * scale)
-                .setColor(Button.color(context, ShapeColor.WHITE));
+                .setColor(context.color(ShapeColor.WHITE));
     }
 }

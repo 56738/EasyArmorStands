@@ -6,7 +6,6 @@ import de.oliver.fancyholograms.api.hologram.Hologram;
 import me.m56738.easyarmorstands.addon.fancyholograms.FancyHologramsAddon;
 import me.m56738.easyarmorstands.addon.fancyholograms.editor.layer.HologramRootLayer;
 import me.m56738.easyarmorstands.api.editor.Session;
-import me.m56738.easyarmorstands.api.editor.button.PointButton;
 import me.m56738.easyarmorstands.api.editor.layer.Layer;
 import me.m56738.easyarmorstands.api.editor.tool.ToolProvider;
 import me.m56738.easyarmorstands.api.element.DestroyableElement;
@@ -60,7 +59,7 @@ public class HologramElement implements SelectableElement, DestroyableElement, E
     @Override
     public ElementSelector createSelector(Session session) {
         ToolProvider tools = getTools(properties);
-        return session.createElementSelector(this, new PointButton(session, tools.position(), tools.rotation()));
+        return session.createElementSelector(this, session.buttonProvider().point(tools.position(), tools.rotation()));
     }
 
     @Override

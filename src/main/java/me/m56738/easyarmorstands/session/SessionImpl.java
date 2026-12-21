@@ -5,7 +5,7 @@ import me.m56738.easyarmorstands.api.editor.EyeRay;
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.button.Button;
 import me.m56738.easyarmorstands.api.editor.button.ButtonHandlerContext;
-import me.m56738.easyarmorstands.api.editor.button.ButtonResult;
+import me.m56738.easyarmorstands.api.editor.button.ButtonProvider;
 import me.m56738.easyarmorstands.api.editor.context.ClickContext;
 import me.m56738.easyarmorstands.api.editor.context.ScopeKey;
 import me.m56738.easyarmorstands.api.editor.handle.ToolHandleProvider;
@@ -28,6 +28,7 @@ import me.m56738.easyarmorstands.platform.PlatformTypes;
 import me.m56738.easyarmorstands.platform.api.util.Location;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import me.m56738.easyarmorstands.property.TrackedPropertyContainer;
+import me.m56738.easyarmorstands.session.context.ButtonHitContextImpl;
 import me.m56738.easyarmorstands.session.context.ClickContextImpl;
 import me.m56738.easyarmorstands.session.context.LayerContextImpl;
 import me.m56738.easyarmorstands.session.context.LayerContextImpl.ButtonEntry;
@@ -72,6 +73,7 @@ public final class SessionImpl implements Session {
     private final EasyArmorStandsCommon eas;
     private final SessionSnapper snapper;
     private final ShapeManager shapes;
+    private final ButtonProvider buttonProvider = new ButtonProviderImpl(this);
     private final ToolHandleProvider toolHandleProvider = new ToolHandleProviderImpl(this);
     private final LayerProvider layerProvider;
     private final InputProvider inputProvider;
@@ -260,27 +262,25 @@ public final class SessionImpl implements Session {
         int bestPriority = Integer.MIN_VALUE;
         double bestDistance = Double.POSITIVE_INFINITY;
         EyeRay ray = eyeRay();
-        List<ButtonResult> results = new ArrayList<>();
+        List<ButtonHitContextImpl.Hit> hits = new ArrayList<>();
         for (LayerContextImpl.Entry entry : context.getEntries()) {
-            if (!(entry instanceof ButtonEntry buttonEntry)) {
+            if (entry instanceof ButtonEntry buttonEntry) {
+                buttonEntry.button().intersect(ray, new ButtonHitContextImpl(buttonEntry, hits));
+            }
+        }
+        for (ButtonHitContextImpl.Hit hit : hits) {
+            Vector3dc position = hit.getPosition();
+            int priority = hit.getPriority();
+            if (priority < bestPriority) {
                 continue;
             }
-            buttonEntry.button().intersect(ray, results::add);
-            for (ButtonResult result : results) {
-                Vector3dc position = result.position();
-                int priority = result.priority();
-                if (priority < bestPriority) {
-                    continue;
-                }
-                double distance = position.distanceSquared(ray.origin());
-                if (priority > bestPriority || distance < bestDistance) {
-                    focusedButton = buttonEntry;
-                    focusedCursor = position;
-                    bestPriority = priority;
-                    bestDistance = distance;
-                }
+            double distance = position.distanceSquared(ray.origin());
+            if (priority > bestPriority || distance < bestDistance) {
+                focusedButton = hit.getButton();
+                focusedCursor = position;
+                bestPriority = priority;
+                bestDistance = distance;
             }
-            results.clear();
         }
 
         List<Input> focusedInputs = new ArrayList<>();
@@ -480,6 +480,11 @@ public final class SessionImpl implements Session {
 
     private Matrix4dc eyeMatrix(Location eyeLocation) {
         return Util.toMatrix4d(eyeLocation);
+    }
+
+    @Override
+    public @NotNull ButtonProvider buttonProvider() {
+        return buttonProvider;
     }
 
     @Override

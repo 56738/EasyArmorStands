@@ -2,7 +2,6 @@ package me.m56738.easyarmorstands.editor.tool.handle;
 
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.button.Button;
-import me.m56738.easyarmorstands.api.editor.button.PointButton;
 import me.m56738.easyarmorstands.api.editor.layer.Layer;
 import me.m56738.easyarmorstands.api.editor.tool.MoveTool;
 import me.m56738.easyarmorstands.api.shape.ShapeColor;
@@ -20,10 +19,9 @@ public class MoveToolHandle extends AbstractToolHandle<MoveTool> {
 
     @Override
     public Button createButton() {
-        PointButton button = new PointButton(getSession(), getTool(), getTool());
-        button.setPriority(priority);
-        button.setColor(getColor());
-        return button;
+        return getSession().buttonProvider().point(getTool(), getTool())
+                .setPriority(priority)
+                .setColor(getColor());
     }
 
     @Override

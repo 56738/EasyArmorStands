@@ -44,9 +44,9 @@ public class BoxResizeButtons {
         RotationProvider rotationProvider = RotationProvider.identity();
         ShapeColor color = ShapeColor.AQUA;
         BoxResizeTool tool = new BoxResizeTool(editor, positionProvider, rotationProvider, axis, end);
-        PointButton button = new PointButton(session, tool, tool);
-        button.setPriority(2);
-        button.setColor(color);
+        PointButton button = session.buttonProvider().point(tool, tool)
+                .setPriority(2)
+                .setColor(color);
         ButtonHandler handler = new BoxResizeButtonHandler(session, name.color(NamedTextColor.AQUA), color, tool);
         buttons.add(new Entry(button, handler));
     }

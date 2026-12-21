@@ -5,7 +5,6 @@ import me.m56738.easyarmorstands.api.ArmorStandPart;
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.button.Button;
 import me.m56738.easyarmorstands.api.editor.button.ButtonHandler;
-import me.m56738.easyarmorstands.api.editor.button.PointButton;
 import me.m56738.easyarmorstands.api.editor.context.InteractiveDrawContext;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.editor.EntityPositionProvider;
@@ -52,11 +51,10 @@ public class ArmorStandButtons {
     }
 
     private Button createPositionButton() {
-        PointButton button = new PointButton(session,
-                new EntityPositionProvider(properties, new ArmorStandOffsetProvider(element, properties)),
-                new ArmorStandRotationProvider(properties));
-        button.setPriority(1);
-        return button;
+        return session.buttonProvider()
+                .point(new EntityPositionProvider(properties, new ArmorStandOffsetProvider(element, properties)),
+                        new ArmorStandRotationProvider(properties))
+                .setPriority(1);
     }
 
     private Button createPartButton(ArmorStandPart part) {

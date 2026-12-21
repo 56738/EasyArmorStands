@@ -4,8 +4,8 @@ import me.m56738.easyarmorstands.api.Axis;
 import me.m56738.easyarmorstands.api.editor.EyeRay;
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.button.Button;
-import me.m56738.easyarmorstands.api.editor.button.ButtonResult;
 import me.m56738.easyarmorstands.api.editor.context.ButtonDrawContext;
+import me.m56738.easyarmorstands.api.editor.context.ButtonHitContext;
 import me.m56738.easyarmorstands.api.editor.tool.AxisTool;
 import me.m56738.easyarmorstands.api.shape.ShapeColor;
 import me.m56738.easyarmorstands.util.Util;
@@ -13,8 +13,6 @@ import org.joml.Quaterniond;
 import org.joml.Quaterniondc;
 import org.joml.Vector3d;
 import org.joml.Vector3dc;
-
-import java.util.function.Consumer;
 
 public class AxisToolButton implements Button {
     private final Session session;
@@ -48,11 +46,11 @@ public class AxisToolButton implements Button {
     }
 
     @Override
-    public void intersect(EyeRay ray, Consumer<ButtonResult> results) {
+    public void intersect(EyeRay ray, ButtonHitContext hits) {
         update();
         Vector3dc intersection = ray.intersectLine(negativeEnd, positiveEnd, scale);
         if (intersection != null) {
-            results.accept(ButtonResult.of(intersection));
+            hits.hit(intersection);
         }
     }
 
@@ -62,7 +60,7 @@ public class AxisToolButton implements Button {
                 .setCenter(position)
                 .setRotation(rotation)
                 .setAxis(axis)
-                .setColor(Button.color(context, color))
+                .setColor(context.color(color))
                 .setLength(length * scale)
                 .setWidth(Util.LINE_WIDTH * scale);
     }

@@ -2,6 +2,7 @@ package me.m56738.easyarmorstands.api.editor;
 
 import me.m56738.easyarmorstands.api.EasyArmorStands;
 import me.m56738.easyarmorstands.api.editor.button.Button;
+import me.m56738.easyarmorstands.api.editor.button.ButtonProvider;
 import me.m56738.easyarmorstands.api.editor.handle.ToolHandleProvider;
 import me.m56738.easyarmorstands.api.editor.input.InputProvider;
 import me.m56738.easyarmorstands.api.editor.layer.Layer;
@@ -85,6 +86,9 @@ public interface Session {
     @Deprecated
     @Contract(pure = true)
     @NotNull PropertyContainer properties(@NotNull Element element);
+
+    @Contract(pure = true)
+    @NotNull ButtonProvider buttonProvider();
 
     @Contract(pure = true)
     @NotNull ToolHandleProvider toolHandleProvider();

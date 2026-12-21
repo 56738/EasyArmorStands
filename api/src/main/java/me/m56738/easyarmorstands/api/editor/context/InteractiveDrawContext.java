@@ -12,8 +12,12 @@ import org.jspecify.annotations.NullMarked;
 @ApiStatus.NonExtendable
 public interface InteractiveDrawContext extends DrawContext {
     /**
-     * Adds a button. If the player looks at it, the inputs of its handler are added at this point, so the order of
-     * buttons and inputs determines which input handles a click.
+     * Adds a button for the current tick. Buttons which are not added during a tick are removed.
+     * <p>
+     * Each tick, every button is {@linkplain Button#intersect intersected} with the eye ray. The button with the
+     * highest priority hit is focused; if several hits have the same priority, the one closest to the player wins.
+     * The {@linkplain ButtonHandler#onUpdate inputs of the focused button's handler} are placed where the button was
+     * added, so they take precedence over inputs which are added after it (see {@link LayerContext#input}).
      */
     void button(Button button, ButtonHandler handler);
 }

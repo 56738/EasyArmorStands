@@ -2,7 +2,6 @@ package me.m56738.easyarmorstands.editor.tool.handle;
 
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.button.Button;
-import me.m56738.easyarmorstands.api.editor.button.PointButton;
 import me.m56738.easyarmorstands.api.editor.layer.Layer;
 import me.m56738.easyarmorstands.api.editor.tool.ScaleTool;
 import me.m56738.easyarmorstands.api.shape.ShapeColor;
@@ -20,10 +19,9 @@ public class ScaleToolHandle extends AbstractToolHandle<ScaleTool> {
 
     @Override
     public Button createButton() {
-        PointButton button = new PointButton(getSession(), getTool(), getTool());
-        button.setColor(getColor());
-        button.setPriority(priority);
-        return button;
+        return getSession().buttonProvider().point(getTool(), getTool())
+                .setColor(getColor())
+                .setPriority(priority);
     }
 
     @Override

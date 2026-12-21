@@ -2,7 +2,6 @@ package me.m56738.easyarmorstands.element;
 
 import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.editor.Session;
-import me.m56738.easyarmorstands.api.editor.button.BoundingBoxButton;
 import me.m56738.easyarmorstands.api.editor.button.Button;
 import me.m56738.easyarmorstands.api.editor.layer.Layer;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
@@ -29,7 +28,7 @@ public class DisplayElement<T extends PlatformDisplay> extends SimpleEntityEleme
     @Override
     protected Button createButton(Session session) {
         PropertyContainer properties = getProperties();
-        return new BoundingBoxButton(session, this,
+        return session.buttonProvider().boundingBox(this,
                 new EntityPositionProvider(properties, getOffsetProvider(properties)),
                 new DisplayRotationProvider(properties));
     }

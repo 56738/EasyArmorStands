@@ -2,7 +2,6 @@ package me.m56738.easyarmorstands.element;
 
 import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.editor.Session;
-import me.m56738.easyarmorstands.api.editor.button.BoundingBoxButton;
 import me.m56738.easyarmorstands.api.editor.button.Button;
 import me.m56738.easyarmorstands.api.editor.layer.Layer;
 import me.m56738.easyarmorstands.api.editor.tool.ToolProvider;
@@ -91,7 +90,7 @@ public class SimpleEntityElement<E extends PlatformEntity> implements Configurab
     }
 
     protected Button createButton(Session session) {
-        return new BoundingBoxButton(session, this,
+        return session.buttonProvider().boundingBox(this,
                 new EntityPositionProvider(properties),
                 RotationProvider.identity());
     }
