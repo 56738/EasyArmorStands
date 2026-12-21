@@ -8,7 +8,6 @@ import me.m56738.easyarmorstands.api.shape.ShapeColor;
 import me.m56738.easyarmorstands.editor.layer.AxisRotateToolLayer;
 import me.m56738.easyarmorstands.editor.tool.button.AxisRotateButton;
 import net.kyori.adventure.text.Component;
-import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3dc;
 
 public class AxisRotateToolHandle extends AbstractToolHandle<AxisRotateTool> {
@@ -27,7 +26,7 @@ public class AxisRotateToolHandle extends AbstractToolHandle<AxisRotateTool> {
     }
 
     @Override
-    public Layer createLayer(@Nullable Vector3dc cursor) {
+    public Layer createLayer(Vector3dc cursor) {
         return new AxisRotateToolLayer(getSession(), getTool(), getTool().start(), radius, length, getName(), getColor(), cursor);
     }
 }

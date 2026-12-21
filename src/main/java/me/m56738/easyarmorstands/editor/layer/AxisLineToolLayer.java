@@ -13,7 +13,6 @@ import me.m56738.easyarmorstands.util.EasMath;
 import me.m56738.easyarmorstands.util.Util;
 import net.kyori.adventure.text.Component;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 import org.joml.Quaterniond;
 import org.joml.Quaterniondc;
 import org.joml.Vector3d;
@@ -33,15 +32,14 @@ public abstract class AxisLineToolLayer extends ToolLayer implements ValueLayer<
     private double lineOffset;
     private double lineWidth;
     private final Cursor3D cursor;
-    private final Vector3d initialCursor = new Vector3d();
-    private final @Nullable Vector3dc clickedCursor;
+    private final Vector3dc initialCursor;
     private final Vector3d temp = new Vector3d();
     private double initialOffset;
     private boolean hasManualInput;
 
-    public AxisLineToolLayer(Session session, ScalarToolSession toolSession, Component name, ShapeColor color, double length, Vector3dc position, Quaterniondc rotation, Axis axis, @Nullable Vector3dc cursor) {
+    public AxisLineToolLayer(Session session, ScalarToolSession toolSession, Component name, ShapeColor color, double length, Vector3dc position, Quaterniondc rotation, Axis axis, Vector3dc cursor) {
         super(session, toolSession, name);
-        this.clickedCursor = cursor != null ? new Vector3d(cursor) : null;
+        this.initialCursor = new Vector3d(cursor);
         this.session = session;
         this.toolSession = toolSession;
         this.length = length;
@@ -53,13 +51,8 @@ public abstract class AxisLineToolLayer extends ToolLayer implements ValueLayer<
         this.cursor = new Cursor3D(session);
     }
 
-    protected Vector3dc getDefaultCursor() {
-        return position;
-    }
-
     @Override
     public void onOpen() {
-        initialCursor.set(clickedCursor != null ? clickedCursor : getDefaultCursor());
         initialOffset = EasMath.getOffsetAlongLine(position, direction, initialCursor);
         cursor.start(initialCursor);
 

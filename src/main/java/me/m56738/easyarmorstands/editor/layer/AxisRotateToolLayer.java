@@ -13,7 +13,6 @@ import me.m56738.easyarmorstands.util.Cursor2D;
 import me.m56738.easyarmorstands.util.Util;
 import net.kyori.adventure.text.Component;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 import org.joml.Quaterniond;
 import org.joml.Quaterniondc;
 import org.joml.Vector3d;
@@ -32,7 +31,7 @@ public class AxisRotateToolLayer extends ToolLayer implements ValueLayer<Double>
     private final Axis axis;
     private final Cursor2D cursor;
     private final Vector3dc position;
-    private final @Nullable Vector3dc initialCursor;
+    private final Vector3dc initialCursor;
     private final Vector3dc direction;
     private final Vector3d initialOffset = new Vector3d();
     private final Vector3d currentOffset = new Vector3d();
@@ -41,9 +40,9 @@ public class AxisRotateToolLayer extends ToolLayer implements ValueLayer<Double>
     private boolean valid;
     private boolean hasManualInput;
 
-    public AxisRotateToolLayer(Session session, AxisRotateTool tool, AxisRotateToolSession toolSession, double radius, double length, Component name, ShapeColor color, @Nullable Vector3dc cursor) {
+    public AxisRotateToolLayer(Session session, AxisRotateTool tool, AxisRotateToolSession toolSession, double radius, double length, Component name, ShapeColor color, Vector3dc cursor) {
         super(session, toolSession, name);
-        this.initialCursor = cursor != null ? new Vector3d(cursor) : null;
+        this.initialCursor = new Vector3d(cursor);
         this.session = session;
         this.toolSession = toolSession;
         this.radius = radius;
@@ -59,7 +58,7 @@ public class AxisRotateToolLayer extends ToolLayer implements ValueLayer<Double>
 
     @Override
     public void onOpen() {
-        cursor.start(position, initialCursor != null ? initialCursor : position, direction);
+        cursor.start(position, initialCursor, direction);
         snappedCursor.set(cursor.get());
         scale = session.getScale(position);
         valid = false;

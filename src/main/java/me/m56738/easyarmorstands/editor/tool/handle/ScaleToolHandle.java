@@ -8,7 +8,6 @@ import me.m56738.easyarmorstands.api.editor.tool.ScaleTool;
 import me.m56738.easyarmorstands.api.shape.ShapeColor;
 import me.m56738.easyarmorstands.editor.layer.ScaleToolLayer;
 import net.kyori.adventure.text.Component;
-import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3dc;
 
 public class ScaleToolHandle extends AbstractToolHandle<ScaleTool> {
@@ -28,7 +27,7 @@ public class ScaleToolHandle extends AbstractToolHandle<ScaleTool> {
     }
 
     @Override
-    public Layer createLayer(@Nullable Vector3dc cursor) {
+    public Layer createLayer(Vector3dc cursor) {
         return new ScaleToolLayer(getSession(), getTool().start(), getName(), getColor(), getTool().getPosition(), cursor);
     }
 }

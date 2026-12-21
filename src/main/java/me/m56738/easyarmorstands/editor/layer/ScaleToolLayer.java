@@ -13,7 +13,6 @@ import me.m56738.easyarmorstands.util.Cursor3D;
 import me.m56738.easyarmorstands.util.Util;
 import net.kyori.adventure.text.Component;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3d;
 import org.joml.Vector3dc;
 
@@ -22,7 +21,7 @@ public class ScaleToolLayer extends ToolLayer implements ValueLayer<Double> {
     protected final Session session;
     protected final ScaleToolSession toolSession;
     private final Vector3dc position;
-    private final @Nullable Vector3dc initialCursor;
+    private final Vector3dc initialCursor;
     private final ShapeColor color;
     private final Cursor3D cursor;
     private final Vector3d delta = new Vector3d();
@@ -34,12 +33,12 @@ public class ScaleToolLayer extends ToolLayer implements ValueLayer<Double> {
     private boolean active;
     private boolean hasManualInput;
 
-    public ScaleToolLayer(Session session, ScaleToolSession toolSession, Component name, ShapeColor color, Vector3dc position, @Nullable Vector3dc cursor) {
+    public ScaleToolLayer(Session session, ScaleToolSession toolSession, Component name, ShapeColor color, Vector3dc position, Vector3dc cursor) {
         super(session, toolSession, name);
         this.session = session;
         this.toolSession = toolSession;
         this.position = new Vector3d(position);
-        this.initialCursor = cursor != null ? new Vector3d(cursor) : null;
+        this.initialCursor = new Vector3d(cursor);
         this.color = color;
         this.cursor = new Cursor3D(session);
     }
@@ -53,7 +52,7 @@ public class ScaleToolLayer extends ToolLayer implements ValueLayer<Double> {
 
     @Override
     public void onOpen() {
-        cursor.start(initialCursor != null ? initialCursor : session.eyeRay().point(1));
+        cursor.start(initialCursor);
         distance = cursor.get().distance(position);
 
         cursorLineColor = ShapeColor.GRAY;

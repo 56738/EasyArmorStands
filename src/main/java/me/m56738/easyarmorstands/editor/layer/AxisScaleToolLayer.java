@@ -5,12 +5,11 @@ import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.tool.AxisScaleToolSession;
 import me.m56738.easyarmorstands.api.shape.ShapeColor;
 import net.kyori.adventure.text.Component;
-import org.jetbrains.annotations.Nullable;
 import org.joml.Quaterniondc;
 import org.joml.Vector3dc;
 
 public class AxisScaleToolLayer extends AxisLineToolLayer {
-    public AxisScaleToolLayer(Session session, AxisScaleToolSession toolSession, Component name, ShapeColor color, double length, Vector3dc position, Quaterniondc rotation, Axis axis, @Nullable Vector3dc cursor) {
+    public AxisScaleToolLayer(Session session, AxisScaleToolSession toolSession, Component name, ShapeColor color, double length, Vector3dc position, Quaterniondc rotation, Axis axis, Vector3dc cursor) {
         super(session, toolSession, name, color, length, position, rotation, axis, cursor);
     }
 

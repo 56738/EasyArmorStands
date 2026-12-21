@@ -8,7 +8,6 @@ import me.m56738.easyarmorstands.api.editor.tool.MoveTool;
 import me.m56738.easyarmorstands.api.shape.ShapeColor;
 import me.m56738.easyarmorstands.editor.layer.MoveToolLayer;
 import net.kyori.adventure.text.Component;
-import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3dc;
 
 public class MoveToolHandle extends AbstractToolHandle<MoveTool> {
@@ -28,7 +27,7 @@ public class MoveToolHandle extends AbstractToolHandle<MoveTool> {
     }
 
     @Override
-    public Layer createLayer(@Nullable Vector3dc cursor) {
+    public Layer createLayer(Vector3dc cursor) {
         return new MoveToolLayer(getSession(), getTool().start(), getName(), getTool().getPosition());
     }
 }
