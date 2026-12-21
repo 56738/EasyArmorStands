@@ -9,7 +9,7 @@ import me.m56738.easyarmorstands.api.editor.button.ButtonFactory;
 import me.m56738.easyarmorstands.api.editor.context.ClickContext;
 import me.m56738.easyarmorstands.api.editor.context.ScopeKey;
 import me.m56738.easyarmorstands.api.editor.handle.ToolHandleFactory;
-import me.m56738.easyarmorstands.api.editor.input.Category;
+import me.m56738.easyarmorstands.api.editor.input.InputCategory;
 import me.m56738.easyarmorstands.api.editor.input.Input;
 import me.m56738.easyarmorstands.api.editor.input.InputFactory;
 import me.m56738.easyarmorstands.api.editor.layer.ElementLayer;
@@ -82,7 +82,7 @@ public final class SessionImpl implements Session {
     private Component currentActionBar = Component.empty();
     private int overlayTicks;
     private boolean toolRequired;
-    private Category inputCategory = Category.PRIMARY;
+    private InputCategory inputCategory = InputCategory.PRIMARY;
     private boolean hasSecondaryInputs;
     private @Nullable EyeRay eyeRay;
 
@@ -306,15 +306,15 @@ public final class SessionImpl implements Session {
 
         hasSecondaryInputs = false;
         for (Input input : inputs) {
-            if (input.getCategory() == Category.SECONDARY) {
+            if (input.getCategory() == InputCategory.SECONDARY) {
                 hasSecondaryInputs = true;
                 break;
             }
         }
 
-        inputCategory = Category.PRIMARY;
+        inputCategory = InputCategory.PRIMARY;
         if (player.isSneaking() && hasSecondaryInputs) {
-            inputCategory = Category.SECONDARY;
+            inputCategory = InputCategory.SECONDARY;
         }
 
         Set<Input> availableInputs = new HashSet<>();
@@ -386,7 +386,7 @@ public final class SessionImpl implements Session {
             }
         }
 
-        if (inputCategory == Category.PRIMARY && hasSecondaryInputs) {
+        if (inputCategory == InputCategory.PRIMARY && hasSecondaryInputs) {
             builder.append(createInput(config, config.sneakKey, Component.translatable("easyarmorstands.input.more"), Style.style(NamedTextColor.GRAY)));
         }
 

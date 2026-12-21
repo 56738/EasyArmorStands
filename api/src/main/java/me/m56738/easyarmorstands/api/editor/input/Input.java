@@ -33,8 +33,8 @@ public interface Input {
      *
      * @return the category
      */
-    default Category getCategory() {
-        return Category.PRIMARY;
+    default InputCategory getCategory() {
+        return InputCategory.PRIMARY;
     }
 
     /**
