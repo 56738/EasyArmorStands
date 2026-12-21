@@ -4,14 +4,14 @@ import de.oliver.fancyholograms.api.data.BlockHologramData;
 import de.oliver.fancyholograms.api.hologram.Hologram;
 import me.m56738.easyarmorstands.api.property.ValueAccessor;
 import me.m56738.easyarmorstands.platform.api.block.BlockData;
-import me.m56738.easyarmorstands.platform.paper.api.PaperNativeAdapter;
+import me.m56738.easyarmorstands.platform.paper.api.PaperPlatformAdapter;
 
 public class BlockHologramBlockAccessor implements ValueAccessor<BlockData> {
-    private final PaperNativeAdapter adapter;
+    private final PaperPlatformAdapter adapter;
     private final Hologram hologram;
     private final BlockHologramData data;
 
-    public BlockHologramBlockAccessor(PaperNativeAdapter adapter, Hologram hologram, BlockHologramData data) {
+    public BlockHologramBlockAccessor(PaperPlatformAdapter adapter, Hologram hologram, BlockHologramData data) {
         this.adapter = adapter;
         this.hologram = hologram;
         this.data = data;

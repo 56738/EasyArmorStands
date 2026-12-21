@@ -7,18 +7,18 @@ import me.m56738.easyarmorstands.api.element.ElementDiscoveryEntry;
 import me.m56738.easyarmorstands.api.element.ElementDiscoverySource;
 import me.m56738.easyarmorstands.api.util.BoundingBox;
 import me.m56738.easyarmorstands.platform.api.world.World;
-import me.m56738.easyarmorstands.platform.paper.api.PaperNativeAdapter;
+import me.m56738.easyarmorstands.platform.paper.api.PaperPlatformAdapter;
 import org.bukkit.Location;
 import org.joml.Vector3d;
 
 import java.util.function.Consumer;
 
 public class HologramElementDiscoverySource implements ElementDiscoverySource {
-    private final PaperNativeAdapter adapter;
+    private final PaperPlatformAdapter adapter;
     private final HologramElementType type;
     private final HologramManager manager;
 
-    public HologramElementDiscoverySource(PaperNativeAdapter adapter, HologramElementType type, HologramManager manager) {
+    public HologramElementDiscoverySource(PaperPlatformAdapter adapter, HologramElementType type, HologramManager manager) {
         this.adapter = adapter;
         this.type = type;
         this.manager = manager;

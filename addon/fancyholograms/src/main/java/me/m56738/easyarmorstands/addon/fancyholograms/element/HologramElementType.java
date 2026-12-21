@@ -32,7 +32,7 @@ import me.m56738.easyarmorstands.api.property.type.ItemDisplayPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.TextDisplayPropertyTypes;
 import me.m56738.easyarmorstands.paper.api.EasyArmorStandsPaper;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
-import me.m56738.easyarmorstands.platform.paper.api.PaperNativeAdapter;
+import me.m56738.easyarmorstands.platform.paper.api.PaperPlatformAdapter;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
 import org.jspecify.annotations.Nullable;
@@ -54,7 +54,7 @@ public class HologramElementType implements ElementType {
     public HologramElement getElement(Hologram hologram) {
         HologramElement element = new HologramElement(eas, this, manager, hologram, addon);
         HologramData data = hologram.getData();
-        PaperNativeAdapter adapter = eas.getAdapter();
+        PaperPlatformAdapter adapter = eas.getAdapter();
         element.getProperties().register(HologramPropertyTypes.DATA, new HologramDataAccessor(hologram));
         element.getProperties().register(EntityPropertyTypes.LOCATION, new HologramLocationAccessor(adapter, hologram));
         if (data instanceof DisplayHologramData) {

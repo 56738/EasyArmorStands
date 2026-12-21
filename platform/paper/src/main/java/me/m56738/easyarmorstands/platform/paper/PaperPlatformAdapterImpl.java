@@ -18,7 +18,7 @@ import me.m56738.easyarmorstands.platform.api.util.Location;
 import me.m56738.easyarmorstands.platform.api.util.MainHand;
 import me.m56738.easyarmorstands.platform.api.util.Rotations;
 import me.m56738.easyarmorstands.platform.api.world.World;
-import me.m56738.easyarmorstands.platform.paper.api.PaperNativeAdapter;
+import me.m56738.easyarmorstands.platform.paper.api.PaperPlatformAdapter;
 import me.m56738.easyarmorstands.platform.paper.block.PaperBlock;
 import me.m56738.easyarmorstands.platform.paper.block.PaperBlockData;
 import me.m56738.easyarmorstands.platform.paper.entity.PaperEntity;
@@ -34,7 +34,7 @@ import org.jspecify.annotations.Nullable;
 
 @NullMarked
 @SuppressWarnings("UnstableApiUsage")
-public class PaperNativeAdapterImpl implements PaperNativeAdapter {
+public class PaperPlatformAdapterImpl implements PaperPlatformAdapter {
     @Override
     public Entity fromNative(org.bukkit.entity.Entity entity) {
         return PaperEntity.fromNative(entity);

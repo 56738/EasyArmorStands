@@ -27,7 +27,7 @@ import org.jetbrains.annotations.ApiStatus;
  * Converts between Minecraft types and the EasyArmorStands types used in the API.
  */
 @ApiStatus.NonExtendable
-public interface ModdedNativeAdapter {
+public interface ModdedPlatformAdapter {
     Entity fromNative(net.minecraft.world.entity.Entity entity);
 
     net.minecraft.world.entity.Entity toNative(Entity entity);

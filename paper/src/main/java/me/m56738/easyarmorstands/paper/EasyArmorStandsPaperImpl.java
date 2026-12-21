@@ -20,9 +20,9 @@ import me.m56738.easyarmorstands.platform.api.inventory.ItemStack;
 import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import me.m56738.easyarmorstands.platform.inventory.PlatformItemStack;
-import me.m56738.easyarmorstands.platform.paper.PaperNativeAdapterImpl;
+import me.m56738.easyarmorstands.platform.paper.PaperPlatformAdapterImpl;
 import me.m56738.easyarmorstands.platform.paper.PaperPlatform;
-import me.m56738.easyarmorstands.platform.paper.api.PaperNativeAdapter;
+import me.m56738.easyarmorstands.platform.paper.api.PaperPlatformAdapter;
 import me.m56738.easyarmorstands.platform.paper.entity.PaperEntity;
 import me.m56738.easyarmorstands.platform.paper.inventory.PaperItemStack;
 import me.m56738.easyarmorstands.platform.reference.Holder;
@@ -41,7 +41,7 @@ public class EasyArmorStandsPaperImpl extends EasyArmorStandsCommon implements E
     private final RegionListenerManager regionPrivilegeManager;
     private final AddonManager addonManager;
     private final PaperEventDispatcher eventDispatcher;
-    private final PaperNativeAdapter adapter = new PaperNativeAdapterImpl();
+    private final PaperPlatformAdapter adapter = new PaperPlatformAdapterImpl();
     private final Holder<BukkitGizmos> gizmos = new Holder<>();
     private final Holder<ShapeProviderFactory> shapeProviderFactory = new Holder<>();
     private final Holder<UpdateManager> updateManager = new Holder<>();
@@ -100,7 +100,7 @@ public class EasyArmorStandsPaperImpl extends EasyArmorStandsCommon implements E
     }
 
     @Override
-    public PaperNativeAdapter getAdapter() {
+    public PaperPlatformAdapter getAdapter() {
         return adapter;
     }
 

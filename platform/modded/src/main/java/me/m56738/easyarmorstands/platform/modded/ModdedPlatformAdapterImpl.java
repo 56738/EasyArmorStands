@@ -16,7 +16,7 @@ import me.m56738.easyarmorstands.platform.api.profile.Profile;
 import me.m56738.easyarmorstands.platform.api.util.MainHand;
 import me.m56738.easyarmorstands.platform.api.util.Rotations;
 import me.m56738.easyarmorstands.platform.api.world.World;
-import me.m56738.easyarmorstands.platform.modded.api.ModdedNativeAdapter;
+import me.m56738.easyarmorstands.platform.modded.api.ModdedPlatformAdapter;
 import me.m56738.easyarmorstands.platform.modded.block.ModdedBlock;
 import me.m56738.easyarmorstands.platform.modded.block.ModdedBlockData;
 import me.m56738.easyarmorstands.platform.modded.entity.ModdedEntity;
@@ -35,7 +35,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked
-public record ModdedNativeAdapterImpl(ModdedPlatform platform) implements ModdedNativeAdapter {
+public record ModdedPlatformAdapterImpl(ModdedPlatform platform) implements ModdedPlatformAdapter {
     @Override
     public Entity fromNative(net.minecraft.world.entity.Entity entity) {
         return ModdedEntity.fromNative(platform, entity);

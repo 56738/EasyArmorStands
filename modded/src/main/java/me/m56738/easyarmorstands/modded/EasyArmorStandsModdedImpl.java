@@ -13,9 +13,9 @@ import me.m56738.easyarmorstands.platform.api.inventory.ItemStack;
 import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import me.m56738.easyarmorstands.platform.inventory.PlatformItemStack;
-import me.m56738.easyarmorstands.platform.modded.ModdedNativeAdapterImpl;
+import me.m56738.easyarmorstands.platform.modded.ModdedPlatformAdapterImpl;
 import me.m56738.easyarmorstands.platform.modded.ModdedPlatform;
-import me.m56738.easyarmorstands.platform.modded.api.ModdedNativeAdapter;
+import me.m56738.easyarmorstands.platform.modded.api.ModdedPlatformAdapter;
 import me.m56738.easyarmorstands.platform.modded.entity.ModdedEntity;
 import me.m56738.easyarmorstands.platform.modded.entity.ModdedEntitySnapshot;
 import me.m56738.easyarmorstands.platform.modded.inventory.ModdedItemStack;
@@ -37,7 +37,7 @@ public abstract class EasyArmorStandsModdedImpl extends EasyArmorStandsCommon im
     public static final ComponentLogger LOGGER = ComponentLogger.logger("EasyArmorStands");
 
     private final ModdedPlatform platform;
-    private final ModdedNativeAdapter adapter;
+    private final ModdedPlatformAdapter adapter;
     private final ClassLoader classLoader;
     private final ModdedServerGizmos gizmos;
     private final Holder<ShapeProviderFactory> shapeProviderFactory;
@@ -46,7 +46,7 @@ public abstract class EasyArmorStandsModdedImpl extends EasyArmorStandsCommon im
     public EasyArmorStandsModdedImpl(TranslationManager translationManager, ModdedPlatform platform, ModdedServerGizmos gizmos, ClassLoader classLoader) {
         super(translationManager, platform);
         this.platform = platform;
-        this.adapter = new ModdedNativeAdapterImpl(platform);
+        this.adapter = new ModdedPlatformAdapterImpl(platform);
         this.classLoader = classLoader;
         this.gizmos = gizmos;
         this.shapeProviderFactory = Holder.of(new ModdedShapeProviderFactory(gizmos));
@@ -64,7 +64,7 @@ public abstract class EasyArmorStandsModdedImpl extends EasyArmorStandsCommon im
     }
 
     @Override
-    public ModdedNativeAdapter getAdapter() {
+    public ModdedPlatformAdapter getAdapter() {
         return adapter;
     }
 

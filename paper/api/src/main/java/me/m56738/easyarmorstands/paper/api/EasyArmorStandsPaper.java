@@ -2,7 +2,7 @@ package me.m56738.easyarmorstands.paper.api;
 
 import me.m56738.easyarmorstands.api.EasyArmorStands;
 import me.m56738.easyarmorstands.paper.api.region.RegionPrivilegeManager;
-import me.m56738.easyarmorstands.platform.paper.api.PaperNativeAdapter;
+import me.m56738.easyarmorstands.platform.paper.api.PaperPlatformAdapter;
 import org.jetbrains.annotations.Contract;
 import org.jspecify.annotations.NullMarked;
 
@@ -20,5 +20,5 @@ public interface EasyArmorStandsPaper extends EasyArmorStands {
     RegionPrivilegeManager getRegionPrivilegeManager();
 
     @Contract(pure = true)
-    PaperNativeAdapter getAdapter();
+    PaperPlatformAdapter getAdapter();
 }

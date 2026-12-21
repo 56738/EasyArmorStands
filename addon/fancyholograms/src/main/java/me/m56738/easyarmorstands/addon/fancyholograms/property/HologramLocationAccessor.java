@@ -3,13 +3,13 @@ package me.m56738.easyarmorstands.addon.fancyholograms.property;
 import de.oliver.fancyholograms.api.hologram.Hologram;
 import me.m56738.easyarmorstands.api.property.ValueAccessor;
 import me.m56738.easyarmorstands.platform.api.util.Location;
-import me.m56738.easyarmorstands.platform.paper.api.PaperNativeAdapter;
+import me.m56738.easyarmorstands.platform.paper.api.PaperPlatformAdapter;
 
 public class HologramLocationAccessor implements ValueAccessor<Location> {
-    private final PaperNativeAdapter adapter;
+    private final PaperPlatformAdapter adapter;
     private final Hologram hologram;
 
-    public HologramLocationAccessor(PaperNativeAdapter adapter, Hologram hologram) {
+    public HologramLocationAccessor(PaperPlatformAdapter adapter, Hologram hologram) {
         this.adapter = adapter;
         this.hologram = hologram;
     }

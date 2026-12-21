@@ -26,7 +26,7 @@ import org.jspecify.annotations.Nullable;
  */
 @SuppressWarnings("UnstableApiUsage")
 @ApiStatus.NonExtendable
-public interface PaperNativeAdapter {
+public interface PaperPlatformAdapter {
     Entity fromNative(org.bukkit.entity.Entity entity);
 
     org.bukkit.entity.Entity toNative(Entity entity);
