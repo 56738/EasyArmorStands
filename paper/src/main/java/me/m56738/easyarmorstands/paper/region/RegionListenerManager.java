@@ -12,7 +12,7 @@ public class RegionListenerManager implements RegionPrivilegeManager {
     private final Map<RegionPrivilegeChecker, RegionListener> regionListeners = new HashMap<>();
 
     @Override
-    public void registerPrivilegeChecker(Plugin plugin, RegionPrivilegeChecker privilegeChecker) {
+    public void register(Plugin plugin, RegionPrivilegeChecker privilegeChecker) {
         RegionListener listener = new RegionListener(privilegeChecker);
         plugin.getServer().getPluginManager().registerEvents(listener, plugin);
         RegionListener old = regionListeners.put(privilegeChecker, listener);
@@ -22,7 +22,7 @@ public class RegionListenerManager implements RegionPrivilegeManager {
     }
 
     @Override
-    public void unregisterPrivilegeChecker(RegionPrivilegeChecker privilegeChecker) {
+    public void unregister(RegionPrivilegeChecker privilegeChecker) {
         RegionListener listener = regionListeners.remove(privilegeChecker);
         if (listener != null) {
             HandlerList.unregisterAll(listener);

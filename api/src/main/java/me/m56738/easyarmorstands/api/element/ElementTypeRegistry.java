@@ -4,11 +4,14 @@ import net.kyori.adventure.key.Key;
 import org.jspecify.annotations.Nullable;
 
 public interface ElementTypeRegistry {
+    /**
+     * @throws IllegalArgumentException If a type with the same key is already registered.
+     */
     void register(ElementType type);
 
-    @Nullable ElementType getOrNull(Key key);
+    void unregister(ElementType type);
 
-    ElementSpawnRequest spawnRequest(ElementType type);
+    @Nullable ElementType getOrNull(Key key);
 
     default ElementType get(Key key) {
         ElementType elementType = getOrNull(key);
@@ -17,4 +20,6 @@ public interface ElementTypeRegistry {
         }
         return elementType;
     }
+
+    ElementSpawnRequest spawnRequest(ElementType type);
 }

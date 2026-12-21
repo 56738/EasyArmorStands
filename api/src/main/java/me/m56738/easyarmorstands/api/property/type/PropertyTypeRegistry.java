@@ -8,8 +8,12 @@ public interface PropertyTypeRegistry {
     /**
      * Registers the definition of a property type.
      * A property type must be registered before properties of that type can be added to an element.
+     *
+     * @throws IllegalArgumentException If a type with the same key is already registered.
      */
     <T> void register(PropertyType<T> type, PropertyTypeDefinition<T> definition);
+
+    void unregister(PropertyType<?> type);
 
     @Nullable PropertyType<?> getTypeOrNull(Key key);
 

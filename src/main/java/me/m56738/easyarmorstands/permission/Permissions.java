@@ -1,6 +1,5 @@
 package me.m56738.easyarmorstands.permission;
 
-import me.m56738.easyarmorstands.api.property.type.PropertyType;
 import me.m56738.easyarmorstands.api.property.type.PropertyTypeDefinition;
 import me.m56738.easyarmorstands.platform.Platform;
 import me.m56738.easyarmorstands.platform.entity.PlatformEntityType;
@@ -163,8 +162,7 @@ public class Permissions {
             register(entityType, EDIT, "editing", registrar);
         }
 
-        for (PropertyType<?> type : propertyTypeRegistry.getTypes()) {
-            PropertyTypeDefinition<?> definition = propertyTypeRegistry.getDefinition(type);
+        for (PropertyTypeDefinition<?> definition : propertyTypeRegistry.getDefinitions()) {
             String permission = definition.getPermission();
             if (permission != null) {
                 registrar.registerPermission(permission, "Allow editing " + PlainTextComponentSerializer.plainText().serialize(definition.getName()), Map.of());

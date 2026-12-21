@@ -20,7 +20,14 @@ public class ElementTypeRegistryImpl implements ElementTypeRegistry {
 
     @Override
     public void register(ElementType type) {
-        types.put(type.key(), type);
+        if (types.putIfAbsent(type.key(), type) != null) {
+            throw new IllegalArgumentException("Element type already registered: " + type.key().asString());
+        }
+    }
+
+    @Override
+    public void unregister(ElementType type) {
+        types.remove(type.key(), type);
     }
 
     @Override

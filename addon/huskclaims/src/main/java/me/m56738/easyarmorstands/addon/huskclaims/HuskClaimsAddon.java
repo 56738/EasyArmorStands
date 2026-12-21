@@ -32,13 +32,13 @@ public class HuskClaimsAddon implements Addon {
         operationTypeRegistry = registry;
 
         privilegeChecker = new HuskClaimsPrivilegeChecker(api, operationType);
-        eas.getRegionPrivilegeManager().registerPrivilegeChecker(plugin, privilegeChecker);
+        eas.getRegionPrivilegeManager().register(plugin, privilegeChecker);
     }
 
     @Override
     public void disable() {
         if (privilegeChecker != null) {
-            eas.getRegionPrivilegeManager().unregisterPrivilegeChecker(privilegeChecker);
+            eas.getRegionPrivilegeManager().unregister(privilegeChecker);
             privilegeChecker = null;
         }
 

@@ -59,5 +59,7 @@ public class FancyHologramsAddon implements Addon {
             HandlerList.unregisterAll(listener);
             listener = null;
         }
+        eas.getPropertyTypeRegistry().unregister(HologramPropertyTypes.DATA);
+        eas.getPropertyTypeRegistry().unregister(HologramPropertyTypes.TEXT);
     }
 }

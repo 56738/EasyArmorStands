@@ -26,8 +26,22 @@ public class EntityElementProviderRegistryImpl implements EntityElementProviderR
 
     @Override
     public void register(EntityElementProvider provider) {
-        providers.put(provider.key(), provider);
+        if (providers.putIfAbsent(provider.key(), provider) != null) {
+            throw new IllegalArgumentException("Entity element provider already registered: " + provider.key().asString());
+        }
         providersByPriority.get(provider.getPriority()).add(provider);
+    }
+
+    @Override
+    public void unregister(EntityElementProvider provider) {
+        if (providers.remove(provider.key(), provider)) {
+            providersByPriority.get(provider.getPriority()).remove(provider);
+        }
+    }
+
+    @Override
+    public @Nullable EntityElementProvider getOrNull(Key key) {
+        return providers.get(key);
     }
 
     public Element getElement(PlatformEntity entity) {

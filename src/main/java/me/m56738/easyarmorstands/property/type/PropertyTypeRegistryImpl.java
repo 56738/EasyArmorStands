@@ -11,16 +11,23 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.TreeMap;
 
 public class PropertyTypeRegistryImpl implements PropertyTypeRegistry {
-    private final Map<Key, PropertyType<?>> types = new TreeMap<>();
+    private final Map<Key, PropertyType<?>> types = new HashMap<>();
     private final Map<PropertyType<?>, PropertyTypeDefinition<?>> definitions = new HashMap<>();
 
     @Override
     public <T> void register(PropertyType<T> type, PropertyTypeDefinition<T> definition) {
-        types.put(type.key(), type);
+        if (types.putIfAbsent(type.key(), type) != null) {
+            throw new IllegalArgumentException("Property type already registered: " + type.key().asString());
+        }
         definitions.put(type, definition);
+    }
+
+    @Override
+    public void unregister(PropertyType<?> type) {
+        types.remove(type.key());
+        definitions.remove(type);
     }
 
     @Override
@@ -34,8 +41,8 @@ public class PropertyTypeRegistryImpl implements PropertyTypeRegistry {
         return (PropertyTypeDefinition<T>) definitions.get(type);
     }
 
-    public Collection<PropertyType<?>> getTypes() {
-        return Collections.unmodifiableCollection(types.values());
+    public Collection<PropertyTypeDefinition<?>> getDefinitions() {
+        return Collections.unmodifiableCollection(definitions.values());
     }
 
     public Component name(PropertyType<?> type) {

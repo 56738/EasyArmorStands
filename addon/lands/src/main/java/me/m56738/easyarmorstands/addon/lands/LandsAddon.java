@@ -66,13 +66,13 @@ public class LandsAddon implements Addon {
             throw new IllegalStateException("Lands flag was not registered");
         }
         privilegeChecker = new LandsPrivilegeChecker(integration, flag, context.messageFormatter());
-        eas.getRegionPrivilegeManager().registerPrivilegeChecker(plugin, privilegeChecker);
+        eas.getRegionPrivilegeManager().register(plugin, privilegeChecker);
     }
 
     @Override
     public void disable() {
         if (privilegeChecker != null) {
-            eas.getRegionPrivilegeManager().unregisterPrivilegeChecker(privilegeChecker);
+            eas.getRegionPrivilegeManager().unregister(privilegeChecker);
             privilegeChecker = null;
         }
     }
