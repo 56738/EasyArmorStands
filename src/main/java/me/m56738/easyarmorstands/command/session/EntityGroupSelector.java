@@ -4,10 +4,8 @@ import com.mojang.brigadier.Command;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import me.m56738.easyarmorstands.api.editor.Session;
-import me.m56738.easyarmorstands.api.editor.layer.Layer;
-import me.m56738.easyarmorstands.api.element.EditableElement;
+import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.EntityElementResolver;
-import me.m56738.easyarmorstands.api.element.SelectableElement;
 import me.m56738.easyarmorstands.api.property.PropertyContainerFactory;
 import me.m56738.easyarmorstands.command.selection.SelectionResolver;
 import me.m56738.easyarmorstands.config.EasConfig;
@@ -49,7 +47,8 @@ public class EntityGroupSelector<S> {
         int limit = adapter.require(config).editor.selection.group.limit;
         Group group = new Group(adapter.require(propertyContainerFactory), session);
         for (PlatformEntity entity : entities) {
-            if (!(entityElementResolver.resolve(entity) instanceof EditableElement element)) {
+            Element element = entityElementResolver.resolve(entity);
+            if (element == null) {
                 continue;
             }
             if (!accessChecker.canEdit(player, element)) {
@@ -69,12 +68,9 @@ public class EntityGroupSelector<S> {
             source.sendMessage(Message.success("easyarmorstands.success.entity-selected.multiple", Component.text(size)));
         } else if (size == 1) {
             source.sendMessage(Message.success("easyarmorstands.success.entity-selected"));
-            EditableElement element = group.getMembers().iterator().next().getElement();
-            if (element instanceof SelectableElement selectableElement) {
-                Layer layer = selectableElement.createLayer(session);
-                session.pushLayer(layer);
-                return Command.SINGLE_SUCCESS;
-            }
+            Element element = group.getMembers().iterator().next().getElement();
+            session.pushLayer(element.createLayer(session));
+            return Command.SINGLE_SUCCESS;
         } else {
             source.sendMessage(Message.error("easyarmorstands.error.entity-not-found"));
             return 0;

@@ -1,6 +1,6 @@
 package me.m56738.easyarmorstands.paper.api.event;
 
-import me.m56738.easyarmorstands.api.element.DestroyableElement;
+import me.m56738.easyarmorstands.api.element.Element;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Cancellable;
 import org.bukkit.event.HandlerList;
@@ -8,10 +8,10 @@ import org.bukkit.event.player.PlayerEvent;
 
 public class PlayerDestroyElementEvent extends PlayerEvent implements Cancellable {
     private static final HandlerList handlerList = new HandlerList();
-    private final DestroyableElement element;
+    private final Element element;
     private boolean cancelled;
 
-    public PlayerDestroyElementEvent(Player player, DestroyableElement element) {
+    public PlayerDestroyElementEvent(Player player, Element element) {
         super(player);
         this.element = element;
     }
@@ -25,7 +25,7 @@ public class PlayerDestroyElementEvent extends PlayerEvent implements Cancellabl
         return handlerList;
     }
 
-    public DestroyableElement getElement() {
+    public Element getElement() {
         return element;
     }
 

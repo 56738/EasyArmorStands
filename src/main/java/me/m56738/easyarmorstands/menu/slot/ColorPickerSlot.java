@@ -2,7 +2,7 @@ package me.m56738.easyarmorstands.menu.slot;
 
 import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.EasyArmorStands;
-import me.m56738.easyarmorstands.api.element.MenuElement;
+import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.menu.Menu;
 import me.m56738.easyarmorstands.menu.click.MenuClick;
 import me.m56738.easyarmorstands.menu.click.MenuClickInterceptor;
@@ -21,10 +21,10 @@ import java.util.Locale;
 public class ColorPickerSlot implements MenuSlot, MenuClickInterceptor {
     public static final Key KEY = EasyArmorStands.key("color_picker");
     private final EasyArmorStandsCommon eas;
-    private final MenuElement element;
+    private final Element element;
     private boolean active;
 
-    public ColorPickerSlot(EasyArmorStandsCommon eas, MenuElement element) {
+    public ColorPickerSlot(EasyArmorStandsCommon eas, Element element) {
         this.eas = eas;
         this.element = element;
     }

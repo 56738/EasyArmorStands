@@ -2,7 +2,7 @@ package me.m56738.easyarmorstands.group;
 
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.tool.ToolProvider;
-import me.m56738.easyarmorstands.api.element.EditableElement;
+import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.api.util.BoundingBox;
 
@@ -10,16 +10,16 @@ import java.util.Objects;
 
 public class GroupMember {
     private final Session session;
-    private final EditableElement element;
+    private final Element element;
     private final ToolProvider tools;
 
-    public GroupMember(Session session, EditableElement element, PropertyContainer properties) {
+    public GroupMember(Session session, Element element, PropertyContainer properties) {
         this.session = session;
         this.element = element;
         this.tools = element.getTools(properties);
     }
 
-    public EditableElement getElement() {
+    public Element getElement() {
         return element;
     }
 

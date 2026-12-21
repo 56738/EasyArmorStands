@@ -8,12 +8,9 @@ import me.m56738.easyarmorstands.addon.fancyholograms.editor.layer.HologramRootL
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.layer.Layer;
 import me.m56738.easyarmorstands.api.editor.tool.ToolProvider;
-import me.m56738.easyarmorstands.api.element.DestroyableElement;
-import me.m56738.easyarmorstands.api.element.EditableElement;
+import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.ElementSelector;
-import me.m56738.easyarmorstands.api.element.MenuElement;
 import me.m56738.easyarmorstands.api.element.ReferenceFactory;
-import me.m56738.easyarmorstands.api.element.SelectableElement;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.api.property.PropertyRegistry;
 import me.m56738.easyarmorstands.api.util.BoundingBox;
@@ -21,9 +18,10 @@ import me.m56738.easyarmorstands.paper.api.EasyArmorStandsPaper;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
 import net.kyori.adventure.text.Component;
 
-public class HologramElement implements SelectableElement, DestroyableElement, EditableElement, MenuElement {
+public class HologramElement implements Element {
     private static final String EDIT_PERMISSION = "easyarmorstands.fancyholograms.edit";
     private static final String DESTROY_PERMISSION = "easyarmorstands.fancyholograms.destroy";
+    private static final String OPEN_PERMISSION = "easyarmorstands.open";
 
     private final EasyArmorStandsPaper eas;
     private final HologramElementType type;
@@ -70,6 +68,11 @@ public class HologramElement implements SelectableElement, DestroyableElement, E
     @Override
     public ToolProvider getTools(PropertyContainer properties) {
         return new HologramToolProvider(eas.getToolFactory(), properties, hologram.getData() instanceof BlockHologramData);
+    }
+
+    @Override
+    public boolean canOpenMenu(Player player) {
+        return eas.getAdapter().toNative(player).hasPermission(OPEN_PERMISSION);
     }
 
     @Override

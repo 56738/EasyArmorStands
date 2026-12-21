@@ -18,5 +18,5 @@ public interface ElementDiscoveryEntry {
      *
      * @return the discovered element or {@code null}
      */
-    @Nullable SelectableElement getElement();
+    @Nullable Element getElement();
 }

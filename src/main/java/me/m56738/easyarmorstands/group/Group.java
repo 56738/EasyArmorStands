@@ -1,7 +1,7 @@
 package me.m56738.easyarmorstands.group;
 
 import me.m56738.easyarmorstands.api.editor.Session;
-import me.m56738.easyarmorstands.api.element.EditableElement;
+import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.property.PropertyContainerFactory;
 import org.jetbrains.annotations.UnmodifiableView;
 import org.joml.Vector3d;
@@ -21,7 +21,7 @@ public class Group {
         this.session = session;
     }
 
-    public void addMember(EditableElement element) {
+    public void addMember(Element element) {
         addMember(new GroupMember(session, element, propertyContainerFactory.create(element, session.getPlayer())));
     }
 

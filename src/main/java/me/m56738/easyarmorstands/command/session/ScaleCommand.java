@@ -9,7 +9,6 @@ import me.m56738.easyarmorstands.api.editor.tool.ScaleTool;
 import me.m56738.easyarmorstands.api.editor.tool.ScaleToolSession;
 import me.m56738.easyarmorstands.api.editor.tool.ToolContext;
 import me.m56738.easyarmorstands.api.editor.tool.ToolProvider;
-import me.m56738.easyarmorstands.api.element.EditableElement;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
@@ -67,12 +66,9 @@ public class ScaleCommand<S> implements CommandDefinition<S> {
         CommandSource source = adapter.getSource(context);
         double value = adapter.getDouble(context, "value");
         Element element = selectionResolver.element(source);
-        ScaleTool scaleTool = null;
-        if (element instanceof EditableElement editableElement) {
-            PropertyContainer properties = selectionResolver.properties(source, element);
-            ToolProvider tools = editableElement.getTools(properties);
-            scaleTool = tools.scale(ToolContext.of(tools.getPosition(), tools.getRotation()));
-        }
+        PropertyContainer properties = selectionResolver.properties(source, element);
+        ToolProvider tools = element.getTools(properties);
+        ScaleTool scaleTool = tools.scale(ToolContext.of(tools.getPosition(), tools.getRotation()));
         if (scaleTool == null) {
             source.sendMessage(Message.error("easyarmorstands.error.scale-unsupported"));
             return 0;

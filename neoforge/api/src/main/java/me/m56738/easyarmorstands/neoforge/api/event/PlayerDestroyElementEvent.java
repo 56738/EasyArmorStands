@@ -1,19 +1,19 @@
 package me.m56738.easyarmorstands.neoforge.api.event;
 
-import me.m56738.easyarmorstands.api.element.DestroyableElement;
+import me.m56738.easyarmorstands.api.element.Element;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.ICancellableEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 
 public class PlayerDestroyElementEvent extends PlayerEvent implements ICancellableEvent {
-    private final DestroyableElement element;
+    private final Element element;
 
-    public PlayerDestroyElementEvent(Player player, DestroyableElement element) {
+    public PlayerDestroyElementEvent(Player player, Element element) {
         super(player);
         this.element = element;
     }
 
-    public DestroyableElement getElement() {
+    public Element getElement() {
         return element;
     }
 }

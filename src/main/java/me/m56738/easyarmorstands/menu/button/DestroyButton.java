@@ -2,7 +2,7 @@ package me.m56738.easyarmorstands.menu.button;
 
 import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.EasyArmorStands;
-import me.m56738.easyarmorstands.api.element.DestroyableElement;
+import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.menu.button.MenuButton;
 import me.m56738.easyarmorstands.api.menu.button.MenuButtonCategory;
 import me.m56738.easyarmorstands.api.menu.button.MenuIcon;
@@ -17,9 +17,9 @@ import java.util.List;
 public class DestroyButton implements MenuButton {
     private static final Key KEY = EasyArmorStands.key("destroy");
     private final EasyArmorStandsCommon eas;
-    private final DestroyableElement element;
+    private final Element element;
 
-    public DestroyButton(EasyArmorStandsCommon eas, DestroyableElement element) {
+    public DestroyButton(EasyArmorStandsCommon eas, Element element) {
         this.eas = eas;
         this.element = element;
     }

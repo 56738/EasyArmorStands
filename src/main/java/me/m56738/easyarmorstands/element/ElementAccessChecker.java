@@ -1,7 +1,5 @@
 package me.m56738.easyarmorstands.element;
 
-import me.m56738.easyarmorstands.api.element.DestroyableElement;
-import me.m56738.easyarmorstands.api.element.EditableElement;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.ElementType;
 import me.m56738.easyarmorstands.api.property.Property;
@@ -33,21 +31,21 @@ public class ElementAccessChecker {
         return eventDispatcher.dispatchCreateElement(player, type, ImmutablePropertyContainer.of(properties));
     }
 
-    public boolean canDestroy(PlatformPlayer player, DestroyableElement element) {
+    public boolean canDestroy(PlatformPlayer player, Element element) {
         if (!element.canDestroy(player)) {
             return false;
         }
         return eventDispatcher.dispatchDestroyElement(player, element);
     }
 
-    public boolean canEdit(PlatformPlayer player, EditableElement element) {
+    public boolean canEdit(PlatformPlayer player, Element element) {
         if (!element.canEdit(player)) {
             return false;
         }
         return eventDispatcher.dispatchEditElement(player, element);
     }
 
-    public boolean canDiscover(PlatformPlayer player, EditableElement element) {
+    public boolean canDiscover(PlatformPlayer player, Element element) {
         if (!element.canEdit(player)) {
             return false;
         }

@@ -2,7 +2,6 @@ package me.m56738.easyarmorstands.addon.traincarts;
 
 import com.bergerkiller.bukkit.tc.TrainCarts;
 import me.m56738.easyarmorstands.api.element.Element;
-import me.m56738.easyarmorstands.api.element.MenuElement;
 import me.m56738.easyarmorstands.api.menu.button.MenuButton;
 import me.m56738.easyarmorstands.api.menu.button.MenuButtonCategory;
 import me.m56738.easyarmorstands.api.menu.button.MenuIcon;
@@ -68,13 +67,11 @@ public class TrainCartsModelListingButton implements MenuButton {
                     .cancelOnRootRightClick()
                     .show()
                     .thenAccept(result -> {
-                        if (element instanceof MenuElement menuElement) {
-                            if (result.cancelledWithRootRightClick()) {
-                                menuElement.openMenu(context.getPlayer());
-                            } else if (result.success()) {
-                                menuElement.openMenu(context.getPlayer());
-                                player.setItemOnCursor(result.selectedItem());
-                            }
+                        if (result.cancelledWithRootRightClick()) {
+                            element.openMenu(context.getPlayer());
+                        } else if (result.success()) {
+                            element.openMenu(context.getPlayer());
+                            player.setItemOnCursor(result.selectedItem());
                         }
                     });
         });

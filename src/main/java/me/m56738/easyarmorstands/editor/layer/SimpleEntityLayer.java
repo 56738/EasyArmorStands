@@ -5,13 +5,9 @@ import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.context.LayerContext;
 import me.m56738.easyarmorstands.api.editor.handle.ToolHandleSet;
 import me.m56738.easyarmorstands.api.editor.layer.ElementLayer;
-import me.m56738.easyarmorstands.api.element.EditableElement;
 import me.m56738.easyarmorstands.api.element.Element;
-import me.m56738.easyarmorstands.api.element.MenuElement;
 import me.m56738.easyarmorstands.editor.input.OpenElementMenuInput;
 import me.m56738.easyarmorstands.editor.input.ReturnInput;
-import me.m56738.easyarmorstands.permission.Permissions;
-import me.m56738.easyarmorstands.platform.PlatformTypes;
 
 public class SimpleEntityLayer implements ElementLayer {
     private final Session session;
@@ -19,17 +15,17 @@ public class SimpleEntityLayer implements ElementLayer {
     private final boolean allowMenu;
     private final ToolHandleSet tools;
 
-    public SimpleEntityLayer(EasyArmorStandsCommon eas, Session session, EditableElement element) {
+    public SimpleEntityLayer(EasyArmorStandsCommon eas, Session session, Element element) {
         this.session = session;
         this.element = element;
-        this.allowMenu = PlatformTypes.internal(session.getPlayer()).hasPermission(Permissions.OPEN);
+        this.allowMenu = element.canOpenMenu(session.getPlayer());
         this.tools = session.getToolHandleFactory().tools(element.getTools(eas.getPropertyContainerFactory().create(element, session.getPlayer())));
     }
 
     @Override
     public void update(LayerContext context) {
-        if (allowMenu && element instanceof MenuElement) {
-            context.input(new OpenElementMenuInput(session, (MenuElement) element));
+        if (allowMenu) {
+            context.input(new OpenElementMenuInput(session, element));
         }
         tools.update(context);
         context.input(new ReturnInput(session));

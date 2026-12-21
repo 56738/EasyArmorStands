@@ -4,7 +4,6 @@ import me.arcaniax.hdb.api.PlayerClickHeadEvent;
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.SessionManager;
 import me.m56738.easyarmorstands.api.element.Element;
-import me.m56738.easyarmorstands.api.element.MenuElement;
 import me.m56738.easyarmorstands.paper.api.EasyArmorStandsPaper;
 import me.m56738.easyarmorstands.paper.api.event.ElementMenuOpenEvent;
 import org.bukkit.entity.Player;
@@ -42,11 +41,11 @@ public class HeadDatabaseListener implements Listener {
             return;
         }
         Element element = session.getElement();
-        if (!(element instanceof MenuElement)) {
+        if (element == null || !element.canOpenMenu(eas.getAdapter().fromNative(player))) {
             return;
         }
         event.setCancelled(true);
-        ((MenuElement) element).openMenu(eas.getAdapter().fromNative(player));
+        element.openMenu(eas.getAdapter().fromNative(player));
         player.setItemOnCursor(event.getHead());
     }
 }

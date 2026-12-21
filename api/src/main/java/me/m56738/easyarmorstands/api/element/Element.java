@@ -1,20 +1,23 @@
 package me.m56738.easyarmorstands.api.element;
 
 import me.m56738.easyarmorstands.api.EasyArmorStands;
+import me.m56738.easyarmorstands.api.editor.Session;
+import me.m56738.easyarmorstands.api.editor.layer.Layer;
+import me.m56738.easyarmorstands.api.editor.tool.ToolProvider;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
+import me.m56738.easyarmorstands.api.util.BoundingBoxProvider;
+import me.m56738.easyarmorstands.platform.api.entity.Player;
+import net.kyori.adventure.text.Component;
 
 /**
- * Any object with properties.
+ * An object which can be edited.
  * <p>
  * Usually an {@link EntityElement entity}, but it could also be something else.
  */
-public interface Element {
-    /**
-     * The type of this element.
-     *
-     * @return the type
-     */
+public interface Element extends BoundingBoxProvider {
     ElementType getType();
+
+    Component getName();
 
     /**
      * The properties of the element.
@@ -38,4 +41,41 @@ public interface Element {
     ElementReference getReference(ReferenceFactory provider);
 
     boolean isValid();
+
+    boolean canEdit(Player player);
+
+    /**
+     * Returns whether the player may destroy this element. Return {@code false} for elements which can never be
+     * destroyed.
+     */
+    boolean canDestroy(Player player);
+
+    void destroy();
+
+    /**
+     * Returns whether the player may open the menu of this element. Return {@code false} for elements which don't
+     * have a menu.
+     */
+    boolean canOpenMenu(Player player);
+
+    /**
+     * Returns the tools which can be used to edit this element.
+     *
+     * @param properties the properties which the tools should modify
+     */
+    ToolProvider getTools(PropertyContainer properties);
+
+    /**
+     * Creates the selector which shows the element in the element selection layer of the session.
+     *
+     * @see Session#createElementSelector(Element, me.m56738.easyarmorstands.api.editor.button.Button)
+     */
+    ElementSelector createSelector(Session session);
+
+    /**
+     * Creates a layer which allows editing the element.
+     */
+    Layer createLayer(Session session);
+
+    void openMenu(Player player);
 }

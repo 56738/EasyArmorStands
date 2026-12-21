@@ -6,7 +6,6 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.EntityElementResolver;
-import me.m56738.easyarmorstands.api.element.MenuElement;
 import me.m56738.easyarmorstands.command.CommandDefinition;
 import me.m56738.easyarmorstands.command.selection.SelectionResolver;
 import me.m56738.easyarmorstands.message.Message;
@@ -47,11 +46,11 @@ public class OpenCommand<S> implements CommandDefinition<S> {
         CommandSource source = adapter.getSource(context);
         PlatformPlayer player = adapter.requireExecutorPlayer(source);
         Element element = selectionResolver.element(source);
-        if (!(element instanceof MenuElement menuElement)) {
+        if (!element.canOpenMenu(player)) {
             source.sendMessage(Message.error("easyarmorstands.error.menu-unsupported"));
             return 0;
         }
-        menuElement.openMenu(player);
+        element.openMenu(player);
         return Command.SINGLE_SUCCESS;
     }
 
@@ -64,15 +63,15 @@ public class OpenCommand<S> implements CommandDefinition<S> {
             source.sendMessage(Message.error("easyarmorstands.error.unsupported-entity"));
             return 0;
         }
-        if (!(element instanceof MenuElement menuElement)) {
-            source.sendMessage(Message.error("easyarmorstands.error.menu-unsupported"));
-            return 0;
-        }
-        if (!menuElement.canEdit(player)) {
+        if (!element.canEdit(player)) {
             source.sendMessage(Message.error("easyarmorstands.error.cannot-edit"));
             return 0;
         }
-        menuElement.openMenu(player);
+        if (!element.canOpenMenu(player)) {
+            source.sendMessage(Message.error("easyarmorstands.error.menu-unsupported"));
+            return 0;
+        }
+        element.openMenu(player);
         return Command.SINGLE_SUCCESS;
     }
 }

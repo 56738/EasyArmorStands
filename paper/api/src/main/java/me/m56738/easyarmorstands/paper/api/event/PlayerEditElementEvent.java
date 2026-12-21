@@ -1,6 +1,6 @@
 package me.m56738.easyarmorstands.paper.api.event;
 
-import me.m56738.easyarmorstands.api.element.EditableElement;
+import me.m56738.easyarmorstands.api.element.Element;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Cancellable;
 import org.bukkit.event.HandlerList;
@@ -13,10 +13,10 @@ import org.bukkit.event.player.PlayerEvent;
  */
 public class PlayerEditElementEvent extends PlayerEvent implements Cancellable {
     private static final HandlerList handlerList = new HandlerList();
-    private final EditableElement element;
+    private final Element element;
     private boolean cancelled;
 
-    public PlayerEditElementEvent(Player player, EditableElement element) {
+    public PlayerEditElementEvent(Player player, Element element) {
         super(player);
         this.element = element;
     }
@@ -30,7 +30,7 @@ public class PlayerEditElementEvent extends PlayerEvent implements Cancellable {
         return handlerList;
     }
 
-    public EditableElement getElement() {
+    public Element getElement() {
         return element;
     }
 

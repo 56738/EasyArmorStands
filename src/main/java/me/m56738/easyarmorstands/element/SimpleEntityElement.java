@@ -6,11 +6,7 @@ import me.m56738.easyarmorstands.api.editor.button.Button;
 import me.m56738.easyarmorstands.api.editor.layer.Layer;
 import me.m56738.easyarmorstands.api.editor.tool.ToolProvider;
 import me.m56738.easyarmorstands.api.element.ConfigurableEntityElement;
-import me.m56738.easyarmorstands.api.element.DestroyableElement;
-import me.m56738.easyarmorstands.api.element.EditableElement;
 import me.m56738.easyarmorstands.api.element.ElementSelector;
-import me.m56738.easyarmorstands.api.element.MenuElement;
-import me.m56738.easyarmorstands.api.element.SelectableElement;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.api.property.PropertyRegistry;
 import me.m56738.easyarmorstands.api.util.BoundingBox;
@@ -28,7 +24,7 @@ import org.joml.Vector3dc;
 
 import java.util.Objects;
 
-public class SimpleEntityElement<E extends PlatformEntity> implements ConfigurableEntityElement<E>, SelectableElement, MenuElement, DestroyableElement, EditableElement {
+public class SimpleEntityElement<E extends PlatformEntity> implements ConfigurableEntityElement<E> {
     protected final EasyArmorStandsCommon eas;
     private final E entity;
     private final SimpleEntityElementType<E> type;
@@ -97,6 +93,11 @@ public class SimpleEntityElement<E extends PlatformEntity> implements Configurab
     @Override
     public Layer createLayer(Session session) {
         return new SimpleEntityLayer(eas, session, this);
+    }
+
+    @Override
+    public boolean canOpenMenu(Player player) {
+        return PlatformTypes.internal(player).hasPermission(Permissions.OPEN);
     }
 
     @Override

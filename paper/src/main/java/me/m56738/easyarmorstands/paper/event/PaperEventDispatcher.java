@@ -2,8 +2,6 @@ package me.m56738.easyarmorstands.paper.event;
 
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.element.ConfigurableEntityElement;
-import me.m56738.easyarmorstands.api.element.DestroyableElement;
-import me.m56738.easyarmorstands.api.element.EditableElement;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.ElementType;
 import me.m56738.easyarmorstands.api.menu.MenuBuilder;
@@ -35,21 +33,21 @@ public class PaperEventDispatcher implements EventDispatcher {
     }
 
     @Override
-    public boolean dispatchDestroyElement(PlatformPlayer player, DestroyableElement element) {
+    public boolean dispatchDestroyElement(PlatformPlayer player, Element element) {
         PlayerDestroyElementEvent event = new PlayerDestroyElementEvent(PaperPlayer.toNative(player), element);
         Bukkit.getPluginManager().callEvent(event);
         return !event.isCancelled();
     }
 
     @Override
-    public boolean dispatchEditElement(PlatformPlayer player, EditableElement element) {
+    public boolean dispatchEditElement(PlatformPlayer player, Element element) {
         PlayerEditElementEvent event = new PlayerEditElementEvent(PaperPlayer.toNative(player), element);
         Bukkit.getPluginManager().callEvent(event);
         return !event.isCancelled();
     }
 
     @Override
-    public boolean dispatchDiscoverElement(PlatformPlayer player, EditableElement element) {
+    public boolean dispatchDiscoverElement(PlatformPlayer player, Element element) {
         PlayerDiscoverElementEvent event = new PlayerDiscoverElementEvent(PaperPlayer.toNative(player), element);
         Bukkit.getPluginManager().callEvent(event);
         return !event.isCancelled();

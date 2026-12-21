@@ -16,8 +16,6 @@ import me.m56738.easyarmorstands.editor.input.ReturnInput;
 import me.m56738.easyarmorstands.editor.interaction.InteractionBoxEditor;
 import me.m56738.easyarmorstands.editor.layer.PropertyLayer;
 import me.m56738.easyarmorstands.element.InteractionElement;
-import me.m56738.easyarmorstands.permission.Permissions;
-import me.m56738.easyarmorstands.platform.PlatformTypes;
 import me.m56738.easyarmorstands.platform.api.util.Location;
 import org.joml.Vector3dc;
 
@@ -38,7 +36,7 @@ public class InteractionRootLayer extends PropertyLayer implements ElementLayer 
         this.locationProperty = properties().get(EntityPropertyTypes.LOCATION);
         this.widthProperty = properties().get(DisplayPropertyTypes.BOX_WIDTH);
         this.heightProperty = properties().get(DisplayPropertyTypes.BOX_HEIGHT);
-        this.allowMenu = PlatformTypes.internal(session.getPlayer()).hasPermission(Permissions.OPEN);
+        this.allowMenu = element.canOpenMenu(session.getPlayer());
         this.tools = session.getToolHandleFactory().tools(element.getTools(properties()));
         this.resizeButtons = new BoxResizeButtons(session, new InteractionBoxEditor(properties()));
     }

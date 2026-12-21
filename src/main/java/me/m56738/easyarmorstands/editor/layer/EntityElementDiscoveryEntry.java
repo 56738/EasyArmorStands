@@ -2,7 +2,6 @@ package me.m56738.easyarmorstands.editor.layer;
 
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.ElementDiscoveryEntry;
-import me.m56738.easyarmorstands.api.element.SelectableElement;
 import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 
@@ -20,16 +19,12 @@ public class EntityElementDiscoveryEntry implements ElementDiscoveryEntry {
     }
 
     @Override
-    public SelectableElement getElement() {
+    public Element getElement() {
         if (!player.canSee(entity)) {
             return null;
         }
 
-        Element element = source.getElement(entity);
-        if (element instanceof SelectableElement) {
-            return (SelectableElement) element;
-        }
-        return null;
+        return source.getElement(entity);
     }
 
     @Override

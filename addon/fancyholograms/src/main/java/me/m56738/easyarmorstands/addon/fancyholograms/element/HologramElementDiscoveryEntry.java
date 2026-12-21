@@ -1,8 +1,8 @@
 package me.m56738.easyarmorstands.addon.fancyholograms.element;
 
 import de.oliver.fancyholograms.api.hologram.Hologram;
+import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.ElementDiscoveryEntry;
-import me.m56738.easyarmorstands.api.element.SelectableElement;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Objects;
@@ -17,7 +17,7 @@ public class HologramElementDiscoveryEntry implements ElementDiscoveryEntry {
     }
 
     @Override
-    public @Nullable SelectableElement getElement() {
+    public @Nullable Element getElement() {
         return type.getElement(hologram);
     }
 

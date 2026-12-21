@@ -3,8 +3,8 @@ package me.m56738.easyarmorstands.editor.input.selection;
 import me.m56738.easyarmorstands.api.editor.context.ClickContext;
 import me.m56738.easyarmorstands.api.editor.input.Category;
 import me.m56738.easyarmorstands.api.editor.input.Input;
+import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.ElementDiscoveryEntry;
-import me.m56738.easyarmorstands.api.element.SelectableElement;
 import me.m56738.easyarmorstands.editor.layer.ElementSelectionLayerImpl;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -15,9 +15,9 @@ public class RemoveElementFromGroupInput implements Input {
     private static final Style STYLE = Style.style(NamedTextColor.RED);
     private final ElementSelectionLayerImpl layer;
     private final ElementDiscoveryEntry discoveryEntry;
-    private final SelectableElement element;
+    private final Element element;
 
-    public RemoveElementFromGroupInput(ElementSelectionLayerImpl layer, ElementDiscoveryEntry discoveryEntry, SelectableElement element) {
+    public RemoveElementFromGroupInput(ElementSelectionLayerImpl layer, ElementDiscoveryEntry discoveryEntry, Element element) {
         this.layer = layer;
         this.discoveryEntry = discoveryEntry;
         this.element = element;

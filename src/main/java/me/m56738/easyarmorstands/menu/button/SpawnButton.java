@@ -6,7 +6,6 @@ import me.m56738.easyarmorstands.api.editor.layer.ElementSelectionLayer;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.ElementSpawnRequest;
 import me.m56738.easyarmorstands.api.element.ElementType;
-import me.m56738.easyarmorstands.api.element.SelectableElement;
 import me.m56738.easyarmorstands.api.menu.button.MenuButton;
 import me.m56738.easyarmorstands.api.menu.button.MenuIcon;
 import me.m56738.easyarmorstands.api.menu.click.MenuClickContext;
@@ -59,10 +58,8 @@ public class SpawnButton implements MenuButton {
             Session session = eas.getSessionManager().getSession(player);
             if (session != null) {
                 ElementSelectionLayer selectionLayer = session.findLayer(ElementSelectionLayer.class);
-                if (selectionLayer != null) {
-                    if (element instanceof SelectableElement) {
-                        selectionLayer.selectElement((SelectableElement) element);
-                    }
+                if (selectionLayer != null && element != null) {
+                    selectionLayer.selectElement(element);
                 }
             }
 

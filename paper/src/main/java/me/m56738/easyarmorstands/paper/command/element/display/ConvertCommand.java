@@ -8,11 +8,9 @@ import me.m56738.easyarmorstands.api.ArmorStandPart;
 import me.m56738.easyarmorstands.api.ArmorStandSize;
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.layer.ElementSelectionLayer;
-import me.m56738.easyarmorstands.api.element.EditableElement;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.ElementType;
 import me.m56738.easyarmorstands.api.element.ElementTypeRegistry;
-import me.m56738.easyarmorstands.api.element.SelectableElement;
 import me.m56738.easyarmorstands.api.property.PropertyMap;
 import me.m56738.easyarmorstands.api.property.type.DisplayPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
@@ -167,20 +165,15 @@ public class ConvertCommand implements CommandDefinition<CommandSourceStack> {
             Group group = groupRootLayer.getGroup();
             session.returnToLayer(groupRootLayer);
             for (Element element : createdElements) {
-                if (element instanceof EditableElement editableElement) {
-                    if (accessChecker.canEdit(player, editableElement)) {
-                        group.addMember(editableElement);
-                    }
+                if (accessChecker.canEdit(player, element)) {
+                    group.addMember(element);
                 }
             }
         } else {
             // Select the created elements
             ElementSelectionLayer selectionLayer = session.findLayer(ElementSelectionLayer.class);
             if (selectionLayer != null) {
-                selectionLayer.selectElements(createdElements.stream()
-                        .filter(element -> element instanceof SelectableElement)
-                        .map(element -> (SelectableElement) element)
-                        .toList());
+                selectionLayer.selectElements(createdElements);
             }
         }
         return count;

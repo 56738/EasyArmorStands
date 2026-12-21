@@ -2,8 +2,6 @@ package me.m56738.easyarmorstands.fabric.api.event;
 
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.element.ConfigurableEntityElement;
-import me.m56738.easyarmorstands.api.element.DestroyableElement;
-import me.m56738.easyarmorstands.api.element.EditableElement;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.ElementType;
 import me.m56738.easyarmorstands.api.menu.MenuBuilder;
@@ -119,15 +117,15 @@ public final class EasyArmorStandsEvents {
     }
 
     public interface DestroyElement {
-        boolean onDestroyElement(ServerPlayer player, DestroyableElement element);
+        boolean onDestroyElement(ServerPlayer player, Element element);
     }
 
     public interface EditElement {
-        boolean onEditElement(ServerPlayer player, EditableElement element);
+        boolean onEditElement(ServerPlayer player, Element element);
     }
 
     public interface DiscoverElement {
-        boolean onDiscoverElement(ServerPlayer player, EditableElement element);
+        boolean onDiscoverElement(ServerPlayer player, Element element);
     }
 
     public interface EditProperty {

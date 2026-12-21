@@ -1,19 +1,19 @@
 package me.m56738.easyarmorstands.neoforge.api.event;
 
-import me.m56738.easyarmorstands.api.element.EditableElement;
+import me.m56738.easyarmorstands.api.element.Element;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.ICancellableEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 
 public class PlayerEditElementEvent extends PlayerEvent implements ICancellableEvent {
-    private final EditableElement element;
+    private final Element element;
 
-    public PlayerEditElementEvent(Player player, EditableElement element) {
+    public PlayerEditElementEvent(Player player, Element element) {
         super(player);
         this.element = element;
     }
 
-    public EditableElement getElement() {
+    public Element getElement() {
         return element;
     }
 }

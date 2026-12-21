@@ -5,8 +5,7 @@ import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.input.Input;
 import me.m56738.easyarmorstands.api.editor.input.InputFactory;
 import me.m56738.easyarmorstands.api.editor.layer.Layer;
-import me.m56738.easyarmorstands.api.element.MenuElement;
-import me.m56738.easyarmorstands.api.element.SelectableElement;
+import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.editor.input.OpenElementMenuInput;
 import me.m56738.easyarmorstands.editor.input.ReturnInput;
 import me.m56738.easyarmorstands.editor.input.SelectLayerInput;
@@ -29,12 +28,12 @@ public class InputFactoryImpl implements InputFactory {
     }
 
     @Override
-    public Input openElementMenuInput(MenuElement element) {
+    public Input openElementMenuInput(Element element) {
         return new OpenElementMenuInput(session, element);
     }
 
     @Override
-    public Input selectElementInput(SelectableElement element, Supplier<Layer> layerSupplier) {
+    public Input selectElementInput(Element element, Supplier<Layer> layerSupplier) {
         return new SelectElementInput(eas, session, element, layerSupplier::get);
     }
 

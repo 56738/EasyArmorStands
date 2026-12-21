@@ -4,10 +4,8 @@ import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.ArmorStandSize;
 import me.m56738.easyarmorstands.api.SkinPart;
 import me.m56738.easyarmorstands.api.editor.Session;
-import me.m56738.easyarmorstands.api.element.DestroyableElement;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.EntityElement;
-import me.m56738.easyarmorstands.api.element.MenuElement;
 import me.m56738.easyarmorstands.api.menu.MenuBuilder;
 import me.m56738.easyarmorstands.api.menu.button.MenuButtonCategory;
 import me.m56738.easyarmorstands.api.menu.button.MenuIcon;
@@ -153,12 +151,12 @@ public class ElementMenuPopulator {
             }
         }
 
-        if (element instanceof DestroyableElement destroyableElement && player.hasPermission(Permissions.DESTROY)) {
-            builder.addButton(new DestroyButton(eas, destroyableElement));
+        if (player.hasPermission(Permissions.DESTROY)) {
+            builder.addButton(new DestroyButton(eas, element));
         }
 
-        if (element instanceof MenuElement menuElement && player.hasPermission(Permissions.COLOR)) {
-            builder.addButton(MenuSlotButton.toButton(ColorPickerSlot.KEY, new ColorPickerSlot(eas, menuElement), MenuButtonCategory.HEADER));
+        if (player.hasPermission(Permissions.COLOR)) {
+            builder.addButton(MenuSlotButton.toButton(ColorPickerSlot.KEY, new ColorPickerSlot(eas, element), MenuButtonCategory.HEADER));
         }
     }
 

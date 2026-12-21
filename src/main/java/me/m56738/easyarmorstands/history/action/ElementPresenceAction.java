@@ -1,6 +1,5 @@
 package me.m56738.easyarmorstands.history.action;
 
-import me.m56738.easyarmorstands.api.element.DestroyableElement;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.ElementReference;
 import me.m56738.easyarmorstands.api.element.ElementType;
@@ -81,15 +80,15 @@ abstract class ElementPresenceAction implements Action {
         }
 
         Element element = reference.getElement();
-        if (!(element instanceof DestroyableElement destroyableElement)) {
+        if (element == null) {
             return false;
         }
 
-        if (!accessChecker.canDestroy(player, destroyableElement)) {
+        if (!accessChecker.canDestroy(player, element)) {
             return false;
         }
 
-        destroyableElement.destroy();
+        element.destroy();
         return true;
     }
 

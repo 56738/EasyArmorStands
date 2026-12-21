@@ -5,7 +5,6 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.suggestion.Suggestions;
 import com.mojang.brigadier.suggestion.SuggestionsBuilder;
-import me.m56738.easyarmorstands.api.element.EditableElement;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.EntityElementResolver;
 import me.m56738.easyarmorstands.api.property.Property;
@@ -186,10 +185,8 @@ public class TagCommand<S> implements CommandDefinition<S> {
             Set<String> entityTags = entity.getScoreboardTags();
             if (!tags.containsAll(entityTags)) {
                 Element element = entityElementResolver.resolve(entity);
-                if (element instanceof EditableElement editableElement) {
-                    if (accessChecker.canDiscover(player, editableElement)) {
-                        tags.addAll(entityTags);
-                    }
+                if (element != null && accessChecker.canDiscover(player, element)) {
+                    tags.addAll(entityTags);
                 }
             }
         }

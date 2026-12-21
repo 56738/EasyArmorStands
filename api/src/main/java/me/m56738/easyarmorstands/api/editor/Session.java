@@ -8,7 +8,6 @@ import me.m56738.easyarmorstands.api.editor.layer.Layer;
 import me.m56738.easyarmorstands.api.editor.layer.LayerFactory;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.ElementSelector;
-import me.m56738.easyarmorstands.api.element.SelectableElement;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
 import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
@@ -83,5 +82,5 @@ public interface Session {
      * Creates a selector which shows a single button. Clicking it opens the element's layer, or adds the element to
      * the group in group mode.
      */
-    ElementSelector createElementSelector(SelectableElement element, Button button);
+    ElementSelector createElementSelector(Element element, Button button);
 }

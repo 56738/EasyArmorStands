@@ -17,7 +17,6 @@ import me.m56738.easyarmorstands.editor.input.OpenElementMenuInput;
 import me.m56738.easyarmorstands.editor.input.ReturnInput;
 import me.m56738.easyarmorstands.element.DisplayElement;
 import me.m56738.easyarmorstands.message.Message;
-import me.m56738.easyarmorstands.permission.Permissions;
 import me.m56738.easyarmorstands.platform.PlatformTypes;
 import me.m56738.easyarmorstands.platform.api.block.BlockData;
 import me.m56738.easyarmorstands.platform.api.util.Location;
@@ -43,7 +42,7 @@ public class DisplayRootLayer extends DisplayLayer implements ElementLayer, Rese
         this.element = element;
         this.locationProperty = properties().get(EntityPropertyTypes.LOCATION);
         this.blockDataProperty = properties().getOrNull(BlockDisplayPropertyTypes.BLOCK);
-        this.allowMenu = PlatformTypes.internal(session.getPlayer()).hasPermission(Permissions.OPEN);
+        this.allowMenu = element.canOpenMenu(session.getPlayer());
         this.tools = session.getToolHandleFactory().tools(element.getTools(properties()));
     }
 

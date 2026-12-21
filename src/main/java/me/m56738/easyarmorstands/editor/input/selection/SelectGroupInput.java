@@ -3,7 +3,7 @@ package me.m56738.easyarmorstands.editor.input.selection;
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.context.ClickContext;
 import me.m56738.easyarmorstands.api.editor.input.Input;
-import me.m56738.easyarmorstands.api.element.SelectableElement;
+import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.property.PropertyContainerFactory;
 import me.m56738.easyarmorstands.group.Group;
 import me.m56738.easyarmorstands.group.layer.GroupRootLayer;
@@ -18,9 +18,9 @@ public class SelectGroupInput implements Input {
     private static final Style STYLE = Style.style(NamedTextColor.GREEN);
     private final PropertyContainerFactory propertyContainerFactory;
     private final Session session;
-    private final Collection<SelectableElement> elements;
+    private final Collection<Element> elements;
 
-    public SelectGroupInput(PropertyContainerFactory propertyContainerFactory, Session session, Collection<SelectableElement> elements) {
+    public SelectGroupInput(PropertyContainerFactory propertyContainerFactory, Session session, Collection<Element> elements) {
         this.propertyContainerFactory = propertyContainerFactory;
         this.session = session;
         this.elements = elements;
@@ -46,12 +46,12 @@ public class SelectGroupInput implements Input {
         int size = elements.size();
         if (size > 1) {
             Group group = new Group(propertyContainerFactory, session);
-            for (SelectableElement element : elements) {
+            for (Element element : elements) {
                 group.addMember(element);
             }
             session.pushLayer(new GroupRootLayer(group));
         } else {
-            SelectableElement element = elements.iterator().next();
+            Element element = elements.iterator().next();
             session.pushLayer(element.createLayer(session));
         }
     }

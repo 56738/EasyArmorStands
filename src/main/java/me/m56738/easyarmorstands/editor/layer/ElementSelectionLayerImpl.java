@@ -9,10 +9,10 @@ import me.m56738.easyarmorstands.api.editor.context.LayerContext;
 import me.m56738.easyarmorstands.api.editor.context.ScopeKey;
 import me.m56738.easyarmorstands.api.editor.layer.ElementSelectionLayer;
 import me.m56738.easyarmorstands.api.editor.layer.Layer;
+import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.ElementDiscoveryEntry;
 import me.m56738.easyarmorstands.api.element.ElementDiscoverySource;
 import me.m56738.easyarmorstands.api.element.ElementSelector;
-import me.m56738.easyarmorstands.api.element.SelectableElement;
 import me.m56738.easyarmorstands.api.property.PropertyContainerFactory;
 import me.m56738.easyarmorstands.api.shape.ShapeColor;
 import me.m56738.easyarmorstands.api.util.BoundingBox;
@@ -55,8 +55,8 @@ public class ElementSelectionLayerImpl implements ElementSelectionLayer {
     private final Map<ElementDiscoveryEntry, Entry> entries = new HashMap<>();
     private final Component name;
     private final Set<ElementDiscoverySource> sources = new LinkedHashSet<>();
-    private final Map<ElementDiscoveryEntry, SelectableElement> groupMembers = new LinkedHashMap<>();
-    private final Map<ElementDiscoveryEntry, SelectableElement> selectionBoxMembers = new LinkedHashMap<>();
+    private final Map<ElementDiscoveryEntry, Element> groupMembers = new LinkedHashMap<>();
+    private final Map<ElementDiscoveryEntry, Element> selectionBoxMembers = new LinkedHashMap<>();
     private final Vector3d selectionBoxOrigin = new Vector3d();
     private final double selectionCursorOffset = 2.0;
     private final OpenSpawnMenuInput openSpawnMenuInput;
@@ -137,11 +137,11 @@ public class ElementSelectionLayerImpl implements ElementSelectionLayer {
         groupMembers.clear();
     }
 
-    public void addToGroup(ElementDiscoveryEntry discoveryEntry, SelectableElement element) {
+    public void addToGroup(ElementDiscoveryEntry discoveryEntry, Element element) {
         groupMembers.put(discoveryEntry, element);
     }
 
-    public void removeFromGroup(ElementDiscoveryEntry discoveryEntry, SelectableElement element) {
+    public void removeFromGroup(ElementDiscoveryEntry discoveryEntry, Element element) {
         groupMembers.remove(discoveryEntry, element);
     }
 
@@ -202,7 +202,7 @@ public class ElementSelectionLayerImpl implements ElementSelectionLayer {
             selectionBoxMembers.values().removeIf(e -> !e.isValid() || !e.getBoundingBox().overlaps(selectionBox));
             for (Entry entry : entries.values()) {
                 if (entry instanceof ElementEntry elementEntry) {
-                    SelectableElement element = elementEntry.element;
+                    Element element = elementEntry.element;
                     if (element.getBoundingBox().overlaps(selectionBox)) {
                         if (groupMembers.size() + selectionBoxMembers.size() < groupLimit) {
                             selectionBoxMembers.putIfAbsent(entry.discoveryEntry, element);
@@ -303,7 +303,7 @@ public class ElementSelectionLayerImpl implements ElementSelectionLayer {
     }
 
     private Entry addEntry(ElementDiscoveryEntry entry) {
-        SelectableElement element = entry.getElement();
+        Element element = entry.getElement();
         if (element == null || !accessChecker.canDiscover(PlatformTypes.internal(session.getPlayer()), element)) {
             return new Entry(entry);
         }
@@ -323,7 +323,7 @@ public class ElementSelectionLayerImpl implements ElementSelectionLayer {
     }
 
     @Override
-    public boolean selectElement(SelectableElement element) {
+    public boolean selectElement(Element element) {
         if (!accessChecker.canEdit(PlatformTypes.internal(session.getPlayer()), element)) {
             return false;
         }
@@ -335,13 +335,13 @@ public class ElementSelectionLayerImpl implements ElementSelectionLayer {
     }
 
     @Override
-    public boolean selectElements(List<? extends SelectableElement> elements) {
+    public boolean selectElements(List<? extends Element> elements) {
         if (elements.size() == 1) {
             return selectElement(elements.getFirst());
         }
 
         Group group = new Group(propertyContainerFactory, session);
-        for (SelectableElement element : elements) {
+        for (Element element : elements) {
             if (accessChecker.canEdit(PlatformTypes.internal(session.getPlayer()), element)) {
                 group.addMember(element);
             }
@@ -368,11 +368,11 @@ public class ElementSelectionLayerImpl implements ElementSelectionLayer {
     }
 
     private class ElementEntry extends Entry {
-        private final SelectableElement element;
+        private final Element element;
         private final ElementSelector selector;
         private final ButtonHandler groupHandler;
 
-        private ElementEntry(ElementDiscoveryEntry discoveryEntry, SelectableElement element) {
+        private ElementEntry(ElementDiscoveryEntry discoveryEntry, Element element) {
             super(discoveryEntry);
             this.element = element;
             this.selector = element.createSelector(session);
@@ -387,11 +387,11 @@ public class ElementSelectionLayerImpl implements ElementSelectionLayer {
 
     private class GroupButtonHandler implements ButtonHandler {
         private final ElementDiscoveryEntry entry;
-        private final SelectableElement element;
+        private final Element element;
         private final AddElementToGroupInput addToGroupInput;
         private final RemoveElementFromGroupInput removeFromGroupInput;
 
-        private GroupButtonHandler(ElementDiscoveryEntry entry, SelectableElement element) {
+        private GroupButtonHandler(ElementDiscoveryEntry entry, Element element) {
             this.entry = entry;
             this.element = element;
             this.addToGroupInput = new AddElementToGroupInput(ElementSelectionLayerImpl.this, entry, element);

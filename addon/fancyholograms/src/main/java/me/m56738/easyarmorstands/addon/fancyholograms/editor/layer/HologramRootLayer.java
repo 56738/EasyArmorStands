@@ -19,7 +19,6 @@ import org.bukkit.entity.Player;
 import org.jspecify.annotations.Nullable;
 
 public class HologramRootLayer implements ElementLayer {
-    private static final String OPEN_PERMISSION = "easyarmorstands.open";
 
     private final EasyArmorStandsPaper eas;
     private final MessageFormatter messageFormatter;
@@ -37,7 +36,7 @@ public class HologramRootLayer implements ElementLayer {
         this.element = element;
         this.properties = eas.getPropertyContainerFactory().create(element, session.getPlayer());
         this.blockDataProperty = properties.getOrNull(BlockDisplayPropertyTypes.BLOCK);
-        this.allowMenu = eas.getAdapter().toNative(session.getPlayer()).hasPermission(OPEN_PERMISSION);
+        this.allowMenu = element.canOpenMenu(session.getPlayer());
         this.tools = session.getToolHandleFactory().tools(element.getTools(properties));
     }
 

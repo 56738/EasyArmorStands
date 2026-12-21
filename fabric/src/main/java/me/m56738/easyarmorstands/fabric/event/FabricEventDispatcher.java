@@ -2,8 +2,6 @@ package me.m56738.easyarmorstands.fabric.event;
 
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.element.ConfigurableEntityElement;
-import me.m56738.easyarmorstands.api.element.DestroyableElement;
-import me.m56738.easyarmorstands.api.element.EditableElement;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.ElementType;
 import me.m56738.easyarmorstands.api.menu.MenuBuilder;
@@ -23,17 +21,17 @@ public class FabricEventDispatcher implements EventDispatcher {
     }
 
     @Override
-    public boolean dispatchDestroyElement(PlatformPlayer player, DestroyableElement element) {
+    public boolean dispatchDestroyElement(PlatformPlayer player, Element element) {
         return EasyArmorStandsEvents.DESTROY_ELEMENT.invoker().onDestroyElement(toNative(player), element);
     }
 
     @Override
-    public boolean dispatchEditElement(PlatformPlayer player, EditableElement element) {
+    public boolean dispatchEditElement(PlatformPlayer player, Element element) {
         return EasyArmorStandsEvents.EDIT_ELEMENT.invoker().onEditElement(toNative(player), element);
     }
 
     @Override
-    public boolean dispatchDiscoverElement(PlatformPlayer player, EditableElement element) {
+    public boolean dispatchDiscoverElement(PlatformPlayer player, Element element) {
         return EasyArmorStandsEvents.DISCOVER_ELEMENT.invoker().onDiscoverElement(toNative(player), element);
     }
 
