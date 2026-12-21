@@ -6,9 +6,7 @@ import me.m56738.easyarmorstands.lib.configurate.ConfigurationNode;
 import me.m56738.easyarmorstands.paper.EasyArmorStandsPaperImpl;
 import me.m56738.easyarmorstands.paper.api.EasyArmorStandsPaper;
 import org.bukkit.plugin.Plugin;
-import org.jspecify.annotations.NullMarked;
 
-@NullMarked
 record PaperAddonContextImpl(Plugin plugin, EasyArmorStandsPaperImpl impl, String name) implements PaperAddonContext {
     @Override
     public EasyArmorStandsPaper eas() {

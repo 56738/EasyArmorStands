@@ -14,7 +14,6 @@ import me.m56738.easyarmorstands.editor.input.ReturnInput;
 import me.m56738.easyarmorstands.editor.tool.DelegateToolProvider;
 import me.m56738.easyarmorstands.element.ArmorStandElement;
 import me.m56738.easyarmorstands.platform.api.util.Location;
-import org.jetbrains.annotations.NotNull;
 
 public class ArmorStandPositionLayer extends ArmorStandLayer implements ResettableLayer {
     private final Session session;
@@ -38,7 +37,7 @@ public class ArmorStandPositionLayer extends ArmorStandLayer implements Resettab
     }
 
     @Override
-    public void update(@NotNull LayerContext context) {
+    public void update(LayerContext context) {
         tools.update(context);
         super.update(context);
         context.input(new ReturnInput(session));

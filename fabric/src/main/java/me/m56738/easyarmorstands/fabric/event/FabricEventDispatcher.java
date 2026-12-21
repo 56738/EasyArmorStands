@@ -12,12 +12,10 @@ import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.event.EventDispatcher;
 import me.m56738.easyarmorstands.fabric.api.event.EasyArmorStandsEvents;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
-import org.jspecify.annotations.NullMarked;
 
 import static me.m56738.easyarmorstands.platform.modded.entity.ModdedEntity.toNative;
 import static me.m56738.easyarmorstands.platform.modded.entity.ModdedPlayer.toNative;
 
-@NullMarked
 public class FabricEventDispatcher implements EventDispatcher {
     @Override
     public boolean dispatchCreateElement(PlatformPlayer player, ElementType type, PropertyContainer properties) {

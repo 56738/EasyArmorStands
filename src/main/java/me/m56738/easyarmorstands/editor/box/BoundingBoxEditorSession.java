@@ -3,8 +3,7 @@ package me.m56738.easyarmorstands.editor.box;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.util.BoundingBox;
 import net.kyori.adventure.text.Component;
-import org.jetbrains.annotations.Contract;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 import org.joml.Vector3dc;
 
 public interface BoundingBoxEditorSession {
@@ -24,6 +23,5 @@ public interface BoundingBoxEditorSession {
 
     void commit(@Nullable Component description);
 
-    @Contract(pure = true)
     boolean isValid();
 }

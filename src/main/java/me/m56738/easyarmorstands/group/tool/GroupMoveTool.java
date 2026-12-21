@@ -9,8 +9,7 @@ import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
 import me.m56738.easyarmorstands.util.Util;
 import net.kyori.adventure.text.Component;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 import org.joml.Quaterniondc;
 import org.joml.Vector3d;
 import org.joml.Vector3dc;
@@ -28,22 +27,22 @@ public class GroupMoveTool implements MoveTool {
     }
 
     @Override
-    public @NotNull Vector3dc getPosition() {
+    public Vector3dc getPosition() {
         return context.getPosition().getPosition();
     }
 
     @Override
-    public @NotNull Quaterniondc getRotation() {
+    public Quaterniondc getRotation() {
         return context.getRotation().getRotation();
     }
 
     @Override
-    public @NotNull MoveToolSession start() {
+    public MoveToolSession start() {
         return new SessionImpl();
     }
 
     @Override
-    public boolean canUse(@NotNull Player player) {
+    public boolean canUse(Player player) {
         for (MoveTool tool : tools) {
             if (tool.canUse(player)) {
                 return true;
@@ -62,7 +61,7 @@ public class GroupMoveTool implements MoveTool {
         }
 
         @Override
-        public void setChange(@NotNull Vector3dc change) throws ValueChangeException {
+        public void setChange(Vector3dc change) throws ValueChangeException {
             this.offset.set(change);
             for (MoveToolSession session : sessions) {
                 session.setChange(change);
@@ -70,17 +69,17 @@ public class GroupMoveTool implements MoveTool {
         }
 
         @Override
-        public void snapChange(@NotNull Vector3d change, @NotNull Snapper context) {
+        public void snapChange(Vector3d change, Snapper context) {
             context.snapOffset(change);
         }
 
         @Override
-        public @NotNull Vector3dc getPosition() {
+        public Vector3dc getPosition() {
             return originalPosition.add(offset, new Vector3d());
         }
 
         @Override
-        public void setPosition(@NotNull Vector3dc position) throws ValueChangeException {
+        public void setPosition(Vector3dc position) throws ValueChangeException {
             position.sub(originalPosition, offset);
             setChange(offset);
         }

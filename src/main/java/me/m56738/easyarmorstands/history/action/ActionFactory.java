@@ -7,9 +7,7 @@ import me.m56738.easyarmorstands.element.ElementAccessChecker;
 import me.m56738.easyarmorstands.event.EventDispatcher;
 import me.m56738.easyarmorstands.history.HistoryManager;
 import me.m56738.easyarmorstands.property.type.PropertyTypeRegistryImpl;
-import org.jspecify.annotations.NullMarked;
 
-@NullMarked
 public class ActionFactory {
     private final ReferenceProvider referenceProvider;
     private final HistoryManager historyManager;

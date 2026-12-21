@@ -4,8 +4,7 @@ import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.TextComponent;
 import net.kyori.adventure.text.format.NamedTextColor;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.UUID;
@@ -53,7 +52,7 @@ public class GroupAction implements Action {
     }
 
     @Override
-    public void onEntityReplaced(@NotNull UUID oldId, @NotNull UUID newId) {
+    public void onEntityReplaced(UUID oldId, UUID newId) {
         for (Action action : actions) {
             action.onEntityReplaced(oldId, newId);
         }

@@ -17,8 +17,7 @@ import me.m56738.easyarmorstands.editor.display.DisplayRotationProvider;
 import me.m56738.easyarmorstands.editor.display.tool.DisplayAxisRotateTool;
 import me.m56738.easyarmorstands.editor.display.tool.DisplayAxisScaleTool;
 import me.m56738.easyarmorstands.editor.display.tool.DisplayScaleTool;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 public class DisplayToolProvider extends SimpleEntityToolProvider implements ToolProvider {
     private final RotationProvider entityRotationProvider;
@@ -31,17 +30,17 @@ public class DisplayToolProvider extends SimpleEntityToolProvider implements Too
     }
 
     @Override
-    public @Nullable AxisRotateTool rotate(@NotNull ToolContext context, @NotNull Axis axis) {
+    public @Nullable AxisRotateTool rotate(ToolContext context, Axis axis) {
         return new DisplayAxisRotateTool(context, properties, DisplayPropertyTypes.LEFT_ROTATION, axis, entityRotationProvider);
     }
 
     @Override
-    public @NotNull ScaleTool scale(@NotNull ToolContext context) {
+    public ScaleTool scale(ToolContext context) {
         return new DisplayScaleTool(eas, context, properties);
     }
 
     @Override
-    public @Nullable AxisScaleTool scale(@NotNull ToolContext context, @NotNull Axis axis) {
+    public @Nullable AxisScaleTool scale(ToolContext context, Axis axis) {
         if (context.getRotation() == getRotation()) {
             return new DisplayAxisScaleTool(eas, context, properties, axis);
         }

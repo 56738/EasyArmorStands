@@ -18,8 +18,7 @@ import me.m56738.easyarmorstands.platform.api.util.Rotations;
 import me.m56738.easyarmorstands.util.EasMath;
 import me.m56738.easyarmorstands.util.Util;
 import net.kyori.adventure.text.Component;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 import org.joml.Quaterniond;
 import org.joml.Quaterniondc;
 import org.joml.Vector3d;
@@ -41,27 +40,27 @@ public class ArmorStandPoseTool implements AxisRotateTool {
     }
 
     @Override
-    public @NotNull Vector3dc getPosition() {
+    public Vector3dc getPosition() {
         return context.getPosition().getPosition();
     }
 
     @Override
-    public @NotNull Quaterniondc getRotation() {
+    public Quaterniondc getRotation() {
         return context.getRotation().getRotation();
     }
 
     @Override
-    public @NotNull Axis getAxis() {
+    public Axis getAxis() {
         return axis;
     }
 
     @Override
-    public @NotNull AxisRotateToolSession start() {
+    public AxisRotateToolSession start() {
         return new SessionImpl();
     }
 
     @Override
-    public boolean canUse(@NotNull Player player) {
+    public boolean canUse(Player player) {
         return poseProperty.canChange(player);
     }
 
@@ -91,7 +90,7 @@ public class ArmorStandPoseTool implements AxisRotateTool {
         }
 
         @Override
-        public double snapChange(double change, @NotNull Snapper context) {
+        public double snapChange(double change, Snapper context) {
             return context.snapAngle(change);
         }
 

@@ -2,7 +2,7 @@ package me.m56738.easyarmorstands.editor.box;
 
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import net.kyori.adventure.text.Component;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 public abstract class AbstractBoundingBoxEditorSession implements BoundingBoxEditorSession {
     private final PropertyContainer properties;

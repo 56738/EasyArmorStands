@@ -1,10 +1,8 @@
 package me.m56738.easyarmorstands.api.element;
 
 import net.kyori.adventure.key.Key;
-import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
-@NullMarked
 public interface ElementTypeRegistry {
     void register(ElementType type);
 

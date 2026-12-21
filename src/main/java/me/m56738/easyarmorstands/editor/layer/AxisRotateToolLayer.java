@@ -12,7 +12,6 @@ import me.m56738.easyarmorstands.api.shape.ShapeColor;
 import me.m56738.easyarmorstands.util.Cursor2D;
 import me.m56738.easyarmorstands.util.Util;
 import net.kyori.adventure.text.Component;
-import org.jetbrains.annotations.NotNull;
 import org.joml.Quaterniond;
 import org.joml.Quaterniondc;
 import org.joml.Vector3d;
@@ -66,7 +65,7 @@ public class AxisRotateToolLayer extends ToolLayer implements ValueLayer<Double>
     }
 
     @Override
-    public void update(@NotNull LayerContext context) {
+    public void update(LayerContext context) {
         if (context.isActive()) {
             updateTool();
         }

@@ -8,7 +8,6 @@ import me.m56738.easyarmorstands.platform.api.util.Location;
 import me.m56738.easyarmorstands.platform.entity.PlatformDisplay;
 import me.m56738.easyarmorstands.platform.entity.PlatformEntityType;
 import me.m56738.easyarmorstands.registry.EntityTypeKeys;
-import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3f;
 
 public class DisplayElementType<E extends PlatformDisplay> extends SimpleEntityElementType<E> {
@@ -22,7 +21,7 @@ public class DisplayElementType<E extends PlatformDisplay> extends SimpleEntityE
     }
 
     @Override
-    public void applyDefaultProperties(@NotNull PropertyMap properties) {
+    public void applyDefaultProperties(PropertyMap properties) {
         super.applyDefaultProperties(properties);
         Location location = properties.get(EntityPropertyTypes.LOCATION).getValue().withYaw(0).withPitch(0);
         properties.put(EntityPropertyTypes.LOCATION, location);

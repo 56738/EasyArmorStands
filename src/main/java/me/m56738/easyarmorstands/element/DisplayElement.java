@@ -14,7 +14,6 @@ import me.m56738.easyarmorstands.editor.display.DisplayRotationProvider;
 import me.m56738.easyarmorstands.editor.display.layer.DisplayRootLayer;
 import me.m56738.easyarmorstands.platform.entity.PlatformBlockDisplay;
 import me.m56738.easyarmorstands.platform.entity.PlatformDisplay;
-import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3dc;
 
 public class DisplayElement<T extends PlatformDisplay> extends SimpleEntityElement<T> {
@@ -34,16 +33,16 @@ public class DisplayElement<T extends PlatformDisplay> extends SimpleEntityEleme
     }
 
     @Override
-    public @NotNull Layer createLayer(@NotNull Session session) {
+    public Layer createLayer(Session session) {
         return new DisplayRootLayer(eas, session, this);
     }
 
     @Override
-    public @NotNull DisplayToolProvider getTools(@NotNull PropertyContainer properties) {
+    public DisplayToolProvider getTools(PropertyContainer properties) {
         return new DisplayToolProvider(eas, properties, getOffsetProvider(properties));
     }
 
-    public DisplayShearToolProvider getShearTools(@NotNull PropertyContainer properties) {
+    public DisplayShearToolProvider getShearTools(PropertyContainer properties) {
         return new DisplayShearToolProvider(properties);
     }
 
@@ -56,7 +55,7 @@ public class DisplayElement<T extends PlatformDisplay> extends SimpleEntityEleme
     }
 
     @Override
-    public @NotNull BoundingBox getBoundingBox() {
+    public BoundingBox getBoundingBox() {
         Vector3dc position = entity.location().position();
         double width = entity.getDisplayWidth();
         double height = entity.getDisplayHeight();

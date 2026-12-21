@@ -13,12 +13,10 @@ import me.m56738.easyarmorstands.editor.tool.BoxResizeTool;
 import me.m56738.easyarmorstands.message.Message;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
-import org.jspecify.annotations.NullMarked;
 
 import java.util.ArrayList;
 import java.util.List;
 
-@NullMarked
 public class BoxResizeButtons {
     private final Session session;
     private final BoundingBoxEditor editor;

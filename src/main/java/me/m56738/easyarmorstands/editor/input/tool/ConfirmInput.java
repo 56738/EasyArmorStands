@@ -6,7 +6,6 @@ import me.m56738.easyarmorstands.api.editor.input.Input;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.Style;
-import org.jetbrains.annotations.NotNull;
 
 public class ConfirmInput implements Input {
     private static final Component NAME = Component.translatable("easyarmorstands.input.tool.confirm");
@@ -18,22 +17,22 @@ public class ConfirmInput implements Input {
     }
 
     @Override
-    public @NotNull Component getName() {
+    public Component getName() {
         return NAME;
     }
 
     @Override
-    public @NotNull Style getStyle() {
+    public Style getStyle() {
         return STYLE;
     }
 
     @Override
-    public ClickContext.@NotNull Type getClickType() {
+    public ClickContext.Type getClickType() {
         return ClickContext.Type.RIGHT_CLICK;
     }
 
     @Override
-    public void execute(@NotNull ClickContext context) {
+    public void execute(ClickContext context) {
         session.popLayer();
     }
 }

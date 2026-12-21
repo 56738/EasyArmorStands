@@ -4,7 +4,6 @@ import me.m56738.easyarmorstands.api.ArmorStandPart;
 import me.m56738.easyarmorstands.api.property.ValueAccessor;
 import me.m56738.easyarmorstands.platform.api.util.Rotations;
 import me.m56738.easyarmorstands.platform.entity.PlatformArmorStand;
-import org.jetbrains.annotations.NotNull;
 
 public class ArmorStandPoseAccessor implements ValueAccessor<Rotations> {
     private final PlatformArmorStand entity;
@@ -16,12 +15,12 @@ public class ArmorStandPoseAccessor implements ValueAccessor<Rotations> {
     }
 
     @Override
-    public @NotNull Rotations getValue() {
+    public Rotations getValue() {
         return getPose(entity, part);
     }
 
     @Override
-    public void setValue(@NotNull Rotations value) {
+    public void setValue(Rotations value) {
         setPose(entity, part, value);
     }
 

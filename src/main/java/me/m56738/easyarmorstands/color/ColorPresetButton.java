@@ -11,11 +11,9 @@ import me.m56738.easyarmorstands.platform.PlatformTypes;
 import me.m56738.easyarmorstands.platform.api.color.RGBColor;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
-import org.jspecify.annotations.NullMarked;
 
 import java.util.List;
 
-@NullMarked
 public class ColorPresetButton implements MenuButton {
     private final ColorPickerContext context;
     private final Key key;

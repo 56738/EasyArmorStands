@@ -14,7 +14,7 @@ import me.m56738.easyarmorstands.registry.ItemTypeKeys;
 import me.m56738.easyarmorstands.util.ItemTemplate;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.lang.reflect.Type;
 import java.util.List;

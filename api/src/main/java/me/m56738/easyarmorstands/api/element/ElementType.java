@@ -5,9 +5,7 @@ import me.m56738.easyarmorstands.api.property.PropertyMap;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
 import net.kyori.adventure.key.Keyed;
 import net.kyori.adventure.text.Component;
-import org.jetbrains.annotations.Contract;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * The type of the element.
@@ -19,14 +17,14 @@ public interface ElementType extends Keyed {
      * @param properties the properties which should be applied to the element
      * @return the created element, or {@code null} on failure
      */
-    @Nullable Element createElement(@NotNull PropertyContainer properties);
+    @Nullable Element createElement(PropertyContainer properties);
 
     /**
      * Modify the default properties used when {@link ElementSpawnRequest spawning} an element.
      *
      * @param properties the properties which may be modified
      */
-    default void applyDefaultProperties(@NotNull PropertyMap properties) {
+    default void applyDefaultProperties(PropertyMap properties) {
     }
 
     /**
@@ -45,8 +43,7 @@ public interface ElementType extends Keyed {
      *
      * @return the display name
      */
-    @Contract(pure = true)
-    @NotNull Component getDisplayName();
+    Component getDisplayName();
 
     /**
      * Checks whether a player is allowed to spawn an element of this type.
@@ -54,6 +51,5 @@ public interface ElementType extends Keyed {
      * @param player the player
      * @return whether the element may be spawned
      */
-    @Contract(pure = true)
-    boolean canSpawn(@NotNull Player player);
+    boolean canSpawn(Player player);
 }

@@ -4,14 +4,12 @@ import me.m56738.easyarmorstands.api.property.ValueAccessor;
 import me.m56738.easyarmorstands.api.property.type.PropertyType;
 import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
 import net.kyori.adventure.text.Component;
-import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Optional;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
-@NullMarked
 public class EntityOptionalComponentAccessor implements ValueAccessor<Optional<Component>> {
     private final PropertyType<Optional<Component>> type;
     private final PlatformEntity entity;

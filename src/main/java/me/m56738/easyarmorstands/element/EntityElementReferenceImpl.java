@@ -11,8 +11,7 @@ import me.m56738.easyarmorstands.platform.api.util.Location;
 import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
 import me.m56738.easyarmorstands.platform.world.PlatformWorld;
 import net.kyori.adventure.key.Key;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 import org.joml.Vector3dc;
 
 import java.util.UUID;
@@ -34,7 +33,7 @@ public class EntityElementReferenceImpl<E extends Entity> implements EntityEleme
     }
 
     @Override
-    public @NotNull EntityElementType<E> getType() {
+    public EntityElementType<E> getType() {
         return type;
     }
 
@@ -59,14 +58,14 @@ public class EntityElementReferenceImpl<E extends Entity> implements EntityEleme
     }
 
     @Override
-    public void onEntityReplaced(@NotNull UUID oldId, @NotNull UUID newId) {
+    public void onEntityReplaced(UUID oldId, UUID newId) {
         if (id.equals(oldId)) {
             id = newId;
         }
     }
 
     @Override
-    public @NotNull UUID getId() {
+    public UUID getId() {
         return id;
     }
 }

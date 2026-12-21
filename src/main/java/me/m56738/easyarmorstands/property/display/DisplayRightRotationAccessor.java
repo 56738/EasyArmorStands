@@ -2,7 +2,6 @@ package me.m56738.easyarmorstands.property.display;
 
 import me.m56738.easyarmorstands.api.property.ValueAccessor;
 import me.m56738.easyarmorstands.platform.entity.PlatformDisplay;
-import org.jetbrains.annotations.NotNull;
 import org.joml.Quaternionfc;
 
 public class DisplayRightRotationAccessor implements ValueAccessor<Quaternionfc> {
@@ -13,12 +12,12 @@ public class DisplayRightRotationAccessor implements ValueAccessor<Quaternionfc>
     }
 
     @Override
-    public @NotNull Quaternionfc getValue() {
+    public Quaternionfc getValue() {
         return entity.getRightRotation();
     }
 
     @Override
-    public void setValue(@NotNull Quaternionfc value) {
+    public void setValue(Quaternionfc value) {
         entity.setRightRotation(value);
         entity.setInterpolationDelay(0);
     }

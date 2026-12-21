@@ -9,7 +9,6 @@ import me.m56738.easyarmorstands.api.util.RotationProvider;
 import me.m56738.easyarmorstands.platform.api.util.Location;
 import me.m56738.easyarmorstands.platform.api.util.Rotations;
 import me.m56738.easyarmorstands.util.Util;
-import org.jetbrains.annotations.NotNull;
 import org.joml.Math;
 import org.joml.Quaterniond;
 import org.joml.Quaterniondc;
@@ -25,7 +24,7 @@ public class ArmorStandPartRotationProvider implements RotationProvider {
     }
 
     @Override
-    public @NotNull Quaterniondc getRotation() {
+    public Quaterniondc getRotation() {
         Location location = locationProperty.getValue();
         return Util.fromEuler(poseProperty.getValue(), currentRotation)
                 .rotateLocalY(-Math.toRadians(location.yaw()));

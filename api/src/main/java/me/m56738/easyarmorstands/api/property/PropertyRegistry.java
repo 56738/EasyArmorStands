@@ -2,14 +2,12 @@ package me.m56738.easyarmorstands.api.property;
 
 import me.m56738.easyarmorstands.api.property.type.PropertyType;
 import org.jetbrains.annotations.ApiStatus;
-import org.jspecify.annotations.NullMarked;
 
 /**
  * The properties of an element.
  *
  * @see PropertyContainerFactory#createRegistry(me.m56738.easyarmorstands.api.element.Element)
  */
-@NullMarked
 @ApiStatus.NonExtendable
 public interface PropertyRegistry extends PropertyContainer {
     /**

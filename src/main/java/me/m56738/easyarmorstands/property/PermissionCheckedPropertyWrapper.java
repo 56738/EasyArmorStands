@@ -9,7 +9,6 @@ import me.m56738.easyarmorstands.element.ElementAccessChecker;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.platform.PlatformTypes;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
-import org.jetbrains.annotations.NotNull;
 
 class PermissionCheckedPropertyWrapper<T> implements Property<T> {
     private final Property<T> property;
@@ -36,12 +35,12 @@ class PermissionCheckedPropertyWrapper<T> implements Property<T> {
     }
 
     @Override
-    public @NotNull PropertyType<T> getType() {
+    public PropertyType<T> getType() {
         return property.getType();
     }
 
     @Override
-    public @NotNull T getValue() {
+    public T getValue() {
         return property.getValue();
     }
 
@@ -52,19 +51,19 @@ class PermissionCheckedPropertyWrapper<T> implements Property<T> {
     }
 
     @Override
-    public void setValue(@NotNull T value) throws ValueChangeException {
+    public void setValue(T value) throws ValueChangeException {
         checkAllowed(value);
         property.setValue(value);
     }
 
     @Override
-    public PendingChange prepareChange(@NotNull T value) throws ValueChangeException {
+    public PendingChange prepareChange(T value) throws ValueChangeException {
         checkAllowed(value);
         return property.prepareChange(value);
     }
 
     @Override
-    public boolean canChange(@NotNull Player player) {
+    public boolean canChange(Player player) {
         return hasPermission();
     }
 }

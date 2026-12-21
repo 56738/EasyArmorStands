@@ -12,7 +12,6 @@ import me.m56738.easyarmorstands.util.Cursor3D;
 import me.m56738.easyarmorstands.util.EasMath;
 import me.m56738.easyarmorstands.util.Util;
 import net.kyori.adventure.text.Component;
-import org.jetbrains.annotations.NotNull;
 import org.joml.Quaterniond;
 import org.joml.Quaterniondc;
 import org.joml.Vector3d;
@@ -64,7 +63,7 @@ public abstract class AxisLineToolLayer extends ToolLayer implements ValueLayer<
     }
 
     @Override
-    public void update(@NotNull LayerContext context) {
+    public void update(LayerContext context) {
         if (context.isActive()) {
             cursor.update();
 

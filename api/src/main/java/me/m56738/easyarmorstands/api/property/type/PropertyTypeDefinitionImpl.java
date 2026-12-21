@@ -2,12 +2,10 @@ package me.m56738.easyarmorstands.api.property.type;
 
 import me.m56738.easyarmorstands.api.formatter.ValueFormatter;
 import net.kyori.adventure.text.Component;
-import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Objects;
 
-@NullMarked
 record PropertyTypeDefinitionImpl<T>(
         Component name,
         ValueFormatter<T> formatter,

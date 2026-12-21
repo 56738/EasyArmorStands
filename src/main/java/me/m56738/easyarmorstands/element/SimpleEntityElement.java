@@ -24,7 +24,6 @@ import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
 import me.m56738.easyarmorstands.platform.entity.PlatformLivingEntity;
 import me.m56738.easyarmorstands.util.Util;
 import net.kyori.adventure.text.Component;
-import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3dc;
 
 import java.util.Objects;
@@ -43,12 +42,12 @@ public class SimpleEntityElement<E extends PlatformEntity> implements Configurab
     }
 
     @Override
-    public @NotNull E getEntity() {
+    public E getEntity() {
         return entity;
     }
 
     @Override
-    public @NotNull SimpleEntityElementType<E> getType() {
+    public SimpleEntityElementType<E> getType() {
         return type;
     }
 
@@ -58,17 +57,17 @@ public class SimpleEntityElement<E extends PlatformEntity> implements Configurab
     }
 
     @Override
-    public @NotNull PropertyRegistry getProperties() {
+    public PropertyRegistry getProperties() {
         return properties;
     }
 
     @Override
-    public @NotNull ToolProvider getTools(@NotNull PropertyContainer properties) {
+    public ToolProvider getTools(PropertyContainer properties) {
         return new SimpleEntityToolProvider(eas, properties);
     }
 
     @Override
-    public @NotNull BoundingBox getBoundingBox() {
+    public BoundingBox getBoundingBox() {
         Vector3dc position = entity.location().position();
         double width = entity.width();
         double height = entity.height();
@@ -85,7 +84,7 @@ public class SimpleEntityElement<E extends PlatformEntity> implements Configurab
     }
 
     @Override
-    public @NotNull ElementSelector createSelector(@NotNull Session session) {
+    public ElementSelector createSelector(Session session) {
         return session.createElementSelector(this, createButton(session));
     }
 
@@ -96,12 +95,12 @@ public class SimpleEntityElement<E extends PlatformEntity> implements Configurab
     }
 
     @Override
-    public @NotNull Layer createLayer(@NotNull Session session) {
+    public Layer createLayer(Session session) {
         return new SimpleEntityLayer(eas, session, this);
     }
 
     @Override
-    public void openMenu(@NotNull Player player) {
+    public void openMenu(Player player) {
         eas.getMenuManager().openElementMenu(player, this);
     }
 
@@ -111,12 +110,12 @@ public class SimpleEntityElement<E extends PlatformEntity> implements Configurab
     }
 
     @Override
-    public boolean canEdit(@NotNull Player player) {
+    public boolean canEdit(Player player) {
         return PlatformTypes.internal(player).hasPermission(Permissions.entityType(Permissions.EDIT, type.getEntityType()));
     }
 
     @Override
-    public boolean canDestroy(@NotNull Player player) {
+    public boolean canDestroy(Player player) {
         if (entity instanceof Player) {
             return false;
         }
@@ -124,7 +123,7 @@ public class SimpleEntityElement<E extends PlatformEntity> implements Configurab
     }
 
     @Override
-    public @NotNull Component getName() {
+    public Component getName() {
         return Component.text(Util.getId(entity.uniqueId()));
     }
 

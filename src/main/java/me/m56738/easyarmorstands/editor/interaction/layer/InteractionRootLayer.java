@@ -19,7 +19,6 @@ import me.m56738.easyarmorstands.element.InteractionElement;
 import me.m56738.easyarmorstands.permission.Permissions;
 import me.m56738.easyarmorstands.platform.PlatformTypes;
 import me.m56738.easyarmorstands.platform.api.util.Location;
-import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3dc;
 
 public class InteractionRootLayer extends PropertyLayer implements ElementLayer {
@@ -45,7 +44,7 @@ public class InteractionRootLayer extends PropertyLayer implements ElementLayer 
     }
 
     @Override
-    public void update(@NotNull LayerContext context) {
+    public void update(LayerContext context) {
         Vector3dc position = locationProperty.getValue().position();
         context.box()
                 .setBoundingBox(BoundingBox.of(position, widthProperty.getValue(), heightProperty.getValue()))
@@ -59,7 +58,7 @@ public class InteractionRootLayer extends PropertyLayer implements ElementLayer 
     }
 
     @Override
-    public @NotNull InteractionElement getElement() {
+    public InteractionElement getElement() {
         return element;
     }
 }

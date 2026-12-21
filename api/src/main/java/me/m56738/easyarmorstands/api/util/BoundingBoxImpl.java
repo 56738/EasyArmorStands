@@ -1,6 +1,5 @@
 package me.m56738.easyarmorstands.api.util;
 
-import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3dc;
 
 import java.util.Objects;
@@ -15,12 +14,12 @@ class BoundingBoxImpl implements BoundingBox {
     }
 
     @Override
-    public @NotNull Vector3dc getMinPosition() {
+    public Vector3dc getMinPosition() {
         return min;
     }
 
     @Override
-    public @NotNull Vector3dc getMaxPosition() {
+    public Vector3dc getMaxPosition() {
         return max;
     }
 

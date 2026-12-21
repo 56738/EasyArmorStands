@@ -11,9 +11,7 @@ import me.m56738.easyarmorstands.api.element.ElementSelector;
 import me.m56738.easyarmorstands.api.element.SelectableElement;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
 import org.jetbrains.annotations.ApiStatus;
-import org.jetbrains.annotations.Contract;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 import org.joml.Vector2dc;
 import org.joml.Vector3dc;
 
@@ -24,7 +22,7 @@ public interface Session {
     /**
      * @throws IllegalStateException if the layer is already on the stack
      */
-    void pushLayer(@NotNull Layer layer);
+    void pushLayer(Layer layer);
 
     void popLayer();
 
@@ -34,11 +32,10 @@ public interface Session {
      *
      * @param target The layer which should be the active layer after this method.
      */
-    void returnToLayer(@NotNull Layer target);
+    void returnToLayer(Layer target);
 
     void clearLayers();
 
-    @Contract(pure = true)
     @Nullable Layer getLayer();
 
     /**
@@ -46,7 +43,6 @@ public interface Session {
      *
      * @return the selected element
      */
-    @Contract(pure = true)
     @Nullable Element getElement();
 
     /**
@@ -54,49 +50,38 @@ public interface Session {
      *
      * @return all selected elements
      */
-    @Contract(pure = true)
-    @NotNull Collection<Element> getElements();
+    Collection<Element> getElements();
 
-    @Contract(pure = true)
-    <T extends Layer> @Nullable T findLayer(@NotNull Class<T> type);
+    <T extends Layer> @Nullable T findLayer(Class<T> type);
 
-    @Contract(pure = true)
     double getScale(Vector3dc position);
 
-    @Contract(pure = true)
-    @NotNull Player getPlayer();
+    Player getPlayer();
 
-    @Contract(pure = true)
     /**
      * The ray from the player's eyes. Captured at the start of each tick and before each click, so all layers and
      * buttons see the same ray.
      */
-    @NotNull EyeRay getEyeRay();
+    EyeRay getEyeRay();
 
     /**
      * Like {@link #getEyeRay()}, but starting at a point offset from the eye position in the player's view plane.
      */
-    @NotNull EyeRay getEyeRay(@NotNull Vector2dc cursor);
+    EyeRay getEyeRay(Vector2dc cursor);
 
-    @Contract(pure = true)
-    @NotNull ButtonProvider getButtonProvider();
+    ButtonProvider getButtonProvider();
 
-    @Contract(pure = true)
-    @NotNull ToolHandleProvider getToolHandleProvider();
+    ToolHandleProvider getToolHandleProvider();
 
-    @Contract(pure = true)
-    @NotNull LayerProvider getLayerProvider();
+    LayerProvider getLayerProvider();
 
-    @Contract(pure = true)
-    @NotNull InputProvider getInputProvider();
+    InputProvider getInputProvider();
 
-    @Contract(pure = true)
-    @NotNull Snapper getSnapper();
+    Snapper getSnapper();
 
     /**
      * Creates a selector which shows a single button. Clicking it opens the element's layer, or adds the element to
      * the group in group mode.
      */
-    @Contract(pure = true)
-    @NotNull ElementSelector createElementSelector(@NotNull SelectableElement element, @NotNull Button button);
+    ElementSelector createElementSelector(SelectableElement element, Button button);
 }

@@ -7,8 +7,7 @@ import me.m56738.easyarmorstands.history.action.ActionFactory;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import me.m56738.easyarmorstands.property.type.PropertyTypeRegistryImpl;
 import net.kyori.adventure.text.Component;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -41,7 +40,7 @@ public class HistoryManager {
         history.remove(player.uniqueId());
     }
 
-    public void onEntityReplaced(@NotNull UUID oldId, @NotNull UUID newId) {
+    public void onEntityReplaced(UUID oldId, UUID newId) {
         for (History history : history.values()) {
             history.onEntityReplaced(oldId, newId);
         }

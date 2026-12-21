@@ -1,10 +1,8 @@
 package me.m56738.easyarmorstands.history;
 
-import org.jspecify.annotations.NullMarked;
 
 import java.util.UUID;
 
-@NullMarked
 public interface EntityReplacementListener {
     /**
      * When an entity is spawned, it has a random UUID.

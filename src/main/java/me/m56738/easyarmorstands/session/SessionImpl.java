@@ -41,8 +41,7 @@ import net.kyori.adventure.text.minimessage.tag.Tag;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import net.kyori.adventure.title.Title;
 import net.kyori.adventure.title.TitlePart;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 import org.jetbrains.annotations.UnmodifiableView;
 import org.joml.Math;
 import org.joml.Matrix4dc;
@@ -108,7 +107,7 @@ public final class SessionImpl implements Session {
 
     @Override
     @SuppressWarnings("unchecked")
-    public <T extends Layer> @Nullable T findLayer(@NotNull Class<T> type) {
+    public <T extends Layer> @Nullable T findLayer(Class<T> type) {
         for (Layer layer : layerStack) {
             if (type.isAssignableFrom(layer.getClass())) {
                 return (T) layer;
@@ -131,7 +130,7 @@ public final class SessionImpl implements Session {
     }
 
     @Override
-    public void pushLayer(@NotNull Layer layer) {
+    public void pushLayer(Layer layer) {
         if (!valid) {
             return;
         }
@@ -154,7 +153,7 @@ public final class SessionImpl implements Session {
     }
 
     @Override
-    public void returnToLayer(@NotNull Layer target) {
+    public void returnToLayer(Layer target) {
         int count = layerStack.indexOf(target);
         for (int i = 0; i < count; i++) {
             popLayer();
@@ -222,7 +221,7 @@ public final class SessionImpl implements Session {
     }
 
     @Override
-    public @NotNull List<Element> getElements() {
+    public List<Element> getElements() {
         for (Layer layer : layerStack) {
             if (layer instanceof ElementLayer) {
                 return Collections.singletonList(((ElementLayer) layer).getElement());
@@ -441,12 +440,12 @@ public final class SessionImpl implements Session {
     }
 
     @Override
-    public @NotNull PlatformPlayer getPlayer() {
+    public PlatformPlayer getPlayer() {
         return player;
     }
 
     @Override
-    public @NotNull EyeRay getEyeRay() {
+    public EyeRay getEyeRay() {
         if (eyeRay == null) {
             eyeRay = createEyeRay();
         }
@@ -461,7 +460,7 @@ public final class SessionImpl implements Session {
     }
 
     @Override
-    public @NotNull EyeRay getEyeRay(@NotNull Vector2dc cursor) {
+    public EyeRay getEyeRay(Vector2dc cursor) {
         double length = getRange();
         Location eyeLocation = player.eyeLocation();
         Matrix4dc eyeMatrix = eyeMatrix(eyeLocation);
@@ -476,32 +475,32 @@ public final class SessionImpl implements Session {
     }
 
     @Override
-    public @NotNull ButtonProvider getButtonProvider() {
+    public ButtonProvider getButtonProvider() {
         return buttonProvider;
     }
 
     @Override
-    public @NotNull ToolHandleProvider getToolHandleProvider() {
+    public ToolHandleProvider getToolHandleProvider() {
         return toolHandleProvider;
     }
 
     @Override
-    public @NotNull LayerProvider getLayerProvider() {
+    public LayerProvider getLayerProvider() {
         return layerProvider;
     }
 
     @Override
-    public @NotNull InputProvider getInputProvider() {
+    public InputProvider getInputProvider() {
         return inputProvider;
     }
 
     @Override
-    public @NotNull SessionSnapper getSnapper() {
+    public SessionSnapper getSnapper() {
         return snapper;
     }
 
     @Override
-    public @NotNull ElementSelector createElementSelector(@NotNull SelectableElement element, @NotNull Button button) {
+    public ElementSelector createElementSelector(SelectableElement element, Button button) {
         return new ButtonElementSelector(this, element, button);
     }
 

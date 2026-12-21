@@ -3,7 +3,6 @@ package me.m56738.easyarmorstands.api.editor.input;
 import me.m56738.easyarmorstands.api.editor.context.ClickContext;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.Style;
-import org.jetbrains.annotations.NotNull;
 
 public interface Input {
     /**
@@ -11,21 +10,21 @@ public interface Input {
      *
      * @return the name
      */
-    @NotNull Component getName();
+    Component getName();
 
     /**
      * Returns the style of the input.
      *
      * @return the style
      */
-    @NotNull Style getStyle();
+    Style getStyle();
 
     /**
      * The button which triggers this input.
      *
      * @return the button
      */
-    ClickContext.@NotNull Type getClickType();
+    ClickContext.Type getClickType();
 
     /**
      * The category of this input.
@@ -41,5 +40,5 @@ public interface Input {
     /**
      * Called when this input is triggered.
      */
-    void execute(@NotNull ClickContext context);
+    void execute(ClickContext context);
 }

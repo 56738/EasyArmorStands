@@ -1,7 +1,6 @@
 package me.m56738.easyarmorstands.config.version;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Comparator;
 
@@ -70,7 +69,7 @@ public class Version implements Comparable<Version> {
     }
 
     @Override
-    public int compareTo(@NotNull Version other) {
+    public int compareTo(Version other) {
         return COMPARATOR.compare(this, other);
     }
 

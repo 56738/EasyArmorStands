@@ -11,8 +11,7 @@ import me.m56738.easyarmorstands.platform.api.entity.Player;
 import me.m56738.easyarmorstands.platform.api.util.Location;
 import me.m56738.easyarmorstands.util.EasFormat;
 import net.kyori.adventure.text.Component;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 import org.joml.Quaterniondc;
 import org.joml.Vector3d;
 import org.joml.Vector3dc;
@@ -29,22 +28,22 @@ public class LocationMoveTool implements MoveTool {
     }
 
     @Override
-    public @NotNull Vector3dc getPosition() {
+    public Vector3dc getPosition() {
         return context.getPosition().getPosition();
     }
 
     @Override
-    public @NotNull Quaterniondc getRotation() {
+    public Quaterniondc getRotation() {
         return context.getRotation().getRotation();
     }
 
     @Override
-    public @NotNull MoveToolSession start() {
+    public MoveToolSession start() {
         return new SessionImpl();
     }
 
     @Override
-    public boolean canUse(@NotNull Player player) {
+    public boolean canUse(Player player) {
         return locationProperty.canChange(player);
     }
 
@@ -57,7 +56,7 @@ public class LocationMoveTool implements MoveTool {
         }
 
         @Override
-        public void setChange(@NotNull Vector3dc change) throws ValueChangeException {
+        public void setChange(Vector3dc change) throws ValueChangeException {
             this.offset.set(change);
             Vector3d position = new Vector3d(originalLocation.position());
             position.add(change.x(), change.y(), change.z());
@@ -65,19 +64,19 @@ public class LocationMoveTool implements MoveTool {
         }
 
         @Override
-        public void snapChange(@NotNull Vector3d change, @NotNull Snapper context) {
+        public void snapChange(Vector3d change, Snapper context) {
             change.add(originalLocation.position());
             context.snapPosition(change);
             change.sub(originalLocation.position());
         }
 
         @Override
-        public @NotNull Vector3dc getPosition() {
+        public Vector3dc getPosition() {
             return locationProperty.getValue().position();
         }
 
         @Override
-        public void setPosition(@NotNull Vector3dc position) throws ValueChangeException {
+        public void setPosition(Vector3dc position) throws ValueChangeException {
             setChange(position.sub(originalLocation.position(), offset));
         }
 

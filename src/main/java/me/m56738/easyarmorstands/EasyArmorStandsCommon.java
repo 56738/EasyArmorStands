@@ -123,7 +123,6 @@ import me.m56738.easyarmorstands.shape.ShapeProviderFactory;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.logger.slf4j.ComponentLogger;
 import net.kyori.adventure.text.minimessage.MiniMessage;
-import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import java.io.BufferedReader;
@@ -135,7 +134,6 @@ import java.nio.file.Path;
 import java.util.concurrent.Callable;
 import java.util.function.BiConsumer;
 
-@NullMarked
 public abstract class EasyArmorStandsCommon implements EasyArmorStands {
     private static final MiniMessage miniMessage = MiniMessage.builder()
             .emitVirtuals(true)

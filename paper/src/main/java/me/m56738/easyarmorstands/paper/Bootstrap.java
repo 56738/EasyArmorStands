@@ -11,11 +11,9 @@ import me.m56738.easyarmorstands.platform.paper.command.PaperCommandAdapter;
 import me.m56738.easyarmorstands.platform.paper.command.PaperCommandRegistrar;
 import me.m56738.easyarmorstands.platform.reference.Holder;
 import org.bukkit.plugin.java.JavaPlugin;
-import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 @SuppressWarnings("UnstableApiUsage")
-@NullMarked
 public class Bootstrap implements PluginBootstrap {
     private @Nullable BootstrapResult result;
 

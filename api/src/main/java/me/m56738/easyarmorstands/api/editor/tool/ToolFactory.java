@@ -5,12 +5,10 @@ import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.platform.api.util.Location;
 import org.jetbrains.annotations.ApiStatus;
-import org.jspecify.annotations.NullMarked;
 
 /**
  * Creates the tools used by the built-in elements, for reuse by custom elements.
  */
-@NullMarked
 @ApiStatus.NonExtendable
 public interface ToolFactory {
     /**

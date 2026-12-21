@@ -7,13 +7,11 @@ import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
-import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
-@NullMarked
 public class EntityComponentAccessor implements ValueAccessor<Component> {
     private static final MiniMessage serializer = EasyArmorStandsCommon.miniMessage();
     private static final MiniMessage nonVirtualSerializer = MiniMessage.builder()

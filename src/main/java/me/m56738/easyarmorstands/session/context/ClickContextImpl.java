@@ -3,8 +3,7 @@ package me.m56738.easyarmorstands.session.context;
 import me.m56738.easyarmorstands.api.editor.context.ClickContext;
 import me.m56738.easyarmorstands.platform.api.block.Block;
 import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 public class ClickContextImpl implements ClickContext {
     private final Type type;
@@ -18,7 +17,7 @@ public class ClickContextImpl implements ClickContext {
     }
 
     @Override
-    public @NotNull Type getType() {
+    public Type getType() {
         return type;
     }
 

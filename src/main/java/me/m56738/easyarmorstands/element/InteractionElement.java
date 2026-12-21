@@ -10,7 +10,6 @@ import me.m56738.easyarmorstands.api.util.RotationProvider;
 import me.m56738.easyarmorstands.editor.EntityPositionProvider;
 import me.m56738.easyarmorstands.editor.interaction.layer.InteractionRootLayer;
 import me.m56738.easyarmorstands.platform.entity.PlatformInteraction;
-import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3dc;
 
 public class InteractionElement extends SimpleEntityElement<PlatformInteraction> {
@@ -30,17 +29,17 @@ public class InteractionElement extends SimpleEntityElement<PlatformInteraction>
     }
 
     @Override
-    public @NotNull Layer createLayer(@NotNull Session session) {
+    public Layer createLayer(Session session) {
         return new InteractionRootLayer(eas, session, this);
     }
 
     @Override
-    public @NotNull InteractionToolProvider getTools(@NotNull PropertyContainer properties) {
+    public InteractionToolProvider getTools(PropertyContainer properties) {
         return new InteractionToolProvider(properties);
     }
 
     @Override
-    public @NotNull BoundingBox getBoundingBox() {
+    public BoundingBox getBoundingBox() {
         Vector3dc position = entity.location().position();
         double width = entity.getInteractionWidth();
         double height = entity.getInteractionHeight();

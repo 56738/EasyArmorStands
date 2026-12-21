@@ -33,7 +33,6 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
 import org.joml.Quaternionfc;
 import org.joml.Vector3fc;
-import org.jspecify.annotations.NullMarked;
 
 import java.util.Locale;
 import java.util.Optional;
@@ -46,7 +45,6 @@ import static net.kyori.adventure.text.Component.translatable;
  * Registers the definitions of the built-in property types.
  * The methods are grouped like the classes declaring the property types.
  */
-@NullMarked
 public final class DefaultPropertyTypes {
     private DefaultPropertyTypes() {
     }

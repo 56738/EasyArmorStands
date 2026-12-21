@@ -4,8 +4,7 @@ import me.m56738.easyarmorstands.history.action.Action;
 import me.m56738.easyarmorstands.history.action.ActionFactory;
 import me.m56738.easyarmorstands.history.action.GroupAction;
 import net.kyori.adventure.text.Component;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayDeque;
 import java.util.List;
@@ -64,7 +63,7 @@ public class History {
         return action;
     }
 
-    public void onEntityReplaced(@NotNull UUID oldId, @NotNull UUID newId) {
+    public void onEntityReplaced(UUID oldId, UUID newId) {
         for (Action action : past) {
             action.onEntityReplaced(oldId, newId);
         }

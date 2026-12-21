@@ -18,7 +18,6 @@ import me.m56738.easyarmorstands.platform.api.util.Location;
 import me.m56738.easyarmorstands.platform.api.util.Rotations;
 import me.m56738.easyarmorstands.platform.entity.PlatformArmorStand;
 import net.kyori.adventure.text.Component;
-import org.jetbrains.annotations.NotNull;
 
 public class ArmorStandRootLayer extends ArmorStandLayer implements ElementLayer, ResettableLayer {
     private final Session session;
@@ -35,7 +34,7 @@ public class ArmorStandRootLayer extends ArmorStandLayer implements ElementLayer
     }
 
     @Override
-    public void update(@NotNull LayerContext context) {
+    public void update(LayerContext context) {
         buttons.update(context);
         super.update(context);
         context.actionBar(name);

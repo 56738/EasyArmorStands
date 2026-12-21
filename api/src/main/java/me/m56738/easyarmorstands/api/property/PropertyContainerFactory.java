@@ -2,11 +2,9 @@ package me.m56738.easyarmorstands.api.property;
 
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
-import org.jspecify.annotations.NullMarked;
 
 import java.util.Collection;
 
-@NullMarked
 public interface PropertyContainerFactory {
     /**
      * Returns the properties of an element, with permission checks and history tracking.

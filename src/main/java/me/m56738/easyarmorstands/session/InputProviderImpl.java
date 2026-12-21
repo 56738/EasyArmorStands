@@ -11,11 +11,9 @@ import me.m56738.easyarmorstands.editor.input.OpenElementMenuInput;
 import me.m56738.easyarmorstands.editor.input.ReturnInput;
 import me.m56738.easyarmorstands.editor.input.SelectLayerInput;
 import me.m56738.easyarmorstands.editor.input.selection.SelectElementInput;
-import org.jspecify.annotations.NullMarked;
 
 import java.util.function.Supplier;
 
-@NullMarked
 public class InputProviderImpl implements InputProvider {
     private final EasyArmorStandsCommon eas;
     private final Session session;

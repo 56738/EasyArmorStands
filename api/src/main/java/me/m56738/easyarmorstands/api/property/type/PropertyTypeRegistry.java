@@ -2,10 +2,8 @@ package me.m56738.easyarmorstands.api.property.type;
 
 import me.m56738.easyarmorstands.api.property.UnknownPropertyTypeException;
 import net.kyori.adventure.key.Key;
-import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
-@NullMarked
 public interface PropertyTypeRegistry {
     /**
      * Registers the definition of a property type.

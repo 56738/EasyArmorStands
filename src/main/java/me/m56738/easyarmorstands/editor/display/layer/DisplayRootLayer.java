@@ -24,7 +24,6 @@ import me.m56738.easyarmorstands.platform.api.util.Location;
 import me.m56738.easyarmorstands.platform.block.PlatformBlock;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import me.m56738.easyarmorstands.property.type.PropertyTypeRegistryImpl;
-import org.jetbrains.annotations.NotNull;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
@@ -49,7 +48,7 @@ public class DisplayRootLayer extends DisplayLayer implements ElementLayer, Rese
     }
 
     @Override
-    public boolean onClick(@NotNull ClickContext context) {
+    public boolean onClick(ClickContext context) {
         PlatformPlayer player = PlatformTypes.internal(session.getPlayer());
         if (blockDataProperty != null && context.getType() == ClickContext.Type.LEFT_CLICK && player.isSneaking()) {
             PlatformBlock block = PlatformTypes.internal(context.getBlock());
@@ -71,7 +70,7 @@ public class DisplayRootLayer extends DisplayLayer implements ElementLayer, Rese
     }
 
     @Override
-    public void update(@NotNull LayerContext context) {
+    public void update(LayerContext context) {
         if (allowMenu) {
             context.input(new OpenElementMenuInput(session, element));
         }
@@ -81,7 +80,7 @@ public class DisplayRootLayer extends DisplayLayer implements ElementLayer, Rese
     }
 
     @Override
-    public @NotNull Element getElement() {
+    public Element getElement() {
         return element;
     }
 

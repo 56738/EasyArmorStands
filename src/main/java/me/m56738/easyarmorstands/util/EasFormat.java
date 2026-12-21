@@ -3,7 +3,6 @@ package me.m56738.easyarmorstands.util;
 import me.m56738.easyarmorstands.platform.api.util.Location;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
-import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3dc;
 
 import java.text.DecimalFormat;
@@ -17,7 +16,7 @@ public final class EasFormat {
     private EasFormat() {
     }
 
-    private static @NotNull Component format3D(@NotNull Vector3dc vector, @NotNull NumberFormat format) {
+    private static Component format3D(Vector3dc vector, NumberFormat format) {
         return Component.text()
                 .append(Component.text(format.format(vector.x()), NamedTextColor.RED))
                 .append(Component.text(", "))
@@ -27,19 +26,19 @@ public final class EasFormat {
                 .build();
     }
 
-    public static @NotNull Component formatPosition(@NotNull Vector3dc position) {
+    public static Component formatPosition(Vector3dc position) {
         return format3D(position, POSITION_FORMAT);
     }
 
-    public static @NotNull Component formatLocation(@NotNull Location location) {
+    public static Component formatLocation(Location location) {
         return formatPosition(location.position());
     }
 
-    public static @NotNull Component formatDegrees(double degrees) {
+    public static Component formatDegrees(double degrees) {
         return Component.text(ANGLE_FORMAT.format(EasMath.wrapDegrees(degrees)));
     }
 
-    public static @NotNull Component formatScale(double scale) {
+    public static Component formatScale(double scale) {
         return Component.text(SCALE_FORMAT.format(scale));
     }
 }

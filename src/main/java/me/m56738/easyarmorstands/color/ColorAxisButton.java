@@ -9,11 +9,9 @@ import me.m56738.easyarmorstands.platform.api.color.RGBColor;
 import me.m56738.easyarmorstands.util.Util;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
-import org.jspecify.annotations.NullMarked;
 
 import java.util.List;
 
-@NullMarked
 public class ColorAxisButton implements MenuButton {
     private final ColorPickerContext context;
     private final Key key;

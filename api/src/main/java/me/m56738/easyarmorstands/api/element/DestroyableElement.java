@@ -1,8 +1,6 @@
 package me.m56738.easyarmorstands.api.element;
 
 import me.m56738.easyarmorstands.platform.api.entity.Player;
-import org.jetbrains.annotations.Contract;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * An element which can be destroyed.
@@ -19,6 +17,5 @@ public interface DestroyableElement extends Element {
      * @param player the player
      * @return whether the element may be destroyed
      */
-    @Contract(pure = true)
-    boolean canDestroy(@NotNull Player player);
+    boolean canDestroy(Player player);
 }

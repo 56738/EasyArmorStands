@@ -6,8 +6,7 @@ import me.m56738.easyarmorstands.api.element.EntityElementProvider.Priority;
 import me.m56738.easyarmorstands.api.element.EntityElementProviderRegistry;
 import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
 import net.kyori.adventure.key.Key;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -26,7 +25,7 @@ public class EntityElementProviderRegistryImpl implements EntityElementProviderR
     }
 
     @Override
-    public void register(@NotNull EntityElementProvider provider) {
+    public void register(EntityElementProvider provider) {
         providers.put(provider.key(), provider);
         providersByPriority.get(provider.getPriority()).add(provider);
     }

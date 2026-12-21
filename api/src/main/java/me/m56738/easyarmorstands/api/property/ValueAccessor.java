@@ -1,6 +1,5 @@
 package me.m56738.easyarmorstands.api.property;
 
-import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Optional;
@@ -13,7 +12,6 @@ import java.util.function.Supplier;
  * @param <T> The value type.
  * @see PropertyRegistry#register(me.m56738.easyarmorstands.api.property.type.PropertyType, ValueAccessor)
  */
-@NullMarked
 public interface ValueAccessor<T> {
     static <T> ValueAccessor<T> of(Supplier<T> getter, Consumer<T> setter) {
         return new ValueAccessor<>() {

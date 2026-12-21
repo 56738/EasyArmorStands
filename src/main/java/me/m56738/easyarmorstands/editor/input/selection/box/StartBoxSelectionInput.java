@@ -7,7 +7,6 @@ import me.m56738.easyarmorstands.editor.layer.ElementSelectionLayerImpl;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.Style;
-import org.jetbrains.annotations.NotNull;
 
 public class StartBoxSelectionInput implements Input {
     private static final Component NAME = Component.translatable("easyarmorstands.input.select.box");
@@ -19,17 +18,17 @@ public class StartBoxSelectionInput implements Input {
     }
 
     @Override
-    public @NotNull Component getName() {
+    public Component getName() {
         return NAME;
     }
 
     @Override
-    public @NotNull Style getStyle() {
+    public Style getStyle() {
         return STYLE;
     }
 
     @Override
-    public ClickContext.@NotNull Type getClickType() {
+    public ClickContext.Type getClickType() {
         return ClickContext.Type.RIGHT_CLICK;
     }
 
@@ -39,7 +38,7 @@ public class StartBoxSelectionInput implements Input {
     }
 
     @Override
-    public void execute(@NotNull ClickContext context) {
+    public void execute(ClickContext context) {
         layer.startBoxSelection();
     }
 }

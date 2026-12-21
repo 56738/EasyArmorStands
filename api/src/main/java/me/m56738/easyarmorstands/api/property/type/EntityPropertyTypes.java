@@ -4,7 +4,6 @@ import me.m56738.easyarmorstands.platform.api.inventory.EquipmentSlot;
 import me.m56738.easyarmorstands.platform.api.inventory.ItemStack;
 import me.m56738.easyarmorstands.platform.api.util.Location;
 import net.kyori.adventure.text.Component;
-import org.jspecify.annotations.NullMarked;
 
 import java.util.Locale;
 import java.util.Optional;
@@ -13,7 +12,6 @@ import java.util.Set;
 import static me.m56738.easyarmorstands.api.EasyArmorStands.key;
 
 @SuppressWarnings("PatternValidation")
-@NullMarked
 public final class EntityPropertyTypes {
     public static final PropertyType<Boolean> AI = PropertyType.of(key("entity/ai"));
     public static final PropertyType<Optional<Component>> CUSTOM_NAME = PropertyType.of(key("entity/custom_name"));

@@ -1,7 +1,6 @@
 package me.m56738.easyarmorstands.editor.box;
 
 import me.m56738.easyarmorstands.api.util.PositionProvider;
-import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3d;
 import org.joml.Vector3dc;
 
@@ -14,7 +13,7 @@ public class BoxCenterPositionProvider implements PositionProvider {
     }
 
     @Override
-    public @NotNull Vector3dc getPosition() {
+    public Vector3dc getPosition() {
         return editor.getBoundingBox().getCenter(center);
     }
 }

@@ -11,8 +11,7 @@ import me.m56738.easyarmorstands.api.util.RotationProvider;
 import me.m56738.easyarmorstands.group.Group;
 import me.m56738.easyarmorstands.group.GroupMember;
 import me.m56738.easyarmorstands.group.GroupPositionProvider;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -27,17 +26,17 @@ public class GroupToolProvider implements ToolProvider {
     }
 
     @Override
-    public @NotNull PositionProvider getPosition() {
+    public PositionProvider getPosition() {
         return positionProvider;
     }
 
     @Override
-    public @NotNull RotationProvider getRotation() {
+    public RotationProvider getRotation() {
         return RotationProvider.identity();
     }
 
     @Override
-    public @Nullable MoveTool move(@NotNull ToolContext context) {
+    public @Nullable MoveTool move(ToolContext context) {
         List<MoveTool> tools = new ArrayList<>();
         for (GroupMember member : group.getMembers()) {
             MoveTool tool = member.getTools().move(context);
@@ -50,7 +49,7 @@ public class GroupToolProvider implements ToolProvider {
     }
 
     @Override
-    public @Nullable AxisMoveTool move(@NotNull ToolContext context, @NotNull Axis axis) {
+    public @Nullable AxisMoveTool move(ToolContext context, Axis axis) {
         List<AxisMoveTool> tools = new ArrayList<>();
         for (GroupMember member : group.getMembers()) {
             AxisMoveTool tool = member.getTools().move(context, axis);
@@ -63,7 +62,7 @@ public class GroupToolProvider implements ToolProvider {
     }
 
     @Override
-    public @Nullable AxisRotateTool rotate(@NotNull ToolContext context, @NotNull Axis axis) {
+    public @Nullable AxisRotateTool rotate(ToolContext context, Axis axis) {
         List<AxisRotateTool> tools = new ArrayList<>();
         for (GroupMember member : group.getMembers()) {
             AxisRotateTool tool = member.getTools().rotate(context, axis);

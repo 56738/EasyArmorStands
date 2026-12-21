@@ -15,9 +15,7 @@ import me.m56738.easyarmorstands.editor.display.tool.DisplayAxisScaleTool;
 import me.m56738.easyarmorstands.editor.display.tool.DisplayScaleTool;
 import me.m56738.easyarmorstands.element.SimpleEntityToolProvider;
 import me.m56738.easyarmorstands.platform.api.util.Location;
-import org.jspecify.annotations.NullMarked;
 
-@NullMarked
 public record ToolFactoryImpl(EasyArmorStandsCommon eas) implements ToolFactory {
     @Override
     public ToolProvider entity(PropertyContainer properties) {

@@ -5,13 +5,11 @@ import me.m56738.easyarmorstands.addon.paper.api.PaperAddonFactory;
 import me.m56738.easyarmorstands.paper.EasyArmorStandsPaperImpl;
 import net.kyori.adventure.text.logger.slf4j.ComponentLogger;
 import org.bukkit.plugin.Plugin;
-import org.jspecify.annotations.NullMarked;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.ServiceLoader;
 
-@NullMarked
 public class AddonManager {
     private final List<LoadedAddon> addons = new ArrayList<>();
     private final Plugin plugin;

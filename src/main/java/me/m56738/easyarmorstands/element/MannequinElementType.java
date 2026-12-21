@@ -5,7 +5,6 @@ import me.m56738.easyarmorstands.api.property.PropertyMap;
 import me.m56738.easyarmorstands.api.property.type.MannequinPropertyTypes;
 import me.m56738.easyarmorstands.platform.entity.PlatformMannequin;
 import me.m56738.easyarmorstands.registry.EntityTypeKeys;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.Optional;
 
@@ -20,7 +19,7 @@ public class MannequinElementType extends SimpleEntityElementType<PlatformManneq
     }
 
     @Override
-    public void applyDefaultProperties(@NotNull PropertyMap properties) {
+    public void applyDefaultProperties(PropertyMap properties) {
         super.applyDefaultProperties(properties);
         properties.put(MannequinPropertyTypes.DESCRIPTION, Optional.empty());
         properties.put(MannequinPropertyTypes.IMMOVABLE, true);

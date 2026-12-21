@@ -11,8 +11,7 @@ import me.m56738.easyarmorstands.editor.armorstand.ArmorStandPartOffsetProvider;
 import me.m56738.easyarmorstands.editor.armorstand.ArmorStandPartRotationProvider;
 import me.m56738.easyarmorstands.editor.armorstand.tool.ArmorStandPoseTool;
 import me.m56738.easyarmorstands.editor.tool.DelegateToolProvider;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 public class ArmorStandPartToolProvider extends DelegateToolProvider {
     private final PropertyContainer properties;
@@ -27,7 +26,7 @@ public class ArmorStandPartToolProvider extends DelegateToolProvider {
     }
 
     @Override
-    public @Nullable AxisRotateTool rotate(@NotNull ToolContext context, @NotNull Axis axis) {
+    public @Nullable AxisRotateTool rotate(ToolContext context, Axis axis) {
         return new ArmorStandPoseTool(context, properties, part, axis);
     }
 }

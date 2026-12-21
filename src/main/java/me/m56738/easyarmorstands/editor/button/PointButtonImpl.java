@@ -11,12 +11,10 @@ import me.m56738.easyarmorstands.api.util.PositionProvider;
 import me.m56738.easyarmorstands.api.util.RotationProvider;
 import org.joml.Vector3d;
 import org.joml.Vector3dc;
-import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Objects;
 
-@NullMarked
 public class PointButtonImpl implements PointButton {
     private final Session session;
     private final PositionProvider positionProvider;

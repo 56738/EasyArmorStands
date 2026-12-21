@@ -1,11 +1,9 @@
 package me.m56738.easyarmorstands.platform.reference;
 
-import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Objects;
 
-@NullMarked
 public final class Holder<T> implements Reference<T> {
     private @Nullable T value;
 

@@ -10,8 +10,7 @@ import me.m56738.easyarmorstands.platform.inventory.PlatformInventory;
 import me.m56738.easyarmorstands.platform.inventory.PlatformInventoryHolder;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.translation.GlobalTranslator;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -48,7 +47,7 @@ public class MenuImpl implements Menu, PlatformInventoryHolder {
     }
 
     @Override
-    public void onClick(@NotNull MenuClick click) {
+    public void onClick(MenuClick click) {
         MenuSlot slot = click.slot();
         if (slot == null) {
             return;
@@ -71,7 +70,7 @@ public class MenuImpl implements Menu, PlatformInventoryHolder {
     }
 
     @Override
-    public void updateItems(@NotNull Predicate<@NotNull MenuSlot> predicate) {
+    public void updateItems(Predicate<MenuSlot> predicate) {
         for (int i = 0; i < slots.length; i++) {
             MenuSlot slot = slots[i];
             if (slot != null && predicate.test(slot)) {
@@ -98,7 +97,7 @@ public class MenuImpl implements Menu, PlatformInventoryHolder {
     }
 
     @Override
-    public void updateItem(@NotNull MenuSlot slot) {
+    public void updateItem(MenuSlot slot) {
         ItemStack item = slot.getItem(locale);
         for (int i = 0; i < slots.length; i++) {
             if (slots[i] == slot) {
@@ -108,7 +107,7 @@ public class MenuImpl implements Menu, PlatformInventoryHolder {
     }
 
     @Override
-    public void queueTask(@NotNull Runnable task) {
+    public void queueTask(Runnable task) {
         eas.platform().getScheduler().runTask(task);
     }
 
@@ -118,17 +117,17 @@ public class MenuImpl implements Menu, PlatformInventoryHolder {
     }
 
     @Override
-    public void interceptNextClick(@NotNull MenuClickInterceptor interceptor) {
+    public void interceptNextClick(MenuClickInterceptor interceptor) {
         currentInterceptor = interceptor;
     }
 
     @Override
-    public void addCloseListener(@NotNull MenuCloseListener listener) {
+    public void addCloseListener(MenuCloseListener listener) {
         closeListeners.add(listener);
     }
 
     @Override
-    public void close(@NotNull PlatformPlayer player) {
+    public void close(PlatformPlayer player) {
         for (MenuCloseListener listener : closeListeners) {
             listener.onClose(player, this);
         }

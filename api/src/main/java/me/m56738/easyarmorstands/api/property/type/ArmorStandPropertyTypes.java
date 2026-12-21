@@ -3,14 +3,12 @@ package me.m56738.easyarmorstands.api.property.type;
 import me.m56738.easyarmorstands.api.ArmorStandPart;
 import me.m56738.easyarmorstands.api.ArmorStandSize;
 import me.m56738.easyarmorstands.platform.api.util.Rotations;
-import org.jspecify.annotations.NullMarked;
 
 import java.util.Locale;
 
 import static me.m56738.easyarmorstands.api.EasyArmorStands.key;
 
 @SuppressWarnings("PatternValidation")
-@NullMarked
 public final class ArmorStandPropertyTypes {
     public static final PropertyType<Boolean> ARMS = PropertyType.of(key("armor_stand/arms"));
     public static final PropertyType<Boolean> BASE_PLATE = PropertyType.of(key("armor_stand/base_plate"));

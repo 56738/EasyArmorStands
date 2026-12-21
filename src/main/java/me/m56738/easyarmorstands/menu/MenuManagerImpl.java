@@ -11,9 +11,7 @@ import me.m56738.easyarmorstands.platform.PlatformTypes;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
 import me.m56738.easyarmorstands.platform.api.inventory.EquipmentSlot;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
-import org.jspecify.annotations.NullMarked;
 
-@NullMarked
 public class MenuManagerImpl implements MenuManager {
     private final EasyArmorStandsCommon eas;
 

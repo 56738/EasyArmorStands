@@ -11,7 +11,7 @@ import me.m56738.easyarmorstands.platform.event.callback.MenuClickCallback;
 import me.m56738.easyarmorstands.platform.event.callback.MenuDragCallback;
 import me.m56738.easyarmorstands.platform.inventory.PlatformInventory;
 import net.kyori.adventure.audience.Audience;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 public class MenuListener implements MenuClickCallback, MenuDragCallback {
     private final EasyArmorStandsCommon eas;

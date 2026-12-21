@@ -6,7 +6,6 @@ import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.PropertyType;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.Objects;
 
@@ -20,27 +19,27 @@ class ImmutableProperty<T> implements Property<T> {
     }
 
     @Override
-    public @NotNull PropertyType<T> getType() {
+    public PropertyType<T> getType() {
         return type;
     }
 
     @Override
-    public @NotNull T getValue() {
+    public T getValue() {
         return value;
     }
 
     @Override
-    public void setValue(@NotNull T value) throws ValueChangeException {
+    public void setValue(T value) throws ValueChangeException {
         throw new ValueChangeException(Message.component("easyarmorstands.error.cannot-change"));
     }
 
     @Override
-    public PendingChange prepareChange(@NotNull T value) throws ValueChangeException {
+    public PendingChange prepareChange(T value) throws ValueChangeException {
         throw new ValueChangeException(Message.component("easyarmorstands.error.cannot-change"));
     }
 
     @Override
-    public boolean canChange(@NotNull Player player) {
+    public boolean canChange(Player player) {
         return false;
     }
 }

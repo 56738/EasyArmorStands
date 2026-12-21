@@ -10,8 +10,7 @@ import me.m56738.easyarmorstands.editor.input.tool.ConfirmInput;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.TextComponent;
 import net.kyori.adventure.text.format.NamedTextColor;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 public abstract class ToolLayer implements Layer {
     private final Session session;
@@ -31,7 +30,7 @@ public abstract class ToolLayer implements Layer {
     }
 
     @Override
-    public void update(@NotNull LayerContext context) {
+    public void update(LayerContext context) {
         updateActionBar(context);
         if (canConfirm()) {
             context.input(new ConfirmInput(session));
@@ -39,7 +38,7 @@ public abstract class ToolLayer implements Layer {
         context.input(new AbortInput(session, toolSession));
     }
 
-    protected void updateActionBar(@NotNull LayerContext context) {
+    protected void updateActionBar(LayerContext context) {
         TextComponent.Builder builder = Component.text();
         builder.append(name);
         Component state = toolSession.getStatus();
@@ -76,7 +75,7 @@ public abstract class ToolLayer implements Layer {
         return toolSession.isValid();
     }
 
-    public @NotNull Component getName() {
+    public Component getName() {
         return name;
     }
 

@@ -8,13 +8,11 @@ import me.m56738.easyarmorstands.api.property.PropertyRegistry;
 import me.m56738.easyarmorstands.group.property.GroupPropertyContainer;
 import me.m56738.easyarmorstands.platform.PlatformTypes;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
-import org.jspecify.annotations.NullMarked;
 
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
-@NullMarked
 public class PropertyContainerFactoryImpl implements PropertyContainerFactory {
     private final EasyArmorStandsCommon eas;
 

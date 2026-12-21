@@ -4,7 +4,6 @@ import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.menu.slot.BackgroundSlot;
 import me.m56738.easyarmorstands.menu.slot.MenuSlot;
 import net.kyori.adventure.text.Component;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.Locale;
 import java.util.Map;
@@ -36,7 +35,7 @@ public class MenuCreator {
         return old;
     }
 
-    public void setTitle(@NotNull Component title) {
+    public void setTitle(Component title) {
         this.title = title;
     }
 
@@ -54,7 +53,7 @@ public class MenuCreator {
         this.background = background;
     }
 
-    public @NotNull Menu build() {
+    public Menu build() {
         Objects.requireNonNull(title, "Title not set");
         MenuSlot[] slots = new MenuSlot[height * 9];
         for (Map.Entry<Integer, MenuSlot> entry : this.slots.entrySet()) {

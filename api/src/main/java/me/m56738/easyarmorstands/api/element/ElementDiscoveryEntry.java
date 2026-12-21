@@ -1,6 +1,6 @@
 package me.m56738.easyarmorstands.api.element;
 
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * A discovered selectable element.

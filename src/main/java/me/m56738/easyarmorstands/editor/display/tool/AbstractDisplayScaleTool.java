@@ -13,7 +13,6 @@ import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
 import me.m56738.easyarmorstands.editor.tool.AbstractToolSession;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
 import me.m56738.easyarmorstands.platform.api.util.Location;
-import org.jetbrains.annotations.NotNull;
 import org.joml.Quaterniondc;
 import org.joml.Quaternionf;
 import org.joml.Quaternionfc;
@@ -42,17 +41,17 @@ public abstract class AbstractDisplayScaleTool<S extends ToolSession> implements
     }
 
     @Override
-    public @NotNull Vector3dc getPosition() {
+    public Vector3dc getPosition() {
         return context.getPosition().getPosition();
     }
 
     @Override
-    public @NotNull Quaterniondc getRotation() {
+    public Quaterniondc getRotation() {
         return context.getRotation().getRotation();
     }
 
     @Override
-    public boolean canUse(@NotNull Player player) {
+    public boolean canUse(Player player) {
         return scaleProperty.canChange(player);
     }
 

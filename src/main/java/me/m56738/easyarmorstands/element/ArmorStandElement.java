@@ -17,7 +17,6 @@ import me.m56738.easyarmorstands.editor.armorstand.ArmorStandRotationProvider;
 import me.m56738.easyarmorstands.editor.armorstand.ArmorStandSelector;
 import me.m56738.easyarmorstands.editor.armorstand.layer.ArmorStandRootLayer;
 import me.m56738.easyarmorstands.platform.entity.PlatformArmorStand;
-import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3dc;
 
 public class ArmorStandElement extends SimpleEntityElement<PlatformArmorStand> {
@@ -37,7 +36,7 @@ public class ArmorStandElement extends SimpleEntityElement<PlatformArmorStand> {
     }
 
     @Override
-    public @NotNull ElementSelector createSelector(@NotNull Session session) {
+    public ElementSelector createSelector(Session session) {
         if (eas.getConfiguration().editor.flattenArmorStands) {
             return new ArmorStandSelector(new ArmorStandButtons(eas, session, this), createButton(session));
         }
@@ -45,17 +44,17 @@ public class ArmorStandElement extends SimpleEntityElement<PlatformArmorStand> {
     }
 
     @Override
-    public @NotNull Layer createLayer(@NotNull Session session) {
+    public Layer createLayer(Session session) {
         return new ArmorStandRootLayer(eas, session, entity, this);
     }
 
     @Override
-    public @NotNull ToolProvider getTools(@NotNull PropertyContainer properties) {
+    public ToolProvider getTools(PropertyContainer properties) {
         return new ArmorStandToolProvider(eas, properties);
     }
 
     @Override
-    public @NotNull BoundingBox getBoundingBox() {
+    public BoundingBox getBoundingBox() {
         ArmorStandSize size = ArmorStandSize.get(entity.isSmall());
         Vector3dc position = entity.location().position();
         double scale = getScale();

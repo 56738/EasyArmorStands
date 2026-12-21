@@ -1,7 +1,6 @@
 package me.m56738.easyarmorstands.api.element;
 
 import me.m56738.easyarmorstands.platform.api.entity.Player;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * An element which is able to show a menu.
@@ -12,5 +11,5 @@ public interface MenuElement extends EditableElement {
      *
      * @param player the player
      */
-    void openMenu(@NotNull Player player);
+    void openMenu(Player player);
 }

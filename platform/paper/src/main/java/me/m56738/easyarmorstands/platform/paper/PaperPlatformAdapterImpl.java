@@ -29,10 +29,8 @@ import me.m56738.easyarmorstands.platform.paper.inventory.PaperItemStack;
 import me.m56738.easyarmorstands.platform.paper.inventory.PaperItemType;
 import me.m56738.easyarmorstands.platform.paper.profile.PaperProfile;
 import me.m56738.easyarmorstands.platform.paper.world.PaperWorld;
-import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
-@NullMarked
 @SuppressWarnings("UnstableApiUsage")
 public class PaperPlatformAdapterImpl implements PaperPlatformAdapter {
     @Override

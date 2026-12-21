@@ -1,7 +1,6 @@
 package me.m56738.easyarmorstands.api;
 
 import net.kyori.adventure.text.Component;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.Locale;
 
@@ -19,7 +18,7 @@ public enum ArmorStandSize {
         this.displayName = displayName;
     }
 
-    public static @NotNull ArmorStandSize get(boolean small) {
+    public static ArmorStandSize get(boolean small) {
         return small ? SMALL : NORMAL;
     }
 

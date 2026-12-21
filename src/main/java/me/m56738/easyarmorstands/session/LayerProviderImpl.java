@@ -5,7 +5,6 @@ import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.layer.ElementSelectionLayer;
 import me.m56738.easyarmorstands.api.editor.layer.LayerProvider;
 import me.m56738.easyarmorstands.editor.layer.ElementSelectionLayerImpl;
-import org.jetbrains.annotations.NotNull;
 
 class LayerProviderImpl implements LayerProvider {
     private final EasyArmorStandsCommon eas;
@@ -17,7 +16,7 @@ class LayerProviderImpl implements LayerProvider {
     }
 
     @Override
-    public @NotNull ElementSelectionLayer elementSelectionLayer() {
+    public ElementSelectionLayer elementSelectionLayer() {
         return new ElementSelectionLayerImpl(eas, session);
     }
 }

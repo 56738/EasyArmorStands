@@ -15,7 +15,6 @@ import me.m56738.easyarmorstands.property.PermissionCheckedPropertyContainer;
 import me.m56738.easyarmorstands.property.type.PropertyTypeRegistryImpl;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
 
@@ -76,7 +75,7 @@ public class PropertyAction<T> implements Action {
     }
 
     @Override
-    public void onEntityReplaced(@NotNull UUID oldId, @NotNull UUID newId) {
+    public void onEntityReplaced(UUID oldId, UUID newId) {
         if (elementReference instanceof EntityReplacementListener listener) {
             listener.onEntityReplaced(oldId, newId);
         }

@@ -17,7 +17,6 @@ import me.m56738.easyarmorstands.editor.tool.handle.MoveToolHandleBuilderImpl;
 import me.m56738.easyarmorstands.editor.tool.handle.ScaleToolHandleBuilderImpl;
 import me.m56738.easyarmorstands.editor.tool.handle.ToolHandleSetImpl;
 import me.m56738.easyarmorstands.editor.tool.mode.ToolMode;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -30,32 +29,32 @@ class ToolHandleProviderImpl implements ToolHandleProvider {
     }
 
     @Override
-    public @NotNull AxisMoveToolHandleBuilder axisMove() {
+    public AxisMoveToolHandleBuilder axisMove() {
         return new AxisMoveToolHandleBuilderImpl(session);
     }
 
     @Override
-    public @NotNull AxisScaleToolHandleBuilder axisScale() {
+    public AxisScaleToolHandleBuilder axisScale() {
         return new AxisScaleToolHandleBuilderImpl(session);
     }
 
     @Override
-    public @NotNull AxisRotateToolHandleBuilder axisRotate() {
+    public AxisRotateToolHandleBuilder axisRotate() {
         return new AxisRotateToolHandleBuilderImpl(session);
     }
 
     @Override
-    public @NotNull MoveToolHandleBuilder move() {
+    public MoveToolHandleBuilder move() {
         return new MoveToolHandleBuilderImpl(session);
     }
 
     @Override
-    public @NotNull ScaleToolHandleBuilder scale() {
+    public ScaleToolHandleBuilder scale() {
         return new ScaleToolHandleBuilderImpl(session);
     }
 
     @Override
-    public @NotNull ToolHandleSet tools(@NotNull ToolProvider toolProvider) {
+    public ToolHandleSet tools(ToolProvider toolProvider) {
         List<ToolHandleSetImpl.Mode> modes = new ArrayList<>();
         for (ToolMode mode : List.of(ToolMode.LOCAL, ToolMode.GLOBAL, ToolMode.SCALE)) {
             List<ToolHandle> handles = mode.createHandles(this, toolProvider);

@@ -3,7 +3,6 @@ package me.m56738.easyarmorstands.api.editor.context;
 import me.m56738.easyarmorstands.api.editor.input.Input;
 import net.kyori.adventure.text.ComponentLike;
 import org.jetbrains.annotations.ApiStatus;
-import org.jspecify.annotations.NullMarked;
 
 /**
  * Collects what a layer shows during the current tick.
@@ -11,7 +10,6 @@ import org.jspecify.annotations.NullMarked;
  * Buttons, inputs and text only have an effect while the layer is {@linkplain #isActive() active}.
  * For inactive layers, only shapes are drawn and the other calls are ignored.
  */
-@NullMarked
 @ApiStatus.NonExtendable
 public interface LayerContext extends InteractiveDrawContext {
     /**

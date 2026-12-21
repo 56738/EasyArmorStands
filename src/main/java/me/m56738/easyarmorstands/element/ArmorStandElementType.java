@@ -5,9 +5,7 @@ import me.m56738.easyarmorstands.api.property.PropertyMap;
 import me.m56738.easyarmorstands.api.property.type.ArmorStandPropertyTypes;
 import me.m56738.easyarmorstands.platform.entity.PlatformArmorStand;
 import me.m56738.easyarmorstands.registry.EntityTypeKeys;
-import org.jspecify.annotations.NullMarked;
 
-@NullMarked
 public class ArmorStandElementType extends SimpleEntityElementType<PlatformArmorStand> {
     public ArmorStandElementType(EasyArmorStandsCommon eas) {
         super(eas, eas.platform().getEntityType(EntityTypeKeys.ARMOR_STAND), PlatformArmorStand.class);

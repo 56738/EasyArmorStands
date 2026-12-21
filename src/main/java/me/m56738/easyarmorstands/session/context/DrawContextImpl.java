@@ -7,7 +7,6 @@ import me.m56738.easyarmorstands.api.shape.CircleShape;
 import me.m56738.easyarmorstands.api.shape.LineShape;
 import me.m56738.easyarmorstands.api.shape.PointShape;
 import me.m56738.easyarmorstands.shape.ShapeManager;
-import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -17,7 +16,6 @@ import org.jspecify.annotations.Nullable;
  * Each layer draws in the scope the session gave it when it was pushed. Each button draws in an implicit scope,
  * which is identified by the button's own key.
  */
-@NullMarked
 public abstract class DrawContextImpl implements DrawContext {
     private final ShapeManager shapes;
     private @Nullable Object scope;

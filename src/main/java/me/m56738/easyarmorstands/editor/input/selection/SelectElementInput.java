@@ -7,7 +7,6 @@ import me.m56738.easyarmorstands.api.element.SelectableElement;
 import me.m56738.easyarmorstands.editor.input.SelectLayerInput;
 import me.m56738.easyarmorstands.editor.layer.LayerFactory;
 import me.m56738.easyarmorstands.platform.PlatformTypes;
-import org.jetbrains.annotations.NotNull;
 
 public class SelectElementInput extends SelectLayerInput {
     private final EasyArmorStandsCommon eas;
@@ -22,7 +21,7 @@ public class SelectElementInput extends SelectLayerInput {
     }
 
     @Override
-    public void execute(@NotNull ClickContext context) {
+    public void execute(ClickContext context) {
         if (!eas.elementAccessChecker().canEdit(PlatformTypes.internal(session.getPlayer()), element)) {
             return;
         }

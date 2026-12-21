@@ -4,14 +4,13 @@ import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.platform.Platform;
 import me.m56738.easyarmorstands.platform.api.color.RGBColor;
 import me.m56738.easyarmorstands.platform.api.inventory.ItemStack;
-import org.jetbrains.annotations.NotNull;
 
 public interface ColorPickerContext {
-    @NotNull Platform platform();
+    Platform platform();
 
-    @NotNull ItemStack item();
+    ItemStack item();
 
-    @NotNull RGBColor getColor();
+    RGBColor getColor();
 
-    void setColor(@NotNull RGBColor color) throws ValueChangeException;
+    void setColor(RGBColor color) throws ValueChangeException;
 }

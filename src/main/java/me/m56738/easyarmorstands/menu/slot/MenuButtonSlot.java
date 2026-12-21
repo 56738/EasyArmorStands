@@ -17,13 +17,11 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.Style;
 import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.translation.GlobalTranslator;
-import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.Locale;
 
-@NullMarked
 public class MenuButtonSlot implements MenuSlot {
     public static final Style FALLBACK_STYLE = Style.style(
             NamedTextColor.WHITE,

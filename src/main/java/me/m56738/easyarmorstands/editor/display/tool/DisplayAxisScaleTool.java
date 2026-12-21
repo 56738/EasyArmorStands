@@ -12,8 +12,7 @@ import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.util.Util;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextColor;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 import org.joml.Vector3f;
 
 public class DisplayAxisScaleTool extends AbstractDisplayScaleTool<AxisScaleToolSession> implements AxisScaleTool {
@@ -25,12 +24,12 @@ public class DisplayAxisScaleTool extends AbstractDisplayScaleTool<AxisScaleTool
     }
 
     @Override
-    public @NotNull Axis getAxis() {
+    public Axis getAxis() {
         return axis;
     }
 
     @Override
-    public @NotNull AxisScaleToolSession start() {
+    public AxisScaleToolSession start() {
         return new SessionImpl();
     }
 
@@ -49,7 +48,7 @@ public class DisplayAxisScaleTool extends AbstractDisplayScaleTool<AxisScaleTool
         }
 
         @Override
-        public double snapChange(double change, @NotNull Snapper context) {
+        public double snapChange(double change, Snapper context) {
             float original = axis.getValue(getOriginalScale());
             if (isCloseToZero(original)) {
                 return context.snapOffset(change);

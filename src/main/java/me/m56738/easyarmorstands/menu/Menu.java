@@ -7,9 +7,7 @@ import me.m56738.easyarmorstands.platform.api.inventory.ItemStack;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import me.m56738.easyarmorstands.platform.inventory.PlatformInventoryHolder;
 import org.jetbrains.annotations.ApiStatus;
-import org.jetbrains.annotations.Contract;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.function.Predicate;
 
@@ -19,27 +17,25 @@ public interface Menu extends PlatformInventoryHolder {
         return 9 * row + column;
     }
 
-    @Contract(pure = true)
     int getSize();
 
-    @Contract(pure = true)
     @Nullable MenuSlot getSlot(int index);
 
-    void close(@NotNull PlatformPlayer player);
+    void close(PlatformPlayer player);
 
     @Nullable ItemStack getItem(int index);
 
     void updateItem(int index);
 
-    void updateItem(@NotNull MenuSlot slot);
+    void updateItem(MenuSlot slot);
 
-    void updateItems(@NotNull Predicate<@NotNull MenuSlot> predicate);
+    void updateItems(Predicate<MenuSlot> predicate);
 
-    void queueTask(@NotNull Runnable task);
+    void queueTask(Runnable task);
 
-    void interceptNextClick(@NotNull MenuClickInterceptor interceptor);
+    void interceptNextClick(MenuClickInterceptor interceptor);
 
-    void addCloseListener(@NotNull MenuCloseListener listener);
+    void addCloseListener(MenuCloseListener listener);
 
-    void onClick(@NotNull MenuClick click);
+    void onClick(MenuClick click);
 }

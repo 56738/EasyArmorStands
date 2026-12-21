@@ -12,7 +12,6 @@ import me.m56738.easyarmorstands.editor.input.ReturnInput;
 import me.m56738.easyarmorstands.element.ArmorStandElement;
 import me.m56738.easyarmorstands.element.ArmorStandPartToolProvider;
 import me.m56738.easyarmorstands.platform.api.util.Rotations;
-import org.jetbrains.annotations.NotNull;
 
 public class ArmorStandPartLayer extends ArmorStandLayer implements ResettableLayer {
     private final Session session;
@@ -27,7 +26,7 @@ public class ArmorStandPartLayer extends ArmorStandLayer implements ResettableLa
     }
 
     @Override
-    public void update(@NotNull LayerContext context) {
+    public void update(LayerContext context) {
         tools.update(context);
         super.update(context);
         context.input(new ReturnInput(session));

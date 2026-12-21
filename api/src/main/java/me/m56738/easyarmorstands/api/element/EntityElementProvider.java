@@ -2,8 +2,7 @@ package me.m56738.easyarmorstands.api.element;
 
 import me.m56738.easyarmorstands.platform.api.entity.Entity;
 import net.kyori.adventure.key.Keyed;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * A provider which can turn an entity into an element.
@@ -17,7 +16,7 @@ public interface EntityElementProvider extends Keyed {
      * @param entity the entity
      * @return whether this provider is responsible for resolving the passed entity into an element
      */
-    default boolean canDetect(@NotNull Entity entity) {
+    default boolean canDetect(Entity entity) {
         return true;
     }
 
@@ -31,7 +30,7 @@ public interface EntityElementProvider extends Keyed {
      * @param entity the entity
      * @return the element instance or {@code null}
      */
-    @Nullable Element getElement(@NotNull Entity entity);
+    @Nullable Element getElement(Entity entity);
 
     /**
      * Returns the priority of this provider.
@@ -40,7 +39,7 @@ public interface EntityElementProvider extends Keyed {
      *
      * @return the priority
      */
-    default @NotNull Priority getPriority() {
+    default Priority getPriority() {
         return Priority.NORMAL;
     }
 

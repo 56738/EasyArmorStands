@@ -13,10 +13,8 @@ import me.m56738.easyarmorstands.api.util.RotationProvider;
 import org.joml.Quaterniond;
 import org.joml.Vector3d;
 import org.joml.Vector3dc;
-import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
-@NullMarked
 public class BoundingBoxButtonImpl implements BoundingBoxButton {
     private final Session session;
     private final BoundingBoxProvider boxProvider;

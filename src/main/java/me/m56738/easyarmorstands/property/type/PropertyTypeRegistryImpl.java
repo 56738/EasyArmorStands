@@ -5,7 +5,6 @@ import me.m56738.easyarmorstands.api.property.type.PropertyTypeDefinition;
 import me.m56738.easyarmorstands.api.property.type.PropertyTypeRegistry;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
-import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Collection;
@@ -14,7 +13,6 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.TreeMap;
 
-@NullMarked
 public class PropertyTypeRegistryImpl implements PropertyTypeRegistry {
     private final Map<Key, PropertyType<?>> types = new TreeMap<>();
     private final Map<PropertyType<?>, PropertyTypeDefinition<?>> definitions = new HashMap<>();

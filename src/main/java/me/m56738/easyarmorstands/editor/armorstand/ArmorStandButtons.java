@@ -13,12 +13,10 @@ import me.m56738.easyarmorstands.editor.armorstand.button.ArmorStandPartButtonHa
 import me.m56738.easyarmorstands.editor.armorstand.button.ArmorStandPositionButtonHandler;
 import me.m56738.easyarmorstands.element.ArmorStandElement;
 import me.m56738.easyarmorstands.message.Message;
-import org.jspecify.annotations.NullMarked;
 
 import java.util.ArrayList;
 import java.util.List;
 
-@NullMarked
 public class ArmorStandButtons {
     private final EasyArmorStandsCommon eas;
     private final Session session;

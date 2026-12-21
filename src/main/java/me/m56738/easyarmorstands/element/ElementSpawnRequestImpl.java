@@ -13,8 +13,7 @@ import me.m56738.easyarmorstands.platform.api.util.Location;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import me.m56738.easyarmorstands.property.PropertyMapImpl;
 import me.m56738.easyarmorstands.util.EasMath;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 import org.joml.Vector3d;
 
 public class ElementSpawnRequestImpl implements ElementSpawnRequest {
@@ -29,7 +28,7 @@ public class ElementSpawnRequestImpl implements ElementSpawnRequest {
     }
 
     @Override
-    public @NotNull ElementType getType() {
+    public ElementType getType() {
         return type;
     }
 
@@ -44,7 +43,7 @@ public class ElementSpawnRequestImpl implements ElementSpawnRequest {
     }
 
     @Override
-    public @NotNull PropertyMap getProperties() {
+    public PropertyMap getProperties() {
         return properties;
     }
 

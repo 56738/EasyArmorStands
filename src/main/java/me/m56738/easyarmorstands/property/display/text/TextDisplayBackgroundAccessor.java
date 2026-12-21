@@ -3,7 +3,6 @@ package me.m56738.easyarmorstands.property.display.text;
 import me.m56738.easyarmorstands.api.property.ValueAccessor;
 import me.m56738.easyarmorstands.platform.api.color.ARGBColor;
 import me.m56738.easyarmorstands.platform.entity.PlatformTextDisplay;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.Optional;
 
@@ -16,7 +15,7 @@ public class TextDisplayBackgroundAccessor implements ValueAccessor<Optional<ARG
     }
 
     @Override
-    public @NotNull Optional<ARGBColor> getValue() {
+    public Optional<ARGBColor> getValue() {
         if (entity.isDefaultBackground()) {
             return Optional.empty();
         }
@@ -30,7 +29,7 @@ public class TextDisplayBackgroundAccessor implements ValueAccessor<Optional<ARG
     }
 
     @Override
-    public void setValue(@NotNull Optional<ARGBColor> value) {
+    public void setValue(Optional<ARGBColor> value) {
         entity.setDefaultBackground(value.isEmpty());
         entity.setBackgroundColor(value.orElse(null));
     }

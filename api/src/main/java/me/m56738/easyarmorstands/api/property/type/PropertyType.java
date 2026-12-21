@@ -3,7 +3,6 @@ package me.m56738.easyarmorstands.api.property.type;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.key.Keyed;
 import org.jetbrains.annotations.ApiStatus;
-import org.jspecify.annotations.NullMarked;
 
 /**
  * Identifies a property and the type of its value.
@@ -13,7 +12,6 @@ import org.jspecify.annotations.NullMarked;
  *
  * @param <T> The value type.
  */
-@NullMarked
 @ApiStatus.NonExtendable
 public interface PropertyType<T> extends Keyed {
     static <T> PropertyType<T> of(Key key) {

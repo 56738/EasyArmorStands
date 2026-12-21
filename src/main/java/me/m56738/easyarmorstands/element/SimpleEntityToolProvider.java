@@ -20,8 +20,7 @@ import me.m56738.easyarmorstands.editor.tool.LocationPitchRotateTool;
 import me.m56738.easyarmorstands.editor.tool.LocationYawRotateTool;
 import me.m56738.easyarmorstands.editor.tool.ScalarScaleTool;
 import me.m56738.easyarmorstands.platform.api.util.Location;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 public class SimpleEntityToolProvider implements ToolProvider {
     protected final EasyArmorStandsCommon eas;
@@ -41,22 +40,22 @@ public class SimpleEntityToolProvider implements ToolProvider {
     }
 
     @Override
-    public final @NotNull PositionProvider getPosition() {
+    public final PositionProvider getPosition() {
         return positionProvider;
     }
 
     @Override
-    public final @NotNull RotationProvider getRotation() {
+    public final RotationProvider getRotation() {
         return rotationProvider;
     }
 
     @Override
-    public @Nullable MoveTool move(@NotNull ToolContext context) {
+    public @Nullable MoveTool move(ToolContext context) {
         return new LocationMoveTool(context, properties, locationProperty);
     }
 
     @Override
-    public @Nullable AxisRotateTool rotate(@NotNull ToolContext context, @NotNull Axis axis) {
+    public @Nullable AxisRotateTool rotate(ToolContext context, Axis axis) {
         if (axis == Axis.Y && context.getRotation() == RotationProvider.identity()) {
             return new LocationYawRotateTool(context, properties, locationProperty);
         }
@@ -67,7 +66,7 @@ public class SimpleEntityToolProvider implements ToolProvider {
     }
 
     @Override
-    public @Nullable ScaleTool scale(@NotNull ToolContext context) {
+    public @Nullable ScaleTool scale(ToolContext context) {
         if (scaleProperty != null) {
             LimitScaleConfig limits = eas.getConfiguration().limits.entity;
             return new ScalarScaleTool(context, properties, locationProperty, scaleProperty, limits.minScale, limits.maxScale);

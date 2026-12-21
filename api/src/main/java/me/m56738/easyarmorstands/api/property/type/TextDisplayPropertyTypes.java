@@ -3,13 +3,11 @@ package me.m56738.easyarmorstands.api.property.type;
 import me.m56738.easyarmorstands.platform.api.color.ARGBColor;
 import me.m56738.easyarmorstands.platform.api.entity.TextDisplay.TextAlignment;
 import net.kyori.adventure.text.Component;
-import org.jspecify.annotations.NullMarked;
 
 import java.util.Optional;
 
 import static me.m56738.easyarmorstands.api.EasyArmorStands.key;
 
-@NullMarked
 public final class TextDisplayPropertyTypes {
     public static final PropertyType<TextAlignment> ALIGNMENT = PropertyType.of(key("text_display/alignment"));
     public static final PropertyType<Optional<ARGBColor>> BACKGROUND = PropertyType.of(key("text_display/background"));

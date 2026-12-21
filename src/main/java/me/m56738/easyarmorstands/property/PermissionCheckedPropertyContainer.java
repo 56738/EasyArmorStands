@@ -6,8 +6,7 @@ import me.m56738.easyarmorstands.element.ElementAccessChecker;
 import me.m56738.easyarmorstands.event.EventDispatcher;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import net.kyori.adventure.text.Component;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * A property container which performs permission checks before modifying the value.
@@ -27,7 +26,7 @@ public class PermissionCheckedPropertyContainer extends PropertyWrapperContainer
     }
 
     @Override
-    protected @NotNull <T> Property<T> wrap(@NotNull Property<T> property) {
+    protected <T> Property<T> wrap(Property<T> property) {
         return new PermissionCheckedPropertyWrapper<>(property, element, player, accessChecker);
     }
 

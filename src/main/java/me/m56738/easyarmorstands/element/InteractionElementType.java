@@ -6,7 +6,6 @@ import me.m56738.easyarmorstands.api.property.type.DisplayPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.InteractionPropertyTypes;
 import me.m56738.easyarmorstands.platform.entity.PlatformInteraction;
 import me.m56738.easyarmorstands.registry.EntityTypeKeys;
-import org.jetbrains.annotations.NotNull;
 
 public class InteractionElementType extends SimpleEntityElementType<PlatformInteraction> {
     public InteractionElementType(EasyArmorStandsCommon eas) {
@@ -19,7 +18,7 @@ public class InteractionElementType extends SimpleEntityElementType<PlatformInte
     }
 
     @Override
-    public void applyDefaultProperties(@NotNull PropertyMap properties) {
+    public void applyDefaultProperties(PropertyMap properties) {
         properties.put(DisplayPropertyTypes.BOX_WIDTH, 1f);
         properties.put(DisplayPropertyTypes.BOX_HEIGHT, 1f);
         properties.put(InteractionPropertyTypes.RESPONSIVE, true);

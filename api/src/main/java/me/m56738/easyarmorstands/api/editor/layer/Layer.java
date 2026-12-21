@@ -2,7 +2,6 @@ package me.m56738.easyarmorstands.api.editor.layer;
 
 import me.m56738.easyarmorstands.api.editor.context.ClickContext;
 import me.m56738.easyarmorstands.api.editor.context.LayerContext;
-import org.jspecify.annotations.NullMarked;
 
 /**
  * A mode of the editor. The layers of a session form a stack, the top layer is active.
@@ -11,7 +10,6 @@ import org.jspecify.annotations.NullMarked;
  * A layer can be pushed again after it was removed, but it can't be on the stack twice,
  * and it must only be pushed to the session it was created for.
  */
-@NullMarked
 public interface Layer {
     /**
      * Called when the layer is pushed onto the stack.

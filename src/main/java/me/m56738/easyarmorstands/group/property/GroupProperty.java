@@ -5,7 +5,6 @@ import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.PropertyType;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -30,12 +29,12 @@ public class GroupProperty<T> implements Property<T> {
     }
 
     @Override
-    public @NotNull PropertyType<T> getType() {
+    public PropertyType<T> getType() {
         return type;
     }
 
     @Override
-    public @NotNull T getValue() {
+    public T getValue() {
         Map<T, Integer> votes = new HashMap<>();
         for (Property<T> property : properties) {
             votes.merge(property.getValue(), 1, Integer::sum);
@@ -57,7 +56,7 @@ public class GroupProperty<T> implements Property<T> {
      * Succeeds if the value of at least one element was changed.
      */
     @Override
-    public void setValue(@NotNull T value) throws ValueChangeException {
+    public void setValue(T value) throws ValueChangeException {
         ValueChangeException failure = null;
         boolean changed = false;
         for (Property<T> property : properties) {
@@ -77,7 +76,7 @@ public class GroupProperty<T> implements Property<T> {
      * Prepares the change for every element which allows it.
      */
     @Override
-    public PendingChange prepareChange(@NotNull T value) throws ValueChangeException {
+    public PendingChange prepareChange(T value) throws ValueChangeException {
         ValueChangeException failure = null;
         List<PendingChange> changes = new ArrayList<>(properties.size());
         for (Property<T> property : properties) {
@@ -94,7 +93,7 @@ public class GroupProperty<T> implements Property<T> {
     }
 
     @Override
-    public boolean canChange(@NotNull Player player) {
+    public boolean canChange(Player player) {
         for (Property<T> property : properties) {
             if (property.canChange(player)) {
                 return true;

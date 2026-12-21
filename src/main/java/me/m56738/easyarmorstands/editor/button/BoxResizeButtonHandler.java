@@ -9,7 +9,6 @@ import me.m56738.easyarmorstands.api.shape.ShapeColor;
 import me.m56738.easyarmorstands.editor.input.SelectLayerInput;
 import me.m56738.easyarmorstands.editor.layer.AxisMoveToolLayer;
 import net.kyori.adventure.text.Component;
-import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3dc;
 
 public class BoxResizeButtonHandler implements ButtonHandler {
@@ -26,7 +25,7 @@ public class BoxResizeButtonHandler implements ButtonHandler {
     }
 
     @Override
-    public @NotNull Component getName() {
+    public Component getName() {
         return name;
     }
 

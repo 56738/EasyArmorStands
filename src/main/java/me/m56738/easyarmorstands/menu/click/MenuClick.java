@@ -8,38 +8,37 @@ import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import net.kyori.adventure.audience.ForwardingAudience;
 import net.kyori.adventure.identity.Identity;
 import org.jetbrains.annotations.ApiStatus;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Locale;
 
 @ApiStatus.NonExtendable
 public interface MenuClick extends ForwardingAudience.Single {
-    @NotNull Menu menu();
+    Menu menu();
 
     @Nullable MenuSlot slot();
 
     int index();
 
-    @NotNull PlatformPlayer player();
+    PlatformPlayer player();
 
     @Nullable Session session();
 
-    default @NotNull Locale locale() {
+    default Locale locale() {
         return getOrDefault(Identity.LOCALE, Locale.US);
     }
 
-    @NotNull ItemStack cursor();
+    ItemStack cursor();
 
     void close();
 
     void updateItem();
 
-    void updateItem(@NotNull MenuSlot slot);
+    void updateItem(MenuSlot slot);
 
-    void queueTask(@NotNull Runnable task);
+    void queueTask(Runnable task);
 
-    void interceptNextClick(@NotNull MenuClickInterceptor interceptor);
+    void interceptNextClick(MenuClickInterceptor interceptor);
 
     boolean isLeftClick();
 

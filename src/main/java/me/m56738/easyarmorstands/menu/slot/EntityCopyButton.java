@@ -15,11 +15,9 @@ import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.translation.GlobalTranslator;
-import org.jspecify.annotations.NullMarked;
 
 import java.util.List;
 
-@NullMarked
 public class EntityCopyButton implements MenuButton {
     private static final Key KEY = EasyArmorStands.key("copy");
     private final EasyArmorStandsCommon eas;

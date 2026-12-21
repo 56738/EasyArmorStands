@@ -32,9 +32,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.state.BlockState;
-import org.jspecify.annotations.NullMarked;
 
-@NullMarked
 public record ModdedPlatformAdapterImpl(ModdedPlatform platform) implements ModdedPlatformAdapter {
     @Override
     public Entity fromNative(net.minecraft.world.entity.Entity entity) {

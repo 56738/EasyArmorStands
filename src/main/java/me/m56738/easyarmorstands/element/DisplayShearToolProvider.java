@@ -11,8 +11,7 @@ import me.m56738.easyarmorstands.api.util.RotationProvider;
 import me.m56738.easyarmorstands.editor.EntityPositionProvider;
 import me.m56738.easyarmorstands.editor.display.DisplayRotationProvider;
 import me.m56738.easyarmorstands.editor.display.tool.DisplayAxisRotateTool;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 public class DisplayShearToolProvider implements ToolProvider {
     private final PropertyContainer properties;
@@ -26,17 +25,17 @@ public class DisplayShearToolProvider implements ToolProvider {
     }
 
     @Override
-    public @NotNull PositionProvider getPosition() {
+    public PositionProvider getPosition() {
         return positionProvider;
     }
 
     @Override
-    public @NotNull RotationProvider getRotation() {
+    public RotationProvider getRotation() {
         return rotationProvider;
     }
 
     @Override
-    public @Nullable AxisRotateTool rotate(@NotNull ToolContext context, @NotNull Axis axis) {
+    public @Nullable AxisRotateTool rotate(ToolContext context, Axis axis) {
         if (context.getPosition() == getPosition() && context.getRotation() == getRotation()) {
             return new DisplayAxisRotateTool(context, properties, DisplayPropertyTypes.RIGHT_ROTATION, axis, getRotation());
         }

@@ -8,11 +8,9 @@ import me.m56738.easyarmorstands.menu.color.ColorPickerContext;
 import me.m56738.easyarmorstands.menu.layout.MenuLayoutRule;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
-import org.jspecify.annotations.NullMarked;
 
 import java.util.List;
 
-@NullMarked
 public class ColorIndicatorButton implements MenuButton {
     public static final Key KEY = EasyArmorStands.key("color_picker/indicator");
 

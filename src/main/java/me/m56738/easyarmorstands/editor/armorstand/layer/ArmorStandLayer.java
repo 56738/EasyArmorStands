@@ -9,7 +9,6 @@ import me.m56738.easyarmorstands.editor.layer.PropertyLayer;
 import me.m56738.easyarmorstands.element.ArmorStandElement;
 import me.m56738.easyarmorstands.permission.Permissions;
 import me.m56738.easyarmorstands.platform.PlatformTypes;
-import org.jetbrains.annotations.NotNull;
 
 public class ArmorStandLayer extends PropertyLayer implements ElementLayer {
     private final Session session;
@@ -24,14 +23,14 @@ public class ArmorStandLayer extends PropertyLayer implements ElementLayer {
     }
 
     @Override
-    public void update(@NotNull LayerContext context) {
+    public void update(LayerContext context) {
         if (allowMenu) {
             context.input(new OpenElementMenuInput(session, element));
         }
     }
 
     @Override
-    public @NotNull ArmorStandElement getElement() {
+    public ArmorStandElement getElement() {
         return element;
     }
 }

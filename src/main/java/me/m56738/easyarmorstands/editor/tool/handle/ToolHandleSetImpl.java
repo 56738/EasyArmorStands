@@ -9,11 +9,9 @@ import me.m56738.easyarmorstands.api.editor.input.Input;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.Style;
-import org.jspecify.annotations.NullMarked;
 
 import java.util.List;
 
-@NullMarked
 public class ToolHandleSetImpl implements ToolHandleSet {
     private final List<Mode> modes;
     private final Input switchInput = new SwitchModeInput();

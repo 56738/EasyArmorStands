@@ -5,14 +5,12 @@ import me.m56738.easyarmorstands.api.editor.context.ButtonHitContext;
 import me.m56738.easyarmorstands.session.context.LayerContextImpl.ButtonEntry;
 import org.joml.Vector3d;
 import org.joml.Vector3dc;
-import org.jspecify.annotations.NullMarked;
 
 import java.util.List;
 
 /**
  * Collects the hits of one button into a list which is shared by all buttons.
  */
-@NullMarked
 public class ButtonHitContextImpl implements ButtonHitContext {
     private final ButtonEntry button;
     private final List<Hit> hits;

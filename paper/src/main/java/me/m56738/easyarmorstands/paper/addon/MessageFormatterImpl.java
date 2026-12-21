@@ -4,9 +4,7 @@ import me.m56738.easyarmorstands.addon.api.MessageFormatter;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.message.MessageStyle;
 import net.kyori.adventure.text.Component;
-import org.jspecify.annotations.NullMarked;
 
-@NullMarked
 final class MessageFormatterImpl implements MessageFormatter {
     static final MessageFormatterImpl INSTANCE = new MessageFormatterImpl();
 

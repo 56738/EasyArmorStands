@@ -19,7 +19,6 @@ import me.m56738.easyarmorstands.platform.api.entity.Entity;
 import me.m56738.easyarmorstands.platform.entity.PlatformEntitySnapshot;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import me.m56738.easyarmorstands.property.PropertyMapImpl;
-import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.Nullable;
 
 import java.util.UUID;
@@ -103,7 +102,7 @@ abstract class ElementPresenceAction implements Action {
     }
 
     @Override
-    public void onEntityReplaced(@NotNull UUID oldId, @NotNull UUID newId) {
+    public void onEntityReplaced(UUID oldId, UUID newId) {
         if (reference instanceof EntityReplacementListener listener) {
             listener.onEntityReplaced(oldId, newId);
         }

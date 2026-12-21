@@ -8,13 +8,11 @@ import me.m56738.easyarmorstands.api.editor.input.Input;
 import me.m56738.easyarmorstands.shape.ShapeManager;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.ComponentLike;
-import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
 
-@NullMarked
 public class LayerContextImpl extends DrawContextImpl implements LayerContext {
     private final boolean active;
     private final List<Entry> entries = new ArrayList<>();

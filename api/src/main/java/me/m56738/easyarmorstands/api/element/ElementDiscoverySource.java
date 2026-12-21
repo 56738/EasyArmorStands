@@ -3,7 +3,6 @@ package me.m56738.easyarmorstands.api.element;
 import me.m56738.easyarmorstands.api.editor.layer.ElementSelectionLayer;
 import me.m56738.easyarmorstands.api.util.BoundingBox;
 import me.m56738.easyarmorstands.platform.api.world.World;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.function.Consumer;
 
@@ -22,5 +21,5 @@ public interface ElementDiscoverySource {
      * @param box      the queried bounding box
      * @param consumer a consumer which should be called for each potential element
      */
-    void discover(@NotNull World world, @NotNull BoundingBox box, @NotNull Consumer<@NotNull ElementDiscoveryEntry> consumer);
+    void discover(World world, BoundingBox box, Consumer<ElementDiscoveryEntry> consumer);
 }

@@ -3,12 +3,10 @@ package me.m56738.easyarmorstands.api.editor.context;
 import me.m56738.easyarmorstands.api.editor.button.Button;
 import me.m56738.easyarmorstands.api.editor.button.ButtonHandler;
 import org.jetbrains.annotations.ApiStatus;
-import org.jspecify.annotations.NullMarked;
 
 /**
  * Draws shapes and adds buttons which the player can interact with.
  */
-@NullMarked
 @ApiStatus.NonExtendable
 public interface InteractiveDrawContext extends DrawContext {
     /**

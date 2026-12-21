@@ -6,14 +6,13 @@ import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import net.kyori.adventure.permission.PermissionChecker;
 import org.jetbrains.annotations.ApiStatus;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Locale;
 
 @ApiStatus.NonExtendable
 public interface MenuSlotContext {
-    @NotNull PlatformPlayer player();
+    PlatformPlayer player();
 
     @Nullable Session session();
 
@@ -21,9 +20,9 @@ public interface MenuSlotContext {
 
     @Nullable PropertyContainer properties();
 
-    @NotNull PropertyContainer properties(@NotNull Element element);
+    PropertyContainer properties(Element element);
 
-    @NotNull PermissionChecker permissions();
+    PermissionChecker permissions();
 
-    @NotNull Locale locale();
+    Locale locale();
 }

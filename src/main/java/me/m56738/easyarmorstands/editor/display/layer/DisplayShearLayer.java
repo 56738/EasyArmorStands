@@ -13,7 +13,6 @@ import me.m56738.easyarmorstands.element.DisplayElement;
 import me.m56738.easyarmorstands.element.DisplayShearToolProvider;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
-import org.jetbrains.annotations.NotNull;
 import org.joml.Quaternionf;
 import org.joml.Quaternionfc;
 
@@ -33,7 +32,7 @@ public class DisplayShearLayer extends DisplayLayer implements ResettableLayer {
     }
 
     @Override
-    public void update(@NotNull LayerContext context) {
+    public void update(LayerContext context) {
         super.update(context);
         this.tools.update(context);
         context.actionBar(name);

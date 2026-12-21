@@ -2,7 +2,6 @@ package me.m56738.easyarmorstands.api.editor.context;
 
 import me.m56738.easyarmorstands.api.shape.ShapeColor;
 import org.jetbrains.annotations.ApiStatus;
-import org.jspecify.annotations.NullMarked;
 
 /**
  * Draws the shapes of a button.
@@ -11,7 +10,6 @@ import org.jspecify.annotations.NullMarked;
  * buttons. The scope is identified by the button's position in the scope it was
  * {@linkplain InteractiveDrawContext#button added} in.
  */
-@NullMarked
 @ApiStatus.NonExtendable
 public interface ButtonDrawContext extends DrawContext {
     /**

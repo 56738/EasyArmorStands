@@ -10,7 +10,6 @@ import me.m56738.easyarmorstands.editor.input.ReturnInput;
 import me.m56738.easyarmorstands.group.Group;
 import me.m56738.easyarmorstands.group.GroupMember;
 import me.m56738.easyarmorstands.group.tool.GroupToolProvider;
-import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.Nullable;
 
 public class GroupRootLayer implements Layer {
@@ -38,7 +37,7 @@ public class GroupRootLayer implements Layer {
     }
 
     @Override
-    public void update(@NotNull LayerContext context) {
+    public void update(LayerContext context) {
         tools.update(context);
         group.update();
         BoundingBox box = getBox();

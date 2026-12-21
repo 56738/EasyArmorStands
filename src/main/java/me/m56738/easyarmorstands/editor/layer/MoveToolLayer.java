@@ -5,7 +5,6 @@ import me.m56738.easyarmorstands.api.editor.context.LayerContext;
 import me.m56738.easyarmorstands.api.editor.tool.MoveToolSession;
 import me.m56738.easyarmorstands.util.Cursor3D;
 import net.kyori.adventure.text.Component;
-import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3d;
 import org.joml.Vector3dc;
 
@@ -30,7 +29,7 @@ public class MoveToolLayer extends ToolLayer {
     }
 
     @Override
-    public void update(@NotNull LayerContext context) {
+    public void update(LayerContext context) {
         if (context.isActive()) {
             cursor.update();
             cursor.get().sub(initialPosition, change);

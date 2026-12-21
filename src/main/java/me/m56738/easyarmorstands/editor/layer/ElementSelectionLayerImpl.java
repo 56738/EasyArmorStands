@@ -36,7 +36,6 @@ import net.kyori.adventure.text.Component;
 import org.jetbrains.annotations.Unmodifiable;
 import org.joml.Vector3d;
 import org.joml.Vector3dc;
-import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -49,7 +48,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-@NullMarked
 public class ElementSelectionLayerImpl implements ElementSelectionLayer {
     private final Session session;
     private final ElementAccessChecker accessChecker;

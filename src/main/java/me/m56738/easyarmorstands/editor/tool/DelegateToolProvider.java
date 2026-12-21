@@ -10,8 +10,7 @@ import me.m56738.easyarmorstands.api.editor.tool.ToolContext;
 import me.m56738.easyarmorstands.api.editor.tool.ToolProvider;
 import me.m56738.easyarmorstands.api.util.PositionProvider;
 import me.m56738.easyarmorstands.api.util.RotationProvider;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 public class DelegateToolProvider implements ToolProvider {
     private final ToolProvider toolProvider;
@@ -33,37 +32,37 @@ public class DelegateToolProvider implements ToolProvider {
     }
 
     @Override
-    public @NotNull PositionProvider getPosition() {
+    public PositionProvider getPosition() {
         return positionProvider;
     }
 
     @Override
-    public @NotNull RotationProvider getRotation() {
+    public RotationProvider getRotation() {
         return rotationProvider;
     }
 
     @Override
-    public @Nullable MoveTool move(@NotNull ToolContext context) {
+    public @Nullable MoveTool move(ToolContext context) {
         return toolProvider.move(context);
     }
 
     @Override
-    public @Nullable AxisMoveTool move(@NotNull ToolContext context, @NotNull Axis axis) {
+    public @Nullable AxisMoveTool move(ToolContext context, Axis axis) {
         return toolProvider.move(context, axis);
     }
 
     @Override
-    public @Nullable AxisRotateTool rotate(@NotNull ToolContext context, @NotNull Axis axis) {
+    public @Nullable AxisRotateTool rotate(ToolContext context, Axis axis) {
         return toolProvider.rotate(context, axis);
     }
 
     @Override
-    public @Nullable ScaleTool scale(@NotNull ToolContext context) {
+    public @Nullable ScaleTool scale(ToolContext context) {
         return toolProvider.scale(context);
     }
 
     @Override
-    public @Nullable AxisScaleTool scale(@NotNull ToolContext context, @NotNull Axis axis) {
+    public @Nullable AxisScaleTool scale(ToolContext context, Axis axis) {
         return toolProvider.scale(context, axis);
     }
 }

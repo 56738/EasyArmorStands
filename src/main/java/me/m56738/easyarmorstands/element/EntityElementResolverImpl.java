@@ -7,10 +7,8 @@ import me.m56738.easyarmorstands.platform.PlatformTypes;
 import me.m56738.easyarmorstands.platform.api.entity.Entity;
 import me.m56738.easyarmorstands.platform.reference.Reference;
 import me.m56738.easyarmorstands.shape.ShapeProviderFactory;
-import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
-@NullMarked
 public class EntityElementResolverImpl implements EntityElementResolver {
     private final Reference<ShapeProviderFactory> shapeProviderFactory;
     private final EntityElementProviderRegistryImpl entityElementProviderRegistry;

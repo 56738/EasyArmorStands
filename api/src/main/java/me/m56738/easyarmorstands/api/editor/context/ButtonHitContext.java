@@ -3,12 +3,10 @@ package me.m56738.easyarmorstands.api.editor.context;
 import me.m56738.easyarmorstands.api.editor.button.ButtonHit;
 import org.jetbrains.annotations.ApiStatus;
 import org.joml.Vector3dc;
-import org.jspecify.annotations.NullMarked;
 
 /**
  * Collects where the eye ray hits a button.
  */
-@NullMarked
 @ApiStatus.NonExtendable
 public interface ButtonHitContext {
     /**

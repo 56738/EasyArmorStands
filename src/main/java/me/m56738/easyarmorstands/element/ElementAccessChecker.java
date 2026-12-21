@@ -12,9 +12,7 @@ import me.m56738.easyarmorstands.permission.Permissions;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import me.m56738.easyarmorstands.property.ImmutablePropertyContainer;
 import me.m56738.easyarmorstands.property.type.PropertyTypeRegistryImpl;
-import org.jspecify.annotations.NullMarked;
 
-@NullMarked
 public class ElementAccessChecker {
     private final EventDispatcher eventDispatcher;
     private final PropertyTypeRegistryImpl propertyTypeRegistry;

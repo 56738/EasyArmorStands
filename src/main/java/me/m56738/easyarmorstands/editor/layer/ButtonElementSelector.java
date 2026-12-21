@@ -9,9 +9,7 @@ import me.m56738.easyarmorstands.api.editor.input.Input;
 import me.m56738.easyarmorstands.api.element.ElementSelector;
 import me.m56738.easyarmorstands.api.element.SelectableElement;
 import net.kyori.adventure.text.Component;
-import org.jspecify.annotations.NullMarked;
 
-@NullMarked
 public class ButtonElementSelector implements ElementSelector {
     private final Button button;
     private final ButtonHandler selectHandler;

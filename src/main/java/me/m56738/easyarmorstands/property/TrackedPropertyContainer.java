@@ -6,8 +6,7 @@ import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.history.ChangeTracker;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import net.kyori.adventure.text.Component;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * A property container which collects changes into a single history action.
@@ -26,7 +25,7 @@ public class TrackedPropertyContainer extends PropertyWrapperContainer {
     }
 
     @Override
-    protected @NotNull <T> Property<T> wrap(@NotNull Property<T> property) {
+    protected <T> Property<T> wrap(Property<T> property) {
         return new TrackedPropertyWrapper<>(tracker, element, property);
     }
 

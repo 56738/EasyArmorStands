@@ -5,7 +5,6 @@ import me.m56738.easyarmorstands.lib.configurate.serialize.SerializationExceptio
 import me.m56738.easyarmorstands.lib.configurate.serialize.TypeSerializer;
 import me.m56738.easyarmorstands.platform.api.inventory.ItemStack;
 import me.m56738.easyarmorstands.util.ItemTemplate;
-import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import java.lang.reflect.Type;
@@ -14,7 +13,6 @@ import java.util.Locale;
 /**
  * Reads an item in the {@link ItemTemplate} format, rendered without a player locale.
  */
-@NullMarked
 public class ItemStackSerializer implements TypeSerializer<ItemStack> {
     @Override
     public ItemStack deserialize(Type type, ConfigurationNode node) throws SerializationException {

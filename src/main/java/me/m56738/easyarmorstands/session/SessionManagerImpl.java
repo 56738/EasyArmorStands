@@ -15,8 +15,7 @@ import me.m56738.easyarmorstands.platform.api.entity.Player;
 import me.m56738.easyarmorstands.platform.api.inventory.EquipmentSlot;
 import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -48,7 +47,7 @@ public class SessionManagerImpl implements SessionManager {
     }
 
     @Override
-    public @NotNull SessionImpl startSession(@NotNull Player apiPlayer) {
+    public SessionImpl startSession(Player apiPlayer) {
         PlatformPlayer player = PlatformTypes.internal(apiPlayer);
         SessionImpl session = new SessionImpl(eas, player);
         ElementSelectionLayer layer = new ElementSelectionLayerImpl(eas, session);
@@ -59,7 +58,7 @@ public class SessionManagerImpl implements SessionManager {
     }
 
     @Override
-    public void stopSession(@NotNull Session session) {
+    public void stopSession(Session session) {
         SessionImpl s = (SessionImpl) session;
         if (sessions.remove(s.getPlayer().uniqueId(), s)) {
             s.stop();
@@ -108,7 +107,7 @@ public class SessionManagerImpl implements SessionManager {
     }
 
     @Override
-    public @Nullable SessionImpl getSession(@NotNull Player player) {
+    public @Nullable SessionImpl getSession(Player player) {
         return sessions.get(PlatformTypes.internal(player).uniqueId());
     }
 

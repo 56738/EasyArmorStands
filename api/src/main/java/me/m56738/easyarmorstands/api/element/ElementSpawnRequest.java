@@ -2,9 +2,7 @@ package me.m56738.easyarmorstands.api.element;
 
 import me.m56738.easyarmorstands.api.property.PropertyMap;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
-import org.jetbrains.annotations.Contract;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * A request to spawn an element.
@@ -17,8 +15,6 @@ public interface ElementSpawnRequest {
      *
      * @return the type
      */
-    @Contract(pure = true)
-    @NotNull
     ElementType getType();
 
     /**
@@ -26,7 +22,6 @@ public interface ElementSpawnRequest {
      *
      * @return the player or {@code null}
      */
-    @Contract(pure = true)
     @Nullable
     Player getPlayer();
 
@@ -46,8 +41,7 @@ public interface ElementSpawnRequest {
      *
      * @return the modifiable property map
      */
-    @Contract(pure = true)
-    @NotNull PropertyMap getProperties();
+    PropertyMap getProperties();
 
     /**
      * Attempts to spawn the element.

@@ -11,11 +11,9 @@ import me.m56738.easyarmorstands.platform.PlatformTypes;
 import me.m56738.easyarmorstands.registry.ItemTypeKeys;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
-import org.jspecify.annotations.NullMarked;
 
 import java.util.List;
 
-@NullMarked
 public class DestroyButton implements MenuButton {
     private static final Key KEY = EasyArmorStands.key("destroy");
     private final EasyArmorStandsCommon eas;

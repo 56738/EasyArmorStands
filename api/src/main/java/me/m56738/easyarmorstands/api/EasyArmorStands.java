@@ -12,43 +12,31 @@ import me.m56738.easyarmorstands.api.property.PropertyContainerFactory;
 import me.m56738.easyarmorstands.api.property.type.PropertyTypeRegistry;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.key.KeyPattern;
-import org.jetbrains.annotations.Contract;
-import org.jetbrains.annotations.NotNull;
 
 public interface EasyArmorStands {
     String NAMESPACE = "easyarmorstands";
 
-    static @NotNull Key key(@KeyPattern.Value String value) {
+    static Key key(@KeyPattern.Value String value) {
         return Key.key(NAMESPACE, value);
     }
 
-    @Contract(pure = true)
-    @NotNull ElementTypeRegistry getElementTypeRegistry();
+    ElementTypeRegistry getElementTypeRegistry();
 
-    @Contract(pure = true)
-    @NotNull PropertyTypeRegistry getPropertyTypeRegistry();
+    PropertyTypeRegistry getPropertyTypeRegistry();
 
-    @Contract(pure = true)
-    @NotNull EntityElementProviderRegistry getEntityElementProviderRegistry();
+    EntityElementProviderRegistry getEntityElementProviderRegistry();
 
-    @Contract(pure = true)
-    @NotNull SessionManager getSessionManager();
+    SessionManager getSessionManager();
 
-    @Contract(pure = true)
-    @NotNull PropertyContainerFactory getPropertyContainerFactory();
+    PropertyContainerFactory getPropertyContainerFactory();
 
-    @Contract(pure = true)
-    @NotNull EntityElementResolver getEntityElementResolver();
+    EntityElementResolver getEntityElementResolver();
 
-    @Contract(pure = true)
-    @NotNull ReferenceProvider getReferenceProvider();
+    ReferenceProvider getReferenceProvider();
 
-    @Contract(pure = true)
-    @NotNull ToolFactory getToolFactory();
+    ToolFactory getToolFactory();
 
-    @Contract(pure = true)
-    @NotNull ValueFormatters getValueFormatters();
+    ValueFormatters getValueFormatters();
 
-    @Contract(pure = true)
-    @NotNull MenuManager getMenuManager();
+    MenuManager getMenuManager();
 }

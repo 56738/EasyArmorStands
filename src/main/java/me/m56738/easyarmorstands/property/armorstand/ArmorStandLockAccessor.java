@@ -4,7 +4,6 @@ import me.m56738.easyarmorstands.api.property.ValueAccessor;
 import me.m56738.easyarmorstands.platform.api.entity.ArmorStand;
 import me.m56738.easyarmorstands.platform.api.inventory.EquipmentSlot;
 import me.m56738.easyarmorstands.platform.entity.PlatformArmorStand;
-import org.jetbrains.annotations.NotNull;
 
 public class ArmorStandLockAccessor implements ValueAccessor<Boolean> {
     private final PlatformArmorStand entity;
@@ -14,7 +13,7 @@ public class ArmorStandLockAccessor implements ValueAccessor<Boolean> {
     }
 
     @Override
-    public @NotNull Boolean getValue() {
+    public Boolean getValue() {
         for (EquipmentSlot slot : EquipmentSlot.values()) {
             for (ArmorStand.LockType type : ArmorStand.LockType.values()) {
                 if (entity.hasEquipmentLock(slot, type)) {
@@ -26,7 +25,7 @@ public class ArmorStandLockAccessor implements ValueAccessor<Boolean> {
     }
 
     @Override
-    public void setValue(@NotNull Boolean value) {
+    public void setValue(Boolean value) {
         for (EquipmentSlot slot : EquipmentSlot.values()) {
             for (ArmorStand.LockType type : ArmorStand.LockType.values()) {
                 if (value) {

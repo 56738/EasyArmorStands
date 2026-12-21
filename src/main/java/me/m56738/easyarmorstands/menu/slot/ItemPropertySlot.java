@@ -11,7 +11,6 @@ import me.m56738.easyarmorstands.platform.api.inventory.ItemStack;
 import me.m56738.easyarmorstands.platform.inventory.PlatformItemStack;
 import me.m56738.easyarmorstands.registry.ItemTypeKeys;
 import net.kyori.adventure.text.Component;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 import java.util.Locale;
@@ -45,7 +44,7 @@ public class ItemPropertySlot implements MenuSlot {
     }
 
     @Override
-    public void onClick(@NotNull MenuClick click) {
+    public void onClick(MenuClick click) {
         if (click.isShiftClick()) {
             eas.getClipboard(click.player())
                     .handlePropertyShiftClick(property);

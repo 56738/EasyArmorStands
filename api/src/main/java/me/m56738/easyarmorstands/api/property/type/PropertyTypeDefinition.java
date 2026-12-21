@@ -3,7 +3,6 @@ package me.m56738.easyarmorstands.api.property.type;
 import me.m56738.easyarmorstands.api.formatter.ValueFormatter;
 import net.kyori.adventure.text.Component;
 import org.jetbrains.annotations.ApiStatus;
-import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -11,7 +10,6 @@ import org.jspecify.annotations.Nullable;
  *
  * @param <T> The value type.
  */
-@NullMarked
 @ApiStatus.NonExtendable
 public interface PropertyTypeDefinition<T> {
     static <T> Builder<T> builder() {

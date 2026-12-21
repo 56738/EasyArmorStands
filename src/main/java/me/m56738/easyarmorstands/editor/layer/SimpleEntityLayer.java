@@ -12,7 +12,6 @@ import me.m56738.easyarmorstands.editor.input.OpenElementMenuInput;
 import me.m56738.easyarmorstands.editor.input.ReturnInput;
 import me.m56738.easyarmorstands.permission.Permissions;
 import me.m56738.easyarmorstands.platform.PlatformTypes;
-import org.jetbrains.annotations.NotNull;
 
 public class SimpleEntityLayer implements ElementLayer {
     private final Session session;
@@ -28,7 +27,7 @@ public class SimpleEntityLayer implements ElementLayer {
     }
 
     @Override
-    public void update(@NotNull LayerContext context) {
+    public void update(LayerContext context) {
         if (allowMenu && element instanceof MenuElement) {
             context.input(new OpenElementMenuInput(session, (MenuElement) element));
         }
@@ -42,7 +41,7 @@ public class SimpleEntityLayer implements ElementLayer {
     }
 
     @Override
-    public @NotNull Element getElement() {
+    public Element getElement() {
         return element;
     }
 }

@@ -4,7 +4,6 @@ import me.m56738.easyarmorstands.api.property.ValueAccessor;
 import me.m56738.easyarmorstands.platform.api.inventory.EquipmentSlot;
 import me.m56738.easyarmorstands.platform.api.inventory.ItemStack;
 import me.m56738.easyarmorstands.platform.entity.PlatformLivingEntity;
-import org.jetbrains.annotations.NotNull;
 
 public class EntityEquipmentAccessor implements ValueAccessor<ItemStack> {
     private final PlatformLivingEntity entity;
@@ -16,12 +15,12 @@ public class EntityEquipmentAccessor implements ValueAccessor<ItemStack> {
     }
 
     @Override
-    public @NotNull ItemStack getValue() {
+    public ItemStack getValue() {
         return entity.getEquipment(slot);
     }
 
     @Override
-    public void setValue(@NotNull ItemStack value) {
+    public void setValue(ItemStack value) {
         entity.setEquipment(slot, value);
     }
 }

@@ -10,7 +10,6 @@ import me.m56738.easyarmorstands.api.shape.ShapeColor;
 import me.m56738.easyarmorstands.api.util.BoundingBox;
 import me.m56738.easyarmorstands.editor.layer.PropertyLayer;
 import me.m56738.easyarmorstands.platform.api.util.Location;
-import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3dc;
 
 public class DisplayLayer extends PropertyLayer {
@@ -27,7 +26,7 @@ public class DisplayLayer extends PropertyLayer {
     }
 
     @Override
-    public void update(@NotNull LayerContext context) {
+    public void update(LayerContext context) {
         float width = widthProperty.getValue();
         float height = heightProperty.getValue();
         if (width != 0 && height != 0 && (context.isActive() || showBoundingBoxIfInactive)) {

@@ -7,10 +7,8 @@ import me.m56738.easyarmorstands.api.element.EntityElementType;
 import me.m56738.easyarmorstands.platform.PlatformTypes;
 import me.m56738.easyarmorstands.platform.api.entity.Entity;
 import net.kyori.adventure.key.Key;
-import org.jetbrains.annotations.Nullable;
-import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
-@NullMarked
 public class SimpleEntityElementProvider<E extends Entity> implements EntityElementProvider {
     private final EasyArmorStandsCommon eas;
     private final EntityElementType<E> type;

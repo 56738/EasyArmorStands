@@ -3,7 +3,6 @@ package me.m56738.easyarmorstands.group;
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.element.EditableElement;
 import me.m56738.easyarmorstands.api.property.PropertyContainerFactory;
-import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.UnmodifiableView;
 import org.joml.Vector3d;
 import org.joml.Vector3dc;
@@ -34,11 +33,11 @@ public class Group {
         members.removeIf(m -> !m.isValid());
     }
 
-    public @UnmodifiableView @NotNull Set<GroupMember> getMembers() {
+    public @UnmodifiableView Set<GroupMember> getMembers() {
         return Collections.unmodifiableSet(members);
     }
 
-    public @NotNull Session getSession() {
+    public Session getSession() {
         return session;
     }
 

@@ -1,6 +1,5 @@
 package me.m56738.easyarmorstands.api.util;
 
-import org.jetbrains.annotations.NotNull;
 import org.joml.Quaterniond;
 import org.joml.Quaterniondc;
 
@@ -14,7 +13,7 @@ class RotationProviderImpl implements RotationProvider {
     }
 
     @Override
-    public @NotNull Quaterniondc getRotation() {
+    public Quaterniondc getRotation() {
         return rotation;
     }
 }

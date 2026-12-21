@@ -9,9 +9,7 @@ import me.m56738.easyarmorstands.api.util.PositionProvider;
 import me.m56738.easyarmorstands.api.util.RotationProvider;
 import me.m56738.easyarmorstands.editor.button.BoundingBoxButtonImpl;
 import me.m56738.easyarmorstands.editor.button.PointButtonImpl;
-import org.jspecify.annotations.NullMarked;
 
-@NullMarked
 class ButtonProviderImpl implements ButtonProvider {
     private final Session session;
 

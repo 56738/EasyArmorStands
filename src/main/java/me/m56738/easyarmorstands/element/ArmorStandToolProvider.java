@@ -11,8 +11,7 @@ import me.m56738.easyarmorstands.api.util.RotationProvider;
 import me.m56738.easyarmorstands.editor.EntityYawRotationProvider;
 import me.m56738.easyarmorstands.editor.tool.LocationYawRotateTool;
 import me.m56738.easyarmorstands.platform.api.util.Location;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 public class ArmorStandToolProvider extends SimpleEntityToolProvider {
     private final Property<Location> locationProperty;
@@ -24,7 +23,7 @@ public class ArmorStandToolProvider extends SimpleEntityToolProvider {
     }
 
     @Override
-    public @Nullable AxisRotateTool rotate(@NotNull ToolContext context, @NotNull Axis axis) {
+    public @Nullable AxisRotateTool rotate(ToolContext context, Axis axis) {
         if (axis == Axis.Y && (context.getRotation() == RotationProvider.identity() || context.getRotation() == getRotation())) {
             // armor stands have no pitch, yaw tool also works in local mode
             return new LocationYawRotateTool(context, properties, locationProperty);

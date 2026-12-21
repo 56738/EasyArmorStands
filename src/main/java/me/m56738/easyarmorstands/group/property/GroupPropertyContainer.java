@@ -5,8 +5,7 @@ import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.api.property.type.PropertyType;
 import me.m56738.easyarmorstands.message.Message;
 import net.kyori.adventure.text.Component;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -24,7 +23,7 @@ public class GroupPropertyContainer implements PropertyContainer {
 
     @SuppressWarnings({"rawtypes", "unchecked"})
     @Override
-    public void forEach(@NotNull Consumer<Property<?>> consumer) {
+    public void forEach(Consumer<Property<?>> consumer) {
         Map<PropertyType, GroupProperty> properties = new LinkedHashMap<>();
         for (PropertyContainer container : containers) {
             container.forEach(property ->
@@ -37,7 +36,7 @@ public class GroupPropertyContainer implements PropertyContainer {
     }
 
     @Override
-    public @Nullable <T> Property<T> getOrNull(@NotNull PropertyType<T> type) {
+    public @Nullable <T> Property<T> getOrNull(PropertyType<T> type) {
         GroupProperty<T> property = new GroupProperty<>(type);
         for (PropertyContainer container : containers) {
             Property<T> member = container.getOrNull(type);

@@ -9,9 +9,7 @@ import me.m56738.easyarmorstands.api.shape.BoundingBoxShape;
 import me.m56738.easyarmorstands.api.shape.CircleShape;
 import me.m56738.easyarmorstands.api.shape.LineShape;
 import me.m56738.easyarmorstands.api.shape.PointShape;
-import org.jspecify.annotations.NullMarked;
 
-@NullMarked
 record ElementSelectionContextImpl(
         InteractiveDrawContext context,
         boolean isGroupMode,

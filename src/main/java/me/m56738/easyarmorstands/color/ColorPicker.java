@@ -16,7 +16,6 @@ import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.TranslatableComponent;
 import org.intellij.lang.annotations.Subst;
-import org.jspecify.annotations.NullMarked;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -25,7 +24,6 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.SequencedMap;
 
-@NullMarked
 public final class ColorPicker {
     public static final SequencedMap<String, RGBColor> PRESETS = new LinkedHashMap<>();
 

@@ -1,6 +1,5 @@
 package me.m56738.easyarmorstands.api.property.type;
 
-import org.jetbrains.annotations.NotNull;
 
 import java.util.EnumMap;
 import java.util.Objects;
@@ -17,7 +16,7 @@ public final class EnumKeyedPropertyType<K extends Enum<K>, V> implements KeyedP
     }
 
     @Override
-    public @NotNull PropertyType<V> get(@NotNull K key) {
+    public PropertyType<V> get(K key) {
         return Objects.requireNonNull(map.get(key));
     }
 }

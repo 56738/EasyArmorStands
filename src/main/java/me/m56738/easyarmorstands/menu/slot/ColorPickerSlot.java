@@ -14,7 +14,6 @@ import me.m56738.easyarmorstands.platform.inventory.PlatformItemStack;
 import me.m56738.easyarmorstands.registry.ItemTypeKeys;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 import java.util.Locale;
@@ -42,7 +41,7 @@ public class ColorPickerSlot implements MenuSlot, MenuClickInterceptor {
     }
 
     @Override
-    public void onClick(@NotNull MenuClick click) {
+    public void onClick(MenuClick click) {
         if (active) {
             active = false;
             click.updateItem();
@@ -80,7 +79,7 @@ public class ColorPickerSlot implements MenuSlot, MenuClickInterceptor {
     }
 
     @Override
-    public void interceptClick(@NotNull MenuClick click) {
+    public void interceptClick(MenuClick click) {
         active = false;
         click.updateItem(this);
 

@@ -4,9 +4,7 @@ import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
-import org.jspecify.annotations.NullMarked;
 
-@NullMarked
 public interface RegionPrivilegeChecker {
     boolean isAllowed(Player player, Location location);
 

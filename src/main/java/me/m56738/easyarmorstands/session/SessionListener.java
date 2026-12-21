@@ -23,10 +23,8 @@ import me.m56738.easyarmorstands.platform.event.callback.PlayerRightClickCallbac
 import me.m56738.easyarmorstands.platform.event.callback.PlayerRightClickEntityCallback;
 import me.m56738.easyarmorstands.platform.event.callback.PlayerSwapHandsCallback;
 import me.m56738.easyarmorstands.platform.event.callback.PlayerSwitchSelectedSlotCallback;
-import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
-@NullMarked
 public class SessionListener implements
         MenuCloseCallback,
         PlayerAddCallback,

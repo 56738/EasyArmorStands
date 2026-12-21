@@ -5,7 +5,6 @@ import me.m56738.easyarmorstands.api.shape.CircleShape;
 import me.m56738.easyarmorstands.api.shape.LineShape;
 import me.m56738.easyarmorstands.api.shape.PointShape;
 import org.jetbrains.annotations.ApiStatus;
-import org.jspecify.annotations.NullMarked;
 
 /**
  * Draws the shapes which are visible during the current tick.
@@ -18,7 +17,6 @@ import org.jspecify.annotations.NullMarked;
  * move smoothly when they change. If a shape is only drawn sometimes and other shapes of the same type follow it, or
  * the number of shapes changes, draw them in a {@link #scope(ScopeKey, Runnable) scope}.
  */
-@NullMarked
 @ApiStatus.NonExtendable
 public interface DrawContext {
     LineShape line();

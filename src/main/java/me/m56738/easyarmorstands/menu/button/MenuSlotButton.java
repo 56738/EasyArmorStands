@@ -9,13 +9,11 @@ import me.m56738.easyarmorstands.menu.slot.MenuSlot;
 import me.m56738.easyarmorstands.platform.api.inventory.ItemStack;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
-import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.Locale;
 
-@NullMarked
 public class MenuSlotButton implements MenuButton {
     private final Key key;
     private final MenuSlot slot;

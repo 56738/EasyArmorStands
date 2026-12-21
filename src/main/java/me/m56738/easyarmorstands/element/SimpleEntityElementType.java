@@ -15,8 +15,7 @@ import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
 import me.m56738.easyarmorstands.platform.entity.PlatformEntityType;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.function.Consumer;
 
@@ -34,17 +33,17 @@ public abstract class SimpleEntityElementType<E extends PlatformEntity> implemen
     }
 
     @Override
-    public @NotNull Key key() {
+    public Key key() {
         return entityType.key();
     }
 
     @Override
-    public @NotNull PlatformEntityType getEntityType() {
+    public PlatformEntityType getEntityType() {
         return entityType;
     }
 
     @Override
-    public @NotNull Class<E> getEntityClass() {
+    public Class<E> getEntityClass() {
         return entityClass;
     }
 
@@ -53,7 +52,7 @@ public abstract class SimpleEntityElementType<E extends PlatformEntity> implemen
     }
 
     @Override
-    public SimpleEntityElement<E> getElement(@NotNull E entity) {
+    public SimpleEntityElement<E> getElement(E entity) {
         SimpleEntityElement<E> element = createInstance(entity);
         new EntityElementPopulator(eas.platform()).registerProperties(element);
         eas.eventDispatcher().dispatchEntityElementInitialize(element);
@@ -61,7 +60,7 @@ public abstract class SimpleEntityElementType<E extends PlatformEntity> implemen
     }
 
     @Override
-    public @Nullable SimpleEntityElement<E> createElement(@NotNull PropertyContainer properties) {
+    public @Nullable SimpleEntityElement<E> createElement(PropertyContainer properties) {
         Property<Location> locationProperty = properties.getOrNull(EntityPropertyTypes.LOCATION);
         if (locationProperty == null) {
             return null;
@@ -80,12 +79,12 @@ public abstract class SimpleEntityElementType<E extends PlatformEntity> implemen
     }
 
     @Override
-    public @NotNull Component getDisplayName() {
+    public Component getDisplayName() {
         return displayName;
     }
 
     @Override
-    public boolean canSpawn(@NotNull Player player) {
+    public boolean canSpawn(Player player) {
         return PlatformTypes.internal(player).hasPermission(Permissions.entityType(Permissions.SPAWN, entityType));
     }
 

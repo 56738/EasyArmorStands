@@ -8,14 +8,12 @@ import me.m56738.easyarmorstands.api.property.type.PropertyType;
 import me.m56738.easyarmorstands.property.type.PropertyTypeRegistryImpl;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
-import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Map;
 import java.util.TreeMap;
 import java.util.function.Consumer;
 
-@NullMarked
 public class PropertyRegistryImpl implements PropertyRegistry {
     private final Element element;
     private final PropertyTypeRegistryImpl propertyTypeRegistry;

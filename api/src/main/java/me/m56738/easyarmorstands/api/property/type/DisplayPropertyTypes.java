@@ -5,13 +5,11 @@ import me.m56738.easyarmorstands.platform.api.entity.Display.Billboard;
 import me.m56738.easyarmorstands.platform.api.entity.Display.Brightness;
 import org.joml.Quaternionfc;
 import org.joml.Vector3fc;
-import org.jspecify.annotations.NullMarked;
 
 import java.util.Optional;
 
 import static me.m56738.easyarmorstands.api.EasyArmorStands.key;
 
-@NullMarked
 public final class DisplayPropertyTypes {
     public static final PropertyType<Billboard> BILLBOARD = PropertyType.of(key("display/billboard"));
     public static final PropertyType<Float> BOX_HEIGHT = PropertyType.of(key("display/box/height"));

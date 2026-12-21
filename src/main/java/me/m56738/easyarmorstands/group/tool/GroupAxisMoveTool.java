@@ -11,8 +11,7 @@ import me.m56738.easyarmorstands.platform.api.entity.Player;
 import me.m56738.easyarmorstands.util.Util;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextColor;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 import org.joml.Quaterniondc;
 import org.joml.Vector3dc;
 
@@ -31,27 +30,27 @@ public class GroupAxisMoveTool implements AxisMoveTool {
     }
 
     @Override
-    public @NotNull Vector3dc getPosition() {
+    public Vector3dc getPosition() {
         return context.getPosition().getPosition();
     }
 
     @Override
-    public @NotNull Quaterniondc getRotation() {
+    public Quaterniondc getRotation() {
         return context.getRotation().getRotation();
     }
 
     @Override
-    public @NotNull Axis getAxis() {
+    public Axis getAxis() {
         return axis;
     }
 
     @Override
-    public @NotNull AxisMoveToolSession start() {
+    public AxisMoveToolSession start() {
         return new SessionImpl();
     }
 
     @Override
-    public boolean canUse(@NotNull Player player) {
+    public boolean canUse(Player player) {
         for (AxisMoveTool tool : tools) {
             if (tool.canUse(player)) {
                 return true;
@@ -76,7 +75,7 @@ public class GroupAxisMoveTool implements AxisMoveTool {
         }
 
         @Override
-        public double snapChange(double change, @NotNull Snapper context) {
+        public double snapChange(double change, Snapper context) {
             return context.snapOffset(change);
         }
 

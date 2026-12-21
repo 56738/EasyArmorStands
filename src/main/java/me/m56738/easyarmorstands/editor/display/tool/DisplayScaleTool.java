@@ -9,8 +9,7 @@ import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.util.Util;
 import net.kyori.adventure.text.Component;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 import org.joml.Vector3f;
 import org.joml.Vector3fc;
 
@@ -20,7 +19,7 @@ public class DisplayScaleTool extends AbstractDisplayScaleTool<ScaleToolSession>
     }
 
     @Override
-    public @NotNull ScaleToolSession start() {
+    public ScaleToolSession start() {
         return new SessionImpl();
     }
 
@@ -41,7 +40,7 @@ public class DisplayScaleTool extends AbstractDisplayScaleTool<ScaleToolSession>
         }
 
         @Override
-        public double snapChange(double change, @NotNull Snapper context) {
+        public double snapChange(double change, Snapper context) {
             if (isCloseToZero(originalAverage)) {
                 return context.snapOffset(change);
             }

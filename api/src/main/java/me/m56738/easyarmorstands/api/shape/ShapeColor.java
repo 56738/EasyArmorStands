@@ -3,7 +3,6 @@ package me.m56738.easyarmorstands.api.shape;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.util.HSVLike;
 import net.kyori.adventure.util.RGBLike;
-import org.jetbrains.annotations.NotNull;
 
 public enum ShapeColor implements RGBLike {
     WHITE(NamedTextColor.WHITE),
@@ -36,7 +35,7 @@ public enum ShapeColor implements RGBLike {
     }
 
     @Override
-    public @NotNull HSVLike asHSV() {
+    public HSVLike asHSV() {
         return color.asHSV();
     }
 }

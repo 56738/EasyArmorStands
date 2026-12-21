@@ -4,8 +4,6 @@ import me.m56738.easyarmorstands.api.ArmorStandPart;
 import me.m56738.easyarmorstands.api.ArmorStandSize;
 import me.m56738.easyarmorstands.message.Message;
 import net.kyori.adventure.text.Component;
-import org.jetbrains.annotations.Contract;
-import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3d;
 import org.joml.Vector3dc;
 
@@ -71,8 +69,7 @@ public class ArmorStandPartInfo {
         this.smallLength = this.length.div(2, new Vector3d());
     }
 
-    @Contract(pure = true)
-    public static @NotNull ArmorStandPartInfo of(ArmorStandPart part) {
+    public static ArmorStandPartInfo of(ArmorStandPart part) {
         return Objects.requireNonNull(parts.get(part));
     }
 

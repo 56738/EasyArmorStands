@@ -12,7 +12,6 @@ import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.util.Cursor3D;
 import me.m56738.easyarmorstands.util.Util;
 import net.kyori.adventure.text.Component;
-import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3d;
 import org.joml.Vector3dc;
 
@@ -60,7 +59,7 @@ public class ScaleToolLayer extends ToolLayer implements ValueLayer<Double> {
     }
 
     @Override
-    public void update(@NotNull LayerContext context) {
+    public void update(LayerContext context) {
         if (hasManualInput) {
             super.update(context);
             return;
@@ -102,7 +101,7 @@ public class ScaleToolLayer extends ToolLayer implements ValueLayer<Double> {
     }
 
     @Override
-    protected void updateActionBar(@NotNull LayerContext context) {
+    protected void updateActionBar(LayerContext context) {
         if (!active && !hasManualInput) {
             if (canActivate) {
                 context.actionBar(Message.component("easyarmorstands.node.scale.right-click"));

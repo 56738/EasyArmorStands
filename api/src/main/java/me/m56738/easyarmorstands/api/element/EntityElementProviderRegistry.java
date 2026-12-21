@@ -1,7 +1,6 @@
 package me.m56738.easyarmorstands.api.element;
 
 import me.m56738.easyarmorstands.api.EasyArmorStands;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * Registry for {@link EntityElementProvider entity element providers}.
@@ -14,5 +13,5 @@ public interface EntityElementProviderRegistry {
      *
      * @param provider the provider
      */
-    void register(@NotNull EntityElementProvider provider);
+    void register(EntityElementProvider provider);
 }

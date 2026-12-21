@@ -1,6 +1,5 @@
 package me.m56738.easyarmorstands.api.util;
 
-import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3d;
 import org.joml.Vector3dc;
 
@@ -12,7 +11,7 @@ class PositionProviderImpl implements PositionProvider {
     }
 
     @Override
-    public @NotNull Vector3dc getPosition() {
+    public Vector3dc getPosition() {
         return position;
     }
 }

@@ -4,9 +4,7 @@ import me.m56738.easyarmorstands.api.util.BoundingBox;
 import me.m56738.easyarmorstands.platform.api.util.Location;
 import me.m56738.easyarmorstands.platform.api.world.World;
 import org.jetbrains.annotations.ApiStatus;
-import org.jetbrains.annotations.Contract;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 import org.joml.Intersectiond;
 import org.joml.Matrix4dc;
 import org.joml.Vector3d;
@@ -14,46 +12,36 @@ import org.joml.Vector3dc;
 
 @ApiStatus.NonExtendable
 public interface EyeRay {
-    @Contract(pure = true)
-    @NotNull World world();
+    World world();
 
-    @Contract(pure = true)
-    @NotNull Vector3dc origin();
+    Vector3dc origin();
 
-    @Contract(pure = true)
-    @NotNull Vector3dc target();
+    Vector3dc target();
 
-    @Contract(pure = true)
-    default @NotNull Vector3dc point(double distance) {
+    default Vector3dc point(double distance) {
         Vector3dc origin = origin();
         return target().sub(origin, new Vector3d())
                 .normalize(distance)
                 .add(origin);
     }
 
-    @Contract(pure = true)
     double length();
 
-    @Contract(pure = true)
     double threshold();
 
-    @Contract(pure = true)
     float yaw();
 
-    @Contract(pure = true)
     float pitch();
 
-    @Contract(pure = true)
-    @NotNull Matrix4dc matrix();
+    Matrix4dc matrix();
 
-    @Contract(pure = true)
-    @NotNull Matrix4dc inverseMatrix();
+    Matrix4dc inverseMatrix();
 
-    default boolean isInRange(@NotNull Location location) {
+    default boolean isInRange(Location location) {
         return world().equals(location.world()) && isInRange(location.position());
     }
 
-    default boolean isInRange(@NotNull Vector3dc position) {
+    default boolean isInRange(Vector3dc position) {
         return isInRange(position.x(), position.y(), position.z());
     }
 
@@ -62,8 +50,7 @@ public interface EyeRay {
         return origin().distanceSquared(x, y, z) <= range * range;
     }
 
-    @Contract(pure = true)
-    default @NotNull Vector3dc projectPoint(@NotNull Vector3dc position) {
+    default Vector3dc projectPoint(Vector3dc position) {
         Vector3dc origin = origin();
         Vector3dc target = target();
         return Intersectiond.findClosestPointOnLineSegment(
@@ -73,30 +60,21 @@ public interface EyeRay {
                 new Vector3d());
     }
 
-    @Contract(pure = true)
-    @Nullable Vector3dc intersectPoint(@NotNull Vector3dc position);
+    @Nullable Vector3dc intersectPoint(Vector3dc position);
 
-    @Contract(pure = true)
-    @Nullable Vector3dc intersectPoint(@NotNull Vector3dc position, double scale);
+    @Nullable Vector3dc intersectPoint(Vector3dc position, double scale);
 
-    @Contract(pure = true)
-    @Nullable Vector3dc intersectLine(@NotNull Vector3dc start, @NotNull Vector3dc end);
+    @Nullable Vector3dc intersectLine(Vector3dc start, Vector3dc end);
 
-    @Contract(pure = true)
-    @Nullable Vector3dc intersectLine(@NotNull Vector3dc start, @NotNull Vector3dc end, double scale);
+    @Nullable Vector3dc intersectLine(Vector3dc start, Vector3dc end, double scale);
 
-    @Contract(pure = true)
-    @Nullable Vector3dc intersectPlane(@NotNull Vector3dc point, @NotNull Vector3dc normal);
+    @Nullable Vector3dc intersectPlane(Vector3dc point, Vector3dc normal);
 
-    @Contract(pure = true)
-    @Nullable Vector3dc intersectPlane(@NotNull Vector3dc point, @NotNull Vector3dc normal, double range);
+    @Nullable Vector3dc intersectPlane(Vector3dc point, Vector3dc normal, double range);
 
-    @Contract(pure = true)
-    @Nullable Vector3dc intersectCircle(@NotNull Vector3dc point, @NotNull Vector3dc normal, double radius);
+    @Nullable Vector3dc intersectCircle(Vector3dc point, Vector3dc normal, double radius);
 
-    @Contract(pure = true)
-    @Nullable Vector3dc intersectCircle(@NotNull Vector3dc point, @NotNull Vector3dc normal, double radius, double scale);
+    @Nullable Vector3dc intersectCircle(Vector3dc point, Vector3dc normal, double radius, double scale);
 
-    @Contract(pure = true)
-    @Nullable Vector3dc intersectBox(@NotNull BoundingBox box);
+    @Nullable Vector3dc intersectBox(BoundingBox box);
 }

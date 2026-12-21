@@ -11,7 +11,6 @@ import me.m56738.easyarmorstands.editor.tool.BoxToolProvider;
 import me.m56738.easyarmorstands.message.Message;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
-import org.jetbrains.annotations.NotNull;
 
 public class DisplayBoxLayer extends DisplayLayer {
     private final Session session;
@@ -31,7 +30,7 @@ public class DisplayBoxLayer extends DisplayLayer {
     }
 
     @Override
-    public void update(@NotNull LayerContext context) {
+    public void update(LayerContext context) {
         super.update(context);
         tools.update(context);
         resizeButtons.update(context);

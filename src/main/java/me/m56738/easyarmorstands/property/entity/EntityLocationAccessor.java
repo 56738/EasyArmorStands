@@ -5,7 +5,6 @@ import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.platform.api.util.Location;
 import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
 import net.kyori.adventure.text.Component;
-import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3dc;
 
 public class EntityLocationAccessor implements ValueAccessor<Location> {
@@ -18,12 +17,12 @@ public class EntityLocationAccessor implements ValueAccessor<Location> {
     }
 
     @Override
-    public @NotNull Location getValue() {
+    public Location getValue() {
         return entity.location();
     }
 
     @Override
-    public void setValue(@NotNull Location value) throws ValueChangeException {
+    public void setValue(Location value) throws ValueChangeException {
         if (!isValid(value)) {
             throw new ValueChangeException(Component.translatable("easyarmorstands.error.outside-world"));
         }
@@ -33,7 +32,7 @@ public class EntityLocationAccessor implements ValueAccessor<Location> {
         entity.setFallDistance(0);
     }
 
-    private boolean isValid(@NotNull Location location) {
+    private boolean isValid(Location location) {
         Vector3dc position = location.position();
         return isValid(position.x(), COORDINATE_LIMIT) &&
                 isValid(position.y(), HEIGHT_LIMIT) &&

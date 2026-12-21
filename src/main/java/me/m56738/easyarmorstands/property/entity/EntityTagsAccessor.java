@@ -4,7 +4,6 @@ import me.m56738.easyarmorstands.api.property.ValueAccessor;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
 import net.kyori.adventure.text.Component;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -17,12 +16,12 @@ public class EntityTagsAccessor implements ValueAccessor<Set<String>> {
     }
 
     @Override
-    public @NotNull Set<String> getValue() {
+    public Set<String> getValue() {
         return entity.getScoreboardTags();
     }
 
     @Override
-    public void setValue(@NotNull Set<String> value) throws ValueChangeException {
+    public void setValue(Set<String> value) throws ValueChangeException {
         Set<String> currentTags = new HashSet<>(entity.getScoreboardTags());
 
         // handle removed tags
