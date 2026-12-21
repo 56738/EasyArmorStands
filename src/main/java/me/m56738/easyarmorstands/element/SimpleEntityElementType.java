@@ -60,7 +60,7 @@ public abstract class SimpleEntityElementType<E extends PlatformEntity> implemen
     }
 
     @Override
-    public @Nullable SimpleEntityElement<E> createElement(PropertyContainer properties) {
+    public @Nullable SimpleEntityElement<E> spawn(PropertyContainer properties) {
         Property<Location> locationProperty = properties.getOrNull(EntityPropertyTypes.LOCATION);
         if (locationProperty == null) {
             return null;

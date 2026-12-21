@@ -6,11 +6,11 @@ import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.ICancellableEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 
-public class PlayerCreateElementEvent extends PlayerEvent implements ICancellableEvent {
+public class PlayerSpawnElementEvent extends PlayerEvent implements ICancellableEvent {
     private final ElementType type;
     private final PropertyContainer properties;
 
-    public PlayerCreateElementEvent(Player player, ElementType type, PropertyContainer properties) {
+    public PlayerSpawnElementEvent(Player player, ElementType type, PropertyContainer properties) {
         super(player);
         this.type = type;
         this.properties = properties;

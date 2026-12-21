@@ -24,11 +24,11 @@ public class ElementAccessChecker {
         return Permissions.canChange(player, propertyTypeRegistry.getDefinition(type));
     }
 
-    public boolean canCreate(PlatformPlayer player, ElementType type, PropertyContainer properties) {
+    public boolean canSpawn(PlatformPlayer player, ElementType type, PropertyContainer properties) {
         if (!type.canSpawn(player)) {
             return false;
         }
-        return eventDispatcher.dispatchCreateElement(player, type, ImmutablePropertyContainer.of(properties));
+        return eventDispatcher.dispatchSpawnElement(player, type, ImmutablePropertyContainer.of(properties));
     }
 
     public boolean canDestroy(PlatformPlayer player, Element element) {

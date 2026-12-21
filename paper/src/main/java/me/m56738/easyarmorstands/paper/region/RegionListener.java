@@ -3,7 +3,7 @@ package me.m56738.easyarmorstands.paper.region;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.EntityElement;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
-import me.m56738.easyarmorstands.paper.api.event.PlayerCreateElementEvent;
+import me.m56738.easyarmorstands.paper.api.event.PlayerSpawnElementEvent;
 import me.m56738.easyarmorstands.paper.api.event.PlayerDestroyElementEvent;
 import me.m56738.easyarmorstands.paper.api.event.PlayerDiscoverElementEvent;
 import me.m56738.easyarmorstands.paper.api.event.PlayerEditElementEvent;
@@ -63,7 +63,7 @@ public class RegionListener implements Listener {
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
-    public void onSpawn(PlayerCreateElementEvent event) {
+    public void onSpawn(PlayerSpawnElementEvent event) {
         if (canBypass(event.getPlayer())) {
             return;
         }
@@ -71,7 +71,7 @@ public class RegionListener implements Listener {
             return;
         }
         event.setCancelled(true);
-        privilegeChecker.sendCreateError(event.getPlayer(), event.getProperties());
+        privilegeChecker.sendSpawnError(event.getPlayer(), event.getProperties());
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)

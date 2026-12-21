@@ -16,10 +16,10 @@ public final class EasyArmorStandsEvents {
     private EasyArmorStandsEvents() {
     }
 
-    public static final Event<CreateElement> CREATE_ELEMENT = EventFactory.createArrayBacked(CreateElement.class, callbacks ->
+    public static final Event<SpawnElement> SPAWN_ELEMENT = EventFactory.createArrayBacked(SpawnElement.class, callbacks ->
             (player, type, properties) -> {
-                for (CreateElement callback : callbacks) {
-                    if (!callback.onCreateElement(player, type, properties)) {
+                for (SpawnElement callback : callbacks) {
+                    if (!callback.onSpawnElement(player, type, properties)) {
                         return false;
                     }
                 }
@@ -112,8 +112,8 @@ public final class EasyArmorStandsEvents {
                 }
             });
 
-    public interface CreateElement {
-        boolean onCreateElement(ServerPlayer player, ElementType type, PropertyContainer properties);
+    public interface SpawnElement {
+        boolean onSpawnElement(ServerPlayer player, ElementType type, PropertyContainer properties);
     }
 
     public interface DestroyElement {

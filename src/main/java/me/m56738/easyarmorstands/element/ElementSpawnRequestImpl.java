@@ -78,11 +78,11 @@ public class ElementSpawnRequestImpl implements ElementSpawnRequest {
         type.applyDefaultProperties(properties);
         properties.putAll(this.properties);
 
-        if (player != null && !eas.elementAccessChecker().canCreate(player, type, properties)) {
+        if (player != null && !eas.elementAccessChecker().canSpawn(player, type, properties)) {
             return null;
         }
 
-        Element element = type.createElement(properties);
+        Element element = type.spawn(properties);
         if (element == null) {
             return null;
         }

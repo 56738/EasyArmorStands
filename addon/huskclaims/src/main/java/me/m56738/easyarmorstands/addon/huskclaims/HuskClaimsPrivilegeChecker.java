@@ -41,7 +41,7 @@ public class HuskClaimsPrivilegeChecker implements RegionPrivilegeChecker {
     }
 
     @Override
-    public void sendCreateError(Player player, PropertyContainer properties) {
+    public void sendSpawnError(Player player, PropertyContainer properties) {
     }
 
     @Override

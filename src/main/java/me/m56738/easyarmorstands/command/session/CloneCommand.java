@@ -68,12 +68,12 @@ public class CloneCommand<S> implements CommandDefinition<S> {
         for (Element element : selection.elements()) {
             ElementType type = element.getType();
             PropertyContainer properties = ImmutablePropertyContainer.of(element.getProperties());
-            if (accessChecker.canCreate(player, type, properties)) {
+            if (accessChecker.canSpawn(player, type, properties)) {
                 Element clone;
                 if (element instanceof EntityElement<?> entityElement && player.hasPermission(Permissions.COPY_ENTITY)) {
                     clone = cloneEntity(entityElement);
                 } else {
-                    clone = type.createElement(properties);
+                    clone = type.spawn(properties);
                 }
                 if (clone != null) {
                     clones.add(clone);

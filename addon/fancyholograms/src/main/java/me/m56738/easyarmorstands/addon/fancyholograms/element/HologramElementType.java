@@ -87,7 +87,7 @@ public class HologramElementType implements ElementType {
     }
 
     @Override
-    public @Nullable Element createElement(PropertyContainer properties) {
+    public @Nullable Element spawn(PropertyContainer properties) {
         Property<HologramData> property = properties.getOrNull(HologramPropertyTypes.DATA);
         if (property == null) {
             return null;

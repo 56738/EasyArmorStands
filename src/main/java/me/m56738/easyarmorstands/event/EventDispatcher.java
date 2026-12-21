@@ -10,7 +10,7 @@ import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 
 public interface EventDispatcher {
-    boolean dispatchCreateElement(PlatformPlayer player, ElementType type, PropertyContainer properties);
+    boolean dispatchSpawnElement(PlatformPlayer player, ElementType type, PropertyContainer properties);
 
     boolean dispatchDestroyElement(PlatformPlayer player, Element element);
 

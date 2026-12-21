@@ -28,7 +28,7 @@ public class BentoBoxPrivilegeChecker extends FlagListener implements RegionPriv
     }
 
     @Override
-    public void sendCreateError(Player player, PropertyContainer properties) {
+    public void sendSpawnError(Player player, PropertyContainer properties) {
     }
 
     @Override

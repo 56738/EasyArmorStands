@@ -12,12 +12,12 @@ import org.jspecify.annotations.Nullable;
  */
 public interface ElementType extends Keyed {
     /**
-     * Attempt to create an element with the specified properties.
+     * Attempts to spawn an element with the specified properties.
      *
      * @param properties the properties which should be applied to the element
-     * @return the created element, or {@code null} on failure
+     * @return the spawned element, or {@code null} on failure
      */
-    @Nullable Element createElement(PropertyContainer properties);
+    @Nullable Element spawn(PropertyContainer properties);
 
     /**
      * Modify the default properties used when {@link ElementSpawnRequest spawning} an element.

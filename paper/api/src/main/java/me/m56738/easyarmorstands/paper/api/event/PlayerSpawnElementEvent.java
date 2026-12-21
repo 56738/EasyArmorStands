@@ -7,13 +7,13 @@ import org.bukkit.event.Cancellable;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.player.PlayerEvent;
 
-public class PlayerCreateElementEvent extends PlayerEvent implements Cancellable {
+public class PlayerSpawnElementEvent extends PlayerEvent implements Cancellable {
     private static final HandlerList handlerList = new HandlerList();
     private final ElementType type;
     private final PropertyContainer properties;
     private boolean cancelled;
 
-    public PlayerCreateElementEvent(Player player, ElementType type, PropertyContainer properties) {
+    public PlayerSpawnElementEvent(Player player, ElementType type, PropertyContainer properties) {
         super(player);
         this.type = type;
         this.properties = properties;

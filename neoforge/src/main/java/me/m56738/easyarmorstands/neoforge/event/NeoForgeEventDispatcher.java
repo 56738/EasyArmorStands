@@ -10,7 +10,7 @@ import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.event.EventDispatcher;
 import me.m56738.easyarmorstands.neoforge.api.event.EntityElementInitializeEvent;
 import me.m56738.easyarmorstands.neoforge.api.event.PlayerCommitElementEvent;
-import me.m56738.easyarmorstands.neoforge.api.event.PlayerCreateElementEvent;
+import me.m56738.easyarmorstands.neoforge.api.event.PlayerSpawnElementEvent;
 import me.m56738.easyarmorstands.neoforge.api.event.PlayerDestroyElementEvent;
 import me.m56738.easyarmorstands.neoforge.api.event.PlayerDiscoverElementEvent;
 import me.m56738.easyarmorstands.neoforge.api.event.PlayerEditElementEvent;
@@ -27,8 +27,8 @@ import static me.m56738.easyarmorstands.platform.modded.entity.ModdedPlayer.toNa
 
 public class NeoForgeEventDispatcher implements EventDispatcher {
     @Override
-    public boolean dispatchCreateElement(PlatformPlayer player, ElementType type, PropertyContainer properties) {
-        PlayerCreateElementEvent event = new PlayerCreateElementEvent(toNative(player), type, properties);
+    public boolean dispatchSpawnElement(PlatformPlayer player, ElementType type, PropertyContainer properties) {
+        PlayerSpawnElementEvent event = new PlayerSpawnElementEvent(toNative(player), type, properties);
         return !NeoForge.EVENT_BUS.post(event).isCanceled();
     }
 

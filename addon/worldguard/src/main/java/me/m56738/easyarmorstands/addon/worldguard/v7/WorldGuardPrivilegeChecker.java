@@ -46,7 +46,7 @@ public class WorldGuardPrivilegeChecker implements RegionPrivilegeChecker {
     }
 
     @Override
-    public void sendCreateError(Player player, PropertyContainer properties) {
+    public void sendSpawnError(Player player, PropertyContainer properties) {
         player.sendMessage(messageFormatter.error(Component.translatable("easyarmorstands.error.worldguard.deny-create")));
     }
 

@@ -210,11 +210,11 @@ public class ConvertCommand implements CommandDefinition<CommandSourceStack> {
         properties.put(DisplayPropertyTypes.LEFT_ROTATION, transform.getUnnormalizedRotation(new Quaternionf()));
         properties.put(DisplayPropertyTypes.SCALE, transform.getScale(new Vector3d()).get(new Vector3f()));
 
-        if (!accessChecker.canCreate(player, itemDisplayType, properties)) {
+        if (!accessChecker.canSpawn(player, itemDisplayType, properties)) {
             return;
         }
 
-        Element element = itemDisplayType.createElement(properties);
+        Element element = itemDisplayType.spawn(properties);
         if (element == null) {
             return;
         }

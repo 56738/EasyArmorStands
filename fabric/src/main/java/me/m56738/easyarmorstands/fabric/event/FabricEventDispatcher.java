@@ -16,8 +16,8 @@ import static me.m56738.easyarmorstands.platform.modded.entity.ModdedPlayer.toNa
 
 public class FabricEventDispatcher implements EventDispatcher {
     @Override
-    public boolean dispatchCreateElement(PlatformPlayer player, ElementType type, PropertyContainer properties) {
-        return EasyArmorStandsEvents.CREATE_ELEMENT.invoker().onCreateElement(toNative(player), type, properties);
+    public boolean dispatchSpawnElement(PlatformPlayer player, ElementType type, PropertyContainer properties) {
+        return EasyArmorStandsEvents.SPAWN_ELEMENT.invoker().onSpawnElement(toNative(player), type, properties);
     }
 
     @Override

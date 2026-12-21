@@ -13,5 +13,5 @@ public interface EntityElementType<E extends Entity> extends ElementType {
     @Nullable EntityElement<E> getElement(E entity);
 
     @Override
-    @Nullable EntityElement<E> createElement(PropertyContainer properties);
+    @Nullable EntityElement<E> spawn(PropertyContainer properties);
 }

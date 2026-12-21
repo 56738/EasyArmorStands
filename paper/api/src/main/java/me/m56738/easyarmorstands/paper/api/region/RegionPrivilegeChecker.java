@@ -14,7 +14,7 @@ public interface RegionPrivilegeChecker {
 
     boolean canBypass(Player player);
 
-    void sendCreateError(Player player, PropertyContainer properties);
+    void sendSpawnError(Player player, PropertyContainer properties);
 
     void sendDestroyError(Player player, Element element);
 

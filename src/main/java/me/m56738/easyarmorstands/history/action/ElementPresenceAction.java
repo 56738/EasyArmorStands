@@ -49,7 +49,7 @@ abstract class ElementPresenceAction implements Action {
 
     protected boolean create(PlatformPlayer player) {
         ElementType type = reference.getType();
-        if (!accessChecker.canCreate(player, type, properties)) {
+        if (!accessChecker.canSpawn(player, type, properties)) {
             return false;
         }
 
@@ -58,7 +58,7 @@ abstract class ElementPresenceAction implements Action {
             element = createEntity(entityElementType);
         }
         if (element == null) {
-            element = type.createElement(properties);
+            element = type.spawn(properties);
         }
         if (element == null) {
             return false;
