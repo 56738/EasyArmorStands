@@ -19,7 +19,7 @@ public class MoveToolHandle extends AbstractToolHandle<MoveTool> {
 
     @Override
     public Button createButton() {
-        return getSession().getButtonProvider().point(getTool(), getTool())
+        return getSession().getButtonFactory().point(getTool(), getTool())
                 .setPriority(priority)
                 .setColor(getColor());
     }

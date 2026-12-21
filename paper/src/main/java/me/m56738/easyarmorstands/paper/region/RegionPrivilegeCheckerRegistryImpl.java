@@ -1,14 +1,14 @@
 package me.m56738.easyarmorstands.paper.region;
 
 import me.m56738.easyarmorstands.paper.api.region.RegionPrivilegeChecker;
-import me.m56738.easyarmorstands.paper.api.region.RegionPrivilegeManager;
+import me.m56738.easyarmorstands.paper.api.region.RegionPrivilegeCheckerRegistry;
 import org.bukkit.event.HandlerList;
 import org.bukkit.plugin.Plugin;
 
 import java.util.HashMap;
 import java.util.Map;
 
-public class RegionListenerManager implements RegionPrivilegeManager {
+public class RegionPrivilegeCheckerRegistryImpl implements RegionPrivilegeCheckerRegistry {
     private final Map<RegionPrivilegeChecker, RegionListener> regionListeners = new HashMap<>();
 
     @Override

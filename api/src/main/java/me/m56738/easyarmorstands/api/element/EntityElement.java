@@ -17,7 +17,7 @@ public interface EntityElement<E extends Entity> extends Element {
     EntityElementType<E> getType();
 
     @Override
-    default EntityElementReference<E> getReference(ReferenceProvider provider) {
+    default EntityElementReference<E> getReference(ReferenceFactory provider) {
         return provider.createEntityElementReference(getType(), getEntity());
     }
 }

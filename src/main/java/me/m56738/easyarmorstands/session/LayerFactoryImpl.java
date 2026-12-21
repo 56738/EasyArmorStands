@@ -3,14 +3,14 @@ package me.m56738.easyarmorstands.session;
 import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.layer.ElementSelectionLayer;
-import me.m56738.easyarmorstands.api.editor.layer.LayerProvider;
+import me.m56738.easyarmorstands.api.editor.layer.LayerFactory;
 import me.m56738.easyarmorstands.editor.layer.ElementSelectionLayerImpl;
 
-class LayerProviderImpl implements LayerProvider {
+class LayerFactoryImpl implements LayerFactory {
     private final EasyArmorStandsCommon eas;
     private final Session session;
 
-    LayerProviderImpl(EasyArmorStandsCommon eas, Session session) {
+    LayerFactoryImpl(EasyArmorStandsCommon eas, Session session) {
         this.eas = eas;
         this.session = session;
     }

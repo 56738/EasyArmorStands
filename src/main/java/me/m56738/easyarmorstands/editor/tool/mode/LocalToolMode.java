@@ -1,7 +1,7 @@
 package me.m56738.easyarmorstands.editor.tool.mode;
 
 import me.m56738.easyarmorstands.api.editor.handle.ToolHandle;
-import me.m56738.easyarmorstands.api.editor.handle.ToolHandleProvider;
+import me.m56738.easyarmorstands.api.editor.handle.ToolHandleFactory;
 import me.m56738.easyarmorstands.api.editor.tool.ToolContext;
 import me.m56738.easyarmorstands.api.editor.tool.ToolProvider;
 import me.m56738.easyarmorstands.api.util.RotationProvider;
@@ -23,10 +23,10 @@ public class LocalToolMode extends AbstractDefaultToolMode {
     }
 
     @Override
-    public List<ToolHandle> createHandles(ToolHandleProvider toolHandleProvider, ToolProvider toolProvider) {
+    public List<ToolHandle> createHandles(ToolHandleFactory toolHandleFactory, ToolProvider toolProvider) {
         if (toolProvider.getRotation() == RotationProvider.identity()) {
             return List.of();
         }
-        return super.createHandles(toolHandleProvider, toolProvider);
+        return super.createHandles(toolHandleFactory, toolProvider);
     }
 }

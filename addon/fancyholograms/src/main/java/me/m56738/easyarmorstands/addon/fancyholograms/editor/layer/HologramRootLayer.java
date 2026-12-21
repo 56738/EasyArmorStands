@@ -38,7 +38,7 @@ public class HologramRootLayer implements ElementLayer {
         this.properties = eas.getPropertyContainerFactory().create(element, session.getPlayer());
         this.blockDataProperty = properties.getOrNull(BlockDisplayPropertyTypes.BLOCK);
         this.allowMenu = eas.getAdapter().toNative(session.getPlayer()).hasPermission(OPEN_PERMISSION);
-        this.tools = session.getToolHandleProvider().tools(element.getTools(properties));
+        this.tools = session.getToolHandleFactory().tools(element.getTools(properties));
     }
 
     @Override
@@ -67,10 +67,10 @@ public class HologramRootLayer implements ElementLayer {
     @Override
     public void update(LayerContext context) {
         if (allowMenu) {
-            context.input(session.getInputProvider().openElementMenuInput(element));
+            context.input(session.getInputFactory().openElementMenuInput(element));
         }
         tools.update(context);
-        context.input(session.getInputProvider().returnInput());
+        context.input(session.getInputFactory().returnInput());
     }
 
     @Override

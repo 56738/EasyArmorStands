@@ -7,7 +7,7 @@ import org.jetbrains.annotations.ApiStatus;
  * The tool handles of a {@link me.m56738.easyarmorstands.api.editor.tool.ToolProvider ToolProvider}, with an input
  * which switches between the local, global and scale modes.
  *
- * @see ToolHandleProvider#tools
+ * @see ToolHandleFactory#tools
  */
 @ApiStatus.NonExtendable
 public interface ToolHandleSet {

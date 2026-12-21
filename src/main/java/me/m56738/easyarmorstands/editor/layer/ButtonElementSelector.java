@@ -16,7 +16,7 @@ public class ButtonElementSelector implements ElementSelector {
 
     public ButtonElementSelector(Session session, SelectableElement element, Button button) {
         this.button = button;
-        Input selectInput = session.getInputProvider().selectElementInput(element, () -> element.createLayer(session));
+        Input selectInput = session.getInputFactory().selectElementInput(element, () -> element.createLayer(session));
         this.selectHandler = new SelectHandler(element, selectInput);
     }
 

@@ -39,7 +39,7 @@ public class InteractionRootLayer extends PropertyLayer implements ElementLayer 
         this.widthProperty = properties().get(DisplayPropertyTypes.BOX_WIDTH);
         this.heightProperty = properties().get(DisplayPropertyTypes.BOX_HEIGHT);
         this.allowMenu = PlatformTypes.internal(session.getPlayer()).hasPermission(Permissions.OPEN);
-        this.tools = session.getToolHandleProvider().tools(element.getTools(properties()));
+        this.tools = session.getToolHandleFactory().tools(element.getTools(properties()));
         this.resizeButtons = new BoxResizeButtons(session, new InteractionBoxEditor(properties()));
     }
 

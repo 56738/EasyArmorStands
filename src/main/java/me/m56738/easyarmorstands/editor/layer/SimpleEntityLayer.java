@@ -23,7 +23,7 @@ public class SimpleEntityLayer implements ElementLayer {
         this.session = session;
         this.element = element;
         this.allowMenu = PlatformTypes.internal(session.getPlayer()).hasPermission(Permissions.OPEN);
-        this.tools = session.getToolHandleProvider().tools(element.getTools(eas.getPropertyContainerFactory().create(element, session.getPlayer())));
+        this.tools = session.getToolHandleFactory().tools(element.getTools(eas.getPropertyContainerFactory().create(element, session.getPlayer())));
     }
 
     @Override

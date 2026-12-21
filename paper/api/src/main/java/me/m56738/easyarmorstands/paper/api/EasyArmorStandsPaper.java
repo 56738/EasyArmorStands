@@ -1,7 +1,7 @@
 package me.m56738.easyarmorstands.paper.api;
 
 import me.m56738.easyarmorstands.api.EasyArmorStands;
-import me.m56738.easyarmorstands.paper.api.region.RegionPrivilegeManager;
+import me.m56738.easyarmorstands.paper.api.region.RegionPrivilegeCheckerRegistry;
 import me.m56738.easyarmorstands.platform.paper.api.PaperPlatformAdapter;
 
 public interface EasyArmorStandsPaper extends EasyArmorStands {
@@ -13,7 +13,7 @@ public interface EasyArmorStandsPaper extends EasyArmorStands {
         return instance;
     }
 
-    RegionPrivilegeManager getRegionPrivilegeManager();
+    RegionPrivilegeCheckerRegistry getRegionPrivilegeCheckerRegistry();
 
     PaperPlatformAdapter getAdapter();
 }

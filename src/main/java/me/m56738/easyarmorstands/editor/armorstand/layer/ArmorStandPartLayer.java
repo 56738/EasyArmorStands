@@ -22,7 +22,7 @@ public class ArmorStandPartLayer extends ArmorStandLayer implements ResettableLa
         super(session, container, element);
         this.session = session;
         this.part = part;
-        this.tools = session.getToolHandleProvider().tools(new ArmorStandPartToolProvider(container, part, element, element.getTools(container)));
+        this.tools = session.getToolHandleFactory().tools(new ArmorStandPartToolProvider(container, part, element, element.getTools(container)));
     }
 
     @Override

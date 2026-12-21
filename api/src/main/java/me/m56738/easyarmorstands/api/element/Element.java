@@ -35,7 +35,7 @@ public interface Element {
      *
      * @return a reference which can be used to retrieve the element
      */
-    ElementReference getReference(ReferenceProvider provider);
+    ElementReference getReference(ReferenceFactory provider);
 
     boolean isValid();
 }

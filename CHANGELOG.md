@@ -30,6 +30,6 @@
     * Particles were renamed to shapes (`me.m56738.easyarmorstands.api.shape`). Shapes are drawn using the context
       instead of being created and shown manually.
     * `Node` was removed. Layers add buttons directly, and the handles of tools are created using
-      `Session.getToolHandleProvider()`.
+      `Session.getToolHandleFactory()`.
     * Selectable elements implement `createSelector`, which decides how the element is shown in the selection layer.
       `Session.createElementSelector` creates the default selector consisting of a single button.

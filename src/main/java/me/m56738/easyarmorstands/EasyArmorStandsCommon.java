@@ -6,7 +6,7 @@ import me.m56738.easyarmorstands.api.editor.context.ClickContext;
 import me.m56738.easyarmorstands.api.editor.tool.ToolFactory;
 import me.m56738.easyarmorstands.api.element.ElementTypeRegistry;
 import me.m56738.easyarmorstands.api.element.EntityElementResolver;
-import me.m56738.easyarmorstands.api.element.ReferenceProvider;
+import me.m56738.easyarmorstands.api.element.ReferenceFactory;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainerFactory;
 import me.m56738.easyarmorstands.clipboard.Clipboard;
@@ -69,7 +69,7 @@ import me.m56738.easyarmorstands.element.EntityElementProviderRegistryImpl;
 import me.m56738.easyarmorstands.element.EntityElementResolverImpl;
 import me.m56738.easyarmorstands.element.InteractionElementType;
 import me.m56738.easyarmorstands.element.MannequinElementType;
-import me.m56738.easyarmorstands.element.ReferenceProviderImpl;
+import me.m56738.easyarmorstands.element.ReferenceFactoryImpl;
 import me.m56738.easyarmorstands.element.SimpleEntityElementProvider;
 import me.m56738.easyarmorstands.element.TextDisplayElementType;
 import me.m56738.easyarmorstands.event.EventDispatcher;
@@ -146,7 +146,7 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
     private EasConfig config = new EasConfig();
     private ConfigurationNode configNode = BasicConfigurationNode.root();
     private final Holder<MessageManager> messageManager = new Holder<>();
-    private final Holder<ReferenceProvider> referenceProvider = new Holder<>();
+    private final Holder<ReferenceFactory> referenceFactory = new Holder<>();
     private final Holder<ElementTypeRegistryImpl> elementTypeRegistry = new Holder<>();
     private final Holder<PropertyTypeRegistryImpl> propertyTypeRegistry = new Holder<>();
     private final Holder<EntityElementProviderRegistryImpl> entityElementProviderRegistry = new Holder<>();
@@ -289,7 +289,7 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
         EntityTypeKeys.validate(platform);
         ItemTypeKeys.validate(platform);
 
-        referenceProvider.set(new ReferenceProviderImpl(platform));
+        referenceFactory.set(new ReferenceFactoryImpl(platform));
         elementTypeRegistry.set(new ElementTypeRegistryImpl(this));
         propertyTypeRegistry.set(new PropertyTypeRegistryImpl());
         entityElementProviderRegistry.set(new EntityElementProviderRegistryImpl());
@@ -335,7 +335,7 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
 
         sessionManager.set(new SessionManagerImpl(eventDispatcher(), sessionToolProvider(), this));
         elementAccessChecker.set(new ElementAccessChecker(eventDispatcher(), propertyTypeRegistry.get()));
-        historyManager.set(new HistoryManager(getReferenceProvider(), elementAccessChecker.get(), eventDispatcher(), propertyTypeRegistry.get()));
+        historyManager.set(new HistoryManager(getReferenceFactory(), elementAccessChecker.get(), eventDispatcher(), propertyTypeRegistry.get()));
         clipboardManager.set(new ClipboardManager(this));
         propertyContainerFactory.set(new PropertyContainerFactoryImpl(this));
         entityElementResolver.set(new EntityElementResolverImpl(shapeProviderFactory(), entityElementProviderRegistry.get()));
@@ -543,8 +543,8 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
     }
 
     @Override
-    public ReferenceProvider getReferenceProvider() {
-        return referenceProvider.get();
+    public ReferenceFactory getReferenceFactory() {
+        return referenceFactory.get();
     }
 
     public DialogBuilder createDialogBuilder(PlatformPlayer player) {

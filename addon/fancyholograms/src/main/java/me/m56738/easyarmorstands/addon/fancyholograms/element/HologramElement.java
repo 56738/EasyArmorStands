@@ -12,7 +12,7 @@ import me.m56738.easyarmorstands.api.element.DestroyableElement;
 import me.m56738.easyarmorstands.api.element.EditableElement;
 import me.m56738.easyarmorstands.api.element.ElementSelector;
 import me.m56738.easyarmorstands.api.element.MenuElement;
-import me.m56738.easyarmorstands.api.element.ReferenceProvider;
+import me.m56738.easyarmorstands.api.element.ReferenceFactory;
 import me.m56738.easyarmorstands.api.element.SelectableElement;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.api.property.PropertyRegistry;
@@ -59,7 +59,7 @@ public class HologramElement implements SelectableElement, DestroyableElement, E
     @Override
     public ElementSelector createSelector(Session session) {
         ToolProvider tools = getTools(properties);
-        return session.createElementSelector(this, session.getButtonProvider().point(tools.getPosition(), tools.getRotation()));
+        return session.createElementSelector(this, session.getButtonFactory().point(tools.getPosition(), tools.getRotation()));
     }
 
     @Override
@@ -93,7 +93,7 @@ public class HologramElement implements SelectableElement, DestroyableElement, E
     }
 
     @Override
-    public HologramElementReference getReference(ReferenceProvider provider) {
+    public HologramElementReference getReference(ReferenceFactory provider) {
         return new HologramElementReference(type, manager, hologram.getName());
     }
 

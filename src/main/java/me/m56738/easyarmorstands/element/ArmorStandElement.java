@@ -30,7 +30,7 @@ public class ArmorStandElement extends SimpleEntityElement<PlatformArmorStand> {
     @Override
     protected Button createButton(Session session) {
         PropertyRegistry properties = getProperties();
-        return session.getButtonProvider().boundingBox(this,
+        return session.getButtonFactory().boundingBox(this,
                 new EntityPositionProvider(properties, new ArmorStandOffsetProvider(this, properties)),
                 new ArmorStandRotationProvider(properties));
     }

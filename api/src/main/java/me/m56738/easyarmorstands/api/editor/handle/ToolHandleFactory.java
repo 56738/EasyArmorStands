@@ -4,7 +4,7 @@ import me.m56738.easyarmorstands.api.editor.tool.ToolProvider;
 import org.jetbrains.annotations.ApiStatus;
 
 @ApiStatus.NonExtendable
-public interface ToolHandleProvider {
+public interface ToolHandleFactory {
     MoveToolHandleBuilder move();
 
     AxisMoveToolHandleBuilder axisMove();

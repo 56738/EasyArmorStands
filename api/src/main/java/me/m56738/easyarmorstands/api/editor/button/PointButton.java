@@ -6,7 +6,7 @@ import org.jetbrains.annotations.ApiStatus;
 /**
  * A button which is shown as a point.
  *
- * @see ButtonProvider#point
+ * @see ButtonFactory#point
  */
 @ApiStatus.NonExtendable
 public interface PointButton extends Button {

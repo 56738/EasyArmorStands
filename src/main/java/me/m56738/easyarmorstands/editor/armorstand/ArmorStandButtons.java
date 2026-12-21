@@ -49,7 +49,7 @@ public class ArmorStandButtons {
     }
 
     private Button createPositionButton() {
-        return session.getButtonProvider()
+        return session.getButtonFactory()
                 .point(new EntityPositionProvider(properties, new ArmorStandOffsetProvider(element, properties)),
                         new ArmorStandRotationProvider(properties))
                 .setPriority(1);

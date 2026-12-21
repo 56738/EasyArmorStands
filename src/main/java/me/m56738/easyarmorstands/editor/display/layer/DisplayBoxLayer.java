@@ -25,7 +25,7 @@ public class DisplayBoxLayer extends DisplayLayer {
         setShowBoundingBoxIfInactive(true); // bounding box should remain visible while a tool layer is active
 
         DisplayBoxEditor boxEditor = new DisplayBoxEditor(properties);
-        this.tools = session.getToolHandleProvider().tools(new BoxToolProvider(boxEditor));
+        this.tools = session.getToolHandleFactory().tools(new BoxToolProvider(boxEditor));
         this.resizeButtons = new BoxResizeButtons(session, boxEditor);
     }
 

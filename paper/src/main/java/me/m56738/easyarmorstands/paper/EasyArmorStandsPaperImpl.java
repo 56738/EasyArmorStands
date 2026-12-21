@@ -7,11 +7,11 @@ import me.m56738.easyarmorstands.menu.Menu;
 import me.m56738.easyarmorstands.message.TranslationManager;
 import me.m56738.easyarmorstands.paper.addon.AddonManager;
 import me.m56738.easyarmorstands.paper.api.EasyArmorStandsPaper;
-import me.m56738.easyarmorstands.paper.api.region.RegionPrivilegeManager;
+import me.m56738.easyarmorstands.paper.api.region.RegionPrivilegeCheckerRegistry;
 import me.m56738.easyarmorstands.paper.color.PaperColorPickerContext;
 import me.m56738.easyarmorstands.paper.element.PaperEntitySpawnEggProvider;
 import me.m56738.easyarmorstands.paper.event.PaperEventDispatcher;
-import me.m56738.easyarmorstands.paper.region.RegionListenerManager;
+import me.m56738.easyarmorstands.paper.region.RegionPrivilegeCheckerRegistryImpl;
 import me.m56738.easyarmorstands.paper.session.PaperSessionToolProvider;
 import me.m56738.easyarmorstands.paper.shape.PaperGizmoShapeProviderFactory;
 import me.m56738.easyarmorstands.paper.update.UpdateManager;
@@ -38,7 +38,7 @@ import java.nio.file.Path;
 public class EasyArmorStandsPaperImpl extends EasyArmorStandsCommon implements EasyArmorStandsPaper {
     private final Plugin plugin;
     private final SessionToolProvider sessionToolProvider;
-    private final RegionListenerManager regionPrivilegeManager;
+    private final RegionPrivilegeCheckerRegistryImpl regionPrivilegeCheckerRegistry;
     private final AddonManager addonManager;
     private final PaperEventDispatcher eventDispatcher;
     private final PaperPlatformAdapter adapter = new PaperPlatformAdapterImpl();
@@ -50,7 +50,7 @@ public class EasyArmorStandsPaperImpl extends EasyArmorStandsCommon implements E
         super(translationManager, platform);
         this.plugin = plugin;
         this.sessionToolProvider = new PaperSessionToolProvider(this);
-        this.regionPrivilegeManager = new RegionListenerManager();
+        this.regionPrivilegeCheckerRegistry = new RegionPrivilegeCheckerRegistryImpl();
         this.addonManager = new AddonManager(plugin, this, getLogger());
         this.eventDispatcher = new PaperEventDispatcher();
     }
@@ -95,8 +95,8 @@ public class EasyArmorStandsPaperImpl extends EasyArmorStandsCommon implements E
     }
 
     @Override
-    public RegionPrivilegeManager getRegionPrivilegeManager() {
-        return regionPrivilegeManager;
+    public RegionPrivilegeCheckerRegistry getRegionPrivilegeCheckerRegistry() {
+        return regionPrivilegeCheckerRegistry;
     }
 
     @Override
@@ -125,7 +125,7 @@ public class EasyArmorStandsPaperImpl extends EasyArmorStandsCommon implements E
     public void onDisable() {
         super.onDisable();
         addonManager.disable();
-        regionPrivilegeManager.unregisterAll();
+        regionPrivilegeCheckerRegistry.unregisterAll();
         if (gizmos.isValid()) {
             gizmos.get().close();
             gizmos.clear();

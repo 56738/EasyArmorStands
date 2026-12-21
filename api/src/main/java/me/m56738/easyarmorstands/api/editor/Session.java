@@ -1,11 +1,11 @@
 package me.m56738.easyarmorstands.api.editor;
 
 import me.m56738.easyarmorstands.api.editor.button.Button;
-import me.m56738.easyarmorstands.api.editor.button.ButtonProvider;
-import me.m56738.easyarmorstands.api.editor.handle.ToolHandleProvider;
-import me.m56738.easyarmorstands.api.editor.input.InputProvider;
+import me.m56738.easyarmorstands.api.editor.button.ButtonFactory;
+import me.m56738.easyarmorstands.api.editor.handle.ToolHandleFactory;
+import me.m56738.easyarmorstands.api.editor.input.InputFactory;
 import me.m56738.easyarmorstands.api.editor.layer.Layer;
-import me.m56738.easyarmorstands.api.editor.layer.LayerProvider;
+import me.m56738.easyarmorstands.api.editor.layer.LayerFactory;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.ElementSelector;
 import me.m56738.easyarmorstands.api.element.SelectableElement;
@@ -69,13 +69,13 @@ public interface Session {
      */
     EyeRay getEyeRay(Vector2dc cursor);
 
-    ButtonProvider getButtonProvider();
+    ButtonFactory getButtonFactory();
 
-    ToolHandleProvider getToolHandleProvider();
+    ToolHandleFactory getToolHandleFactory();
 
-    LayerProvider getLayerProvider();
+    LayerFactory getLayerFactory();
 
-    InputProvider getInputProvider();
+    InputFactory getInputFactory();
 
     Snapper getSnapper();
 

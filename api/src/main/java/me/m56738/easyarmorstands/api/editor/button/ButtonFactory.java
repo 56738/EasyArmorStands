@@ -8,10 +8,10 @@ import org.jetbrains.annotations.ApiStatus;
 /**
  * Creates the built-in buttons of a session.
  *
- * @see me.m56738.easyarmorstands.api.editor.Session#getButtonProvider()
+ * @see me.m56738.easyarmorstands.api.editor.Session#getButtonFactory()
  */
 @ApiStatus.NonExtendable
-public interface ButtonProvider {
+public interface ButtonFactory {
     /**
      * Creates a button which is shown as a point that always faces the player.
      */

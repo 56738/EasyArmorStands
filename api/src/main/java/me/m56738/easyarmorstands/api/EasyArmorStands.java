@@ -5,7 +5,7 @@ import me.m56738.easyarmorstands.api.editor.tool.ToolFactory;
 import me.m56738.easyarmorstands.api.element.ElementTypeRegistry;
 import me.m56738.easyarmorstands.api.element.EntityElementProviderRegistry;
 import me.m56738.easyarmorstands.api.element.EntityElementResolver;
-import me.m56738.easyarmorstands.api.element.ReferenceProvider;
+import me.m56738.easyarmorstands.api.element.ReferenceFactory;
 import me.m56738.easyarmorstands.api.formatter.ValueFormatters;
 import me.m56738.easyarmorstands.api.menu.MenuManager;
 import me.m56738.easyarmorstands.api.property.PropertyContainerFactory;
@@ -32,7 +32,7 @@ public interface EasyArmorStands {
 
     EntityElementResolver getEntityElementResolver();
 
-    ReferenceProvider getReferenceProvider();
+    ReferenceFactory getReferenceFactory();
 
     ToolFactory getToolFactory();
 

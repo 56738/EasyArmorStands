@@ -44,7 +44,7 @@ public class DisplayRootLayer extends DisplayLayer implements ElementLayer, Rese
         this.locationProperty = properties().get(EntityPropertyTypes.LOCATION);
         this.blockDataProperty = properties().getOrNull(BlockDisplayPropertyTypes.BLOCK);
         this.allowMenu = PlatformTypes.internal(session.getPlayer()).hasPermission(Permissions.OPEN);
-        this.tools = session.getToolHandleProvider().tools(element.getTools(properties()));
+        this.tools = session.getToolHandleFactory().tools(element.getTools(properties()));
     }
 
     @Override

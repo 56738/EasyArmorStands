@@ -27,7 +27,7 @@ public class DisplayElement<T extends PlatformDisplay> extends SimpleEntityEleme
     @Override
     protected Button createButton(Session session) {
         PropertyContainer properties = getProperties();
-        return session.getButtonProvider().boundingBox(this,
+        return session.getButtonFactory().boundingBox(this,
                 new EntityPositionProvider(properties, getOffsetProvider(properties)),
                 new DisplayRotationProvider(properties));
     }

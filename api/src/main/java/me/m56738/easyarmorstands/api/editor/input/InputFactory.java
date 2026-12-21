@@ -8,7 +8,7 @@ import org.jetbrains.annotations.ApiStatus;
 import java.util.function.Supplier;
 
 @ApiStatus.NonExtendable
-public interface InputProvider {
+public interface InputFactory {
     Input returnInput();
 
     Input openElementMenuInput(MenuElement element);

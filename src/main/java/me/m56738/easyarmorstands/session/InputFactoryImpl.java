@@ -3,7 +3,7 @@ package me.m56738.easyarmorstands.session;
 import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.input.Input;
-import me.m56738.easyarmorstands.api.editor.input.InputProvider;
+import me.m56738.easyarmorstands.api.editor.input.InputFactory;
 import me.m56738.easyarmorstands.api.editor.layer.Layer;
 import me.m56738.easyarmorstands.api.element.MenuElement;
 import me.m56738.easyarmorstands.api.element.SelectableElement;
@@ -14,11 +14,11 @@ import me.m56738.easyarmorstands.editor.input.selection.SelectElementInput;
 
 import java.util.function.Supplier;
 
-public class InputProviderImpl implements InputProvider {
+public class InputFactoryImpl implements InputFactory {
     private final EasyArmorStandsCommon eas;
     private final Session session;
 
-    public InputProviderImpl(EasyArmorStandsCommon eas, Session session) {
+    public InputFactoryImpl(EasyArmorStandsCommon eas, Session session) {
         this.eas = eas;
         this.session = session;
     }

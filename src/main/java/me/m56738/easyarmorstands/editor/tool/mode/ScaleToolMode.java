@@ -2,7 +2,7 @@ package me.m56738.easyarmorstands.editor.tool.mode;
 
 import me.m56738.easyarmorstands.api.Axis;
 import me.m56738.easyarmorstands.api.editor.handle.ToolHandle;
-import me.m56738.easyarmorstands.api.editor.handle.ToolHandleProvider;
+import me.m56738.easyarmorstands.api.editor.handle.ToolHandleFactory;
 import me.m56738.easyarmorstands.api.editor.tool.AxisScaleTool;
 import me.m56738.easyarmorstands.api.editor.tool.ScaleTool;
 import me.m56738.easyarmorstands.api.editor.tool.ToolContext;
@@ -25,20 +25,20 @@ public class ScaleToolMode implements ToolMode {
     }
 
     @Override
-    public List<ToolHandle> createHandles(ToolHandleProvider toolHandleProvider, ToolProvider toolProvider) {
+    public List<ToolHandle> createHandles(ToolHandleFactory toolHandleFactory, ToolProvider toolProvider) {
         ToolContext context = createContext(toolProvider);
         List<ToolHandle> handles = new ArrayList<>();
         for (Axis axis : Axis.values()) {
             AxisScaleTool axisScaleTool = toolProvider.scale(context, axis);
             if (axisScaleTool != null) {
-                handles.add(toolHandleProvider.axisScale()
+                handles.add(toolHandleFactory.axisScale()
                         .setTool(axisScaleTool)
                         .build());
             }
         }
         ScaleTool scaleTool = toolProvider.scale(context);
         if (scaleTool != null) {
-            handles.add(toolHandleProvider.scale()
+            handles.add(toolHandleFactory.scale()
                     .setTool(scaleTool)
                     .setPriority(1)
                     .build());

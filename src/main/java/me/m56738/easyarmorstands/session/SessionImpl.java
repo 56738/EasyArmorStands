@@ -5,16 +5,16 @@ import me.m56738.easyarmorstands.api.editor.EyeRay;
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.button.Button;
 import me.m56738.easyarmorstands.api.editor.button.ButtonHandlerContext;
-import me.m56738.easyarmorstands.api.editor.button.ButtonProvider;
+import me.m56738.easyarmorstands.api.editor.button.ButtonFactory;
 import me.m56738.easyarmorstands.api.editor.context.ClickContext;
 import me.m56738.easyarmorstands.api.editor.context.ScopeKey;
-import me.m56738.easyarmorstands.api.editor.handle.ToolHandleProvider;
+import me.m56738.easyarmorstands.api.editor.handle.ToolHandleFactory;
 import me.m56738.easyarmorstands.api.editor.input.Category;
 import me.m56738.easyarmorstands.api.editor.input.Input;
-import me.m56738.easyarmorstands.api.editor.input.InputProvider;
+import me.m56738.easyarmorstands.api.editor.input.InputFactory;
 import me.m56738.easyarmorstands.api.editor.layer.ElementLayer;
 import me.m56738.easyarmorstands.api.editor.layer.Layer;
-import me.m56738.easyarmorstands.api.editor.layer.LayerProvider;
+import me.m56738.easyarmorstands.api.editor.layer.LayerFactory;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.ElementSelector;
 import me.m56738.easyarmorstands.api.element.SelectableElement;
@@ -70,10 +70,10 @@ public final class SessionImpl implements Session {
     private final EasyArmorStandsCommon eas;
     private final SessionSnapper snapper;
     private final ShapeManager shapes;
-    private final ButtonProvider buttonProvider = new ButtonProviderImpl(this);
-    private final ToolHandleProvider toolHandleProvider = new ToolHandleProviderImpl(this);
-    private final LayerProvider layerProvider;
-    private final InputProvider inputProvider;
+    private final ButtonFactory buttonFactory = new ButtonFactoryImpl(this);
+    private final ToolHandleFactory toolHandleFactory = new ToolHandleFactoryImpl(this);
+    private final LayerFactory layerFactory;
+    private final InputFactory inputFactory;
     private final List<Input> inputs = new ArrayList<>();
     private PlatformPlayer player;
     private int clickTicks = 5;
@@ -92,8 +92,8 @@ public final class SessionImpl implements Session {
         this.player = player;
         this.snapper = new SessionSnapper(player);
         this.shapes = new ShapeManager(eas.shapeProviderFactory().get().createShapeProvider(player));
-        this.layerProvider = new LayerProviderImpl(eas, this);
-        this.inputProvider = new InputProviderImpl(eas, this);
+        this.layerFactory = new LayerFactoryImpl(eas, this);
+        this.inputFactory = new InputFactoryImpl(eas, this);
     }
 
     @Override
@@ -475,23 +475,23 @@ public final class SessionImpl implements Session {
     }
 
     @Override
-    public ButtonProvider getButtonProvider() {
-        return buttonProvider;
+    public ButtonFactory getButtonFactory() {
+        return buttonFactory;
     }
 
     @Override
-    public ToolHandleProvider getToolHandleProvider() {
-        return toolHandleProvider;
+    public ToolHandleFactory getToolHandleFactory() {
+        return toolHandleFactory;
     }
 
     @Override
-    public LayerProvider getLayerProvider() {
-        return layerProvider;
+    public LayerFactory getLayerFactory() {
+        return layerFactory;
     }
 
     @Override
-    public InputProvider getInputProvider() {
-        return inputProvider;
+    public InputFactory getInputFactory() {
+        return inputFactory;
     }
 
     @Override

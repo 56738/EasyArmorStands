@@ -89,7 +89,7 @@ public class SimpleEntityElement<E extends PlatformEntity> implements Configurab
     }
 
     protected Button createButton(Session session) {
-        return session.getButtonProvider().boundingBox(this,
+        return session.getButtonFactory().boundingBox(this,
                 new EntityPositionProvider(properties),
                 RotationProvider.identity());
     }

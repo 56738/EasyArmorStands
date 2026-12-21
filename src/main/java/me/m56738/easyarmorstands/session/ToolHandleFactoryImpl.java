@@ -7,7 +7,7 @@ import me.m56738.easyarmorstands.api.editor.handle.AxisScaleToolHandleBuilder;
 import me.m56738.easyarmorstands.api.editor.handle.MoveToolHandleBuilder;
 import me.m56738.easyarmorstands.api.editor.handle.ScaleToolHandleBuilder;
 import me.m56738.easyarmorstands.api.editor.handle.ToolHandle;
-import me.m56738.easyarmorstands.api.editor.handle.ToolHandleProvider;
+import me.m56738.easyarmorstands.api.editor.handle.ToolHandleFactory;
 import me.m56738.easyarmorstands.api.editor.handle.ToolHandleSet;
 import me.m56738.easyarmorstands.api.editor.tool.ToolProvider;
 import me.m56738.easyarmorstands.editor.tool.handle.AxisMoveToolHandleBuilderImpl;
@@ -21,10 +21,10 @@ import me.m56738.easyarmorstands.editor.tool.mode.ToolMode;
 import java.util.ArrayList;
 import java.util.List;
 
-class ToolHandleProviderImpl implements ToolHandleProvider {
+class ToolHandleFactoryImpl implements ToolHandleFactory {
     private final Session session;
 
-    ToolHandleProviderImpl(Session session) {
+    ToolHandleFactoryImpl(Session session) {
         this.session = session;
     }
 
