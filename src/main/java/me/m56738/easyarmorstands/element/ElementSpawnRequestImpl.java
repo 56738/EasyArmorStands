@@ -3,10 +3,12 @@ package me.m56738.easyarmorstands.element;
 import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.element.Element;
+import me.m56738.easyarmorstands.api.element.ElementSpawnException;
 import me.m56738.easyarmorstands.api.element.ElementSpawnRequest;
 import me.m56738.easyarmorstands.api.element.ElementType;
 import me.m56738.easyarmorstands.api.property.PropertyMap;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
+import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.platform.PlatformTypes;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
 import me.m56738.easyarmorstands.platform.api.util.Location;
@@ -48,7 +50,7 @@ public class ElementSpawnRequestImpl implements ElementSpawnRequest {
     }
 
     @Override
-    public @Nullable Element spawn() {
+    public Element spawn() throws ElementSpawnException {
         PropertyMap properties = new PropertyMapImpl();
         if (player != null) {
             Location originLocation;
@@ -79,13 +81,10 @@ public class ElementSpawnRequestImpl implements ElementSpawnRequest {
         properties.putAll(this.properties);
 
         if (player != null && !eas.elementAccessChecker().canSpawn(player, type, properties)) {
-            return null;
+            throw new ElementSpawnException(Message.component("easyarmorstands.error.cannot-spawn"));
         }
 
         Element element = type.spawn(properties);
-        if (element == null) {
-            return null;
-        }
 
         if (player != null) {
             eas.historyManager().getHistory(player).push(eas.actionFactory().create(element));

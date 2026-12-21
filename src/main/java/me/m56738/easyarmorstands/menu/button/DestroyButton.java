@@ -3,10 +3,13 @@ package me.m56738.easyarmorstands.menu.button;
 import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.EasyArmorStands;
 import me.m56738.easyarmorstands.api.element.Element;
+import me.m56738.easyarmorstands.api.element.ElementDestroyException;
 import me.m56738.easyarmorstands.api.menu.button.MenuButton;
 import me.m56738.easyarmorstands.api.menu.button.MenuButtonCategory;
 import me.m56738.easyarmorstands.api.menu.button.MenuIcon;
 import me.m56738.easyarmorstands.api.menu.click.MenuClickContext;
+import me.m56738.easyarmorstands.history.action.ElementDestroyAction;
+import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.platform.PlatformTypes;
 import me.m56738.easyarmorstands.registry.ItemTypeKeys;
 import net.kyori.adventure.key.Key;
@@ -59,8 +62,14 @@ public class DestroyButton implements MenuButton {
             return;
         }
 
-        eas.historyManager().getHistory(PlatformTypes.internal(context.getPlayer())).push(eas.actionFactory().destroy(element));
-        element.destroy();
+        ElementDestroyAction action = eas.actionFactory().destroy(element);
+        try {
+            element.destroy();
+        } catch (ElementDestroyException e) {
+            PlatformTypes.internal(context.getPlayer()).sendMessage(Message.error(e.getReason()));
+            return;
+        }
+        eas.historyManager().getHistory(PlatformTypes.internal(context.getPlayer())).push(action);
         context.closeMenu();
     }
 }

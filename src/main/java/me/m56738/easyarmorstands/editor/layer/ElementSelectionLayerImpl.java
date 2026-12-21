@@ -12,6 +12,7 @@ import me.m56738.easyarmorstands.api.editor.layer.Layer;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.ElementDiscoveryEntry;
 import me.m56738.easyarmorstands.api.element.ElementDiscoverySource;
+import me.m56738.easyarmorstands.api.element.ElementSelectException;
 import me.m56738.easyarmorstands.api.element.ElementSelector;
 import me.m56738.easyarmorstands.api.property.PropertyContainerFactory;
 import me.m56738.easyarmorstands.api.shape.ShapeColor;
@@ -323,21 +324,21 @@ public class ElementSelectionLayerImpl implements ElementSelectionLayer {
     }
 
     @Override
-    public boolean selectElement(Element element) {
+    public void selectElement(Element element) throws ElementSelectException {
         if (!accessChecker.canEdit(PlatformTypes.internal(session.getPlayer()), element)) {
-            return false;
+            throw new ElementSelectException(Message.component("easyarmorstands.error.cannot-edit"));
         }
 
         Layer layer = element.createLayer(session);
         session.returnToLayer(this);
         session.pushLayer(layer);
-        return true;
     }
 
     @Override
-    public boolean selectElements(List<? extends Element> elements) {
+    public void selectElements(List<? extends Element> elements) throws ElementSelectException {
         if (elements.size() == 1) {
-            return selectElement(elements.getFirst());
+            selectElement(elements.getFirst());
+            return;
         }
 
         Group group = new Group(propertyContainerFactory, session);
@@ -347,12 +348,11 @@ public class ElementSelectionLayerImpl implements ElementSelectionLayer {
             }
         }
         if (!group.isValid()) {
-            return false;
+            throw new ElementSelectException(Message.component("easyarmorstands.error.cannot-edit"));
         }
 
         session.returnToLayer(this);
         session.pushLayer(new GroupRootLayer(group));
-        return true;
     }
 
     private static class Entry {

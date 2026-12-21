@@ -4,6 +4,8 @@ import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.layer.ElementSelectionLayer;
 import me.m56738.easyarmorstands.api.element.Element;
+import me.m56738.easyarmorstands.api.element.ElementSelectException;
+import me.m56738.easyarmorstands.api.element.ElementSpawnException;
 import me.m56738.easyarmorstands.api.element.ElementSpawnRequest;
 import me.m56738.easyarmorstands.api.element.ElementType;
 import me.m56738.easyarmorstands.api.menu.button.MenuButton;
@@ -53,13 +55,23 @@ public class SpawnButton implements MenuButton {
         if (context.isLeftClick()) {
             ElementSpawnRequest spawnRequest = eas.getElementTypeRegistry().spawnRequest(type);
             spawnRequest.setPlayer(player);
-            Element element = spawnRequest.spawn();
+            Element element;
+            try {
+                element = spawnRequest.spawn();
+            } catch (ElementSpawnException e) {
+                // Region checkers already notify the player
+                return;
+            }
 
             Session session = eas.getSessionManager().getSession(player);
             if (session != null) {
                 ElementSelectionLayer selectionLayer = session.findLayer(ElementSelectionLayer.class);
-                if (selectionLayer != null && element != null) {
-                    selectionLayer.selectElement(element);
+                if (selectionLayer != null) {
+                    try {
+                        selectionLayer.selectElement(element);
+                    } catch (ElementSelectException ignored) {
+                        // Spawned, but the player may not edit it
+                    }
                 }
             }
 

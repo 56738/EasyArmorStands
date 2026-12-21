@@ -5,7 +5,6 @@ import me.m56738.easyarmorstands.api.property.PropertyMap;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
 import net.kyori.adventure.key.Keyed;
 import net.kyori.adventure.text.Component;
-import org.jspecify.annotations.Nullable;
 
 /**
  * The type of the element.
@@ -15,9 +14,9 @@ public interface ElementType extends Keyed {
      * Attempts to spawn an element with the specified properties.
      *
      * @param properties the properties which should be applied to the element
-     * @return the spawned element, or {@code null} on failure
+     * @return the spawned element
      */
-    @Nullable Element spawn(PropertyContainer properties);
+    Element spawn(PropertyContainer properties) throws ElementSpawnException;
 
     /**
      * Modify the default properties used when {@link ElementSpawnRequest spawning} an element.

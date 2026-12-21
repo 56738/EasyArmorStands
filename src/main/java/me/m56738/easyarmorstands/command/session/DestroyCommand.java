@@ -4,6 +4,7 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import me.m56738.easyarmorstands.api.element.Element;
+import me.m56738.easyarmorstands.api.element.ElementDestroyException;
 import me.m56738.easyarmorstands.command.CommandDefinition;
 import me.m56738.easyarmorstands.command.selection.ElementSelection;
 import me.m56738.easyarmorstands.command.selection.SelectionResolver;
@@ -62,8 +63,13 @@ public class DestroyCommand<S> implements CommandDefinition<S> {
                 continue;
             }
 
-            actions.add(actionFactory.destroy(element));
-            element.destroy();
+            ElementDestroyAction action = actionFactory.destroy(element);
+            try {
+                element.destroy();
+            } catch (ElementDestroyException e) {
+                continue;
+            }
+            actions.add(action);
         }
 
         int count = actions.size();

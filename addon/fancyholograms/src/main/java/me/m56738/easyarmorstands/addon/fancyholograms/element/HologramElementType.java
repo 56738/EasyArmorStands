@@ -22,6 +22,7 @@ import me.m56738.easyarmorstands.addon.fancyholograms.property.text.TextHologram
 import me.m56738.easyarmorstands.addon.fancyholograms.property.text.TextHologramTextAccessor;
 import me.m56738.easyarmorstands.api.EasyArmorStands;
 import me.m56738.easyarmorstands.api.element.Element;
+import me.m56738.easyarmorstands.api.element.ElementSpawnException;
 import me.m56738.easyarmorstands.api.element.ElementType;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
@@ -35,7 +36,6 @@ import me.m56738.easyarmorstands.platform.api.entity.Player;
 import me.m56738.easyarmorstands.platform.paper.api.PaperPlatformAdapter;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
-import org.jspecify.annotations.Nullable;
 
 public class HologramElementType implements ElementType {
     public static final Key KEY = EasyArmorStands.key("fancyholograms");
@@ -87,16 +87,16 @@ public class HologramElementType implements ElementType {
     }
 
     @Override
-    public @Nullable Element spawn(PropertyContainer properties) {
+    public Element spawn(PropertyContainer properties) throws ElementSpawnException {
         Property<HologramData> property = properties.getOrNull(HologramPropertyTypes.DATA);
         if (property == null) {
-            return null;
+            throw new ElementSpawnException(Component.translatable("easyarmorstands.error.cannot-spawn"));
         }
 
         HologramData data = property.getValue();
 
         if (manager.getHologram(data.getName()).isPresent()) {
-            return null;
+            throw new ElementSpawnException(Component.translatable("easyarmorstands.error.cannot-spawn"));
         }
 
         Hologram hologram = manager.create(data);

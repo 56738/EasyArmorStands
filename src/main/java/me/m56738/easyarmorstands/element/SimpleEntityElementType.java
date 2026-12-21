@@ -1,12 +1,14 @@
 package me.m56738.easyarmorstands.element;
 
 import me.m56738.easyarmorstands.EasyArmorStandsCommon;
+import me.m56738.easyarmorstands.api.element.ElementSpawnException;
 import me.m56738.easyarmorstands.api.element.EntityElementType;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.PropertyType;
+import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.permission.Permissions;
 import me.m56738.easyarmorstands.platform.PlatformTypes;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
@@ -60,21 +62,21 @@ public abstract class SimpleEntityElementType<E extends PlatformEntity> implemen
     }
 
     @Override
-    public @Nullable SimpleEntityElement<E> spawn(PropertyContainer properties) {
+    public SimpleEntityElement<E> spawn(PropertyContainer properties) throws ElementSpawnException {
         Property<Location> locationProperty = properties.getOrNull(EntityPropertyTypes.LOCATION);
         if (locationProperty == null) {
-            return null;
+            throw new ElementSpawnException(Message.component("easyarmorstands.error.cannot-spawn"));
         }
         Location location = locationProperty.getValue();
         SpawnedEntityConfigurator configurator = new SpawnedEntityConfigurator(properties);
         @SuppressWarnings("unchecked")
         E entity = (E) PlatformTypes.internal(location.world()).spawn(location, entityType, e -> configurator.accept((E) e));
         SimpleEntityElement<E> element = configurator.getElement();
-        if (element != null) {
-            entity.teleport(location);
-        } else {
+        if (element == null) {
             entity.remove();
+            throw new ElementSpawnException(Message.component("easyarmorstands.error.cannot-spawn"));
         }
+        entity.teleport(location);
         return element;
     }
 

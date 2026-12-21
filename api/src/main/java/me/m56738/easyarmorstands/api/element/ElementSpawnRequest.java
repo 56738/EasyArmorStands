@@ -46,7 +46,7 @@ public interface ElementSpawnRequest {
     /**
      * Attempts to spawn the element.
      *
-     * @return the spawned element or {@code null}
+     * @return the spawned element
      */
-    @Nullable Element spawn();
+    Element spawn() throws ElementSpawnException;
 }

@@ -50,7 +50,7 @@ public interface Element extends BoundingBoxProvider {
      */
     boolean canDestroy(Player player);
 
-    void destroy();
+    void destroy() throws ElementDestroyException;
 
     /**
      * Returns whether the player may open the menu of this element. Return {@code false} for elements which don't

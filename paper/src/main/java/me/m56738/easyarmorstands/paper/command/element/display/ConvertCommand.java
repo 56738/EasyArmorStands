@@ -9,6 +9,8 @@ import me.m56738.easyarmorstands.api.ArmorStandSize;
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.layer.ElementSelectionLayer;
 import me.m56738.easyarmorstands.api.element.Element;
+import me.m56738.easyarmorstands.api.element.ElementSelectException;
+import me.m56738.easyarmorstands.api.element.ElementSpawnException;
 import me.m56738.easyarmorstands.api.element.ElementType;
 import me.m56738.easyarmorstands.api.element.ElementTypeRegistry;
 import me.m56738.easyarmorstands.api.property.PropertyMap;
@@ -173,7 +175,11 @@ public class ConvertCommand implements CommandDefinition<CommandSourceStack> {
             // Select the created elements
             ElementSelectionLayer selectionLayer = session.findLayer(ElementSelectionLayer.class);
             if (selectionLayer != null) {
-                selectionLayer.selectElements(createdElements);
+                try {
+                    selectionLayer.selectElements(createdElements);
+                } catch (ElementSelectException ignored) {
+                    // Converted, but the player may not edit the result
+                }
             }
         }
         return count;
@@ -214,8 +220,10 @@ public class ConvertCommand implements CommandDefinition<CommandSourceStack> {
             return;
         }
 
-        Element element = itemDisplayType.spawn(properties);
-        if (element == null) {
+        Element element;
+        try {
+            element = itemDisplayType.spawn(properties);
+        } catch (ElementSpawnException e) {
             return;
         }
 

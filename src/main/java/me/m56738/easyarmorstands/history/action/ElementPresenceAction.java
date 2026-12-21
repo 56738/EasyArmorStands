@@ -1,7 +1,9 @@
 package me.m56738.easyarmorstands.history.action;
 
 import me.m56738.easyarmorstands.api.element.Element;
+import me.m56738.easyarmorstands.api.element.ElementDestroyException;
 import me.m56738.easyarmorstands.api.element.ElementReference;
+import me.m56738.easyarmorstands.api.element.ElementSpawnException;
 import me.m56738.easyarmorstands.api.element.ElementType;
 import me.m56738.easyarmorstands.api.element.EntityElement;
 import me.m56738.easyarmorstands.api.element.EntityElementReference;
@@ -58,10 +60,11 @@ abstract class ElementPresenceAction implements Action {
             element = createEntity(entityElementType);
         }
         if (element == null) {
-            element = type.spawn(properties);
-        }
-        if (element == null) {
-            return false;
+            try {
+                element = type.spawn(properties);
+            } catch (ElementSpawnException e) {
+                return false;
+            }
         }
 
         UUID oldId = getId(reference);
@@ -88,7 +91,11 @@ abstract class ElementPresenceAction implements Action {
             return false;
         }
 
-        element.destroy();
+        try {
+            element.destroy();
+        } catch (ElementDestroyException e) {
+            return false;
+        }
         return true;
     }
 

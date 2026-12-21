@@ -4,6 +4,7 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import me.m56738.easyarmorstands.api.element.Element;
+import me.m56738.easyarmorstands.api.element.ElementSpawnException;
 import me.m56738.easyarmorstands.api.element.ElementType;
 import me.m56738.easyarmorstands.api.element.EntityElement;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
@@ -73,7 +74,11 @@ public class CloneCommand<S> implements CommandDefinition<S> {
                 if (element instanceof EntityElement<?> entityElement && player.hasPermission(Permissions.COPY_ENTITY)) {
                     clone = cloneEntity(entityElement);
                 } else {
-                    clone = type.spawn(properties);
+                    try {
+                        clone = type.spawn(properties);
+                    } catch (ElementSpawnException e) {
+                        clone = null;
+                    }
                 }
                 if (clone != null) {
                     clones.add(clone);
