@@ -1,4 +1,4 @@
-package me.m56738.easyarmorstands.paper.api.event.player;
+package me.m56738.easyarmorstands.paper.api.event;
 
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.property.Property;
@@ -6,7 +6,6 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.Cancellable;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.player.PlayerEvent;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.Objects;
 
@@ -21,7 +20,7 @@ public class PlayerEditPropertyEvent<T> extends PlayerEvent implements Cancellab
     private final T newValue;
     private boolean cancelled;
 
-    public PlayerEditPropertyEvent(@NotNull Player player, @NotNull Element element, @NotNull Property<T> property, @NotNull T oldValue, @NotNull T newValue) {
+    public PlayerEditPropertyEvent(Player player, Element element, Property<T> property, T oldValue, T newValue) {
         super(player);
         this.element = element;
         this.property = property;
@@ -29,7 +28,7 @@ public class PlayerEditPropertyEvent<T> extends PlayerEvent implements Cancellab
         this.newValue = Objects.requireNonNull(newValue);
     }
 
-    public static @NotNull HandlerList getHandlerList() {
+    public static HandlerList getHandlerList() {
         return handlerList;
     }
 
@@ -38,19 +37,19 @@ public class PlayerEditPropertyEvent<T> extends PlayerEvent implements Cancellab
         return handlerList;
     }
 
-    public @NotNull Element getElement() {
+    public Element getElement() {
         return element;
     }
 
-    public @NotNull Property<T> getProperty() {
+    public Property<T> getProperty() {
         return property;
     }
 
-    public @NotNull T getOldValue() {
+    public T getOldValue() {
         return oldValue;
     }
 
-    public @NotNull T getNewValue() {
+    public T getNewValue() {
         return newValue;
     }
 

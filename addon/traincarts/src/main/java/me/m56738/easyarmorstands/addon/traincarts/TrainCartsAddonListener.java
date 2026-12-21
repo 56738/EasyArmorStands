@@ -1,7 +1,7 @@
 package me.m56738.easyarmorstands.addon.traincarts;
 
 import me.m56738.easyarmorstands.paper.api.EasyArmorStandsPaper;
-import me.m56738.easyarmorstands.paper.api.event.menu.ElementMenuOpenEvent;
+import me.m56738.easyarmorstands.paper.api.event.ElementMenuOpenEvent;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.plugin.Plugin;
@@ -20,7 +20,7 @@ public class TrainCartsAddonListener implements Listener {
     @EventHandler
     public void onOpen(ElementMenuOpenEvent event) {
         if (event.getPlayer().hasPermission(MODEL_PERMISSION)) {
-            event.getBuilder().addButton(new TrainCartsModelListingButton(plugin, eas, event.getElement()));
+            event.getMenuBuilder().addButton(new TrainCartsModelListingButton(plugin, eas, event.getElement()));
         }
     }
 }

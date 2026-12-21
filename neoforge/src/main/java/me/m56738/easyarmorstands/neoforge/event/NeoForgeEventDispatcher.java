@@ -17,10 +17,10 @@ import me.m56738.easyarmorstands.neoforge.api.event.PlayerDestroyElementEvent;
 import me.m56738.easyarmorstands.neoforge.api.event.PlayerDiscoverElementEvent;
 import me.m56738.easyarmorstands.neoforge.api.event.PlayerEditElementEvent;
 import me.m56738.easyarmorstands.neoforge.api.event.PlayerEditPropertyEvent;
-import me.m56738.easyarmorstands.neoforge.api.event.PlayerElementMenuOpenEvent;
-import me.m56738.easyarmorstands.neoforge.api.event.PlayerSessionStartEvent;
-import me.m56738.easyarmorstands.neoforge.api.event.PlayerSessionStopEvent;
-import me.m56738.easyarmorstands.neoforge.api.event.PlayerSpawnMenuOpenEvent;
+import me.m56738.easyarmorstands.neoforge.api.event.ElementMenuOpenEvent;
+import me.m56738.easyarmorstands.neoforge.api.event.SessionStartEvent;
+import me.m56738.easyarmorstands.neoforge.api.event.SessionStopEvent;
+import me.m56738.easyarmorstands.neoforge.api.event.SpawnMenuOpenEvent;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import net.neoforged.neoforge.common.NeoForge;
 
@@ -66,13 +66,13 @@ public class NeoForgeEventDispatcher implements EventDispatcher {
 
     @Override
     public void dispatchSessionStop(Session session) {
-        PlayerSessionStopEvent event = new PlayerSessionStopEvent(toNative(session.player()), session);
+        SessionStopEvent event = new SessionStopEvent(toNative(session.player()), session);
         NeoForge.EVENT_BUS.post(event);
     }
 
     @Override
     public void dispatchSessionStart(Session session) {
-        PlayerSessionStartEvent event = new PlayerSessionStartEvent(toNative(session.player()), session);
+        SessionStartEvent event = new SessionStartEvent(toNative(session.player()), session);
         NeoForge.EVENT_BUS.post(event);
     }
 
@@ -84,13 +84,13 @@ public class NeoForgeEventDispatcher implements EventDispatcher {
 
     @Override
     public void dispatchSpawnMenuOpen(PlatformPlayer player, MenuBuilder builder) {
-        PlayerSpawnMenuOpenEvent event = new PlayerSpawnMenuOpenEvent(toNative(player), builder);
+        SpawnMenuOpenEvent event = new SpawnMenuOpenEvent(toNative(player), builder);
         NeoForge.EVENT_BUS.post(event);
     }
 
     @Override
     public void dispatchElementMenuOpen(PlatformPlayer player, Element element, MenuBuilder builder, PropertyContainer properties) {
-        PlayerElementMenuOpenEvent event = new PlayerElementMenuOpenEvent(toNative(player), element, builder, properties);
+        ElementMenuOpenEvent event = new ElementMenuOpenEvent(toNative(player), element, builder, properties);
         NeoForge.EVENT_BUS.post(event);
     }
 }

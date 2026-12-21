@@ -1,4 +1,4 @@
-package me.m56738.easyarmorstands.paper.api.event.player;
+package me.m56738.easyarmorstands.paper.api.event;
 
 import me.m56738.easyarmorstands.api.element.ElementType;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
@@ -6,7 +6,6 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.Cancellable;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.player.PlayerEvent;
-import org.jetbrains.annotations.NotNull;
 
 public class PlayerCreateElementEvent extends PlayerEvent implements Cancellable {
     private static final HandlerList handlerList = new HandlerList();
@@ -14,26 +13,26 @@ public class PlayerCreateElementEvent extends PlayerEvent implements Cancellable
     private final PropertyContainer properties;
     private boolean cancelled;
 
-    public PlayerCreateElementEvent(@NotNull Player who, @NotNull ElementType type, @NotNull PropertyContainer properties) {
-        super(who);
+    public PlayerCreateElementEvent(Player player, ElementType type, PropertyContainer properties) {
+        super(player);
         this.type = type;
         this.properties = properties;
     }
 
-    public static @NotNull HandlerList getHandlerList() {
+    public static HandlerList getHandlerList() {
         return handlerList;
     }
 
     @Override
-    public @NotNull HandlerList getHandlers() {
+    public HandlerList getHandlers() {
         return handlerList;
     }
 
-    public @NotNull ElementType getType() {
+    public ElementType getType() {
         return type;
     }
 
-    public @NotNull PropertyContainer getProperties() {
+    public PropertyContainer getProperties() {
         return properties;
     }
 

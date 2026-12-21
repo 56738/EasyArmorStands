@@ -4,10 +4,10 @@ import me.m56738.easyarmorstands.api.editor.Session;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 
-public class PlayerSessionStartEvent extends PlayerEvent {
+public class SessionStopEvent extends PlayerEvent {
     private final Session session;
 
-    public PlayerSessionStartEvent(Player player, Session session) {
+    public SessionStopEvent(Player player, Session session) {
         super(player);
         this.session = session;
     }

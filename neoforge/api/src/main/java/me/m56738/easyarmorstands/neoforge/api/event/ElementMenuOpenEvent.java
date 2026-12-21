@@ -6,12 +6,12 @@ import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 
-public class PlayerElementMenuOpenEvent extends PlayerEvent {
+public class ElementMenuOpenEvent extends PlayerEvent {
     private final Element element;
     private final MenuBuilder menuBuilder;
     private final PropertyContainer properties;
 
-    public PlayerElementMenuOpenEvent(Player player, Element element, MenuBuilder menuBuilder, PropertyContainer properties) {
+    public ElementMenuOpenEvent(Player player, Element element, MenuBuilder menuBuilder, PropertyContainer properties) {
         super(player);
         this.element = element;
         this.menuBuilder = menuBuilder;

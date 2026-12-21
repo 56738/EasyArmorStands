@@ -10,18 +10,19 @@ import me.m56738.easyarmorstands.api.menu.MenuBuilder;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.event.EventDispatcher;
-import me.m56738.easyarmorstands.paper.api.event.element.EntityElementInitializeEvent;
-import me.m56738.easyarmorstands.paper.api.event.menu.ElementMenuOpenEvent;
-import me.m56738.easyarmorstands.paper.api.event.menu.SpawnMenuOpenEvent;
-import me.m56738.easyarmorstands.paper.api.event.player.PlayerCommitElementEvent;
-import me.m56738.easyarmorstands.paper.api.event.player.PlayerCreateElementEvent;
-import me.m56738.easyarmorstands.paper.api.event.player.PlayerDestroyElementEvent;
-import me.m56738.easyarmorstands.paper.api.event.player.PlayerDiscoverElementEvent;
-import me.m56738.easyarmorstands.paper.api.event.player.PlayerEditElementEvent;
-import me.m56738.easyarmorstands.paper.api.event.player.PlayerEditPropertyEvent;
-import me.m56738.easyarmorstands.paper.api.event.session.SessionStartEvent;
-import me.m56738.easyarmorstands.paper.api.event.session.SessionStopEvent;
+import me.m56738.easyarmorstands.paper.api.event.EntityElementInitializeEvent;
+import me.m56738.easyarmorstands.paper.api.event.ElementMenuOpenEvent;
+import me.m56738.easyarmorstands.paper.api.event.SpawnMenuOpenEvent;
+import me.m56738.easyarmorstands.paper.api.event.PlayerCommitElementEvent;
+import me.m56738.easyarmorstands.paper.api.event.PlayerCreateElementEvent;
+import me.m56738.easyarmorstands.paper.api.event.PlayerDestroyElementEvent;
+import me.m56738.easyarmorstands.paper.api.event.PlayerDiscoverElementEvent;
+import me.m56738.easyarmorstands.paper.api.event.PlayerEditElementEvent;
+import me.m56738.easyarmorstands.paper.api.event.PlayerEditPropertyEvent;
+import me.m56738.easyarmorstands.paper.api.event.SessionStartEvent;
+import me.m56738.easyarmorstands.paper.api.event.SessionStopEvent;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
+import me.m56738.easyarmorstands.platform.paper.entity.PaperEntity;
 import me.m56738.easyarmorstands.platform.paper.entity.PaperPlayer;
 import org.bukkit.Bukkit;
 
@@ -69,19 +70,19 @@ public class PaperEventDispatcher implements EventDispatcher {
 
     @Override
     public void dispatchSessionStop(Session session) {
-        SessionStopEvent event = new SessionStopEvent(session, PaperPlayer.toNative(session.player()));
+        SessionStopEvent event = new SessionStopEvent(PaperPlayer.toNative(session.player()), session);
         Bukkit.getPluginManager().callEvent(event);
     }
 
     @Override
     public void dispatchSessionStart(Session session) {
-        SessionStartEvent event = new SessionStartEvent(session, PaperPlayer.toNative(session.player()));
+        SessionStartEvent event = new SessionStartEvent(PaperPlayer.toNative(session.player()), session);
         Bukkit.getPluginManager().callEvent(event);
     }
 
     @Override
     public void dispatchEntityElementInitialize(ConfigurableEntityElement<?> element) {
-        EntityElementInitializeEvent event = new EntityElementInitializeEvent(element);
+        EntityElementInitializeEvent event = new EntityElementInitializeEvent(PaperEntity.toNative(element.getEntity()), element);
         Bukkit.getPluginManager().callEvent(event);
     }
 

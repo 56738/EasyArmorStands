@@ -1,9 +1,9 @@
-package me.m56738.easyarmorstands.paper.api.event.element;
+package me.m56738.easyarmorstands.paper.api.event;
 
 import me.m56738.easyarmorstands.api.element.ConfigurableEntityElement;
-import org.bukkit.event.Event;
+import org.bukkit.entity.Entity;
 import org.bukkit.event.HandlerList;
-import org.jetbrains.annotations.NotNull;
+import org.bukkit.event.entity.EntityEvent;
 
 /**
  * Called when an entity element is being initialized.
@@ -12,24 +12,25 @@ import org.jetbrains.annotations.NotNull;
  * properties into the {@link ConfigurableEntityElement#getProperties() property container} of the
  * {@link #getElement() element}.
  */
-public class EntityElementInitializeEvent extends Event {
+public class EntityElementInitializeEvent extends EntityEvent {
     private static final HandlerList handlerList = new HandlerList();
     private final ConfigurableEntityElement<?> element;
 
-    public EntityElementInitializeEvent(@NotNull ConfigurableEntityElement<?> element) {
+    public EntityElementInitializeEvent(Entity entity, ConfigurableEntityElement<?> element) {
+        super(entity);
         this.element = element;
     }
 
-    public static @NotNull HandlerList getHandlerList() {
+    public static HandlerList getHandlerList() {
         return handlerList;
     }
 
     @Override
-    public @NotNull HandlerList getHandlers() {
+    public HandlerList getHandlers() {
         return handlerList;
     }
 
-    public @NotNull ConfigurableEntityElement<?> getElement() {
+    public ConfigurableEntityElement<?> getElement() {
         return element;
     }
 }

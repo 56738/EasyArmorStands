@@ -6,7 +6,7 @@ import me.m56738.easyarmorstands.api.editor.SessionManager;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.MenuElement;
 import me.m56738.easyarmorstands.paper.api.EasyArmorStandsPaper;
-import me.m56738.easyarmorstands.paper.api.event.menu.ElementMenuOpenEvent;
+import me.m56738.easyarmorstands.paper.api.event.ElementMenuOpenEvent;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -26,7 +26,7 @@ public class HeadDatabaseListener implements Listener {
     @EventHandler
     public void onOpenMenu(ElementMenuOpenEvent event) {
         if (event.getPlayer().hasPermission("headdb.open")) {
-            event.getBuilder().addButton(new HeadDatabaseButton(plugin, eas));
+            event.getMenuBuilder().addButton(new HeadDatabaseButton(plugin, eas));
         }
     }
 
