@@ -38,7 +38,7 @@ public interface Element extends BoundingBoxProvider {
      *
      * @return a reference which can be used to retrieve the element
      */
-    ElementReference getReference(ReferenceFactory provider);
+    ElementReference getReference(ReferenceFactory factory);
 
     boolean isValid();
 

@@ -38,8 +38,8 @@ public class UnregisterCommand<S> implements CommandDefinition<S> {
         Collection<PlatformEntity> entities = adapter.getEntities(context, "entity");
         int count = 0;
         for (PlatformEntity entity : entities) {
-            if (entityElementResolver.isRegistered(entity)) {
-                entityElementResolver.unregister(entity);
+            if (entityElementResolver.hasProvider(entity)) {
+                entityElementResolver.clearProvider(entity);
                 count++;
             }
         }

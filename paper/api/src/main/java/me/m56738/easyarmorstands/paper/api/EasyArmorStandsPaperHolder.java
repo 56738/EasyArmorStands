@@ -5,12 +5,16 @@ import org.jspecify.annotations.Nullable;
 
 @ApiStatus.Internal
 public final class EasyArmorStandsPaperHolder {
-    static @Nullable EasyArmorStandsPaper instance;
+    private static @Nullable EasyArmorStandsPaper instance;
 
     private EasyArmorStandsPaperHolder() {
     }
 
-    public static void initialize(@Nullable EasyArmorStandsPaper instance) {
+    public static @Nullable EasyArmorStandsPaper getInstance() {
+        return instance;
+    }
+
+    public static void setInstance(@Nullable EasyArmorStandsPaper instance) {
         EasyArmorStandsPaperHolder.instance = instance;
     }
 }

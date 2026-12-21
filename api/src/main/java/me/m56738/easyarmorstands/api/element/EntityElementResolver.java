@@ -13,13 +13,13 @@ public interface EntityElementResolver {
     @Nullable Element resolve(Entity entity);
 
     /**
-     * Finds a provider which can create an element for the entity and {@link #register(Entity, EntityElementProvider) stores it inside the entity}.
+     * Finds a provider which can create an element for the entity and {@link #assignProvider(Entity, EntityElementProvider) stores it inside the entity}.
      * <p>
      * Does nothing if the entity already references a provider.
      *
      * @param entity the entity
      */
-    void register(Entity entity);
+    void assignProvider(Entity entity);
 
     /**
      * Stores the key of the entity element provider inside the entity.
@@ -29,14 +29,14 @@ public interface EntityElementResolver {
      * @param entity   the entity
      * @param provider the provider
      */
-    void register(Entity entity, EntityElementProvider provider);
+    void assignProvider(Entity entity, EntityElementProvider provider);
 
     /**
      * Removes the stored provider from the entity.
      *
      * @param entity the entity
      */
-    void unregister(Entity entity);
+    void clearProvider(Entity entity);
 
     /**
      * Returns whether the entity stores an entity element provider.
@@ -44,5 +44,5 @@ public interface EntityElementResolver {
      * @param entity the entity
      * @return whether a provider is stored
      */
-    boolean isRegistered(Entity entity);
+    boolean hasProvider(Entity entity);
 }

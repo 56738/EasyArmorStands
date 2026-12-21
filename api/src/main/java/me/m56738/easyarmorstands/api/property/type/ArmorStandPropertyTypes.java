@@ -17,7 +17,7 @@ public final class ArmorStandPropertyTypes {
     public static final PropertyType<Boolean> INVULNERABLE = PropertyType.of(key("armor_stand/invulnerable"));
     public static final PropertyType<Boolean> LOCK = PropertyType.of(key("armor_stand/lock"));
     public static final PropertyType<Boolean> MARKER = PropertyType.of(key("armor_stand/marker"));
-    public static final KeyedPropertyType<ArmorStandPart, Rotations> POSE = new EnumKeyedPropertyType<>(ArmorStandPart.class,
+    public static final PropertyTypeMap<ArmorStandPart, Rotations> POSE = new EnumPropertyTypeMap<>(ArmorStandPart.class,
             part -> PropertyType.of(key("armor_stand/pose/" + part.name().toLowerCase(Locale.ROOT))));
     public static final PropertyType<ArmorStandSize> SIZE = PropertyType.of(key("armor_stand/size"));
 

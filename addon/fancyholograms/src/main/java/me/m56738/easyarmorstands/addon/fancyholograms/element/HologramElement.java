@@ -96,7 +96,7 @@ public class HologramElement implements Element {
     }
 
     @Override
-    public HologramElementReference getReference(ReferenceFactory provider) {
+    public HologramElementReference getReference(ReferenceFactory factory) {
         return new HologramElementReference(type, manager, hologram.getName());
     }
 

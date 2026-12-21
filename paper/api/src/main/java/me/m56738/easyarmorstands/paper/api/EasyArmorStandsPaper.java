@@ -6,7 +6,7 @@ import me.m56738.easyarmorstands.platform.paper.api.PaperPlatformAdapter;
 
 public interface EasyArmorStandsPaper extends EasyArmorStands {
     static EasyArmorStandsPaper getInstance() {
-        EasyArmorStandsPaper instance = EasyArmorStandsPaperHolder.instance;
+        EasyArmorStandsPaper instance = EasyArmorStandsPaperHolder.getInstance();
         if (instance == null) {
             throw new IllegalStateException("EasyArmorStands is not initialized");
         }

@@ -7,6 +7,9 @@ import org.jspecify.annotations.Nullable;
 public final class EasyArmorStandsFabricHolder {
     private static @Nullable EasyArmorStandsFabric instance;
 
+    private EasyArmorStandsFabricHolder() {
+    }
+
     public static @Nullable EasyArmorStandsFabric getInstance() {
         return instance;
     }

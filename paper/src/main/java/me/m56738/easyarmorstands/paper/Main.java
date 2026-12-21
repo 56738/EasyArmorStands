@@ -32,7 +32,7 @@ public class Main extends JavaPlugin {
 
         eas = new EasyArmorStandsPaperImpl(this, translationManager, platform);
         holder.set(eas);
-        EasyArmorStandsPaperHolder.initialize(eas);
+        EasyArmorStandsPaperHolder.setInstance(eas);
 
         eas.onLoad();
 

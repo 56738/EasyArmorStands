@@ -5,10 +5,10 @@ import java.util.EnumMap;
 import java.util.Objects;
 import java.util.function.Function;
 
-public final class EnumKeyedPropertyType<K extends Enum<K>, V> implements KeyedPropertyType<K, V> {
+public final class EnumPropertyTypeMap<K extends Enum<K>, V> implements PropertyTypeMap<K, V> {
     private final EnumMap<K, PropertyType<V>> map;
 
-    public EnumKeyedPropertyType(Class<K> type, Function<K, PropertyType<V>> provider) {
+    public EnumPropertyTypeMap(Class<K> type, Function<K, PropertyType<V>> provider) {
         map = new EnumMap<>(type);
         for (K key : type.getEnumConstants()) {
             map.put(key, Objects.requireNonNull(provider.apply(key), "Property type for key: " + key));

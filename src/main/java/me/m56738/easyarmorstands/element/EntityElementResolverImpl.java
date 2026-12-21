@@ -30,28 +30,28 @@ public class EntityElementResolverImpl implements EntityElementResolver {
     }
 
     @Override
-    public void register(Entity entity) {
+    public void assignProvider(Entity entity) {
         if (entityElementProviderRegistry.getReferencedProvider(PlatformTypes.internal(entity)) != null) {
             return;
         }
         EntityElementProvider provider = entityElementProviderRegistry.findProvider(PlatformTypes.internal(entity));
         if (provider != null) {
-            register(entity, provider);
+            assignProvider(entity, provider);
         }
     }
 
     @Override
-    public void register(Entity entity, EntityElementProvider provider) {
+    public void assignProvider(Entity entity, EntityElementProvider provider) {
         EntityElementKeys.setProvider(PlatformTypes.internal(entity), provider.key());
     }
 
     @Override
-    public void unregister(Entity entity) {
+    public void clearProvider(Entity entity) {
         EntityElementKeys.setProvider(PlatformTypes.internal(entity), null);
     }
 
     @Override
-    public boolean isRegistered(Entity entity) {
+    public boolean hasProvider(Entity entity) {
         return EntityElementKeys.getProvider(PlatformTypes.internal(entity)) != null;
     }
 }

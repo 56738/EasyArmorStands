@@ -38,9 +38,9 @@ public class RegisterCommand<S> implements CommandDefinition<S> {
         Collection<PlatformEntity> entities = adapter.getEntities(context, "entity");
         int count = 0;
         for (PlatformEntity entity : entities) {
-            if (!entityElementResolver.isRegistered(entity)) {
-                entityElementResolver.register(entity);
-                if (entityElementResolver.isRegistered(entity)) {
+            if (!entityElementResolver.hasProvider(entity)) {
+                entityElementResolver.assignProvider(entity);
+                if (entityElementResolver.hasProvider(entity)) {
                     count++;
                 }
             }

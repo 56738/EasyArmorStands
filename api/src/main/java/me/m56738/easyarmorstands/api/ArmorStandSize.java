@@ -2,7 +2,6 @@ package me.m56738.easyarmorstands.api;
 
 import net.kyori.adventure.text.Component;
 
-import java.util.Locale;
 
 public enum ArmorStandSize {
     SMALL(0.25, 0.9875, Component.translatable("easyarmorstands.property.armor-stand.size.small")),
@@ -20,11 +19,6 @@ public enum ArmorStandSize {
 
     public static ArmorStandSize get(boolean small) {
         return small ? SMALL : NORMAL;
-    }
-
-    @Override
-    public String toString() {
-        return name().toLowerCase(Locale.ROOT);
     }
 
     public boolean isSmall() {

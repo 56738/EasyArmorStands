@@ -7,6 +7,9 @@ import org.jspecify.annotations.Nullable;
 public final class EasyArmorStandsNeoForgeHolder {
     private static @Nullable EasyArmorStandsNeoForge instance;
 
+    private EasyArmorStandsNeoForgeHolder() {
+    }
+
     public static @Nullable EasyArmorStandsNeoForge getInstance() {
         return instance;
     }
