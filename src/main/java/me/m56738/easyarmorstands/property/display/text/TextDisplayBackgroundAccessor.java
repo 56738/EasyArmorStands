@@ -7,7 +7,6 @@ import me.m56738.easyarmorstands.platform.entity.PlatformTextDisplay;
 import java.util.Optional;
 
 public class TextDisplayBackgroundAccessor implements ValueAccessor<Optional<ARGBColor>> {
-    private static final int DEFAULT_COLOR = 0x40000000;
     private final PlatformTextDisplay entity;
 
     public TextDisplayBackgroundAccessor(PlatformTextDisplay entity) {
@@ -19,13 +18,7 @@ public class TextDisplayBackgroundAccessor implements ValueAccessor<Optional<ARG
         if (entity.isDefaultBackground()) {
             return Optional.empty();
         }
-        ARGBColor color = entity.getBackgroundColor();
-        if (color == null) {
-            color = ARGBColor.WHITE;
-        } else if (color.value() == DEFAULT_COLOR) {
-            return Optional.empty();
-        }
-        return Optional.of(color);
+        return Optional.ofNullable(entity.getBackgroundColor());
     }
 
     @Override

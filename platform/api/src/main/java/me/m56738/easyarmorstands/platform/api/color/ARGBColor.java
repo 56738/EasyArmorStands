@@ -4,7 +4,7 @@ import net.kyori.adventure.util.ARGBLike;
 import org.jetbrains.annotations.Range;
 
 public interface ARGBColor extends ARGBLike {
-    ARGBColor WHITE = ARGBColor.of(0xFF000000);
+    ARGBColor WHITE = ARGBColor.of(0xFFFFFFFF);
 
     static ARGBColor of(int value) {
         return new ARGBColorImpl(value);
