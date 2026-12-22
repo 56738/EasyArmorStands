@@ -40,14 +40,14 @@ public abstract class ToolLayer implements Layer {
 
     protected void updateActionBar(LayerContext context) {
         TextComponent.Builder builder = Component.text();
-        builder.append(name);
-        Component state = toolSession.getStatus();
-        if (state != null) {
-            builder.append(Component.text(": "));
-            builder.append(state);
-        }
-        if (error != null) {
-            builder.append(Component.text(" - "));
+        if (error == null) {
+            builder.append(name);
+            Component state = toolSession.getStatus();
+            if (state != null) {
+                builder.append(Component.text(": "));
+                builder.append(state);
+            }
+        } else {
             builder.append(error.colorIfAbsent(NamedTextColor.RED));
         }
         context.actionBar(builder);
