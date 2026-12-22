@@ -2,8 +2,9 @@ package me.m56738.easyarmorstands.neoforge.permission;
 
 import me.m56738.easyarmorstands.permission.PermissionRegistrar;
 import me.m56738.easyarmorstands.platform.neoforge.NeoForgePermissionManager;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.permissions.Permission;
+import net.minecraft.server.permissions.PermissionLevel;
+import net.minecraft.server.permissions.PermissionSetSupplier;
 import net.neoforged.neoforge.server.permission.nodes.PermissionDynamicContext;
 import net.neoforged.neoforge.server.permission.nodes.PermissionNode;
 import net.neoforged.neoforge.server.permission.nodes.PermissionTypes;
@@ -27,10 +28,10 @@ public class NeoForgePermissionRegistrar implements PermissionRegistrar {
         permissionManager.register(new PermissionNode<>(modId, nodeName, PermissionTypes.BOOLEAN, this::resolveDefault));
     }
 
-    private Boolean resolveDefault(@Nullable ServerPlayer player, UUID uuid, PermissionDynamicContext<?>... contexts) {
-        if (player == null) {
+    private Boolean resolveDefault(@Nullable PermissionSetSupplier target, @Nullable UUID uuid, PermissionDynamicContext<?>... contexts) {
+        if (target == null) {
             return false;
         }
-        return player.permissions().hasPermission(new Permission.HasCommandLevel(player.level().getServer().operatorUserPermissions().level()));
+        return target.permissions().hasPermission(new Permission.HasCommandLevel(PermissionLevel.GAMEMASTERS));
     }
 }

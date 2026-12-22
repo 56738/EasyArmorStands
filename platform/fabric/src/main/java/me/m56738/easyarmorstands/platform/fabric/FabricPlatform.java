@@ -11,6 +11,7 @@ import net.fabricmc.loader.api.metadata.ModMetadata;
 import net.kyori.adventure.text.logger.slf4j.ComponentLogger;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.permissions.PermissionLevel;
 
 import java.util.function.Predicate;
 
@@ -39,12 +40,12 @@ public class FabricPlatform extends ModdedPlatform {
 
     @Override
     public boolean hasPermission(ServerPlayer player, String permission) {
-        return Permissions.check(player, permission, getServer().operatorUserPermissions().level());
+        return Permissions.check(player, permission, PermissionLevel.GAMEMASTERS);
     }
 
     @Override
     public boolean hasPermission(CommandSourceStack stack, String permission) {
-        return Permissions.check(stack, permission, getServer().operatorUserPermissions().level());
+        return Permissions.check(stack, permission, PermissionLevel.GAMEMASTERS);
     }
 
     @Override
