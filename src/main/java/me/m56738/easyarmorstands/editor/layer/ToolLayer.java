@@ -7,9 +7,10 @@ import me.m56738.easyarmorstands.api.editor.tool.ToolSession;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.editor.input.tool.AbortInput;
 import me.m56738.easyarmorstands.editor.input.tool.ConfirmInput;
+import me.m56738.easyarmorstands.message.Message;
+import me.m56738.easyarmorstands.platform.PlatformTypes;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.TextComponent;
-import net.kyori.adventure.text.format.NamedTextColor;
 import org.jspecify.annotations.Nullable;
 
 public abstract class ToolLayer implements Layer {
@@ -17,6 +18,7 @@ public abstract class ToolLayer implements Layer {
     private final ToolSession toolSession;
     private final Component name;
     private @Nullable Component error;
+    private @Nullable Component reportedError;
 
     public ToolLayer(Session session, ToolSession toolSession, Component name) {
         this.session = session;
@@ -33,7 +35,7 @@ public abstract class ToolLayer implements Layer {
     public void update(LayerContext context) {
         updateActionBar(context);
         if (canConfirm()) {
-            context.input(new ConfirmInput(session));
+            context.input(new ConfirmInput(this));
         }
         context.input(new AbortInput(session, toolSession));
     }
@@ -48,14 +50,16 @@ public abstract class ToolLayer implements Layer {
                 builder.append(state);
             }
         } else {
-            builder.append(error.colorIfAbsent(NamedTextColor.RED));
+            // The full message is sent to chat, it may not fit into the action bar
+            builder.append(Message.error("easyarmorstands.error.cannot-change"));
         }
         context.actionBar(builder);
     }
 
     /**
      * Applies a change while the tool is in use.
-     * If it fails, the reason is shown in the action bar until a change succeeds.
+     * If it fails, the action bar shows an error until a change succeeds.
+     * The reason is sent to chat, but not again if it is the same as the last one.
      */
     protected void applyChange(Change change) {
         try {
@@ -63,7 +67,23 @@ public abstract class ToolLayer implements Layer {
             error = null;
         } catch (ValueChangeException e) {
             error = e.getReason();
+            if (!error.equals(reportedError)) {
+                sendError(error);
+            }
         }
+    }
+
+    public void confirm() {
+        if (error != null) {
+            // The failed change is discarded, remind the player why
+            sendError(error);
+        }
+        session.popLayer();
+    }
+
+    private void sendError(Component error) {
+        reportedError = error;
+        PlatformTypes.internal(session.getPlayer()).sendMessage(Message.error(error));
     }
 
     protected boolean canConfirm() {

@@ -5,6 +5,7 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.element.Element;
+import me.m56738.easyarmorstands.api.element.ElementSelectException;
 import me.m56738.easyarmorstands.api.element.EntityElementResolver;
 import me.m56738.easyarmorstands.api.property.PropertyContainerFactory;
 import me.m56738.easyarmorstands.command.selection.SelectionResolver;
@@ -46,12 +47,16 @@ public class EntityGroupSelector<S> {
         EntityElementResolver entityElementResolver = adapter.require(this.entityElementResolver);
         int limit = adapter.require(config).editor.selection.group.limit;
         Group group = new Group(adapter.require(propertyContainerFactory), session);
+        Component error = null;
         for (PlatformEntity entity : entities) {
             Element element = entityElementResolver.resolve(entity);
             if (element == null) {
                 continue;
             }
-            if (!accessChecker.canEdit(player, element)) {
+            try {
+                accessChecker.checkEdit(player, element);
+            } catch (ElementSelectException e) {
+                error = e.getReason();
                 continue;
             }
             if (group.getMembers().size() >= limit) {
@@ -71,6 +76,8 @@ public class EntityGroupSelector<S> {
             Element element = group.getMembers().iterator().next().getElement();
             session.pushLayer(element.createLayer(session));
             return Command.SINGLE_SUCCESS;
+        } else if (error != null) {
+            source.sendMessage(Message.error(error));
         } else {
             source.sendMessage(Message.error("easyarmorstands.error.entity-not-found"));
             return 0;

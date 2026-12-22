@@ -11,6 +11,7 @@ import me.m56738.easyarmorstands.api.element.ElementType;
 import me.m56738.easyarmorstands.api.menu.button.MenuButton;
 import me.m56738.easyarmorstands.api.menu.button.MenuIcon;
 import me.m56738.easyarmorstands.api.menu.click.MenuClickContext;
+import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
@@ -59,7 +60,7 @@ public class SpawnButton implements MenuButton {
             try {
                 element = spawnRequest.spawn();
             } catch (ElementSpawnException e) {
-                // Region checkers already notify the player
+                player.sendMessage(Message.error(e.getReason()));
                 return;
             }
 

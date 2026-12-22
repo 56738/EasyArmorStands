@@ -4,9 +4,8 @@ import me.m56738.easyarmorstands.platform.api.block.Block;
 import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import me.m56738.easyarmorstands.platform.event.EventType;
-import me.m56738.easyarmorstands.platform.event.callback.MenuClickCallback;
-import me.m56738.easyarmorstands.platform.event.callback.MenuClickCallback.ClickOptions;
-import me.m56738.easyarmorstands.platform.event.callback.MenuDragCallback;
+import me.m56738.easyarmorstands.platform.inventory.ClickOptions;
+import me.m56738.easyarmorstands.platform.inventory.InventoryHandler;
 import me.m56738.easyarmorstands.platform.paper.block.PaperBlock;
 import me.m56738.easyarmorstands.platform.paper.entity.PaperEntity;
 import me.m56738.easyarmorstands.platform.paper.entity.PaperPlayer;
@@ -17,6 +16,7 @@ import org.bukkit.event.block.Action;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDeathEvent;
 import org.bukkit.event.entity.EntityPickupItemEvent;
+import org.bukkit.event.inventory.ClickType;
 import org.bukkit.event.inventory.DragType;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryCloseEvent;
@@ -161,36 +161,34 @@ class PaperPlatformListener implements Listener {
 
     @EventHandler
     public void onInventoryClick(InventoryClickEvent event) {
-        if (!(event.getWhoClicked() instanceof org.bukkit.entity.Player nativePlayer)) {
+        if (!(event.getWhoClicked() instanceof org.bukkit.entity.Player nativePlayer)
+                || !(PaperInventory.fromNative(event.getInventory()).getHandler() instanceof InventoryHandler handler)) {
             return;
         }
-        PaperPlayer player = PaperPlayer.fromNative(nativePlayer);
-        PaperInventory inventory = PaperInventory.fromNative(event.getInventory());
-        MenuClickCallback invoker = platform.getEventBus().invoker(EventType.MENU_CLICK);
-        boolean handled = invoker.onClick(player, inventory, event.getRawSlot(), new ClickEventOptions(event));
-        if (handled) {
+        int slot = event.getRawSlot();
+        if (slot < event.getInventory().getSize()) {
+            event.setCancelled(true);
+            handler.handleClick(PaperPlayer.fromNative(nativePlayer), slot, new ClickEventOptions(event));
+        } else if (event.isShiftClick() || event.getClick() == ClickType.DOUBLE_CLICK) {
+            // In the player's inventory, these clicks would move items into or out of the custom inventory
             event.setCancelled(true);
         }
     }
 
     @EventHandler
     public void onInventoryDrag(InventoryDragEvent event) {
-        if (!(event.getWhoClicked() instanceof org.bukkit.entity.Player nativePlayer)) {
+        if (!(event.getWhoClicked() instanceof org.bukkit.entity.Player nativePlayer)
+                || !(PaperInventory.fromNative(event.getInventory()).getHandler() instanceof InventoryHandler handler)) {
             return;
         }
-        PaperPlayer player = PaperPlayer.fromNative(nativePlayer);
-        PaperInventory inventory = PaperInventory.fromNative(event.getInventory());
-        boolean handled;
-        if (event.getRawSlots().size() == 1) {
-            int slot = event.getRawSlots().iterator().next();
-            MenuClickCallback invoker = platform.getEventBus().invoker(EventType.MENU_CLICK);
-            handled = invoker.onClick(player, inventory, slot, new DragEventOptions(event));
-        } else {
-            MenuDragCallback invoker = platform.getEventBus().invoker(EventType.MENU_DRAG);
-            handled = invoker.onDrag(player, inventory);
-        }
-        if (handled) {
+        if (event.getRawSlots().size() != 1) {
             event.setCancelled(true);
+            return;
+        }
+        int slot = event.getRawSlots().iterator().next();
+        if (slot < event.getInventory().getSize()) {
+            event.setCancelled(true);
+            handler.handleClick(PaperPlayer.fromNative(nativePlayer), slot, new DragEventOptions(event));
         }
     }
 

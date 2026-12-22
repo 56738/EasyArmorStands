@@ -10,15 +10,15 @@ import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 
 public interface EventDispatcher {
-    boolean dispatchSpawnElement(PlatformPlayer player, ElementType type, PropertyContainer properties);
+    void dispatchSpawnElement(PlatformPlayer player, ElementType type, PropertyContainer properties) throws EventCancelledException;
 
-    boolean dispatchDestroyElement(PlatformPlayer player, Element element);
+    void dispatchDestroyElement(PlatformPlayer player, Element element) throws EventCancelledException;
 
-    boolean dispatchEditElement(PlatformPlayer player, Element element);
+    void dispatchEditElement(PlatformPlayer player, Element element) throws EventCancelledException;
 
     boolean dispatchDiscoverElement(PlatformPlayer player, Element element);
 
-    <T> boolean dispatchEditProperty(PlatformPlayer player, Element element, Property<T> property, T oldValue, T newValue);
+    <T> void dispatchEditProperty(PlatformPlayer player, Element element, Property<T> property, T oldValue, T newValue) throws EventCancelledException;
 
     void dispatchCommitElement(PlatformPlayer player, Element element);
 

@@ -2,10 +2,8 @@ package me.m56738.easyarmorstands.platform.modded.inventory;
 
 import it.unimi.dsi.fastutil.ints.IntOpenHashSet;
 import it.unimi.dsi.fastutil.ints.IntSet;
-import me.m56738.easyarmorstands.platform.event.EventBus;
-import me.m56738.easyarmorstands.platform.event.EventType;
-import me.m56738.easyarmorstands.platform.event.callback.MenuClickCallback;
-import me.m56738.easyarmorstands.platform.modded.ModdedPlatform;
+import me.m56738.easyarmorstands.platform.inventory.ClickOptions;
+import me.m56738.easyarmorstands.platform.inventory.InventoryHandler;
 import me.m56738.easyarmorstands.platform.modded.entity.ModdedPlayer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
@@ -17,14 +15,18 @@ import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
+import java.util.Objects;
+
 public class ModdedContainerMenu extends ChestMenu {
     private final ModdedInventory container;
+    private final InventoryHandler handler;
     private final IntSet dragSlots = new IntOpenHashSet();
     private boolean forwardingQuickCraft;
 
     public ModdedContainerMenu(MenuType<?> menuType, int containerId, Inventory inventory, ModdedInventory container, int rows) {
         super(menuType, containerId, inventory, container.getNative(), rows);
         this.container = container;
+        this.handler = Objects.requireNonNull(container.getHandler());
     }
 
     @Override
@@ -51,17 +53,8 @@ public class ModdedContainerMenu extends ChestMenu {
             return;
         }
 
-        ModdedPlatform platform = container.getPlatform();
-        EventBus eventBus = platform.getEventBus();
-        ModdedPlayer moddedPlayer = ModdedPlayer.fromNative(platform, serverPlayer);
         if (containerInput == ContainerInput.PICKUP || containerInput == ContainerInput.QUICK_MOVE || containerInput == ContainerInput.PICKUP_ALL) {
-            MenuClickCallback.ClickOptions options = new ContainerClickOptions(containerInput, buttonNum);
-            boolean handled = eventBus.invoker(EventType.MENU_CLICK).onClick(
-                    moddedPlayer,
-                    container,
-                    slotIndex,
-                    options);
-            if (!handled) {
+            if (!handleClick(serverPlayer, slotIndex, new ContainerClickOptions(containerInput, buttonNum))) {
                 super.clicked(slotIndex, buttonNum, containerInput, player);
             }
         } else if (containerInput == ContainerInput.QUICK_CRAFT) {
@@ -95,17 +88,9 @@ public class ModdedContainerMenu extends ChestMenu {
                 if (dragSlots.size() == 1) {
                     int slot = dragSlots.iterator().nextInt();
                     dragSlots.clear();
-                    MenuClickCallback.ClickOptions options = new ContainerClickOptions(ContainerInput.PICKUP, type);
-                    boolean handled = eventBus.invoker(EventType.MENU_CLICK).onClick(
-                            moddedPlayer,
-                            container,
-                            slot,
-                            options);
-                    if (!handled) {
+                    if (!handleClick(serverPlayer, slot, new ContainerClickOptions(ContainerInput.PICKUP, type))) {
                         super.clicked(slot, type, ContainerInput.PICKUP, player);
                     }
-                } else {
-                    eventBus.invoker(EventType.MENU_DRAG).onDrag(moddedPlayer, container);
                 }
             }
         } else {
@@ -113,10 +98,19 @@ public class ModdedContainerMenu extends ChestMenu {
         }
     }
 
+    private boolean handleClick(ServerPlayer player, int slotIndex, ClickOptions options) {
+        if (slotIndex >= container.getSize()) {
+            // Not the upper inventory
+            return false;
+        }
+        handler.handleClick(ModdedPlayer.fromNative(container.getPlatform(), player), slotIndex, options);
+        return true;
+    }
+
     private record ContainerClickOptions(
             ContainerInput input,
             int buttonNum
-    ) implements MenuClickCallback.ClickOptions {
+    ) implements ClickOptions {
         @Override
         public boolean left() {
             return buttonNum == 0;

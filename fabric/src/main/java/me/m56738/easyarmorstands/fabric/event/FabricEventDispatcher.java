@@ -7,8 +7,10 @@ import me.m56738.easyarmorstands.api.element.ElementType;
 import me.m56738.easyarmorstands.api.menu.MenuBuilder;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
+import me.m56738.easyarmorstands.event.EventCancelledException;
 import me.m56738.easyarmorstands.event.EventDispatcher;
 import me.m56738.easyarmorstands.fabric.api.event.EasyArmorStandsEvents;
+import me.m56738.easyarmorstands.fabric.api.event.EventResult;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 
 import static me.m56738.easyarmorstands.platform.modded.entity.ModdedEntity.toNative;
@@ -16,18 +18,27 @@ import static me.m56738.easyarmorstands.platform.modded.entity.ModdedPlayer.toNa
 
 public class FabricEventDispatcher implements EventDispatcher {
     @Override
-    public boolean dispatchSpawnElement(PlatformPlayer player, ElementType type, PropertyContainer properties) {
-        return EasyArmorStandsEvents.SPAWN_ELEMENT.invoker().onSpawnElement(toNative(player), type, properties);
+    public void dispatchSpawnElement(PlatformPlayer player, ElementType type, PropertyContainer properties) throws EventCancelledException {
+        EventResult result = EasyArmorStandsEvents.SPAWN_ELEMENT.invoker().onSpawnElement(toNative(player), type, properties);
+        if (result.isDenied()) {
+            throw new EventCancelledException(result.getReason());
+        }
     }
 
     @Override
-    public boolean dispatchDestroyElement(PlatformPlayer player, Element element) {
-        return EasyArmorStandsEvents.DESTROY_ELEMENT.invoker().onDestroyElement(toNative(player), element);
+    public void dispatchDestroyElement(PlatformPlayer player, Element element) throws EventCancelledException {
+        EventResult result = EasyArmorStandsEvents.DESTROY_ELEMENT.invoker().onDestroyElement(toNative(player), element);
+        if (result.isDenied()) {
+            throw new EventCancelledException(result.getReason());
+        }
     }
 
     @Override
-    public boolean dispatchEditElement(PlatformPlayer player, Element element) {
-        return EasyArmorStandsEvents.EDIT_ELEMENT.invoker().onEditElement(toNative(player), element);
+    public void dispatchEditElement(PlatformPlayer player, Element element) throws EventCancelledException {
+        EventResult result = EasyArmorStandsEvents.EDIT_ELEMENT.invoker().onEditElement(toNative(player), element);
+        if (result.isDenied()) {
+            throw new EventCancelledException(result.getReason());
+        }
     }
 
     @Override
@@ -36,8 +47,11 @@ public class FabricEventDispatcher implements EventDispatcher {
     }
 
     @Override
-    public <T> boolean dispatchEditProperty(PlatformPlayer player, Element element, Property<T> property, T oldValue, T newValue) {
-        return EasyArmorStandsEvents.EDIT_PROPERTY.invoker().onEditProperty(toNative(player), element, property, oldValue, newValue);
+    public <T> void dispatchEditProperty(PlatformPlayer player, Element element, Property<T> property, T oldValue, T newValue) throws EventCancelledException {
+        EventResult result = EasyArmorStandsEvents.EDIT_PROPERTY.invoker().onEditProperty(toNative(player), element, property, oldValue, newValue);
+        if (result.isDenied()) {
+            throw new EventCancelledException(result.getReason());
+        }
     }
 
     @Override

@@ -45,9 +45,10 @@ class PermissionCheckedPropertyWrapper<T> implements Property<T> {
     }
 
     private void checkAllowed(T value) throws ValueChangeException {
-        if (!hasPermission() || !accessChecker.canChangeProperty(PlatformTypes.internal(player), element, property, value)) {
+        if (!hasPermission()) {
             throw new ValueChangeException(Message.component("easyarmorstands.error.cannot-change"));
         }
+        accessChecker.checkChangeProperty(PlatformTypes.internal(player), element, property, value);
     }
 
     @Override

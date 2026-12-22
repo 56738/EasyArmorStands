@@ -6,8 +6,8 @@ import me.m56738.easyarmorstands.menu.click.MenuClickInterceptor;
 import me.m56738.easyarmorstands.menu.slot.MenuSlot;
 import me.m56738.easyarmorstands.platform.api.inventory.ItemStack;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
+import me.m56738.easyarmorstands.platform.inventory.ClickOptions;
 import me.m56738.easyarmorstands.platform.inventory.PlatformInventory;
-import me.m56738.easyarmorstands.platform.inventory.PlatformInventoryHolder;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.translation.GlobalTranslator;
 import org.jspecify.annotations.Nullable;
@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.function.Predicate;
 
-public class MenuImpl implements Menu, PlatformInventoryHolder {
+public class MenuImpl implements Menu {
     private final EasyArmorStandsCommon eas;
     private final PlatformInventory inventory;
     private final MenuSlot[] slots;
@@ -44,6 +44,11 @@ public class MenuImpl implements Menu, PlatformInventoryHolder {
     @Override
     public int getSize() {
         return slots.length;
+    }
+
+    @Override
+    public void handleClick(PlatformPlayer player, int slot, ClickOptions options) {
+        onClick(new MenuClickImpl(this, slot, player, eas.getSessionManager().getSession(player), options));
     }
 
     @Override

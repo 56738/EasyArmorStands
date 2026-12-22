@@ -3,17 +3,19 @@ package me.m56738.easyarmorstands.paper.region;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.EntityElement;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
-import me.m56738.easyarmorstands.paper.api.event.PlayerSpawnElementEvent;
 import me.m56738.easyarmorstands.paper.api.event.PlayerDestroyElementEvent;
 import me.m56738.easyarmorstands.paper.api.event.PlayerDiscoverElementEvent;
 import me.m56738.easyarmorstands.paper.api.event.PlayerEditElementEvent;
 import me.m56738.easyarmorstands.paper.api.event.PlayerEditPropertyEvent;
+import me.m56738.easyarmorstands.paper.api.event.PlayerSpawnElementEvent;
 import me.m56738.easyarmorstands.paper.api.event.SessionStartEvent;
+import me.m56738.easyarmorstands.paper.api.region.RegionCheckResult;
 import me.m56738.easyarmorstands.paper.api.region.RegionPrivilegeChecker;
 import me.m56738.easyarmorstands.platform.PlatformTypes;
 import me.m56738.easyarmorstands.platform.api.util.Location;
 import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
 import me.m56738.easyarmorstands.platform.paper.PaperAdapter;
+import net.kyori.adventure.text.Component;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -30,8 +32,12 @@ public class RegionListener implements Listener {
         this.privilegeChecker = privilegeChecker;
     }
 
-    private boolean isAllowed(Player player, Location location, boolean silent) {
-        return privilegeChecker.isAllowed(player, PaperAdapter.toNative(location), silent);
+    private RegionCheckResult check(Player player, Location location) {
+        return privilegeChecker.check(player, PaperAdapter.toNative(location));
+    }
+
+    private RegionCheckResult check(Player player, Element element) {
+        return check(player, element.getProperties().get(EntityPropertyTypes.LOCATION).getValue());
     }
 
     @EventHandler
@@ -44,10 +50,9 @@ public class RegionListener implements Listener {
         if (canBypass(event.getPlayer())) {
             return;
         }
-        if (isAllowed(event.getPlayer(), event.getElement().getProperties().get(EntityPropertyTypes.LOCATION).getValue(), true)) {
-            return;
+        if (!check(event.getPlayer(), event.getElement()).isAllowed()) {
+            event.setCancelled(true);
         }
-        event.setCancelled(true);
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
@@ -55,11 +60,16 @@ public class RegionListener implements Listener {
         if (canBypass(event.getPlayer())) {
             return;
         }
-        if (isAllowed(event.getPlayer(), event.getElement().getProperties().get(EntityPropertyTypes.LOCATION).getValue(), false)) {
+        RegionCheckResult result = check(event.getPlayer(), event.getElement());
+        if (result.isAllowed()) {
             return;
         }
-        event.setCancelled(true);
-        privilegeChecker.sendEditError(event.getPlayer(), event.getElement());
+        Component reason = result.getReason();
+        if (reason != null) {
+            event.setCancelled(reason);
+        } else {
+            event.setCancelled(true);
+        }
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
@@ -67,11 +77,16 @@ public class RegionListener implements Listener {
         if (canBypass(event.getPlayer())) {
             return;
         }
-        if (isAllowed(event.getPlayer(), event.getProperties().get(EntityPropertyTypes.LOCATION).getValue(), false)) {
+        RegionCheckResult result = check(event.getPlayer(), event.getProperties().get(EntityPropertyTypes.LOCATION).getValue());
+        if (result.isAllowed()) {
             return;
         }
-        event.setCancelled(true);
-        privilegeChecker.sendSpawnError(event.getPlayer(), event.getProperties());
+        Component reason = result.getReason();
+        if (reason != null) {
+            event.setCancelled(reason);
+        } else {
+            event.setCancelled(true);
+        }
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
@@ -84,15 +99,19 @@ public class RegionListener implements Listener {
             return;
         }
         PlatformEntity entity = PlatformTypes.internal(((EntityElement<?>) element).getEntity());
-        if (isAllowed(event.getPlayer(), entity.location(), true)) {
-            if (event.getProperty().getType() != EntityPropertyTypes.LOCATION) {
-                return;
-            }
-            if (isAllowed(event.getPlayer(), (Location) event.getNewValue(), true)) {
-                return;
-            }
+        RegionCheckResult result = check(event.getPlayer(), entity.location());
+        if (result.isAllowed() && event.getProperty().getType() == EntityPropertyTypes.LOCATION) {
+            result = check(event.getPlayer(), (Location) event.getNewValue());
         }
-        event.setCancelled(true);
+        if (result.isAllowed()) {
+            return;
+        }
+        Component reason = result.getReason();
+        if (reason != null) {
+            event.setCancelled(reason);
+        } else {
+            event.setCancelled(true);
+        }
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
@@ -100,11 +119,16 @@ public class RegionListener implements Listener {
         if (bypassCache.computeIfAbsent(event.getPlayer(), this::canBypass)) {
             return;
         }
-        if (isAllowed(event.getPlayer(), event.getElement().getProperties().get(EntityPropertyTypes.LOCATION).getValue(), false)) {
+        RegionCheckResult result = check(event.getPlayer(), event.getElement());
+        if (result.isAllowed()) {
             return;
         }
-        event.setCancelled(true);
-        privilegeChecker.sendDestroyError(event.getPlayer(), event.getElement());
+        Component reason = result.getReason();
+        if (reason != null) {
+            event.setCancelled(reason);
+        } else {
+            event.setCancelled(true);
+        }
     }
 
     private boolean canBypass(Player player) {

@@ -88,7 +88,6 @@ import me.m56738.easyarmorstands.lib.configurate.yaml.NodeStyle;
 import me.m56738.easyarmorstands.lib.configurate.yaml.YamlConfigurationLoader;
 import me.m56738.easyarmorstands.menu.Menu;
 import me.m56738.easyarmorstands.menu.MenuButtonCollector;
-import me.m56738.easyarmorstands.menu.MenuListener;
 import me.m56738.easyarmorstands.menu.MenuManagerImpl;
 import me.m56738.easyarmorstands.menu.layout.MenuLayout;
 import me.m56738.easyarmorstands.message.Message;
@@ -165,10 +164,6 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
         this.platform = platform;
         this.translationManager = translationManager;
         this.serializers = EasSerializers.serializers(platform);
-
-        MenuListener menuListener = new MenuListener(this);
-        platform.getEventBus().subscribe(EventType.MENU_CLICK, menuListener);
-        platform.getEventBus().subscribe(EventType.MENU_DRAG, menuListener);
 
         SessionListener sessionListener = new SessionListener(this);
         platform.getEventBus().subscribe(EventType.MENU_CLOSE, sessionListener);

@@ -1,9 +1,7 @@
 package me.m56738.easyarmorstands.platform.event;
 
 import me.m56738.easyarmorstands.platform.Platform;
-import me.m56738.easyarmorstands.platform.event.callback.MenuClickCallback;
 import me.m56738.easyarmorstands.platform.event.callback.MenuCloseCallback;
-import me.m56738.easyarmorstands.platform.event.callback.MenuDragCallback;
 import me.m56738.easyarmorstands.platform.event.callback.PlayerAddCallback;
 import me.m56738.easyarmorstands.platform.event.callback.PlayerDestroyEntityCallback;
 import me.m56738.easyarmorstands.platform.event.callback.PlayerDropItemCallback;
@@ -52,26 +50,6 @@ public interface EventType<C> extends Keyed {
             player -> {
                 for (PlayerSwapHandsCallback callback : callbacks) {
                     if (callback.onPlayerSwapHands(player)) {
-                        return true;
-                    }
-                }
-                return false;
-            });
-
-    EventType<MenuClickCallback> MENU_CLICK = of(Platform.key("menu/click"), callbacks ->
-            (player, inventory, slot, click) -> {
-                for (MenuClickCallback callback : callbacks) {
-                    if (callback.onClick(player, inventory, slot, click)) {
-                        return true;
-                    }
-                }
-                return false;
-            });
-
-    EventType<MenuDragCallback> MENU_DRAG = of(Platform.key("menu/drag"), callbacks ->
-            (player, inventory) -> {
-                for (MenuDragCallback callback : callbacks) {
-                    if (callback.onDrag(player, inventory)) {
                         return true;
                     }
                 }

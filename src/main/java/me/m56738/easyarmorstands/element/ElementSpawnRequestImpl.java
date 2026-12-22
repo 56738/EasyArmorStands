@@ -8,7 +8,6 @@ import me.m56738.easyarmorstands.api.element.ElementSpawnRequest;
 import me.m56738.easyarmorstands.api.element.ElementType;
 import me.m56738.easyarmorstands.api.property.PropertyMap;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
-import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.platform.PlatformTypes;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
 import me.m56738.easyarmorstands.platform.api.util.Location;
@@ -80,8 +79,8 @@ public class ElementSpawnRequestImpl implements ElementSpawnRequest {
         type.applyDefaultProperties(properties);
         properties.putAll(this.properties);
 
-        if (player != null && !eas.elementAccessChecker().canSpawn(player, type, properties)) {
-            throw new ElementSpawnException(Message.component("easyarmorstands.error.cannot-spawn"));
+        if (player != null) {
+            eas.elementAccessChecker().checkSpawn(player, type, properties);
         }
 
         Element element = type.spawn(properties);

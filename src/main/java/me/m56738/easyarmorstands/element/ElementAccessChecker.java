@@ -1,15 +1,24 @@
 package me.m56738.easyarmorstands.element;
 
 import me.m56738.easyarmorstands.api.element.Element;
+import me.m56738.easyarmorstands.api.element.ElementDestroyException;
+import me.m56738.easyarmorstands.api.element.ElementSelectException;
+import me.m56738.easyarmorstands.api.element.ElementSpawnException;
 import me.m56738.easyarmorstands.api.element.ElementType;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
+import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.PropertyType;
+import me.m56738.easyarmorstands.event.EventCancelledException;
 import me.m56738.easyarmorstands.event.EventDispatcher;
+import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.permission.Permissions;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import me.m56738.easyarmorstands.property.ImmutablePropertyContainer;
 import me.m56738.easyarmorstands.property.type.PropertyTypeRegistryImpl;
+import net.kyori.adventure.text.Component;
+
+import java.util.Objects;
 
 public class ElementAccessChecker {
     private final EventDispatcher eventDispatcher;
@@ -20,29 +29,54 @@ public class ElementAccessChecker {
         this.propertyTypeRegistry = propertyTypeRegistry;
     }
 
+    private static Component getReason(EventCancelledException e, String fallbackKey) {
+        return Objects.requireNonNullElseGet(e.getReason(), () -> Message.component(fallbackKey));
+    }
+
     public boolean hasPropertyPermission(PlatformPlayer player, PropertyType<?> type) {
         return Permissions.canChange(player, propertyTypeRegistry.getDefinition(type));
     }
 
-    public boolean canSpawn(PlatformPlayer player, ElementType type, PropertyContainer properties) {
+    public void checkSpawn(PlatformPlayer player, ElementType type, PropertyContainer properties) throws ElementSpawnException {
         if (!type.canSpawn(player)) {
-            return false;
+            throw new ElementSpawnException(Message.component("easyarmorstands.error.cannot-spawn"));
         }
-        return eventDispatcher.dispatchSpawnElement(player, type, ImmutablePropertyContainer.of(properties));
+        try {
+            eventDispatcher.dispatchSpawnElement(player, type, ImmutablePropertyContainer.of(properties));
+        } catch (EventCancelledException e) {
+            throw new ElementSpawnException(getReason(e, "easyarmorstands.error.cannot-spawn"));
+        }
     }
 
-    public boolean canDestroy(PlatformPlayer player, Element element) {
+    public void checkDestroy(PlatformPlayer player, Element element) throws ElementDestroyException {
         if (!element.canDestroy(player)) {
-            return false;
+            throw new ElementDestroyException(Message.component("easyarmorstands.error.cannot-destroy"));
         }
-        return eventDispatcher.dispatchDestroyElement(player, element);
+        try {
+            eventDispatcher.dispatchDestroyElement(player, element);
+        } catch (EventCancelledException e) {
+            throw new ElementDestroyException(getReason(e, "easyarmorstands.error.cannot-destroy"));
+        }
+    }
+
+    public void checkEdit(PlatformPlayer player, Element element) throws ElementSelectException {
+        if (!element.canEdit(player)) {
+            throw new ElementSelectException(Message.component("easyarmorstands.error.cannot-edit"));
+        }
+        try {
+            eventDispatcher.dispatchEditElement(player, element);
+        } catch (EventCancelledException e) {
+            throw new ElementSelectException(getReason(e, "easyarmorstands.error.cannot-edit"));
+        }
     }
 
     public boolean canEdit(PlatformPlayer player, Element element) {
-        if (!element.canEdit(player)) {
+        try {
+            checkEdit(player, element);
+            return true;
+        } catch (ElementSelectException e) {
             return false;
         }
-        return eventDispatcher.dispatchEditElement(player, element);
     }
 
     public boolean canDiscover(PlatformPlayer player, Element element) {
@@ -52,10 +86,14 @@ public class ElementAccessChecker {
         return eventDispatcher.dispatchDiscoverElement(player, element);
     }
 
-    public <T> boolean canChangeProperty(PlatformPlayer player, Element element, Property<T> property, T value) {
+    public <T> void checkChangeProperty(PlatformPlayer player, Element element, Property<T> property, T value) throws ValueChangeException {
         if (!element.isValid()) {
-            return false;
+            throw new ValueChangeException(Message.component("easyarmorstands.error.cannot-change"));
         }
-        return eventDispatcher.dispatchEditProperty(player, element, property, property.getValue(), value);
+        try {
+            eventDispatcher.dispatchEditProperty(player, element, property, property.getValue(), value);
+        } catch (EventCancelledException e) {
+            throw new ValueChangeException(getReason(e, "easyarmorstands.error.cannot-change"));
+        }
     }
 }

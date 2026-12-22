@@ -11,6 +11,7 @@ import me.m56738.easyarmorstands.api.menu.click.MenuClickContext;
 import me.m56738.easyarmorstands.history.action.ElementDestroyAction;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.platform.PlatformTypes;
+import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import me.m56738.easyarmorstands.registry.ItemTypeKeys;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
@@ -58,18 +59,16 @@ public class DestroyButton implements MenuButton {
             return;
         }
 
-        if (!eas.elementAccessChecker().canDestroy(PlatformTypes.internal(context.getPlayer()), element)) {
-            return;
-        }
-
+        PlatformPlayer player = PlatformTypes.internal(context.getPlayer());
         ElementDestroyAction action = eas.actionFactory().destroy(element);
         try {
+            eas.elementAccessChecker().checkDestroy(player, element);
             element.destroy();
         } catch (ElementDestroyException e) {
-            PlatformTypes.internal(context.getPlayer()).sendMessage(Message.error(e.getReason()));
+            player.sendMessage(Message.error(e.getReason()));
             return;
         }
-        eas.historyManager().getHistory(PlatformTypes.internal(context.getPlayer())).push(action);
+        eas.historyManager().getHistory(player).push(action);
         context.closeMenu();
     }
 }

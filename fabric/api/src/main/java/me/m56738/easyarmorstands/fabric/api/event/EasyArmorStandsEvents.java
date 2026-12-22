@@ -19,31 +19,34 @@ public final class EasyArmorStandsEvents {
     public static final Event<SpawnElement> SPAWN_ELEMENT = EventFactory.createArrayBacked(SpawnElement.class, callbacks ->
             (player, type, properties) -> {
                 for (SpawnElement callback : callbacks) {
-                    if (!callback.onSpawnElement(player, type, properties)) {
-                        return false;
+                    EventResult result = callback.onSpawnElement(player, type, properties);
+                    if (result.isDenied()) {
+                        return result;
                     }
                 }
-                return true;
+                return EventResult.allow();
             });
 
     public static final Event<DestroyElement> DESTROY_ELEMENT = EventFactory.createArrayBacked(DestroyElement.class, callbacks ->
             (player, element) -> {
                 for (DestroyElement callback : callbacks) {
-                    if (!callback.onDestroyElement(player, element)) {
-                        return false;
+                    EventResult result = callback.onDestroyElement(player, element);
+                    if (result.isDenied()) {
+                        return result;
                     }
                 }
-                return true;
+                return EventResult.allow();
             });
 
     public static final Event<EditElement> EDIT_ELEMENT = EventFactory.createArrayBacked(EditElement.class, callbacks ->
             (player, element) -> {
                 for (EditElement callback : callbacks) {
-                    if (!callback.onEditElement(player, element)) {
-                        return false;
+                    EventResult result = callback.onEditElement(player, element);
+                    if (result.isDenied()) {
+                        return result;
                     }
                 }
-                return true;
+                return EventResult.allow();
             });
 
     public static final Event<DiscoverElement> DISCOVER_ELEMENT = EventFactory.createArrayBacked(DiscoverElement.class, callbacks ->
@@ -59,13 +62,14 @@ public final class EasyArmorStandsEvents {
     public static final Event<EditProperty> EDIT_PROPERTY = EventFactory.createArrayBacked(EditProperty.class, callbacks ->
             new EditProperty() {
                 @Override
-                public <T> boolean onEditProperty(ServerPlayer player, Element element, Property<T> property, T oldValue, T newValue) {
+                public <T> EventResult onEditProperty(ServerPlayer player, Element element, Property<T> property, T oldValue, T newValue) {
                     for (EditProperty callback : callbacks) {
-                        if (!callback.onEditProperty(player, element, property, oldValue, newValue)) {
-                            return false;
+                        EventResult result = callback.onEditProperty(player, element, property, oldValue, newValue);
+                        if (result.isDenied()) {
+                            return result;
                         }
                     }
-                    return true;
+                    return EventResult.allow();
                 }
             }
     );
@@ -113,15 +117,15 @@ public final class EasyArmorStandsEvents {
             });
 
     public interface SpawnElement {
-        boolean onSpawnElement(ServerPlayer player, ElementType type, PropertyContainer properties);
+        EventResult onSpawnElement(ServerPlayer player, ElementType type, PropertyContainer properties);
     }
 
     public interface DestroyElement {
-        boolean onDestroyElement(ServerPlayer player, Element element);
+        EventResult onDestroyElement(ServerPlayer player, Element element);
     }
 
     public interface EditElement {
-        boolean onEditElement(ServerPlayer player, Element element);
+        EventResult onEditElement(ServerPlayer player, Element element);
     }
 
     public interface DiscoverElement {
@@ -129,7 +133,7 @@ public final class EasyArmorStandsEvents {
     }
 
     public interface EditProperty {
-        <T> boolean onEditProperty(ServerPlayer player, Element element, Property<T> property, T oldValue, T newValue);
+        <T> EventResult onEditProperty(ServerPlayer player, Element element, Property<T> property, T oldValue, T newValue);
     }
 
     public interface CommitElement {

@@ -7,6 +7,7 @@ import me.m56738.easyarmorstands.api.element.ElementType;
 import me.m56738.easyarmorstands.api.menu.MenuBuilder;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
+import me.m56738.easyarmorstands.event.EventCancelledException;
 import me.m56738.easyarmorstands.event.EventDispatcher;
 import me.m56738.easyarmorstands.neoforge.api.event.EntityElementInitializeEvent;
 import me.m56738.easyarmorstands.neoforge.api.event.PlayerCommitElementEvent;
@@ -27,21 +28,27 @@ import static me.m56738.easyarmorstands.platform.modded.entity.ModdedPlayer.toNa
 
 public class NeoForgeEventDispatcher implements EventDispatcher {
     @Override
-    public boolean dispatchSpawnElement(PlatformPlayer player, ElementType type, PropertyContainer properties) {
+    public void dispatchSpawnElement(PlatformPlayer player, ElementType type, PropertyContainer properties) throws EventCancelledException {
         PlayerSpawnElementEvent event = new PlayerSpawnElementEvent(toNative(player), type, properties);
-        return !NeoForge.EVENT_BUS.post(event).isCanceled();
+        if (NeoForge.EVENT_BUS.post(event).isCanceled()) {
+            throw new EventCancelledException(event.getCancelReason());
+        }
     }
 
     @Override
-    public boolean dispatchDestroyElement(PlatformPlayer player, Element element) {
+    public void dispatchDestroyElement(PlatformPlayer player, Element element) throws EventCancelledException {
         PlayerDestroyElementEvent event = new PlayerDestroyElementEvent(toNative(player), element);
-        return !NeoForge.EVENT_BUS.post(event).isCanceled();
+        if (NeoForge.EVENT_BUS.post(event).isCanceled()) {
+            throw new EventCancelledException(event.getCancelReason());
+        }
     }
 
     @Override
-    public boolean dispatchEditElement(PlatformPlayer player, Element element) {
+    public void dispatchEditElement(PlatformPlayer player, Element element) throws EventCancelledException {
         PlayerEditElementEvent event = new PlayerEditElementEvent(toNative(player), element);
-        return !NeoForge.EVENT_BUS.post(event).isCanceled();
+        if (NeoForge.EVENT_BUS.post(event).isCanceled()) {
+            throw new EventCancelledException(event.getCancelReason());
+        }
     }
 
     @Override
@@ -51,9 +58,11 @@ public class NeoForgeEventDispatcher implements EventDispatcher {
     }
 
     @Override
-    public <T> boolean dispatchEditProperty(PlatformPlayer player, Element element, Property<T> property, T oldValue, T newValue) {
+    public <T> void dispatchEditProperty(PlatformPlayer player, Element element, Property<T> property, T oldValue, T newValue) throws EventCancelledException {
         PlayerEditPropertyEvent<T> event = new PlayerEditPropertyEvent<>(toNative(player), element, property, oldValue, newValue);
-        return !NeoForge.EVENT_BUS.post(event).isCanceled();
+        if (NeoForge.EVENT_BUS.post(event).isCanceled()) {
+            throw new EventCancelledException(event.getCancelReason());
+        }
     }
 
     @Override

@@ -33,3 +33,7 @@
       `Session.getToolHandleFactory()`.
     * Selectable elements implement `createSelector`, which decides how the element is shown in the selection layer.
       `Session.createElementSelector` creates the default selector consisting of a single button.
+* Cancellable events accept a reason which is shown to the player, e.g. `setCancelled(Component)` on Paper,
+  `setCanceled(Component)` on NeoForge or `EventResult.deny(Component)` on Fabric.
+* `RegionPrivilegeChecker.check` returns a `RegionCheckResult` which may contain the message shown to the player.
+  Checkers must not send messages themselves.

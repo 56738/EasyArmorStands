@@ -325,9 +325,7 @@ public class ElementSelectionLayerImpl implements ElementSelectionLayer {
 
     @Override
     public void selectElement(Element element) throws ElementSelectException {
-        if (!accessChecker.canEdit(PlatformTypes.internal(session.getPlayer()), element)) {
-            throw new ElementSelectException(Message.component("easyarmorstands.error.cannot-edit"));
-        }
+        accessChecker.checkEdit(PlatformTypes.internal(session.getPlayer()), element);
 
         Layer layer = element.createLayer(session);
         session.returnToLayer(this);

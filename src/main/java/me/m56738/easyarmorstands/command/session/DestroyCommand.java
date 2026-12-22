@@ -58,15 +58,14 @@ public class DestroyCommand<S> implements CommandDefinition<S> {
         ActionFactory actionFactory = adapter.require(this.actionFactory);
 
         List<ElementDestroyAction> actions = new ArrayList<>();
+        Component error = null;
         for (Element element : selection.elements()) {
-            if (!accessChecker.canDestroy(player, element)) {
-                continue;
-            }
-
             ElementDestroyAction action = actionFactory.destroy(element);
             try {
+                accessChecker.checkDestroy(player, element);
                 element.destroy();
             } catch (ElementDestroyException e) {
+                error = e.getReason();
                 continue;
             }
             actions.add(action);
@@ -79,6 +78,8 @@ public class DestroyCommand<S> implements CommandDefinition<S> {
             source.sendMessage(Message.success("easyarmorstands.success.entity-destroyed.multiple", Component.text(count)));
         } else if (count == 1) {
             source.sendMessage(Message.success("easyarmorstands.success.entity-destroyed"));
+        } else if (error != null) {
+            source.sendMessage(Message.error(error));
         } else {
             source.sendMessage(Message.error("easyarmorstands.error.destroy-unsupported"));
         }

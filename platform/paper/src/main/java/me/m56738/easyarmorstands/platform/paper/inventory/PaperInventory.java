@@ -1,8 +1,9 @@
 package me.m56738.easyarmorstands.platform.paper.inventory;
 
 import me.m56738.easyarmorstands.platform.api.inventory.ItemStack;
+import me.m56738.easyarmorstands.platform.inventory.InventoryFactory;
+import me.m56738.easyarmorstands.platform.inventory.InventoryHandler;
 import me.m56738.easyarmorstands.platform.inventory.PlatformInventory;
-import me.m56738.easyarmorstands.platform.inventory.PlatformInventoryHolder;
 import me.m56738.easyarmorstands.platform.inventory.PlatformItemStack;
 import org.jspecify.annotations.Nullable;
 
@@ -17,9 +18,14 @@ public interface PaperInventory extends PlatformInventory {
         return ((PaperInventory) inventory).getNative();
     }
 
-    @Override
-    default @Nullable PlatformInventoryHolder getHolder() {
-        return PaperInventoryHolder.fromNativeNullable(getNative().getHolder(false));
+    /**
+     * The handler passed to {@link InventoryFactory#createInventory}, or null if the inventory wasn't created by it.
+     */
+    default @Nullable InventoryHandler getHandler() {
+        if (getNative().getHolder(false) instanceof PaperInventoryHolderWrapper(InventoryHandler handler)) {
+            return handler;
+        }
+        return null;
     }
 
     @Override

@@ -5,6 +5,6 @@ import me.m56738.easyarmorstands.addon.paper.api.RegionAddon;
 
 public class WorldGuardAddon extends RegionAddon {
     public WorldGuardAddon(PaperAddonContext context) {
-        super(context, () -> new WorldGuardPrivilegeChecker(context.messageFormatter()));
+        super(context, WorldGuardPrivilegeChecker::new);
     }
 }

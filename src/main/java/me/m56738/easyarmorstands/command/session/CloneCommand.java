@@ -66,30 +66,31 @@ public class CloneCommand<S> implements CommandDefinition<S> {
         ActionFactory actionFactory = adapter.require(this.actionFactory);
 
         List<Element> clones = new ArrayList<>();
+        Component error = null;
         for (Element element : selection.elements()) {
             ElementType type = element.getType();
             PropertyContainer properties = ImmutablePropertyContainer.of(element.getProperties());
-            if (accessChecker.canSpawn(player, type, properties)) {
-                Element clone;
+            Element clone;
+            try {
+                accessChecker.checkSpawn(player, type, properties);
                 if (element instanceof EntityElement<?> entityElement && player.hasPermission(Permissions.COPY_ENTITY)) {
                     clone = cloneEntity(entityElement);
                 } else {
-                    try {
-                        clone = type.spawn(properties);
-                    } catch (ElementSpawnException e) {
-                        clone = null;
-                    }
+                    clone = type.spawn(properties);
                 }
-                if (clone != null) {
-                    clones.add(clone);
-                }
+            } catch (ElementSpawnException e) {
+                error = e.getReason();
+                continue;
+            }
+            if (clone != null) {
+                clones.add(clone);
             }
         }
 
         int count = clones.size();
         Component description;
         if (count == 0) {
-            source.sendMessage(Message.error("easyarmorstands.error.cannot-clone"));
+            source.sendMessage(Message.error(error != null ? error : Message.component("easyarmorstands.error.cannot-clone")));
             return 0;
         } else if (count == 1) {
             source.sendMessage(Message.success("easyarmorstands.success.entity-cloned"));

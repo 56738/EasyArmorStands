@@ -1,8 +1,9 @@
 package me.m56738.easyarmorstands.platform.modded.inventory;
 
 import me.m56738.easyarmorstands.platform.api.inventory.ItemStack;
+import me.m56738.easyarmorstands.platform.inventory.InventoryFactory;
+import me.m56738.easyarmorstands.platform.inventory.InventoryHandler;
 import me.m56738.easyarmorstands.platform.inventory.PlatformInventory;
-import me.m56738.easyarmorstands.platform.inventory.PlatformInventoryHolder;
 import me.m56738.easyarmorstands.platform.inventory.PlatformItemStack;
 import me.m56738.easyarmorstands.platform.modded.ModdedPlatformHolder;
 import net.kyori.adventure.text.Component;
@@ -18,8 +19,10 @@ public interface ModdedInventory extends PlatformInventory, ModdedPlatformHolder
         return ((ModdedInventory) inventory).getNative();
     }
 
-    @Override
-    default @Nullable PlatformInventoryHolder getHolder() {
+    /**
+     * The handler passed to {@link InventoryFactory#createInventory}, or null if the inventory wasn't created by it.
+     */
+    default @Nullable InventoryHandler getHandler() {
         return null;
     }
 

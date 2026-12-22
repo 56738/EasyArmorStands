@@ -5,6 +5,6 @@ import me.m56738.easyarmorstands.addon.paper.api.RegionAddon;
 
 public class GriefPreventionAddon extends RegionAddon {
     public GriefPreventionAddon(PaperAddonContext context) {
-        super(context, () -> new GriefPreventionPrivilegeChecker(context.messageFormatter()));
+        super(context, GriefPreventionPrivilegeChecker::new);
     }
 }

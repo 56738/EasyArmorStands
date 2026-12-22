@@ -1,7 +1,6 @@
 package me.m56738.easyarmorstands.addon.huskclaims;
 
-import me.m56738.easyarmorstands.api.element.Element;
-import me.m56738.easyarmorstands.api.property.PropertyContainer;
+import me.m56738.easyarmorstands.paper.api.region.RegionCheckResult;
 import me.m56738.easyarmorstands.paper.api.region.RegionPrivilegeChecker;
 import net.william278.huskclaims.api.BukkitHuskClaimsAPI;
 import net.william278.huskclaims.libraries.cloplib.operation.Operation;
@@ -21,34 +20,21 @@ public class HuskClaimsPrivilegeChecker implements RegionPrivilegeChecker {
     }
 
     @Override
-    public boolean isAllowed(Player player, Location location) {
-        return isAllowed(player, location, true);
+    public RegionCheckResult check(Player player, Location location) {
+        return isAllowed(player, location) ? RegionCheckResult.allow() : RegionCheckResult.deny();
     }
 
-    @Override
-    public boolean isAllowed(Player player, Location location, boolean silent) {
+    private boolean isAllowed(Player player, Location location) {
         return api.isOperationAllowed(Operation.of(
                 api.getOnlineUser(player),
                 operationType,
                 api.getPosition(location),
-                silent
+                true
         ));
     }
 
     @Override
     public boolean canBypass(Player player) {
         return player.hasPermission(BYPASS_PERMISSION);
-    }
-
-    @Override
-    public void sendSpawnError(Player player, PropertyContainer properties) {
-    }
-
-    @Override
-    public void sendDestroyError(Player player, Element element) {
-    }
-
-    @Override
-    public void sendEditError(Player player, Element element) {
     }
 }

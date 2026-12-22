@@ -51,7 +51,9 @@ abstract class ElementPresenceAction implements Action {
 
     protected boolean create(PlatformPlayer player) {
         ElementType type = reference.getType();
-        if (!accessChecker.canSpawn(player, type, properties)) {
+        try {
+            accessChecker.checkSpawn(player, type, properties);
+        } catch (ElementSpawnException e) {
             return false;
         }
 
@@ -87,11 +89,8 @@ abstract class ElementPresenceAction implements Action {
             return false;
         }
 
-        if (!accessChecker.canDestroy(player, element)) {
-            return false;
-        }
-
         try {
+            accessChecker.checkDestroy(player, element);
             element.destroy();
         } catch (ElementDestroyException e) {
             return false;
