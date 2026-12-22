@@ -7,24 +7,24 @@ import me.m56738.easyarmorstands.api.element.ElementSelector;
 
 /**
  * Shows the position and the parts of the armor stand as separate buttons, which open their layers directly.
- * In group mode, the whole armor stand is shown as a single button instead.
+ * In multi-select mode, the whole armor stand is shown as a single button instead.
  */
 public class ArmorStandSelector implements ElementSelector {
     private static final ScopeKey BUTTONS_SCOPE = ScopeKey.unique("armor stand buttons");
-    private static final ScopeKey GROUP_SCOPE = ScopeKey.unique("armor stand group button");
+    private static final ScopeKey MULTI_SELECT_SCOPE = ScopeKey.unique("armor stand multi-select button");
     private final ArmorStandButtons buttons;
-    private final Button groupButton;
+    private final Button multiSelectButton;
 
-    public ArmorStandSelector(ArmorStandButtons buttons, Button groupButton) {
+    public ArmorStandSelector(ArmorStandButtons buttons, Button multiSelectButton) {
         this.buttons = buttons;
-        this.groupButton = groupButton;
+        this.multiSelectButton = multiSelectButton;
     }
 
     @Override
     public void update(ElementSelectionContext context) {
-        // Separate scopes, so the group button and the other buttons don't take over each other's shapes
-        if (context.isGroupMode()) {
-            context.scope(GROUP_SCOPE, () -> context.button(groupButton, context.getGroupHandler()));
+        // Separate scopes, so the multi-select button and the other buttons don't take over each other's shapes
+        if (context.isMultiSelectMode()) {
+            context.scope(MULTI_SELECT_SCOPE, () -> context.button(multiSelectButton, context.getMultiSelectHandler()));
         } else {
             context.scope(BUTTONS_SCOPE, () -> buttons.update(context));
         }

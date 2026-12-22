@@ -87,19 +87,19 @@ Use `/eas brightness` to set a custom brightness (light level) of a display enti
 
 FancyHolograms holograms can be moved and scaled using EasyArmorStands.
 
-## Group selection
+## Multi-select
 
-Hold Shift while right-clicking an entity to add it to your group selection.
-After selecting the entities you want to edit, right-click anywhere without holding Shift to begin editing the group.
+Hold Shift while right-clicking an entity to add it to your selection.
+After selecting the entities you want to edit, right-click anywhere without holding Shift to begin editing them.
 
-<img alt="Group" src="https://cdn.56738.me/easyarmorstands/group.png" width="50%" />
+<img alt="Multi-select" src="https://cdn.56738.me/easyarmorstands/group.png" width="50%" />
 
 ## Menu
 
 <img alt="Menu" src="https://cdn.56738.me/easyarmorstands/menu2.png" width="50%" align="right" />
 
 The menu can be accessed by pressing F.
-Group selections do not support the menu.
+Multi-selections do not support the menu.
 
 On the bottom left, you can edit the entity equipment slots (armor, held items).
 

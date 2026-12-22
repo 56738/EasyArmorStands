@@ -25,6 +25,9 @@ public class Transformations {
                         .addAction(path("message", "server-side-translation"), TransformAction.remove())
                         .addAction(path("editor", "menu"), TransformAction.remove())
                         .build())
+                .addVersion(5, ConfigurationTransformation.builder()
+                        .addAction(path("editor", "selection", "group"), (p, v) -> new Object[]{"editor", "selection", "multiple"})
+                        .build())
                 .build();
     }
 

@@ -9,13 +9,13 @@ import org.jetbrains.annotations.ApiStatus;
 @ApiStatus.NonExtendable
 public interface ElementSelectionContext extends InteractiveDrawContext {
     /**
-     * Whether the player is selecting a group of elements instead of a single element.
-     * Use {@link #getGroupHandler()} for the element's button while this is true.
+     * Whether the player is selecting multiple elements instead of a single element.
+     * Use {@link #getMultiSelectHandler()} for the element's button while this is true.
      */
-    boolean isGroupMode();
+    boolean isMultiSelectMode();
 
     /**
-     * Adds the element to the group or removes it.
+     * Adds the element to the multi-selection or removes it.
      */
-    ButtonHandler getGroupHandler();
+    ButtonHandler getMultiSelectHandler();
 }

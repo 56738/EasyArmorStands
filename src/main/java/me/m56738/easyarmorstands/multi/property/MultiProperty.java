@@ -1,4 +1,4 @@
-package me.m56738.easyarmorstands.group.property;
+package me.m56738.easyarmorstands.multi.property;
 
 import me.m56738.easyarmorstands.api.property.PendingChange;
 import me.m56738.easyarmorstands.api.property.Property;
@@ -12,11 +12,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
-public class GroupProperty<T> implements Property<T> {
+public class MultiProperty<T> implements Property<T> {
     private final PropertyType<T> type;
     private final List<Property<T>> properties = new ArrayList<>();
 
-    public GroupProperty(PropertyType<T> type) {
+    public MultiProperty(PropertyType<T> type) {
         this.type = type;
     }
 
@@ -89,7 +89,7 @@ public class GroupProperty<T> implements Property<T> {
         if (changes.isEmpty() && failure != null) {
             throw failure;
         }
-        return new GroupPendingChange(changes);
+        return new MultiPendingChange(changes);
     }
 
     @Override

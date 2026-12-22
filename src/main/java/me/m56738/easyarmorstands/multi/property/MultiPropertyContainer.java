@@ -1,4 +1,4 @@
-package me.m56738.easyarmorstands.group.property;
+package me.m56738.easyarmorstands.multi.property;
 
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
@@ -14,30 +14,30 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
 
-public class GroupPropertyContainer implements PropertyContainer {
+public class MultiPropertyContainer implements PropertyContainer {
     private final List<PropertyContainer> containers;
 
-    public GroupPropertyContainer(Collection<PropertyContainer> containers) {
+    public MultiPropertyContainer(Collection<PropertyContainer> containers) {
         this.containers = new ArrayList<>(containers);
     }
 
     @SuppressWarnings({"rawtypes", "unchecked"})
     @Override
     public void forEach(Consumer<Property<?>> consumer) {
-        Map<PropertyType, GroupProperty> properties = new LinkedHashMap<>();
+        Map<PropertyType, MultiProperty> properties = new LinkedHashMap<>();
         for (PropertyContainer container : containers) {
             container.forEach(property ->
-                    properties.computeIfAbsent(property.getType(), GroupProperty::new)
+                    properties.computeIfAbsent(property.getType(), MultiProperty::new)
                             .addProperty(property));
         }
-        for (GroupProperty property : properties.values()) {
+        for (MultiProperty property : properties.values()) {
             consumer.accept(property);
         }
     }
 
     @Override
     public @Nullable <T> Property<T> getOrNull(PropertyType<T> type) {
-        GroupProperty<T> property = new GroupProperty<>(type);
+        MultiProperty<T> property = new MultiProperty<>(type);
         for (PropertyContainer container : containers) {
             Property<T> member = container.getOrNull(type);
             if (member != null) {
@@ -69,6 +69,6 @@ public class GroupPropertyContainer implements PropertyContainer {
 
     @Override
     public void commit() {
-        commit(Message.component("easyarmorstands.history.edit-group", Component.text(containers.size())));
+        commit(Message.component("easyarmorstands.history.edit-multiple", Component.text(containers.size())));
     }
 }

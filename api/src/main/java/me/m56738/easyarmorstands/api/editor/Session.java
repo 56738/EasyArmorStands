@@ -80,7 +80,7 @@ public interface Session {
 
     /**
      * Creates a selector which shows a single button. Clicking it opens the element's layer, or adds the element to
-     * the group in group mode.
+     * the multi-selection in multi-select mode.
      */
     ElementSelector createElementSelector(Element element, Button button);
 }

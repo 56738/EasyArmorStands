@@ -1,9 +1,9 @@
-package me.m56738.easyarmorstands.group.tool;
+package me.m56738.easyarmorstands.multi.tool;
 
 import me.m56738.easyarmorstands.api.Axis;
 import me.m56738.easyarmorstands.api.editor.Snapper;
-import me.m56738.easyarmorstands.api.editor.tool.AxisMoveTool;
-import me.m56738.easyarmorstands.api.editor.tool.AxisMoveToolSession;
+import me.m56738.easyarmorstands.api.editor.tool.AxisRotateTool;
+import me.m56738.easyarmorstands.api.editor.tool.AxisRotateToolSession;
 import me.m56738.easyarmorstands.api.editor.tool.ToolContext;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.message.Message;
@@ -15,18 +15,17 @@ import org.jspecify.annotations.Nullable;
 import org.joml.Quaterniondc;
 import org.joml.Vector3dc;
 
-import java.util.ArrayList;
 import java.util.List;
 
-public class GroupAxisMoveTool implements AxisMoveTool {
+public class MultiAxisRotateTool implements AxisRotateTool {
     private final ToolContext context;
     private final Axis axis;
-    private final List<AxisMoveTool> tools;
+    private final List<AxisRotateTool> tools;
 
-    public GroupAxisMoveTool(ToolContext context, Axis axis, List<AxisMoveTool> tools) {
+    public MultiAxisRotateTool(ToolContext context, Axis axis, List<AxisRotateTool> tools) {
         this.context = context;
         this.axis = axis;
-        this.tools = new ArrayList<>(tools);
+        this.tools = tools;
     }
 
     @Override
@@ -45,13 +44,13 @@ public class GroupAxisMoveTool implements AxisMoveTool {
     }
 
     @Override
-    public AxisMoveToolSession start() {
+    public AxisRotateToolSession start() {
         return new SessionImpl();
     }
 
     @Override
     public boolean canUse(Player player) {
-        for (AxisMoveTool tool : tools) {
+        for (AxisRotateTool tool : tools) {
             if (tool.canUse(player)) {
                 return true;
             }
@@ -59,7 +58,7 @@ public class GroupAxisMoveTool implements AxisMoveTool {
         return false;
     }
 
-    private class SessionImpl extends GroupScalarToolSession<AxisMoveToolSession> implements AxisMoveToolSession {
+    private class SessionImpl extends MultiScalarToolSession<AxisRotateToolSession> implements AxisRotateToolSession {
         private double change;
 
         private SessionImpl() {
@@ -69,26 +68,26 @@ public class GroupAxisMoveTool implements AxisMoveTool {
         @Override
         public void setChange(double change) throws ValueChangeException {
             this.change = change;
-            for (AxisMoveToolSession session : sessions) {
+            for (AxisRotateToolSession session : sessions) {
                 session.setChange(change);
             }
         }
 
         @Override
         public double snapChange(double change, Snapper context) {
-            return context.snapOffset(change);
+            return context.snapAngle(change);
         }
 
         @Override
         public @Nullable Component getStatus() {
-            return Component.text(Util.OFFSET_FORMAT.format(change));
+            return Util.formatAngle(change);
         }
 
         @Override
         public @Nullable Component getDescription() {
             Component count = Component.text(sessions.size());
             Component axisName = Component.text(axis.getName(), TextColor.color(axis.getColor()));
-            return Message.component("easyarmorstands.history.group.move-axis", count, axisName);
+            return Message.component("easyarmorstands.history.multiple.rotate-axis", count, axisName);
         }
     }
 }

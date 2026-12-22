@@ -10,11 +10,11 @@ import net.kyori.adventure.text.Component;
 
 public class SelectCommand<S> implements CommandDefinition<S> {
     private final CommandAdapter<S> adapter;
-    private final EntityGroupSelector<S> groupSelector;
+    private final EntitySelectionHandler<S> selectionHandler;
 
-    public SelectCommand(CommandAdapter<S> adapter, EntityGroupSelector<S> groupSelector) {
+    public SelectCommand(CommandAdapter<S> adapter, EntitySelectionHandler<S> selectionHandler) {
         this.adapter = adapter;
-        this.groupSelector = groupSelector;
+        this.selectionHandler = selectionHandler;
     }
 
     @Override
@@ -31,6 +31,6 @@ public class SelectCommand<S> implements CommandDefinition<S> {
     }
 
     private int run(CommandContext<S> context) throws CommandSyntaxException {
-        return groupSelector.select(context, adapter.getEntities(context, "entities"));
+        return selectionHandler.select(context, adapter.getEntities(context, "entities"));
     }
 }

@@ -10,14 +10,14 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.Style;
 
-public class RemoveElementFromGroupInput implements Input {
-    private static final Component NAME = Component.translatable("easyarmorstands.input.select.group.remove");
+public class RemoveFromMultiSelectInput implements Input {
+    private static final Component NAME = Component.translatable("easyarmorstands.input.select.multiple.remove");
     private static final Style STYLE = Style.style(NamedTextColor.RED);
     private final ElementSelectionLayerImpl layer;
     private final ElementDiscoveryEntry discoveryEntry;
     private final Element element;
 
-    public RemoveElementFromGroupInput(ElementSelectionLayerImpl layer, ElementDiscoveryEntry discoveryEntry, Element element) {
+    public RemoveFromMultiSelectInput(ElementSelectionLayerImpl layer, ElementDiscoveryEntry discoveryEntry, Element element) {
         this.layer = layer;
         this.discoveryEntry = discoveryEntry;
         this.element = element;
@@ -45,6 +45,6 @@ public class RemoveElementFromGroupInput implements Input {
 
     @Override
     public void execute(ClickContext context) {
-        layer.removeFromGroup(discoveryEntry, element);
+        layer.removeFromMultiSelect(discoveryEntry, element);
     }
 }

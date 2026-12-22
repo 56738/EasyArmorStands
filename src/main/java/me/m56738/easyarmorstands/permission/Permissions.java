@@ -42,6 +42,9 @@ public class Permissions {
     @Description("Allow destroying entities")
     public static final String DESTROY = "easyarmorstands.destroy";
 
+    @Description("Allow selecting and editing multiple entities at once")
+    public static final String EDIT_MULTIPLE = "easyarmorstands.edit.multiple";
+
     @Description("Allow destroying FancyHolograms holograms")
     public static final String FANCYHOLOGRAMS_DESTROY = "easyarmorstands.fancyholograms.destroy";
 
@@ -62,9 +65,6 @@ public class Permissions {
 
     @Description("Allow bypassing GriefPrevention restrictions")
     public static final String GRIEFPREVENTION_BYPASS = "easyarmorstands.griefprevention.bypass";
-
-    @Description("Allow editing groups of entities")
-    public static final String GROUP = "easyarmorstands.group";
 
     @Description("Allow using the help command")
     public static final String HELP = "easyarmorstands.help";
@@ -133,7 +133,7 @@ public class Permissions {
     public static final String WORLDGUARD_BYPASS = "easyarmorstands.worldguard.bypass";
 
     @Description("Allow using the editor")
-    @Child(GROUP)
+    @Child(EDIT_MULTIPLE)
     @Child(HELP)
     @Child(HISTORY)
     @Child(INFO)

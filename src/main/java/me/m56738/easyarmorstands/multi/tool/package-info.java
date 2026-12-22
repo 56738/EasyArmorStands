@@ -1,4 +1,4 @@
 @NullMarked
-package me.m56738.easyarmorstands.group.property;
+package me.m56738.easyarmorstands.multi.tool;
 
 import org.jspecify.annotations.NullMarked;

@@ -4,13 +4,13 @@ import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.editor.EyeRay;
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.button.Button;
-import me.m56738.easyarmorstands.api.editor.button.ButtonHandlerContext;
 import me.m56738.easyarmorstands.api.editor.button.ButtonFactory;
+import me.m56738.easyarmorstands.api.editor.button.ButtonHandlerContext;
 import me.m56738.easyarmorstands.api.editor.context.ClickContext;
 import me.m56738.easyarmorstands.api.editor.context.ScopeKey;
 import me.m56738.easyarmorstands.api.editor.handle.ToolHandleFactory;
-import me.m56738.easyarmorstands.api.editor.input.InputCategory;
 import me.m56738.easyarmorstands.api.editor.input.Input;
+import me.m56738.easyarmorstands.api.editor.input.InputCategory;
 import me.m56738.easyarmorstands.api.editor.input.InputFactory;
 import me.m56738.easyarmorstands.api.editor.layer.ElementLayer;
 import me.m56738.easyarmorstands.api.editor.layer.Layer;
@@ -20,8 +20,7 @@ import me.m56738.easyarmorstands.api.element.ElementSelector;
 import me.m56738.easyarmorstands.config.EasConfig;
 import me.m56738.easyarmorstands.config.InputHintsConfig;
 import me.m56738.easyarmorstands.editor.layer.ButtonElementSelector;
-import me.m56738.easyarmorstands.group.GroupMember;
-import me.m56738.easyarmorstands.group.layer.GroupRootLayer;
+import me.m56738.easyarmorstands.multi.layer.MultiElementLayer;
 import me.m56738.easyarmorstands.platform.PlatformTypes;
 import me.m56738.easyarmorstands.platform.api.util.Location;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
@@ -40,13 +39,13 @@ import net.kyori.adventure.text.minimessage.tag.Tag;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import net.kyori.adventure.title.Title;
 import net.kyori.adventure.title.TitlePart;
-import org.jspecify.annotations.Nullable;
 import org.jetbrains.annotations.UnmodifiableView;
 import org.joml.Math;
 import org.joml.Matrix4dc;
 import org.joml.Vector2dc;
 import org.joml.Vector3d;
 import org.joml.Vector3dc;
+import org.jspecify.annotations.Nullable;
 
 import java.time.Duration;
 import java.util.ArrayList;
@@ -59,7 +58,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 public final class SessionImpl implements Session {
     private static final Title.Times titleTimes = Title.Times.times(Duration.ZERO, Duration.ofSeconds(2), Duration.ofSeconds(1));
@@ -210,10 +208,10 @@ public final class SessionImpl implements Session {
     }
 
     @Override
-    public Element getElement() {
+    public @Nullable Element getElement() {
         for (Layer layer : layerStack) {
-            if (layer instanceof ElementLayer) {
-                return ((ElementLayer) layer).getElement();
+            if (layer instanceof ElementLayer elementLayer) {
+                return elementLayer.getElement();
             }
         }
         return null;
@@ -222,10 +220,10 @@ public final class SessionImpl implements Session {
     @Override
     public List<Element> getElements() {
         for (Layer layer : layerStack) {
-            if (layer instanceof ElementLayer) {
-                return Collections.singletonList(((ElementLayer) layer).getElement());
-            } else if (layer instanceof GroupRootLayer) {
-                return ((GroupRootLayer) layer).getGroup().getMembers().stream().map(GroupMember::getElement).collect(Collectors.toList());
+            if (layer instanceof ElementLayer elementLayer) {
+                return Collections.singletonList(elementLayer.getElement());
+            } else if (layer instanceof MultiElementLayer multiElementLayer) {
+                return multiElementLayer.getElements();
             }
         }
         return Collections.emptyList();

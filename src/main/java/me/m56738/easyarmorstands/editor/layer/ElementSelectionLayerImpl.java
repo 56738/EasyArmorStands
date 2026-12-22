@@ -19,16 +19,15 @@ import me.m56738.easyarmorstands.api.shape.ShapeColor;
 import me.m56738.easyarmorstands.api.util.BoundingBox;
 import me.m56738.easyarmorstands.config.EditorConfig;
 import me.m56738.easyarmorstands.editor.input.OpenSpawnMenuInput;
-import me.m56738.easyarmorstands.editor.input.selection.AddElementToGroupInput;
-import me.m56738.easyarmorstands.editor.input.selection.ClearGroupSelectionInput;
-import me.m56738.easyarmorstands.editor.input.selection.RemoveElementFromGroupInput;
-import me.m56738.easyarmorstands.editor.input.selection.SelectGroupInput;
+import me.m56738.easyarmorstands.editor.input.selection.AddToMultiSelectInput;
+import me.m56738.easyarmorstands.editor.input.selection.ClearMultiSelectInput;
+import me.m56738.easyarmorstands.editor.input.selection.RemoveFromMultiSelectInput;
+import me.m56738.easyarmorstands.editor.input.selection.SelectMultipleInput;
 import me.m56738.easyarmorstands.editor.input.selection.box.CancelBoxSelectionInput;
 import me.m56738.easyarmorstands.editor.input.selection.box.ConfirmBoxSelectionInput;
 import me.m56738.easyarmorstands.editor.input.selection.box.StartBoxSelectionInput;
 import me.m56738.easyarmorstands.element.ElementAccessChecker;
-import me.m56738.easyarmorstands.group.Group;
-import me.m56738.easyarmorstands.group.layer.GroupRootLayer;
+import me.m56738.easyarmorstands.multi.layer.MultiElementLayer;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.message.MessageStyle;
 import me.m56738.easyarmorstands.permission.Permissions;
@@ -56,19 +55,19 @@ public class ElementSelectionLayerImpl implements ElementSelectionLayer {
     private final Map<ElementDiscoveryEntry, Entry> entries = new HashMap<>();
     private final Component name;
     private final Set<ElementDiscoverySource> sources = new LinkedHashSet<>();
-    private final Map<ElementDiscoveryEntry, Element> groupMembers = new LinkedHashMap<>();
+    private final Map<ElementDiscoveryEntry, Element> multiSelectMembers = new LinkedHashMap<>();
     private final Map<ElementDiscoveryEntry, Element> selectionBoxMembers = new LinkedHashMap<>();
     private final Vector3d selectionBoxOrigin = new Vector3d();
     private final double selectionCursorOffset = 2.0;
     private final OpenSpawnMenuInput openSpawnMenuInput;
-    private final boolean allowGroups;
+    private final boolean allowMultiSelect;
     private final boolean allowSpawn;
     private @Nullable BoundingBox selectionBox;
     private boolean selectionBoxEditing;
     private double range;
     private double boxSizeLimit;
     private int buttonLimit;
-    private int groupLimit;
+    private int multiSelectLimit;
     private int buttonCount;
 
     public ElementSelectionLayerImpl(EasyArmorStandsCommon eas, Session session) {
@@ -77,14 +76,14 @@ public class ElementSelectionLayerImpl implements ElementSelectionLayer {
         this.propertyContainerFactory = eas.getPropertyContainerFactory();
         this.name = Message.component("easyarmorstands.node.select-entity");
         this.openSpawnMenuInput = new OpenSpawnMenuInput(eas, session);
-        this.allowGroups = PlatformTypes.internal(session.getPlayer()).hasPermission(Permissions.GROUP);
+        this.allowMultiSelect = PlatformTypes.internal(session.getPlayer()).hasPermission(Permissions.EDIT_MULTIPLE);
         this.allowSpawn = PlatformTypes.internal(session.getPlayer()).hasPermission(Permissions.SPAWN);
 
         EditorConfig config = eas.getConfiguration().editor;
         this.range = config.selection.range;
-        this.boxSizeLimit = config.selection.group.range;
+        this.boxSizeLimit = config.selection.multiple.range;
         this.buttonLimit = config.discovery.limit;
-        this.groupLimit = config.selection.group.limit;
+        this.multiSelectLimit = config.selection.multiple.limit;
     }
 
     @Override
@@ -120,7 +119,7 @@ public class ElementSelectionLayerImpl implements ElementSelectionLayer {
 
     public void finishBoxSelection() {
         selectionBoxEditing = false;
-        groupMembers.putAll(selectionBoxMembers);
+        multiSelectMembers.putAll(selectionBoxMembers);
         selectionBoxMembers.clear();
         // keep box visible
     }
@@ -134,16 +133,16 @@ public class ElementSelectionLayerImpl implements ElementSelectionLayer {
         selectionBoxMembers.clear();
     }
 
-    public void clearGroupSelection() {
-        groupMembers.clear();
+    public void clearMultiSelect() {
+        multiSelectMembers.clear();
     }
 
-    public void addToGroup(ElementDiscoveryEntry discoveryEntry, Element element) {
-        groupMembers.put(discoveryEntry, element);
+    public void addToMultiSelect(ElementDiscoveryEntry discoveryEntry, Element element) {
+        multiSelectMembers.put(discoveryEntry, element);
     }
 
-    public void removeFromGroup(ElementDiscoveryEntry discoveryEntry, Element element) {
-        groupMembers.remove(discoveryEntry, element);
+    public void removeFromMultiSelect(ElementDiscoveryEntry discoveryEntry, Element element) {
+        multiSelectMembers.remove(discoveryEntry, element);
     }
 
     private BoundingBox getDiscoveryBox(EyeRay eyeRay) {
@@ -177,7 +176,7 @@ public class ElementSelectionLayerImpl implements ElementSelectionLayer {
         EyeRay eyeRay = session.getEyeRay();
         BoundingBox box = getDiscoveryBox(eyeRay);
 
-        Set<ElementDiscoveryEntry> foundEntries = new HashSet<>(groupMembers.keySet());
+        Set<ElementDiscoveryEntry> foundEntries = new HashSet<>(multiSelectMembers.keySet());
         for (ElementDiscoverySource source : sources) {
             source.discover(eyeRay.world(), box, foundEntries::add);
         }
@@ -205,23 +204,23 @@ public class ElementSelectionLayerImpl implements ElementSelectionLayer {
                 if (entry instanceof ElementEntry elementEntry) {
                     Element element = elementEntry.element;
                     if (element.getBoundingBox().overlaps(selectionBox)) {
-                        if (groupMembers.size() + selectionBoxMembers.size() < groupLimit) {
+                        if (multiSelectMembers.size() + selectionBoxMembers.size() < multiSelectLimit) {
                             selectionBoxMembers.putIfAbsent(entry.discoveryEntry, element);
                         } else {
                             break;
                         }
-                        groupMembers.remove(entry.discoveryEntry);
+                        multiSelectMembers.remove(entry.discoveryEntry);
                     }
                 }
             }
             if (!selectionBoxEditing) {
-                // already confirmed the box, add contained entities to the group
-                groupMembers.putAll(selectionBoxMembers);
+                // already confirmed the box, add contained entities to the multi-selection
+                multiSelectMembers.putAll(selectionBoxMembers);
                 selectionBoxMembers.clear();
             }
         }
 
-        groupMembers.values().removeIf(e -> !e.isValid());
+        multiSelectMembers.values().removeIf(e -> !e.isValid());
 
         if (selectionBox != null) {
             context.box()
@@ -232,53 +231,53 @@ public class ElementSelectionLayerImpl implements ElementSelectionLayer {
         if (selectionBoxEditing) {
             context.input(new ConfirmBoxSelectionInput(this));
         }
-        if (!groupMembers.isEmpty()) {
-            context.input(new SelectGroupInput(propertyContainerFactory, session, groupMembers.values()));
+        if (!multiSelectMembers.isEmpty()) {
+            context.input(new SelectMultipleInput(this, session, multiSelectMembers.values()));
         }
 
-        boolean groupMode = isGroupMode();
+        boolean multiSelectMode = isMultiSelectMode();
         for (Entry entry : entries.values()) {
             // Elements appear and disappear, so keep the buttons of each element in their own scope
-            context.scope(entry.key, () -> entry.update(context, groupMode));
+            context.scope(entry.key, () -> entry.update(context, multiSelectMode));
         }
 
         if (selectionBox != null) {
             context.input(new CancelBoxSelectionInput(this));
         }
-        if (!groupMembers.isEmpty()) {
-            context.input(new ClearGroupSelectionInput(this));
+        if (!multiSelectMembers.isEmpty()) {
+            context.input(new ClearMultiSelectInput(this));
         }
-        if (groupMembers.isEmpty() && selectionBox == null && allowSpawn) {
+        if (multiSelectMembers.isEmpty() && selectionBox == null && allowSpawn) {
             context.input(openSpawnMenuInput);
         }
-        if (selectionBox == null && allowGroups) {
+        if (selectionBox == null && allowMultiSelect) {
             context.input(new StartBoxSelectionInput(this));
         }
 
-        int groupSize = groupMembers.size() + selectionBoxMembers.size();
-        if (groupSize == 0) {
+        int multiSelectSize = multiSelectMembers.size() + selectionBoxMembers.size();
+        if (multiSelectSize == 0) {
             if (isButtonLimitReached()) {
                 context.actionBar(Message.error("easyarmorstands.node.select-entity.limit-reached"));
             } else {
                 context.actionBar(name);
             }
-        } else if (groupSize == 1) {
-            context.actionBar(Message.component("easyarmorstands.node.group-selected.single"));
+        } else if (multiSelectSize == 1) {
+            context.actionBar(Message.component("easyarmorstands.node.selected-entity"));
         } else {
-            Component status = Message.component("easyarmorstands.node.group-selected", Component.text(groupSize));
-            if (groupSize >= groupLimit) {
+            Component status = Message.component("easyarmorstands.node.selected-entities", Component.text(multiSelectSize));
+            if (multiSelectSize >= multiSelectLimit) {
                 status = Message.format(MessageStyle.ERROR, status);
             }
             context.actionBar(status);
         }
     }
 
-    private boolean isGroupMode() {
-        if (!allowGroups) {
+    private boolean isMultiSelectMode() {
+        if (!allowMultiSelect) {
             return false;
         }
         return selectionBox != null
-                || !groupMembers.isEmpty()
+                || !multiSelectMembers.isEmpty()
                 || PlatformTypes.internal(session.getPlayer()).isSneaking();
     }
 
@@ -339,18 +338,18 @@ public class ElementSelectionLayerImpl implements ElementSelectionLayer {
             return;
         }
 
-        Group group = new Group(propertyContainerFactory, session);
+        List<Element> editable = new ArrayList<>(elements.size());
         for (Element element : elements) {
             if (accessChecker.canEdit(PlatformTypes.internal(session.getPlayer()), element)) {
-                group.addMember(element);
+                editable.add(element);
             }
         }
-        if (!group.isValid()) {
+        if (editable.isEmpty()) {
             throw new ElementSelectException(Message.component("easyarmorstands.error.cannot-edit"));
         }
 
         session.returnToLayer(this);
-        session.pushLayer(new GroupRootLayer(group));
+        session.pushLayer(new MultiElementLayer(session, propertyContainerFactory, editable));
     }
 
     private static class Entry {
@@ -361,39 +360,39 @@ public class ElementSelectionLayerImpl implements ElementSelectionLayer {
             this.discoveryEntry = discoveryEntry;
         }
 
-        public void update(LayerContext context, boolean groupMode) {
+        public void update(LayerContext context, boolean multiSelectMode) {
         }
     }
 
     private class ElementEntry extends Entry {
         private final Element element;
         private final ElementSelector selector;
-        private final ButtonHandler groupHandler;
+        private final ButtonHandler multiSelectHandler;
 
         private ElementEntry(ElementDiscoveryEntry discoveryEntry, Element element) {
             super(discoveryEntry);
             this.element = element;
             this.selector = element.createSelector(session);
-            this.groupHandler = new GroupButtonHandler(discoveryEntry, element);
+            this.multiSelectHandler = new MultiSelectButtonHandler(discoveryEntry, element);
         }
 
         @Override
-        public void update(LayerContext context, boolean groupMode) {
-            selector.update(new ElementSelectionContextImpl(context, groupMode, groupHandler));
+        public void update(LayerContext context, boolean multiSelectMode) {
+            selector.update(new ElementSelectionContextImpl(context, multiSelectMode, multiSelectHandler));
         }
     }
 
-    private class GroupButtonHandler implements ButtonHandler {
+    private class MultiSelectButtonHandler implements ButtonHandler {
         private final ElementDiscoveryEntry entry;
         private final Element element;
-        private final AddElementToGroupInput addToGroupInput;
-        private final RemoveElementFromGroupInput removeFromGroupInput;
+        private final AddToMultiSelectInput addToMultiSelectInput;
+        private final RemoveFromMultiSelectInput removeFromMultiSelectInput;
 
-        private GroupButtonHandler(ElementDiscoveryEntry entry, Element element) {
+        private MultiSelectButtonHandler(ElementDiscoveryEntry entry, Element element) {
             this.entry = entry;
             this.element = element;
-            this.addToGroupInput = new AddElementToGroupInput(ElementSelectionLayerImpl.this, entry, element);
-            this.removeFromGroupInput = new RemoveElementFromGroupInput(ElementSelectionLayerImpl.this, entry, element);
+            this.addToMultiSelectInput = new AddToMultiSelectInput(ElementSelectionLayerImpl.this, entry, element);
+            this.removeFromMultiSelectInput = new RemoveFromMultiSelectInput(ElementSelectionLayerImpl.this, entry, element);
         }
 
         @Override
@@ -401,12 +400,12 @@ public class ElementSelectionLayerImpl implements ElementSelectionLayer {
             if (selectionBoxEditing) {
                 return;
             }
-            if (!groupMembers.containsKey(entry)) {
-                if (groupMembers.size() < groupLimit) {
-                    context.addInput(addToGroupInput);
+            if (!multiSelectMembers.containsKey(entry)) {
+                if (multiSelectMembers.size() < multiSelectLimit) {
+                    context.addInput(addToMultiSelectInput);
                 }
             } else {
-                context.addInput(removeFromGroupInput);
+                context.addInput(removeFromMultiSelectInput);
             }
         }
 
@@ -417,7 +416,7 @@ public class ElementSelectionLayerImpl implements ElementSelectionLayer {
 
         @Override
         public boolean isSelected() {
-            return groupMembers.containsKey(entry) || selectionBoxMembers.containsKey(entry);
+            return multiSelectMembers.containsKey(entry) || selectionBoxMembers.containsKey(entry);
         }
     }
 }

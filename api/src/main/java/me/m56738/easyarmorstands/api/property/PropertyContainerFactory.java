@@ -22,7 +22,7 @@ public interface PropertyContainerFactory {
     PropertyContainer create(Element element, Player player);
 
     /**
-     * Returns the properties of a group of elements, with permission checks and history tracking.
+     * Returns the properties of multiple elements, with permission checks and history tracking.
      * <p>
      * Changes will be performed immediately (if allowed).
      * Call {@link PropertyContainer#commit()} to persist changes into the history.

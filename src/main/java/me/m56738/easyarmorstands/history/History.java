@@ -2,7 +2,7 @@ package me.m56738.easyarmorstands.history;
 
 import me.m56738.easyarmorstands.history.action.Action;
 import me.m56738.easyarmorstands.history.action.ActionFactory;
-import me.m56738.easyarmorstands.history.action.GroupAction;
+import me.m56738.easyarmorstands.history.action.CompositeAction;
 import net.kyori.adventure.text.Component;
 import org.jspecify.annotations.Nullable;
 
@@ -43,7 +43,7 @@ public class History {
         if (actions.size() == 1) {
             push(actions.get(0));
         } else if (actions.size() > 1) {
-            push(new GroupAction(actions, description));
+            push(new CompositeAction(actions, description));
         }
     }
 

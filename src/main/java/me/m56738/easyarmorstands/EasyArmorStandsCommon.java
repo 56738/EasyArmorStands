@@ -33,7 +33,7 @@ import me.m56738.easyarmorstands.command.session.CloneCommand;
 import me.m56738.easyarmorstands.command.session.CopyCommand;
 import me.m56738.easyarmorstands.command.session.DescriptionCommand;
 import me.m56738.easyarmorstands.command.session.DestroyCommand;
-import me.m56738.easyarmorstands.command.session.EntityGroupSelector;
+import me.m56738.easyarmorstands.command.session.EntitySelectionHandler;
 import me.m56738.easyarmorstands.command.session.GlowCommand;
 import me.m56738.easyarmorstands.command.session.InfoCommand;
 import me.m56738.easyarmorstands.command.session.NameCommand;
@@ -221,16 +221,15 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
         builder.register(new YawCommand<>(adapter, resolver));
         builder.register(new PitchCommand<>(adapter, resolver));
         builder.register(new BlockCommand<>(adapter, resolver, holder.map(EasyArmorStandsCommon::getPropertyTypeRegistry)));
-        EntityGroupSelector<S> groupSelector = new EntityGroupSelector<>(adapter, resolver,
+        EntitySelectionHandler<S> selectionHandler = new EntitySelectionHandler<>(adapter, resolver,
                 holder.map(EasyArmorStandsCommon::elementAccessChecker),
                 holder.map(EasyArmorStandsCommon::getEntityElementResolver),
-                holder.map(EasyArmorStandsCommon::getConfiguration),
-                holder.map(EasyArmorStandsCommon::getPropertyContainerFactory));
+                holder.map(EasyArmorStandsCommon::getConfiguration));
         builder.register(new TagCommand<>(adapter, resolver,
                 holder.map(EasyArmorStandsCommon::elementAccessChecker),
                 holder.map(EasyArmorStandsCommon::getEntityElementResolver),
-                groupSelector));
-        builder.register(new SelectCommand<>(adapter, groupSelector));
+                selectionHandler));
+        builder.register(new SelectCommand<>(adapter, selectionHandler));
         builder.register(new CloneCommand<>(adapter, resolver,
                 holder.map(EasyArmorStandsCommon::elementAccessChecker),
                 holder.map(EasyArmorStandsCommon::historyManager),

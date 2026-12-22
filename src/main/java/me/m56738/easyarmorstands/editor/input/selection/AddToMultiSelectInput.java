@@ -10,14 +10,14 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.Style;
 
-public class AddElementToGroupInput implements Input {
-    private static final Component NAME = Component.translatable("easyarmorstands.input.select.group.add");
+public class AddToMultiSelectInput implements Input {
+    private static final Component NAME = Component.translatable("easyarmorstands.input.select.multiple.add");
     private static final Style STYLE = Style.style(NamedTextColor.GREEN);
     private final ElementSelectionLayerImpl layer;
     private final ElementDiscoveryEntry discoveryEntry;
     private final Element element;
 
-    public AddElementToGroupInput(ElementSelectionLayerImpl layer, ElementDiscoveryEntry discoveryEntry, Element element) {
+    public AddToMultiSelectInput(ElementSelectionLayerImpl layer, ElementDiscoveryEntry discoveryEntry, Element element) {
         this.layer = layer;
         this.discoveryEntry = discoveryEntry;
         this.element = element;
@@ -45,6 +45,6 @@ public class AddElementToGroupInput implements Input {
 
     @Override
     public void execute(ClickContext context) {
-        layer.addToGroup(discoveryEntry, element);
+        layer.addToMultiSelect(discoveryEntry, element);
     }
 }

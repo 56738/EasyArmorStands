@@ -36,14 +36,14 @@ public class TagCommand<S> implements CommandDefinition<S> {
     private final SelectionResolver<S> selectionResolver;
     private final Reference<ElementAccessChecker> accessChecker;
     private final Reference<EntityElementResolver> entityElementResolver;
-    private final EntityGroupSelector<S> groupSelector;
+    private final EntitySelectionHandler<S> selectionHandler;
 
-    public TagCommand(CommandAdapter<S> adapter, SelectionResolver<S> selectionResolver, Reference<ElementAccessChecker> accessChecker, Reference<EntityElementResolver> entityElementResolver, EntityGroupSelector<S> groupSelector) {
+    public TagCommand(CommandAdapter<S> adapter, SelectionResolver<S> selectionResolver, Reference<ElementAccessChecker> accessChecker, Reference<EntityElementResolver> entityElementResolver, EntitySelectionHandler<S> selectionHandler) {
         this.adapter = adapter;
         this.selectionResolver = selectionResolver;
         this.accessChecker = accessChecker;
         this.entityElementResolver = entityElementResolver;
-        this.groupSelector = groupSelector;
+        this.selectionHandler = selectionHandler;
     }
 
     @Override
@@ -170,7 +170,7 @@ public class TagCommand<S> implements CommandDefinition<S> {
                 entities.add(entity);
             }
         }
-        return groupSelector.select(context, entities);
+        return selectionHandler.select(context, entities);
     }
 
     private CompletableFuture<Suggestions> suggestDiscoverableTags(CommandSource source, CommandContext<?> context, SuggestionsBuilder builder) {

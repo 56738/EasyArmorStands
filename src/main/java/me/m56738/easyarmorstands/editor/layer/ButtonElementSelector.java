@@ -22,7 +22,7 @@ public class ButtonElementSelector implements ElementSelector {
 
     @Override
     public void update(ElementSelectionContext context) {
-        context.button(button, context.isGroupMode() ? context.getGroupHandler() : selectHandler);
+        context.button(button, context.isMultiSelectMode() ? context.getMultiSelectHandler() : selectHandler);
     }
 
     private record SelectHandler(Element element, Input selectInput) implements ButtonHandler {

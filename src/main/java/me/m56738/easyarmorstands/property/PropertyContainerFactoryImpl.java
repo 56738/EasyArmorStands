@@ -5,7 +5,7 @@ import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.api.property.PropertyContainerFactory;
 import me.m56738.easyarmorstands.api.property.PropertyRegistry;
-import me.m56738.easyarmorstands.group.property.GroupPropertyContainer;
+import me.m56738.easyarmorstands.multi.property.MultiPropertyContainer;
 import me.m56738.easyarmorstands.platform.PlatformTypes;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
 
@@ -34,7 +34,7 @@ public class PropertyContainerFactoryImpl implements PropertyContainerFactory {
         if (containers.size() == 1) {
             return containers.getFirst();
         } else {
-            return new GroupPropertyContainer(containers);
+            return new MultiPropertyContainer(containers);
         }
     }
 

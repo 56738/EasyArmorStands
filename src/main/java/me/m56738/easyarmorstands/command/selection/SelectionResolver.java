@@ -57,7 +57,7 @@ public class SelectionResolver<S> {
     public Element element(CommandSource source) throws CommandSyntaxException {
         ElementSelection selection = selection(source);
         if (selection.elements().size() != 1) {
-            throw adapter.createException(Component.translatable("easyarmorstands.error.group-selected"));
+            throw adapter.createException(Component.translatable("easyarmorstands.error.multiple-selected"));
         }
         return selection.elements().iterator().next();
     }

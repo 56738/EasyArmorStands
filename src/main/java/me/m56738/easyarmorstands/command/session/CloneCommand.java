@@ -97,7 +97,7 @@ public class CloneCommand<S> implements CommandDefinition<S> {
             description = Message.component("easyarmorstands.history.clone-element");
         } else {
             source.sendMessage(Message.success("easyarmorstands.success.entity-cloned.multiple", Component.text(count)));
-            description = Message.component("easyarmorstands.history.clone-group");
+            description = Message.component("easyarmorstands.history.clone-multiple");
         }
 
         List<ElementCreateAction> actions = new ArrayList<>();

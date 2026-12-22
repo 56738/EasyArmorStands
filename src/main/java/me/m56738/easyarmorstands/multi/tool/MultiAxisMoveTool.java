@@ -1,28 +1,31 @@
-package me.m56738.easyarmorstands.group.tool;
+package me.m56738.easyarmorstands.multi.tool;
 
+import me.m56738.easyarmorstands.api.Axis;
 import me.m56738.easyarmorstands.api.editor.Snapper;
-import me.m56738.easyarmorstands.api.editor.tool.MoveTool;
-import me.m56738.easyarmorstands.api.editor.tool.MoveToolSession;
+import me.m56738.easyarmorstands.api.editor.tool.AxisMoveTool;
+import me.m56738.easyarmorstands.api.editor.tool.AxisMoveToolSession;
 import me.m56738.easyarmorstands.api.editor.tool.ToolContext;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
 import me.m56738.easyarmorstands.util.Util;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.TextColor;
 import org.jspecify.annotations.Nullable;
 import org.joml.Quaterniondc;
-import org.joml.Vector3d;
 import org.joml.Vector3dc;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class GroupMoveTool implements MoveTool {
+public class MultiAxisMoveTool implements AxisMoveTool {
     private final ToolContext context;
-    private final List<MoveTool> tools;
+    private final Axis axis;
+    private final List<AxisMoveTool> tools;
 
-    public GroupMoveTool(ToolContext context, List<MoveTool> tools) {
+    public MultiAxisMoveTool(ToolContext context, Axis axis, List<AxisMoveTool> tools) {
         this.context = context;
+        this.axis = axis;
         this.tools = new ArrayList<>(tools);
     }
 
@@ -37,13 +40,18 @@ public class GroupMoveTool implements MoveTool {
     }
 
     @Override
-    public MoveToolSession start() {
+    public Axis getAxis() {
+        return axis;
+    }
+
+    @Override
+    public AxisMoveToolSession start() {
         return new SessionImpl();
     }
 
     @Override
     public boolean canUse(Player player) {
-        for (MoveTool tool : tools) {
+        for (AxisMoveTool tool : tools) {
             if (tool.canUse(player)) {
                 return true;
             }
@@ -51,49 +59,36 @@ public class GroupMoveTool implements MoveTool {
         return false;
     }
 
-    private class SessionImpl extends GroupToolSession<MoveToolSession> implements MoveToolSession {
-        private final Vector3dc originalPosition;
-        private final Vector3d offset = new Vector3d();
+    private class SessionImpl extends MultiScalarToolSession<AxisMoveToolSession> implements AxisMoveToolSession {
+        private double change;
 
         private SessionImpl() {
             super(tools);
-            originalPosition = new Vector3d(context.getPosition().getPosition());
         }
 
         @Override
-        public void setChange(Vector3dc change) throws ValueChangeException {
-            this.offset.set(change);
-            for (MoveToolSession session : sessions) {
+        public void setChange(double change) throws ValueChangeException {
+            this.change = change;
+            for (AxisMoveToolSession session : sessions) {
                 session.setChange(change);
             }
         }
 
         @Override
-        public void snapChange(Vector3d change, Snapper context) {
-            context.snapOffset(change);
-        }
-
-        @Override
-        public Vector3dc getPosition() {
-            return originalPosition.add(offset, new Vector3d());
-        }
-
-        @Override
-        public void setPosition(Vector3dc position) throws ValueChangeException {
-            position.sub(originalPosition, offset);
-            setChange(offset);
+        public double snapChange(double change, Snapper context) {
+            return context.snapOffset(change);
         }
 
         @Override
         public @Nullable Component getStatus() {
-            return Util.formatOffset(offset);
+            return Component.text(Util.OFFSET_FORMAT.format(change));
         }
 
         @Override
         public @Nullable Component getDescription() {
             Component count = Component.text(sessions.size());
-            Component value = Util.formatOffset(offset);
-            return Message.component("easyarmorstands.history.group.move", count, value);
+            Component axisName = Component.text(axis.getName(), TextColor.color(axis.getColor()));
+            return Message.component("easyarmorstands.history.multiple.move-axis", count, axisName);
         }
     }
 }

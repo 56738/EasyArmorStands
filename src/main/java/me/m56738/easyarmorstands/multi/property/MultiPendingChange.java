@@ -1,14 +1,14 @@
-package me.m56738.easyarmorstands.group.property;
+package me.m56738.easyarmorstands.multi.property;
 
 import me.m56738.easyarmorstands.api.property.PendingChange;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 
 import java.util.List;
 
-public class GroupPendingChange implements PendingChange {
+public class MultiPendingChange implements PendingChange {
     private final List<PendingChange> changes;
 
-    public GroupPendingChange(List<PendingChange> changes) {
+    public MultiPendingChange(List<PendingChange> changes) {
         this.changes = changes;
     }
 

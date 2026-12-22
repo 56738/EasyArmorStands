@@ -6,7 +6,7 @@
 # Do not add comments to this file, they will be removed when the config is saved.
 
 _version:
-  config: 4
+  config: 5
   game: 1.21.3
 editor:
   allow-entities: true
@@ -32,7 +32,7 @@ editor:
     max-distance: 64.0
     min-distance: 5.0
   selection:
-    group:
+    multiple:
       limit: 64
       range: 128.0
     range: 10.0

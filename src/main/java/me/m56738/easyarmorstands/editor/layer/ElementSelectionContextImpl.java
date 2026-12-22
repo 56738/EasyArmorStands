@@ -12,8 +12,8 @@ import me.m56738.easyarmorstands.api.shape.PointShape;
 
 record ElementSelectionContextImpl(
         InteractiveDrawContext context,
-        boolean isGroupMode,
-        ButtonHandler getGroupHandler
+        boolean isMultiSelectMode,
+        ButtonHandler getMultiSelectHandler
 ) implements ElementSelectionContext {
     @Override
     public void button(Button button, ButtonHandler handler) {

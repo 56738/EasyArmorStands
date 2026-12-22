@@ -1,4 +1,4 @@
-package me.m56738.easyarmorstands.group.tool;
+package me.m56738.easyarmorstands.multi.tool;
 
 import me.m56738.easyarmorstands.api.editor.tool.ScalarToolSession;
 import me.m56738.easyarmorstands.api.editor.tool.Tool;
@@ -6,8 +6,8 @@ import me.m56738.easyarmorstands.platform.api.entity.Player;
 
 import java.util.List;
 
-public abstract class GroupScalarToolSession<S extends ScalarToolSession> extends GroupToolSession<S> implements ScalarToolSession {
-    protected GroupScalarToolSession(List<? extends Tool<S>> tools) {
+public abstract class MultiScalarToolSession<S extends ScalarToolSession> extends MultiToolSession<S> implements ScalarToolSession {
+    protected MultiScalarToolSession(List<? extends Tool<S>> tools) {
         super(tools);
     }
 

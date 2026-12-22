@@ -22,8 +22,6 @@ import me.m56738.easyarmorstands.command.selection.ElementSelection;
 import me.m56738.easyarmorstands.command.selection.SelectionResolver;
 import me.m56738.easyarmorstands.element.ArmorStandElement;
 import me.m56738.easyarmorstands.element.ElementAccessChecker;
-import me.m56738.easyarmorstands.group.Group;
-import me.m56738.easyarmorstands.group.layer.GroupRootLayer;
 import me.m56738.easyarmorstands.history.HistoryManager;
 import me.m56738.easyarmorstands.history.action.Action;
 import me.m56738.easyarmorstands.history.action.ActionFactory;
@@ -161,25 +159,20 @@ public class ConvertCommand implements CommandDefinition<CommandSourceStack> {
             source.sendMessage(Message.success("easyarmorstands.success.armor-stand-converted.multiple", Component.text(count)));
         }
 
-        GroupRootLayer groupRootLayer = session.findLayer(GroupRootLayer.class);
-        if (groupRootLayer != null) {
-            // Add created entities to the selected group
-            Group group = groupRootLayer.getGroup();
-            session.returnToLayer(groupRootLayer);
-            for (Element element : createdElements) {
-                if (accessChecker.canEdit(player, element)) {
-                    group.addMember(element);
+        ElementSelectionLayer selectionLayer = session.findLayer(ElementSelectionLayer.class);
+        if (selectionLayer != null && !createdElements.isEmpty()) {
+            // Replace the converted armor stands with the created elements
+            List<Element> elements = new ArrayList<>();
+            for (Element element : selection.elements()) {
+                if (element.isValid()) {
+                    elements.add(element);
                 }
             }
-        } else {
-            // Select the created elements
-            ElementSelectionLayer selectionLayer = session.findLayer(ElementSelectionLayer.class);
-            if (selectionLayer != null) {
-                try {
-                    selectionLayer.selectElements(createdElements);
-                } catch (ElementSelectException ignored) {
-                    // Converted, but the player may not edit the result
-                }
+            elements.addAll(createdElements);
+            try {
+                selectionLayer.selectElements(elements);
+            } catch (ElementSelectException ignored) {
+                // Converted, but the player may not edit the result
             }
         }
         return count;

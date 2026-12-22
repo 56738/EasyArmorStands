@@ -9,11 +9,11 @@ import org.jspecify.annotations.Nullable;
 import java.util.List;
 import java.util.UUID;
 
-public class GroupAction implements Action {
+public class CompositeAction implements Action {
     private final Action[] actions;
-    private Component description;
+    private @Nullable Component description;
 
-    public GroupAction(List<? extends Action> actions, @Nullable Component description) {
+    public CompositeAction(List<? extends Action> actions, @Nullable Component description) {
         this.description = description;
         this.actions = actions.toArray(new Action[0]);
     }

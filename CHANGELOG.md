@@ -4,6 +4,7 @@
 * Updated to 26.4.1.
 * Rewrote the commands.
     * `/eas help` was removed.
+* Renamed the `easyarmorstands.group` permission to `easyarmorstands.edit.multiple`.
 
 # API changes
 

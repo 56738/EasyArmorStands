@@ -7,12 +7,12 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.Style;
 
-public class ClearGroupSelectionInput implements Input {
-    private static final Component NAME = Component.translatable("easyarmorstands.input.select.group.clear");
+public class ClearMultiSelectInput implements Input {
+    private static final Component NAME = Component.translatable("easyarmorstands.input.select.multiple.clear");
     private static final Style STYLE = Style.style(NamedTextColor.RED);
     private final ElementSelectionLayerImpl layer;
 
-    public ClearGroupSelectionInput(ElementSelectionLayerImpl layer) {
+    public ClearMultiSelectInput(ElementSelectionLayerImpl layer) {
         this.layer = layer;
     }
 
@@ -33,6 +33,6 @@ public class ClearGroupSelectionInput implements Input {
 
     @Override
     public void execute(ClickContext context) {
-        layer.clearGroupSelection();
+        layer.clearMultiSelect();
     }
 }
