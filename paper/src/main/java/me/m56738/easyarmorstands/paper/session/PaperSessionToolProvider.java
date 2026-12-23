@@ -29,9 +29,6 @@ public class PaperSessionToolProvider implements SessionToolProvider {
 
     @Override
     public boolean isTool(ItemStack item) {
-        if (item == null) {
-            return false;
-        }
         return PaperItemStack.toNative(item).getPersistentDataContainer().has(TOOL_KEY, PersistentDataType.BYTE);
     }
 }

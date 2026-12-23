@@ -4,9 +4,7 @@ import me.m56738.easyarmorstands.platform.api.entity.Entity;
 import me.m56738.easyarmorstands.platform.api.util.Location;
 import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
 import me.m56738.easyarmorstands.platform.entity.PlatformEntityType;
-import me.m56738.easyarmorstands.platform.inventory.PlatformItemStack;
 import me.m56738.easyarmorstands.platform.paper.PaperAdapter;
-import me.m56738.easyarmorstands.platform.paper.inventory.PaperItemStack;
 import me.m56738.easyarmorstands.platform.paper.world.PaperWorld;
 import me.m56738.easyarmorstands.platform.world.PlatformWorld;
 import net.kyori.adventure.key.Key;
@@ -127,11 +125,6 @@ public interface PaperEntity extends PlatformEntity {
     @Override
     default @Nullable PaperEntitySnapshot createSnapshot() {
         return PaperEntitySnapshot.ofNullable(getNative().createSnapshot());
-    }
-
-    @Override
-    default PlatformItemStack getPickItemStack() {
-        return PaperItemStack.fromNative(getNative().getPickItemStack());
     }
 
     private <T> @Nullable T getCustomData(Key key, PersistentDataType<?, T> type) {

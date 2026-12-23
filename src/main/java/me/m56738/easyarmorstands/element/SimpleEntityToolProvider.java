@@ -26,14 +26,14 @@ public class SimpleEntityToolProvider implements ToolProvider {
     protected final EasyArmorStandsCommon eas;
     protected final PropertyContainer properties;
     private final Property<Location> locationProperty;
-    private final Property<Double> scaleProperty;
+    private final @Nullable Property<Double> scaleProperty;
     protected PositionProvider positionProvider;
     protected RotationProvider rotationProvider;
 
     public SimpleEntityToolProvider(EasyArmorStandsCommon eas, PropertyContainer properties) {
         this.eas = eas;
         this.properties = properties;
-        this.locationProperty = properties.getOrNull(EntityPropertyTypes.LOCATION);
+        this.locationProperty = properties.get(EntityPropertyTypes.LOCATION);
         this.scaleProperty = properties.getOrNull(EntityPropertyTypes.SCALE);
         positionProvider = new EntityPositionProvider(properties);
         rotationProvider = new EntityRotationProvider(properties);

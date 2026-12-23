@@ -37,9 +37,6 @@ public class BlockDataHandler implements ButtonHandler {
     public MenuIcon modifyIcon(MenuIcon icon) {
         PlatformBlockData data = PlatformTypes.internal(property.getValue());
         PlatformItemType itemType = data.getPlacementItemType();
-        if (itemType == null) {
-            return icon;
-        }
         if (ItemTypeKeys.AIR.equals(itemType.key())) {
             itemType = eas.platform().getItemType(ItemTypeKeys.GLASS_PANE);
         }

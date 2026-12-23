@@ -11,24 +11,17 @@ import me.m56738.easyarmorstands.api.editor.tool.ToolProvider;
 import me.m56738.easyarmorstands.api.util.PositionProvider;
 import me.m56738.easyarmorstands.api.util.RotationProvider;
 import org.jspecify.annotations.Nullable;
+import java.util.Objects;
 
 public class DelegateToolProvider implements ToolProvider {
     private final ToolProvider toolProvider;
     private final PositionProvider positionProvider;
     private final RotationProvider rotationProvider;
 
-    public DelegateToolProvider(ToolProvider toolProvider, PositionProvider positionProvider, RotationProvider rotationProvider) {
+    public DelegateToolProvider(ToolProvider toolProvider, @Nullable PositionProvider positionProvider, @Nullable RotationProvider rotationProvider) {
         this.toolProvider = toolProvider;
-        if (positionProvider != null) {
-            this.positionProvider = positionProvider;
-        } else {
-            this.positionProvider = toolProvider.getPosition();
-        }
-        if (rotationProvider != null) {
-            this.rotationProvider = rotationProvider;
-        } else {
-            this.rotationProvider = toolProvider.getRotation();
-        }
+        this.positionProvider = Objects.requireNonNullElseGet(positionProvider, toolProvider::getPosition);
+        this.rotationProvider = Objects.requireNonNullElseGet(rotationProvider, toolProvider::getRotation);
     }
 
     @Override

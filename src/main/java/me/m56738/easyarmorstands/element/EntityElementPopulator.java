@@ -83,32 +83,32 @@ public class EntityElementPopulator {
         PlatformEntity entity = PlatformTypes.internal(element.getEntity());
         PropertyRegistry registry = element.getProperties();
         registerEntityProperties(entity, registry);
-        if (entity instanceof PlatformLivingEntity) {
-            registerLivingEntityProperties((PlatformLivingEntity) entity, registry);
+        if (entity instanceof PlatformLivingEntity livingEntity) {
+            registerLivingEntityProperties(livingEntity, registry);
         }
-        if (entity instanceof PlatformMob) {
-            registerMobProperties((PlatformMob) entity, registry);
+        if (entity instanceof PlatformMob mob) {
+            registerMobProperties(mob, registry);
         }
-        if (entity instanceof PlatformArmorStand) {
-            registerArmorStandProperties((PlatformArmorStand) entity, registry);
+        if (entity instanceof PlatformArmorStand armorStand) {
+            registerArmorStandProperties(armorStand, registry);
         }
-        if (entity instanceof PlatformMannequin) {
-            registerMannequinProperties((PlatformMannequin) entity, registry);
+        if (entity instanceof PlatformMannequin mannequin) {
+            registerMannequinProperties(mannequin, registry);
         }
-        if (entity instanceof PlatformDisplay) {
-            registerDisplayProperties((PlatformDisplay) entity, registry);
+        if (entity instanceof PlatformDisplay display) {
+            registerDisplayProperties(display, registry);
         }
-        if (entity instanceof PlatformItemDisplay) {
-            registerItemDisplayProperties((PlatformItemDisplay) entity, registry);
+        if (entity instanceof PlatformItemDisplay itemDisplay) {
+            registerItemDisplayProperties(itemDisplay, registry);
         }
-        if (entity instanceof PlatformBlockDisplay) {
-            registerBlockDisplayProperties((PlatformBlockDisplay) entity, registry);
+        if (entity instanceof PlatformBlockDisplay blockDisplay) {
+            registerBlockDisplayProperties(blockDisplay, registry);
         }
-        if (entity instanceof PlatformTextDisplay) {
-            registerTextDisplayProperties((PlatformTextDisplay) entity, registry);
+        if (entity instanceof PlatformTextDisplay textDisplay) {
+            registerTextDisplayProperties(textDisplay, registry);
         }
-        if (entity instanceof PlatformInteraction) {
-            registerInteractionProperties((PlatformInteraction) entity, registry);
+        if (entity instanceof PlatformInteraction interaction) {
+            registerInteractionProperties(interaction, registry);
         }
         if (entity instanceof PlatformItemFrame itemFrame) {
             registerItemFrameProperties(itemFrame, registry);

@@ -21,6 +21,7 @@ import me.m56738.easyarmorstands.platform.entity.PlatformLivingEntity;
 import me.m56738.easyarmorstands.util.Util;
 import net.kyori.adventure.text.Component;
 import org.joml.Vector3dc;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Objects;
 
@@ -129,7 +130,7 @@ public class SimpleEntityElement<E extends PlatformEntity> implements Configurab
     }
 
     @Override
-    public boolean equals(Object o) {
+    public boolean equals(@Nullable Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         SimpleEntityElement<?> that = (SimpleEntityElement<?>) o;

@@ -20,8 +20,8 @@ import me.m56738.easyarmorstands.platform.api.inventory.ItemStack;
 import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import me.m56738.easyarmorstands.platform.inventory.PlatformItemStack;
-import me.m56738.easyarmorstands.platform.paper.PaperPlatformAdapterImpl;
 import me.m56738.easyarmorstands.platform.paper.PaperPlatform;
+import me.m56738.easyarmorstands.platform.paper.PaperPlatformAdapterImpl;
 import me.m56738.easyarmorstands.platform.paper.api.PaperPlatformAdapter;
 import me.m56738.easyarmorstands.platform.paper.entity.PaperEntity;
 import me.m56738.easyarmorstands.platform.paper.inventory.PaperItemStack;
@@ -53,10 +53,6 @@ public class EasyArmorStandsPaperImpl extends EasyArmorStandsCommon implements E
         this.regionPrivilegeCheckerRegistry = new RegionPrivilegeCheckerRegistryImpl();
         this.addonManager = new AddonManager(plugin, this, getLogger());
         this.eventDispatcher = new PaperEventDispatcher();
-    }
-
-    public Plugin getPlugin() {
-        return plugin;
     }
 
     @Override

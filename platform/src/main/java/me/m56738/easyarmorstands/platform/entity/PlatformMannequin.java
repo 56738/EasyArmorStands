@@ -3,7 +3,6 @@ package me.m56738.easyarmorstands.platform.entity;
 import me.m56738.easyarmorstands.platform.api.entity.Pose;
 import me.m56738.easyarmorstands.platform.api.profile.Profile;
 import me.m56738.easyarmorstands.platform.api.util.MainHand;
-import me.m56738.easyarmorstands.platform.entity.PlatformLivingEntity;
 import me.m56738.easyarmorstands.platform.profile.PlatformProfile;
 import net.kyori.adventure.text.Component;
 import org.jspecify.annotations.Nullable;

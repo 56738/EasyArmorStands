@@ -18,14 +18,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ArmorStandButtons {
-    private final EasyArmorStandsCommon eas;
     private final Session session;
     private final ArmorStandElement element;
     private final PropertyContainer properties;
     private final List<Entry> buttons = new ArrayList<>();
 
     public ArmorStandButtons(EasyArmorStandsCommon eas, Session session, ArmorStandElement element) {
-        this.eas = eas;
         this.session = session;
         this.element = element;
         this.properties = eas.getPropertyContainerFactory().create(element, session.getPlayer());
@@ -56,7 +54,7 @@ public class ArmorStandButtons {
     }
 
     private Button createPartButton(ArmorStandPart part) {
-        return new ArmorStandPartButton(session, properties, part, element);
+        return new ArmorStandPartButton(properties, part, element);
     }
 
     private record Entry(Button button, ButtonHandler handler) {

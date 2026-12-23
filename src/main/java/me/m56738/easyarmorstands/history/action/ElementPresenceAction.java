@@ -80,10 +80,6 @@ abstract class ElementPresenceAction implements Action {
     }
 
     protected boolean destroy(PlatformPlayer player) {
-        if (reference == null) {
-            return false;
-        }
-
         Element element = reference.getElement();
         if (element == null) {
             return false;
@@ -113,9 +109,9 @@ abstract class ElementPresenceAction implements Action {
         }
     }
 
-    private UUID getId(ElementReference reference) {
-        if (reference instanceof EntityElementReference) {
-            return ((EntityElementReference<?>) reference).getId();
+    private @Nullable UUID getId(ElementReference reference) {
+        if (reference instanceof EntityElementReference<?> entityReference) {
+            return entityReference.getId();
         }
         return null;
     }

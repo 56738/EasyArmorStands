@@ -3,6 +3,7 @@ package me.m56738.easyarmorstands.paper.permission;
 import me.m56738.easyarmorstands.permission.PermissionRegistrar;
 import org.bukkit.Server;
 import org.bukkit.permissions.Permission;
+import org.jspecify.annotations.Nullable;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -16,7 +17,7 @@ public class PaperPermissionRegistrar implements PermissionRegistrar {
     }
 
     @Override
-    public void registerPermission(String name, String description, Map<String, Boolean> children) {
+    public void registerPermission(String name, @Nullable String description, Map<String, Boolean> children) {
         Permission permission = new Permission(name, description, children);
         try {
             server.getPluginManager().addPermission(permission);

@@ -24,7 +24,6 @@ import org.jspecify.annotations.Nullable;
 /**
  * Converts between Paper types and the EasyArmorStands types used in the API.
  */
-@SuppressWarnings("UnstableApiUsage")
 @ApiStatus.NonExtendable
 public interface PaperPlatformAdapter {
     Entity fromNative(org.bukkit.entity.Entity entity);

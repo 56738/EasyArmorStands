@@ -26,10 +26,6 @@ public record BooleanFormatter(Component trueName, Component falseName) implemen
                 Component.translatable(falseKey, NamedTextColor.RED));
     }
 
-    public BooleanFormatter inverted() {
-        return new BooleanFormatter(falseName, trueName);
-    }
-
     @Override
     public Component format(Boolean value) {
         return value ? trueName : falseName;

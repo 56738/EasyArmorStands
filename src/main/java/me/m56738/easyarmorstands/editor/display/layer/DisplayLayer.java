@@ -1,6 +1,5 @@
 package me.m56738.easyarmorstands.editor.display.layer;
 
-import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.context.LayerContext;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
@@ -18,7 +17,7 @@ public class DisplayLayer extends PropertyLayer {
     private final Property<Float> heightProperty;
     private boolean showBoundingBoxIfInactive;
 
-    public DisplayLayer(Session session, PropertyContainer container) {
+    public DisplayLayer(PropertyContainer container) {
         super(container);
         this.locationProperty = container.get(EntityPropertyTypes.LOCATION);
         this.widthProperty = container.get(DisplayPropertyTypes.BOX_WIDTH);
@@ -35,10 +34,6 @@ public class DisplayLayer extends PropertyLayer {
                     .setBoundingBox(BoundingBox.of(position, width, height))
                     .setColor(context.isActive() ? ShapeColor.WHITE : ShapeColor.GRAY);
         }
-    }
-
-    public boolean isShowBoundingBoxIfInactive() {
-        return showBoundingBoxIfInactive;
     }
 
     public void setShowBoundingBoxIfInactive(boolean showBoundingBoxIfInactive) {

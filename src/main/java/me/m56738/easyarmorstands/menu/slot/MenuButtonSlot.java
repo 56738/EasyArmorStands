@@ -120,7 +120,7 @@ public class MenuButtonSlot implements MenuSlot {
 
             @Override
             public void updateMenu() {
-                click.menu().updateItems(slot -> true);
+                click.menu().updateItems(_ -> true);
             }
         });
         click.updateItem();

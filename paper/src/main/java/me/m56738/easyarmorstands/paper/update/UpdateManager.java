@@ -12,6 +12,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.HandlerList;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.scheduler.BukkitTask;
+import org.jspecify.annotations.Nullable;
 
 import java.io.IOException;
 import java.util.logging.Level;
@@ -23,7 +24,7 @@ public class UpdateManager {
     private final String modrinthUrl;
     private final UpdateListener listener;
     private final BukkitTask timer;
-    private ComparableVersion latestVersion;
+    private @Nullable ComparableVersion latestVersion;
 
     public UpdateManager(Plugin plugin, String permission) {
         this.plugin = plugin;

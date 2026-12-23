@@ -3,7 +3,6 @@ package me.m56738.easyarmorstands.platform.paper.dialog;
 import me.m56738.easyarmorstands.platform.dialog.DialogResponseView;
 import org.jspecify.annotations.Nullable;
 
-@SuppressWarnings("UnstableApiUsage")
 public interface PaperDialogResponseView extends DialogResponseView {
     static PaperDialogResponseView fromNative(io.papermc.paper.dialog.DialogResponseView view) {
         return new PaperDialogResponseViewImpl(view);

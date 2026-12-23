@@ -48,11 +48,6 @@ public interface ModdedPlayerInventory extends PlatformPlayerInventory, ModdedIn
     }
 
     @Override
-    default PlatformItemStack getItemInOffHand() {
-        return ModdedItemStack.fromNative(getPlatform(), getNative().player.getItemInHand(InteractionHand.OFF_HAND));
-    }
-
-    @Override
     default void setItemInMainHand(ItemStack item) {
         getNative().player.setItemInHand(InteractionHand.MAIN_HAND, ModdedItemStack.toNative(item));
     }

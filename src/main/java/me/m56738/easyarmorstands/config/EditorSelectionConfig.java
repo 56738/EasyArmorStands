@@ -5,5 +5,5 @@ import me.m56738.easyarmorstands.lib.configurate.objectmapping.ConfigSerializabl
 @ConfigSerializable
 public class EditorSelectionConfig {
     public double range;
-    public EditorMultiSelectConfig multiple;
+    public EditorMultiSelectConfig multiple = new EditorMultiSelectConfig();
 }

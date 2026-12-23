@@ -153,6 +153,7 @@ public record PaperCommandAdapter() implements CommandAdapter<CommandSourceStack
     }
 
     @Override
+    @SuppressWarnings("UnstableApiUsage")
     public Vector3dc getPosition(CommandContext<CommandSourceStack> context, String name) throws CommandSyntaxException {
         FinePosition position = context.getArgument(name, FinePositionResolver.class).resolve(context.getSource());
         return new Vector3d(position.x(), position.y(), position.z());

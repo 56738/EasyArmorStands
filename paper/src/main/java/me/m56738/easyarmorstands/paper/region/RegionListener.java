@@ -92,13 +92,13 @@ public class RegionListener implements Listener {
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onEdit(PlayerEditPropertyEvent<?> event) {
         Element element = event.getElement();
-        if (!(element instanceof EntityElement<?>)) {
+        if (!(element instanceof EntityElement<?> entityElement)) {
             return;
         }
         if (bypassCache.computeIfAbsent(event.getPlayer(), this::canBypass)) {
             return;
         }
-        PlatformEntity entity = PlatformTypes.internal(((EntityElement<?>) element).getEntity());
+        PlatformEntity entity = PlatformTypes.internal(entityElement.getEntity());
         RegionCheckResult result = check(event.getPlayer(), entity.location());
         if (result.isAllowed() && event.getProperty().getType() == EntityPropertyTypes.LOCATION) {
             result = check(event.getPlayer(), (Location) event.getNewValue());

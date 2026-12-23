@@ -33,13 +33,11 @@ public interface PaperMannequin extends PlatformMannequin, PaperLivingEntity {
         getNative().setMainHand(PaperAdapter.toNative(mainHand));
     }
 
-    @SuppressWarnings("UnstableApiUsage")
     @Override
     default PlatformProfile getProfile() {
         return PaperProfile.fromNative(getNative().getProfile());
     }
 
-    @SuppressWarnings("UnstableApiUsage")
     @Override
     default void setProfile(Profile profile) {
         getNative().setProfile(PaperProfile.toNative(profile));

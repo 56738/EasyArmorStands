@@ -9,6 +9,7 @@ import net.kyori.adventure.text.format.TextDecoration;
 import org.jspecify.annotations.Nullable;
 
 public class Message {
+    @SuppressWarnings("NotNullFieldNotInitialized")
     static MessageManager messageManager;
 
     private Message() {
@@ -78,40 +79,12 @@ public class Message {
         return format(MessageStyle.CHAT_BUTTON, key);
     }
 
-    public static Component chatButton(String key, ComponentLike... args) {
-        return format(MessageStyle.CHAT_BUTTON, key, args);
-    }
-
     public static HoverEventSource<Component> hover(String key) {
         return format(MessageStyle.HOVER, key);
     }
 
     public static HoverEventSource<Component> hover(String key, ComponentLike... args) {
         return format(MessageStyle.HOVER, key, args);
-    }
-
-    public static Component buttonName(Component component) {
-        return format(MessageStyle.BUTTON_NAME, component);
-    }
-
-    public static Component buttonName(String key) {
-        return format(MessageStyle.BUTTON_NAME, key);
-    }
-
-    public static Component buttonName(String key, ComponentLike... args) {
-        return format(MessageStyle.BUTTON_NAME, key, args);
-    }
-
-    public static Component buttonDescription(Component component) {
-        return format(MessageStyle.BUTTON_DESCRIPTION, component);
-    }
-
-    public static Component buttonDescription(String key) {
-        return format(MessageStyle.BUTTON_DESCRIPTION, key);
-    }
-
-    public static Component buttonDescription(String key, ComponentLike... args) {
-        return format(MessageStyle.BUTTON_DESCRIPTION, key, args);
     }
 
     public static Component component(String key) {

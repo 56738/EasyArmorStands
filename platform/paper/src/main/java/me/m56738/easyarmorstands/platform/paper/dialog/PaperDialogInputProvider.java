@@ -5,7 +5,6 @@ import io.papermc.paper.registry.data.dialog.input.TextDialogInput;
 import me.m56738.easyarmorstands.platform.dialog.DialogInputProvider;
 import net.kyori.adventure.text.Component;
 
-@SuppressWarnings("UnstableApiUsage")
 public class PaperDialogInputProvider implements DialogInputProvider {
     @Override
     public PaperDialogInput createBoolean(String key, Component label, boolean initial) {

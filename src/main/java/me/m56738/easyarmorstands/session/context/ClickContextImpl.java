@@ -7,10 +7,10 @@ import org.jspecify.annotations.Nullable;
 
 public class ClickContextImpl implements ClickContext {
     private final Type type;
-    private final PlatformEntity entity;
-    private final Block block;
+    private final @Nullable PlatformEntity entity;
+    private final @Nullable Block block;
 
-    public ClickContextImpl(Type type, PlatformEntity entity, Block block) {
+    public ClickContextImpl(Type type, @Nullable PlatformEntity entity, @Nullable Block block) {
         this.type = type;
         this.entity = entity;
         this.block = block;

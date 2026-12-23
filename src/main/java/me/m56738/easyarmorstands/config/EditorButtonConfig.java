@@ -6,5 +6,4 @@ import me.m56738.easyarmorstands.lib.configurate.objectmapping.ConfigSerializabl
 public class EditorButtonConfig {
     public double range;
     public double threshold;
-    public int interpolationTicks;
 }

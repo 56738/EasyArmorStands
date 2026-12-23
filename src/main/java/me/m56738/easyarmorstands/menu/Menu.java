@@ -3,7 +3,6 @@ package me.m56738.easyarmorstands.menu;
 import me.m56738.easyarmorstands.menu.click.MenuClick;
 import me.m56738.easyarmorstands.menu.click.MenuClickInterceptor;
 import me.m56738.easyarmorstands.menu.slot.MenuSlot;
-import me.m56738.easyarmorstands.platform.api.inventory.ItemStack;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import me.m56738.easyarmorstands.platform.inventory.InventoryHandler;
 import org.jetbrains.annotations.ApiStatus;
@@ -22,8 +21,6 @@ public interface Menu extends InventoryHandler {
     @Nullable MenuSlot getSlot(int index);
 
     void close(PlatformPlayer player);
-
-    @Nullable ItemStack getItem(int index);
 
     void updateItem(int index);
 

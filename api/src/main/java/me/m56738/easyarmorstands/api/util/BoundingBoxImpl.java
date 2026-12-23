@@ -1,6 +1,7 @@
 package me.m56738.easyarmorstands.api.util;
 
 import org.joml.Vector3dc;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Objects;
 
@@ -24,7 +25,7 @@ class BoundingBoxImpl implements BoundingBox {
     }
 
     @Override
-    public boolean equals(Object o) {
+    public boolean equals(@Nullable Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         BoundingBoxImpl that = (BoundingBoxImpl) o;

@@ -19,7 +19,7 @@ public class DisplayBoxLayer extends DisplayLayer {
     private final BoxResizeButtons resizeButtons;
 
     public DisplayBoxLayer(Session session, PropertyContainer properties) {
-        super(session, properties);
+        super(properties);
         this.session = session;
         this.name = Message.component("easyarmorstands.node.display.box").color(NamedTextColor.GOLD);
         setShowBoundingBoxIfInactive(true); // bounding box should remain visible while a tool layer is active

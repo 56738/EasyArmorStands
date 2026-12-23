@@ -1,7 +1,6 @@
 package me.m56738.easyarmorstands.platform;
 
 import me.m56738.easyarmorstands.platform.api.entity.Pose;
-import me.m56738.easyarmorstands.platform.block.PlatformBlockData;
 import me.m56738.easyarmorstands.platform.dialog.DialogFactory;
 import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
 import me.m56738.easyarmorstands.platform.entity.PlatformEntityType;
@@ -41,10 +40,6 @@ public interface Platform {
     @Nullable PlatformWorld getWorld(Key key);
 
     @Nullable PlatformEntity getEntity(UUID uniqueId);
-
-    void checkMainThread();
-
-    PlatformBlockData parseBlockData(String input) throws IllegalArgumentException;
 
     Collection<Pose> getValidMannequinPoses();
 

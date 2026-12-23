@@ -44,7 +44,7 @@ public class EntityElementProviderRegistryImpl implements EntityElementProviderR
         return providers.get(key);
     }
 
-    public Element getElement(PlatformEntity entity) {
+    public @Nullable Element getElement(PlatformEntity entity) {
         Element element = getElementFromReferencedProvider(entity);
         if (element != null) {
             return element;

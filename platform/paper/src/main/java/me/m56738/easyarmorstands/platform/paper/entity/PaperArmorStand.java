@@ -169,7 +169,7 @@ public interface PaperArmorStand extends PlatformArmorStand, PaperLivingEntity {
 
     @Override
     default boolean isInvulnerable() {
-        return getNative().isInvulnerable();
+        return getNative().isMarkedInvulnerable();
     }
 
     @Override

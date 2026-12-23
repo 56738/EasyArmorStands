@@ -23,7 +23,7 @@ public class DisplayShearLayer extends DisplayLayer implements ResettableLayer {
     private final ToolHandleSet tools;
 
     public DisplayShearLayer(Session session, PropertyContainer properties, DisplayElement<?> element, Component name) {
-        super(session, properties);
+        super(properties);
         this.session = session;
         this.name = name.color(NamedTextColor.GOLD);
         this.rightRotationProperty = properties.get(DisplayPropertyTypes.RIGHT_ROTATION);

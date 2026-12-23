@@ -35,11 +35,6 @@ public interface PaperPlayerInventory extends PlatformPlayerInventory, PaperInve
     }
 
     @Override
-    default PlatformItemStack getItemInOffHand() {
-        return PaperItemStack.fromNative(getNative().getItemInOffHand());
-    }
-
-    @Override
     default void setItemInMainHand(ItemStack item) {
         getNative().setItemInMainHand(PaperItemStack.toNative(item));
     }

@@ -21,7 +21,7 @@ public interface MenuLayoutRule {
     }
 
     static MenuLayoutRule matchAll() {
-        return b -> true;
+        return _ -> true;
     }
 
     boolean matches(MenuButton button);

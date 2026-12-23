@@ -8,7 +8,6 @@ import me.m56738.easyarmorstands.platform.dialog.DialogResponseView;
 import java.util.Collection;
 import java.util.Locale;
 
-@SuppressWarnings("UnstableApiUsage")
 public interface DialogEntry {
     default void populateBody(Collection<DialogBodyEntry> body) {
     }

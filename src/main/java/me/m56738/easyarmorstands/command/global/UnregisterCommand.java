@@ -55,6 +55,6 @@ public class UnregisterCommand<S> implements CommandDefinition<S> {
 
     @Override
     public Component description() {
-        return Component.translatable("easyarmorstands.command.description.register");
+        return Component.translatable("easyarmorstands.command.description.unregister");
     }
 }

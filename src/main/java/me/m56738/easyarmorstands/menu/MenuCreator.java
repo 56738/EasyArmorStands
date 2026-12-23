@@ -4,6 +4,7 @@ import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.menu.slot.BackgroundSlot;
 import me.m56738.easyarmorstands.menu.slot.MenuSlot;
 import net.kyori.adventure.text.Component;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Locale;
 import java.util.Map;
@@ -16,7 +17,7 @@ public class MenuCreator {
     private final Map<Integer, MenuSlot> slots = new TreeMap<>();
     private Component title = Component.empty();
     private int height = 1;
-    private MenuSlot background;
+    private @Nullable MenuSlot background;
 
     public MenuCreator(EasyArmorStandsCommon eas, Locale locale) {
         this.eas = eas;
@@ -27,7 +28,7 @@ public class MenuCreator {
         return !slots.containsKey(index);
     }
 
-    public MenuSlot setSlot(int index, MenuSlot slot) {
+    public @Nullable MenuSlot setSlot(int index, MenuSlot slot) {
         MenuSlot old = slots.put(index, slot);
         if (!(slot instanceof BackgroundSlot)) {
             height = Math.max(height, index / 9 + 1);
@@ -49,13 +50,13 @@ public class MenuCreator {
         }
     }
 
-    public void setBackground(MenuSlot background) {
+    public void setBackground(@Nullable MenuSlot background) {
         this.background = background;
     }
 
     public Menu build() {
         Objects.requireNonNull(title, "Title not set");
-        MenuSlot[] slots = new MenuSlot[height * 9];
+        @Nullable MenuSlot[] slots = new MenuSlot[height * 9];
         for (Map.Entry<Integer, MenuSlot> entry : this.slots.entrySet()) {
             int index = entry.getKey();
             if (index >= slots.length) {

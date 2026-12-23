@@ -5,10 +5,8 @@ import me.m56738.easyarmorstands.platform.api.util.Location;
 import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
 import me.m56738.easyarmorstands.platform.entity.PlatformEntitySnapshot;
 import me.m56738.easyarmorstands.platform.entity.PlatformEntityType;
-import me.m56738.easyarmorstands.platform.inventory.PlatformItemStack;
 import me.m56738.easyarmorstands.platform.modded.ModdedPlatform;
 import me.m56738.easyarmorstands.platform.modded.ModdedPlatformHolder;
-import me.m56738.easyarmorstands.platform.modded.inventory.ModdedItemStack;
 import me.m56738.easyarmorstands.platform.modded.world.ModdedWorld;
 import me.m56738.easyarmorstands.platform.world.PlatformWorld;
 import net.kyori.adventure.key.Key;
@@ -160,11 +158,6 @@ public interface ModdedEntity extends PlatformEntity, ModdedPlatformHolder {
             tag = output.buildResult();
         }
         return ModdedEntitySnapshot.fromNative(getPlatform(), tag);
-    }
-
-    @Override
-    default PlatformItemStack getPickItemStack() {
-        return ModdedItemStack.fromNative(getPlatform(), getNative().getPickResult());
     }
 
     @Override

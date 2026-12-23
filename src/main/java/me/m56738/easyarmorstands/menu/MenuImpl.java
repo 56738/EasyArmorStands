@@ -20,12 +20,12 @@ import java.util.function.Predicate;
 public class MenuImpl implements Menu {
     private final EasyArmorStandsCommon eas;
     private final PlatformInventory inventory;
-    private final MenuSlot[] slots;
+    private final @Nullable MenuSlot[] slots;
     private final Locale locale;
     private final List<MenuCloseListener> closeListeners = new ArrayList<>();
-    private MenuClickInterceptor currentInterceptor;
+    private @Nullable MenuClickInterceptor currentInterceptor;
 
-    public MenuImpl(EasyArmorStandsCommon eas, Component title, MenuSlot[] slots, Locale locale) {
+    public MenuImpl(EasyArmorStandsCommon eas, Component title, @Nullable MenuSlot[] slots, Locale locale) {
         this.eas = eas;
         this.locale = locale;
         this.inventory = eas.platform().getInventoryFactory().createInventory(this, GlobalTranslator.render(title, locale), slots.length);
@@ -34,7 +34,7 @@ public class MenuImpl implements Menu {
     }
 
     @Override
-    public MenuSlot getSlot(int index) {
+    public @Nullable MenuSlot getSlot(int index) {
         if (index < 0 || index >= slots.length) {
             return null;
         }
@@ -82,15 +82,6 @@ public class MenuImpl implements Menu {
                 inventory.setItem(i, slot.getItem(locale));
             }
         }
-    }
-
-    @Override
-    public @Nullable ItemStack getItem(int index) {
-        MenuSlot slot = slots[index];
-        if (slot != null) {
-            return slot.getItem(locale);
-        }
-        return null;
     }
 
     @Override

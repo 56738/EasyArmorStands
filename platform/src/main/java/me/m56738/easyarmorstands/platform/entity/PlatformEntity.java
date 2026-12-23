@@ -2,7 +2,6 @@ package me.m56738.easyarmorstands.platform.entity;
 
 import me.m56738.easyarmorstands.platform.api.entity.Entity;
 import me.m56738.easyarmorstands.platform.api.util.Location;
-import me.m56738.easyarmorstands.platform.inventory.PlatformItemStack;
 import me.m56738.easyarmorstands.platform.world.PlatformWorld;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
@@ -47,8 +46,6 @@ public interface PlatformEntity extends Entity {
     boolean removeScoreboardTag(String tag);
 
     @Nullable PlatformEntitySnapshot createSnapshot();
-
-    PlatformItemStack getPickItemStack();
 
     @Nullable String getCustomDataString(Key key);
 

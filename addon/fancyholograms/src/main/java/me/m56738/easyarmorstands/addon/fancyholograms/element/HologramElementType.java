@@ -57,21 +57,17 @@ public class HologramElementType implements ElementType {
         PaperPlatformAdapter adapter = eas.getAdapter();
         element.getProperties().register(HologramPropertyTypes.DATA, new HologramDataAccessor(hologram));
         element.getProperties().register(EntityPropertyTypes.LOCATION, new HologramLocationAccessor(adapter, hologram));
-        if (data instanceof DisplayHologramData) {
-            DisplayHologramData displayData = (DisplayHologramData) data;
+        if (data instanceof DisplayHologramData displayData) {
             element.getProperties().register(DisplayPropertyTypes.SCALE, new DisplayHologramScaleAccessor(hologram, displayData));
             element.getProperties().register(DisplayPropertyTypes.BILLBOARD, new DisplayHologramBillboardAccessor(adapter, hologram, displayData));
         }
-        if (data instanceof ItemHologramData) {
-            ItemHologramData itemData = (ItemHologramData) data;
+        if (data instanceof ItemHologramData itemData) {
             element.getProperties().register(ItemDisplayPropertyTypes.ITEM, new ItemHologramItemAccessor(adapter, hologram, itemData));
         }
-        if (data instanceof BlockHologramData) {
-            BlockHologramData blockData = (BlockHologramData) data;
+        if (data instanceof BlockHologramData blockData) {
             element.getProperties().register(BlockDisplayPropertyTypes.BLOCK, new BlockHologramBlockAccessor(adapter, hologram, blockData));
         }
-        if (data instanceof TextHologramData) {
-            TextHologramData textData = (TextHologramData) data;
+        if (data instanceof TextHologramData textData) {
             element.getProperties().register(HologramPropertyTypes.TEXT, new TextHologramTextAccessor(hologram, textData));
             element.getProperties().register(TextDisplayPropertyTypes.SHADOW, new TextHologramShadowAccessor(hologram, textData));
             element.getProperties().register(TextDisplayPropertyTypes.SEE_THROUGH, new TextHologramSeeThroughAccessor(hologram, textData));

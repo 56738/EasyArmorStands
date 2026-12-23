@@ -92,7 +92,7 @@ public abstract class SimpleEntityElementType<E extends PlatformEntity> implemen
 
     private class SpawnedEntityConfigurator implements Consumer<E> {
         private final PropertyContainer properties;
-        private SimpleEntityElement<E> element;
+        private @Nullable SimpleEntityElement<E> element;
 
         private SpawnedEntityConfigurator(PropertyContainer properties) {
             this.properties = properties;
@@ -101,10 +101,9 @@ public abstract class SimpleEntityElementType<E extends PlatformEntity> implemen
         @Override
         public void accept(E entity) {
             EntityElementKeys.setProvider(entity, SimpleEntityElementType.this.key());
-            element = SimpleEntityElementType.this.getElement(entity);
-            if (element != null) {
-                copyProperties(properties, element.getProperties());
-            }
+            SimpleEntityElement<E> element = SimpleEntityElementType.this.getElement(entity);
+            this.element = element;
+            copyProperties(properties, element.getProperties());
         }
 
         private void copyProperties(PropertyContainer source, PropertyContainer target) {

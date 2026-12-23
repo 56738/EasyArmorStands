@@ -56,7 +56,6 @@ public interface PaperItemStack extends PlatformItemStack {
         return getNative().isEmpty();
     }
 
-    @SuppressWarnings("UnstableApiUsage")
     @Override
     default @Nullable PaperProfile getProfile() {
         ResolvableProfile profile = getNative().getData(DataComponentTypes.PROFILE);
@@ -76,21 +75,18 @@ public interface PaperItemStack extends PlatformItemStack {
         return PaperItemStack.fromNative(getNative().withType(material));
     }
 
-    @SuppressWarnings("UnstableApiUsage")
     default <T> PaperItemStack withData(DataComponentType.Valued<T> type, T value) {
         org.bukkit.inventory.ItemStack item = getNative();
         item.setData(type, value);
         return PaperItemStack.fromNative(item);
     }
 
-    @SuppressWarnings("UnstableApiUsage")
     default PaperItemStack withResetData(DataComponentType type) {
         org.bukkit.inventory.ItemStack item = getNative();
         item.resetData(type);
         return PaperItemStack.fromNative(item);
     }
 
-    @SuppressWarnings("UnstableApiUsage")
     default <T> PaperItemStack withDataOrReset(DataComponentType.Valued<T> type, @Nullable T value) {
         if (value != null) {
             return withData(type, value);
@@ -99,19 +95,16 @@ public interface PaperItemStack extends PlatformItemStack {
         }
     }
 
-    @SuppressWarnings("UnstableApiUsage")
     @Override
     default PaperItemStack withCustomName(Component customName) {
         return withData(DataComponentTypes.CUSTOM_NAME, customName);
     }
 
-    @SuppressWarnings("UnstableApiUsage")
     @Override
     default PaperItemStack withItemName(Component itemName) {
         return withData(DataComponentTypes.ITEM_NAME, itemName);
     }
 
-    @SuppressWarnings("UnstableApiUsage")
     @Override
     default PaperItemStack withHideTooltip(boolean hideTooltip) {
         return withData(DataComponentTypes.TOOLTIP_DISPLAY, TooltipDisplay.tooltipDisplay()
@@ -119,7 +112,6 @@ public interface PaperItemStack extends PlatformItemStack {
                 .build());
     }
 
-    @SuppressWarnings("UnstableApiUsage")
     @Override
     default PaperItemStack withCustomModelData(@Nullable Integer data) {
         return withDataOrReset(DataComponentTypes.CUSTOM_MODEL_DATA,
@@ -128,31 +120,26 @@ public interface PaperItemStack extends PlatformItemStack {
                         .build() : null);
     }
 
-    @SuppressWarnings("UnstableApiUsage")
     @Override
     default PlatformItemStack withItemModel(@Nullable Key itemModel) {
         return withDataOrReset(DataComponentTypes.ITEM_MODEL, itemModel);
     }
 
-    @SuppressWarnings("UnstableApiUsage")
     @Override
     default PaperItemStack withEnchantmentGlintOverride(boolean value) {
         return withData(DataComponentTypes.ENCHANTMENT_GLINT_OVERRIDE, value);
     }
 
-    @SuppressWarnings("UnstableApiUsage")
     @Override
     default PaperItemStack withLore(List<Component> lore) {
         return withData(DataComponentTypes.LORE, ItemLore.lore(lore));
     }
 
-    @SuppressWarnings("UnstableApiUsage")
     @Override
     default PaperItemStack withProfile(Profile profile) {
         return withData(DataComponentTypes.PROFILE, PaperProfile.toNative(profile));
     }
 
-    @SuppressWarnings("UnstableApiUsage")
     @Override
     default PaperItemStack withHiddenComponents() {
         Set<DataComponentType> hiddenComponents = new HashSet<>(getNative().getDataTypes());

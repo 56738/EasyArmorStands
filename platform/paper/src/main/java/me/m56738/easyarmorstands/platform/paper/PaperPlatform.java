@@ -3,10 +3,8 @@ package me.m56738.easyarmorstands.platform.paper;
 import io.papermc.paper.ServerBuildInfo;
 import me.m56738.easyarmorstands.platform.Platform;
 import me.m56738.easyarmorstands.platform.api.entity.Pose;
-import me.m56738.easyarmorstands.platform.block.PlatformBlockData;
 import me.m56738.easyarmorstands.platform.entity.PlatformEntityType;
 import me.m56738.easyarmorstands.platform.event.EventBus;
-import me.m56738.easyarmorstands.platform.paper.block.PaperBlockData;
 import me.m56738.easyarmorstands.platform.paper.dialog.PaperDialogFactory;
 import me.m56738.easyarmorstands.platform.paper.entity.PaperEntity;
 import me.m56738.easyarmorstands.platform.paper.entity.PaperEntityType;
@@ -111,18 +109,6 @@ public class PaperPlatform implements Platform {
             return null;
         }
         return PaperEntity.fromNative(entity);
-    }
-
-    @Override
-    public void checkMainThread() {
-        if (!server.isPrimaryThread()) {
-            throw new IllegalStateException("Must be called on main thread");
-        }
-    }
-
-    @Override
-    public PlatformBlockData parseBlockData(String input) throws IllegalArgumentException {
-        return PaperBlockData.fromNative(server.createBlockData(input));
     }
 
     @Override

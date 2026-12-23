@@ -11,7 +11,7 @@ import java.util.Locale;
 
 public class MessageStyleSerializer implements TypeSerializer<MessageStyle> {
     @Override
-    public MessageStyle deserialize(Type type, ConfigurationNode node) throws SerializationException {
+    public @Nullable MessageStyle deserialize(Type type, ConfigurationNode node) throws SerializationException {
         String value = node.getString();
         if (value == null) {
             return null;

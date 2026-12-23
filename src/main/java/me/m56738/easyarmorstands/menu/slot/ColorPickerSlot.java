@@ -97,7 +97,7 @@ public class ColorPickerSlot implements MenuSlot, MenuClickInterceptor {
 
     private void open(PlatformPlayer player, ItemPropertySlot itemSlot) {
         Menu menu = eas.createColorPicker(player, itemSlot.getProperty());
-        menu.addCloseListener((p, m) -> element.openMenu(p));
+        menu.addCloseListener((p, _) -> element.openMenu(p));
         player.openInventory(menu.getInventory());
     }
 

@@ -17,7 +17,7 @@ public class InventoryMixin {
     public Player player;
 
     @Inject(method = "setSelectedSlot", at = @At("RETURN"))
-    private void setSelectedSlot(int slot, CallbackInfo ci) {
-        FabricPlatformEvents.SELECT_SLOT.invoker().onSelectSlot(player, slot);
+    private void setSelectedSlot(int selected, CallbackInfo ci) {
+        FabricPlatformEvents.SELECT_SLOT.invoker().onSelectSlot(player, selected);
     }
 }

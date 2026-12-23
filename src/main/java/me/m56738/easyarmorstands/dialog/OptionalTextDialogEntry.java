@@ -14,7 +14,6 @@ import java.util.Collection;
 import java.util.Locale;
 import java.util.Optional;
 
-@SuppressWarnings("UnstableApiUsage")
 public class OptionalTextDialogEntry implements DialogEntry {
     private final String key;
     private final Component name;

@@ -66,9 +66,6 @@ public class Permissions {
     @Description("Allow bypassing GriefPrevention restrictions")
     public static final String GRIEFPREVENTION_BYPASS = "easyarmorstands.griefprevention.bypass";
 
-    @Description("Allow using the help command")
-    public static final String HELP = "easyarmorstands.help";
-
     @Description("Allow showing the history")
     public static final String HISTORY = "easyarmorstands.history";
 
@@ -134,7 +131,6 @@ public class Permissions {
 
     @Description("Allow using the editor")
     @Child(EDIT_MULTIPLE)
-    @Child(HELP)
     @Child(HISTORY)
     @Child(INFO)
     @Child(OPEN)
@@ -176,7 +172,11 @@ public class Permissions {
         return prefix + "." + type.key().value().toLowerCase(Locale.ROOT).replace("_", "");
     }
 
-    private static void register(PlatformEntityType type, String owner, String verb, PermissionRegistrar registrar) {
+    private static void register(
+            PlatformEntityType type,
+            @MagicConstant(valuesFromClass = Permissions.class) String owner,
+            String verb,
+            PermissionRegistrar registrar) {
         String name = entityType(owner, type);
         Map<String, Boolean> children = new HashMap<>(1);
         children.put(owner, true);

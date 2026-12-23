@@ -49,11 +49,6 @@ public class EasMath {
         return getEntityRotation(location.yaw(), location.pitch(), dest);
     }
 
-    public static Quaterniond getInverseEntityRotation(float yaw, float pitch, Quaterniond dest) {
-        return getEntityRotation(yaw, pitch, dest)
-                .conjugate();
-    }
-
     public static double getOffsetAlongLine(Vector3dc linePoint, Vector3dc lineDirection, Vector3dc point) {
         return point.sub(linePoint, temp).dot(lineDirection);
     }

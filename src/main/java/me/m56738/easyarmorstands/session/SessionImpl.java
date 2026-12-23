@@ -94,7 +94,7 @@ public final class SessionImpl implements Session {
     }
 
     @Override
-    public Layer getLayer() {
+    public @Nullable Layer getLayer() {
         return layerStack.peek();
     }
 

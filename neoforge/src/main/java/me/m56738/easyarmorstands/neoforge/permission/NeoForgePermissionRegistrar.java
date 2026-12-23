@@ -21,7 +21,7 @@ public class NeoForgePermissionRegistrar implements PermissionRegistrar {
     }
 
     @Override
-    public void registerPermission(String name, String description, Map<String, Boolean> children) {
+    public void registerPermission(String name, @Nullable String description, Map<String, Boolean> children) {
         int i = name.indexOf('.');
         String modId = name.substring(0, i);
         String nodeName = name.substring(i + 1);

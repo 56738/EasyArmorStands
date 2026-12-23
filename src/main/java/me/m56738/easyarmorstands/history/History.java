@@ -23,10 +23,6 @@ public class History {
         return past;
     }
 
-    public ArrayDeque<Action> getFuture() {
-        return future;
-    }
-
     public ChangeTracker getTracker() {
         return tracker;
     }
@@ -41,13 +37,13 @@ public class History {
 
     public void push(List<? extends Action> actions, @Nullable Component description) {
         if (actions.size() == 1) {
-            push(actions.get(0));
+            push(actions.getFirst());
         } else if (actions.size() > 1) {
             push(new CompositeAction(actions, description));
         }
     }
 
-    public Action takeUndoAction() {
+    public @Nullable Action takeUndoAction() {
         Action action = past.poll();
         if (action != null) {
             future.push(action);
@@ -55,7 +51,7 @@ public class History {
         return action;
     }
 
-    public Action takeRedoAction() {
+    public @Nullable Action takeRedoAction() {
         Action action = future.poll();
         if (action != null) {
             past.push(action);

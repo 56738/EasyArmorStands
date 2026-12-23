@@ -1,6 +1,5 @@
 package me.m56738.easyarmorstands.platform.modded.inventory;
 
-import me.m56738.easyarmorstands.platform.api.inventory.ItemStack;
 import me.m56738.easyarmorstands.platform.api.inventory.ItemType;
 import me.m56738.easyarmorstands.platform.inventory.PlatformItemStack;
 import me.m56738.easyarmorstands.platform.inventory.PlatformItemType;

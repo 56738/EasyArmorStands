@@ -25,7 +25,7 @@ public class EyeRayImpl implements EyeRay {
     private final float yaw;
     private final float pitch;
     private final Matrix4dc matrix;
-    private Matrix4dc inverseMatrix;
+    private @Nullable Matrix4dc inverseMatrix;
 
     public EyeRayImpl(PlatformWorld world, Location location, double length, double threshold) {
         this.world = world;
@@ -95,10 +95,12 @@ public class EyeRayImpl implements EyeRay {
 
     @Override
     public Matrix4dc inverseMatrix() {
-        if (inverseMatrix == null) {
-            inverseMatrix = matrix.invert(new Matrix4d());
+        Matrix4dc inverse = inverseMatrix;
+        if (inverse == null) {
+            inverse = matrix.invert(new Matrix4d());
+            inverseMatrix = inverse;
         }
-        return inverseMatrix;
+        return inverse;
     }
 
     @Override

@@ -4,6 +4,6 @@ import me.m56738.easyarmorstands.lib.configurate.objectmapping.ConfigSerializabl
 
 @ConfigSerializable
 public class LimitConfig {
-    public LimitScaleConfig entity;
-    public LimitScaleConfig displayEntity;
+    public LimitScaleConfig entity = new LimitScaleConfig();
+    public LimitScaleConfig displayEntity = new LimitScaleConfig();
 }

@@ -18,25 +18,26 @@ import me.m56738.easyarmorstands.editor.input.ReturnInput;
 import me.m56738.easyarmorstands.element.DisplayElement;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.platform.PlatformTypes;
+import me.m56738.easyarmorstands.platform.api.block.Block;
 import me.m56738.easyarmorstands.platform.api.block.BlockData;
 import me.m56738.easyarmorstands.platform.api.util.Location;
-import me.m56738.easyarmorstands.platform.block.PlatformBlock;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import me.m56738.easyarmorstands.property.type.PropertyTypeRegistryImpl;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
+import org.jspecify.annotations.Nullable;
 
 public class DisplayRootLayer extends DisplayLayer implements ElementLayer, ResettableLayer {
     private final Session session;
     private final PropertyTypeRegistryImpl propertyTypeRegistry;
     private final DisplayElement<?> element;
     private final Property<Location> locationProperty;
-    private final Property<BlockData> blockDataProperty;
+    private final @Nullable Property<BlockData> blockDataProperty;
     private final boolean allowMenu;
     private final ToolHandleSet tools;
 
     public DisplayRootLayer(EasyArmorStandsCommon eas, Session session, DisplayElement<?> element) {
-        super(session, eas.getPropertyContainerFactory().create(element, session.getPlayer()));
+        super(eas.getPropertyContainerFactory().create(element, session.getPlayer()));
         this.session = session;
         this.propertyTypeRegistry = eas.getPropertyTypeRegistry();
         this.element = element;
@@ -50,9 +51,9 @@ public class DisplayRootLayer extends DisplayLayer implements ElementLayer, Rese
     public boolean onClick(ClickContext context) {
         PlatformPlayer player = PlatformTypes.internal(session.getPlayer());
         if (blockDataProperty != null && context.getType() == ClickContext.Type.LEFT_CLICK && player.isSneaking()) {
-            PlatformBlock block = PlatformTypes.internal(context.getBlock());
+            Block block = context.getBlock();
             if (block != null) {
-                BlockData blockData = block.getBlockData();
+                BlockData blockData = PlatformTypes.internal(block).getBlockData();
                 try {
                     blockDataProperty.setValue(blockData);
                 } catch (ValueChangeException e) {

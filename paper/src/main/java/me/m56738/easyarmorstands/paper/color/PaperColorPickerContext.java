@@ -14,7 +14,6 @@ import net.kyori.adventure.text.Component;
 import org.bukkit.Color;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.LeatherArmorMeta;
-import org.bukkit.inventory.meta.MapMeta;
 import org.jspecify.annotations.Nullable;
 
 public class PaperColorPickerContext implements ColorPickerContext {
@@ -29,29 +28,19 @@ public class PaperColorPickerContext implements ColorPickerContext {
     }
 
     public static boolean hasColor(@Nullable ItemMeta meta) {
-        return meta instanceof LeatherArmorMeta || meta instanceof MapMeta;
+        return meta instanceof LeatherArmorMeta;
     }
 
     public static @Nullable Color getColor(@Nullable ItemMeta meta) {
-        if (meta instanceof LeatherArmorMeta) {
-            return ((LeatherArmorMeta) meta).getColor();
-        }
-        if (meta instanceof MapMeta mapMeta) {
-            if (!mapMeta.hasColor()) {
-                return Color.fromRGB(0x46402E);
-            }
-            return mapMeta.getColor();
+        if (meta instanceof LeatherArmorMeta leatherMeta) {
+            return leatherMeta.getColor();
         }
         return null;
     }
 
     public static boolean setColor(ItemMeta meta, Color color) {
-        if (meta instanceof LeatherArmorMeta) {
-            ((LeatherArmorMeta) meta).setColor(color);
-            return true;
-        }
-        if (meta instanceof MapMeta) {
-            ((MapMeta) meta).setColor(color);
+        if (meta instanceof LeatherArmorMeta leatherMeta) {
+            leatherMeta.setColor(color);
             return true;
         }
         return false;

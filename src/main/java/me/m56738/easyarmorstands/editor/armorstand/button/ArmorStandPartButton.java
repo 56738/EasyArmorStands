@@ -4,7 +4,6 @@ import me.m56738.easyarmorstands.api.ArmorStandPart;
 import me.m56738.easyarmorstands.api.ArmorStandSize;
 import me.m56738.easyarmorstands.api.Axis;
 import me.m56738.easyarmorstands.api.editor.EyeRay;
-import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.button.Button;
 import me.m56738.easyarmorstands.api.editor.context.ButtonDrawContext;
 import me.m56738.easyarmorstands.api.editor.context.ButtonHitContext;
@@ -24,7 +23,6 @@ import org.joml.Vector3d;
 import org.joml.Vector3dc;
 
 public class ArmorStandPartButton implements Button {
-    private final Session session;
     private final ArmorStandPartInfo partInfo;
     private final ArmorStandElement element;
     private final Vector3d start = new Vector3d();
@@ -36,8 +34,7 @@ public class ArmorStandPartButton implements Button {
     private final Property<ArmorStandSize> sizeProperty;
     private double scale = 1;
 
-    public ArmorStandPartButton(Session session, PropertyContainer container, ArmorStandPart part, ArmorStandElement element) {
-        this.session = session;
+    public ArmorStandPartButton(PropertyContainer container, ArmorStandPart part, ArmorStandElement element) {
         this.partInfo = ArmorStandPartInfo.of(part);
         this.element = element;
         this.locationProperty = container.get(EntityPropertyTypes.LOCATION);

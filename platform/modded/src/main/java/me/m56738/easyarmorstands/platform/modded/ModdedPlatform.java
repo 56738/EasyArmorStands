@@ -1,16 +1,13 @@
 package me.m56738.easyarmorstands.platform.modded;
 
-import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import me.m56738.easyarmorstands.platform.Platform;
 import me.m56738.easyarmorstands.platform.api.entity.Pose;
-import me.m56738.easyarmorstands.platform.block.PlatformBlockData;
 import me.m56738.easyarmorstands.platform.dialog.DialogResponseView;
 import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
 import me.m56738.easyarmorstands.platform.entity.PlatformEntityType;
 import me.m56738.easyarmorstands.platform.event.EventBus;
 import me.m56738.easyarmorstands.platform.event.EventBusImpl;
 import me.m56738.easyarmorstands.platform.inventory.PlatformItemType;
-import me.m56738.easyarmorstands.platform.modded.block.ModdedBlockData;
 import me.m56738.easyarmorstands.platform.modded.dialog.ModdedDialogFactory;
 import me.m56738.easyarmorstands.platform.modded.dialog.ModdedDialogResponseView;
 import me.m56738.easyarmorstands.platform.modded.entity.ModdedEntity;
@@ -30,7 +27,6 @@ import net.kyori.adventure.platform.modcommon.MinecraftServerAudiences;
 import net.kyori.adventure.text.event.ClickCallback;
 import net.kyori.adventure.text.logger.slf4j.ComponentLogger;
 import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.commands.arguments.blocks.BlockStateParser;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -166,24 +162,6 @@ public abstract class ModdedPlatform implements Platform {
             }
         }
         return null;
-    }
-
-    @Override
-    public void checkMainThread() {
-        if (!getServer().isSameThread()) {
-            throw new IllegalStateException("Must be called on main thread");
-        }
-    }
-
-    @Override
-    public PlatformBlockData parseBlockData(String input) throws IllegalArgumentException {
-        BlockStateParser.BlockResult result;
-        try {
-            result = BlockStateParser.parseForBlock(getRegistryAccess().lookupOrThrow(Registries.BLOCK), input, false);
-        } catch (CommandSyntaxException e) {
-            throw new IllegalArgumentException(e);
-        }
-        return ModdedBlockData.fromNative(this, result.blockState());
     }
 
     @Override

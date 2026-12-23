@@ -31,7 +31,6 @@ import me.m56738.easyarmorstands.platform.paper.profile.PaperProfile;
 import me.m56738.easyarmorstands.platform.paper.world.PaperWorld;
 import org.jspecify.annotations.Nullable;
 
-@SuppressWarnings("UnstableApiUsage")
 public class PaperPlatformAdapterImpl implements PaperPlatformAdapter {
     @Override
     public Entity fromNative(org.bukkit.entity.Entity entity) {

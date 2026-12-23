@@ -13,7 +13,6 @@ editor:
   allow-non-persistent: false
   allow-players: false
   button:
-    interpolation-ticks: 1
     range: 64.0
     threshold: 0.1
   centered-pivot: true

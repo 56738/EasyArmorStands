@@ -4,6 +4,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonPrimitive;
 import com.google.gson.stream.JsonReader;
 import org.apache.maven.artifact.versioning.ComparableVersion;
+import org.jspecify.annotations.Nullable;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -23,7 +24,7 @@ public class ModrinthVersionFetcher {
         this.gameVersion = gameVersion;
     }
 
-    public ComparableVersion fetchLatestVersion() throws IOException {
+    public @Nullable ComparableVersion fetchLatestVersion() throws IOException {
         JsonArray loaders = new JsonArray();
         loaders.add(new JsonPrimitive(loader.name().toLowerCase(Locale.ROOT)));
 

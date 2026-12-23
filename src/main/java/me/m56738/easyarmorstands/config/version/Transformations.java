@@ -19,14 +19,15 @@ public class Transformations {
                         .addAction(path("editor", "tool", "description"), TransformAction.remove())
                         .build())
                 .addVersion(3, ConfigurationTransformation.builder()
-                        .addAction(path("editor", "input-hints"), (p, v) -> new Object[]{"editor", "input-hints", "enabled"})
+                        .addAction(path("editor", "input-hints"), (_, _) -> new Object[]{"editor", "input-hints", "enabled"})
                         .build())
                 .addVersion(4, ConfigurationTransformation.builder()
                         .addAction(path("message", "server-side-translation"), TransformAction.remove())
                         .addAction(path("editor", "menu"), TransformAction.remove())
                         .build())
                 .addVersion(5, ConfigurationTransformation.builder()
-                        .addAction(path("editor", "selection", "group"), (p, v) -> new Object[]{"editor", "selection", "multiple"})
+                        .addAction(path("editor", "selection", "group"), (_, _) -> new Object[]{"editor", "selection", "multiple"})
+                        .addAction(path("editor", "button", "interpolation-ticks"), TransformAction.remove())
                         .build())
                 .build();
     }
@@ -50,36 +51,35 @@ public class Transformations {
     public static ConfigurationTransformation initialTransform() {
         return ConfigurationTransformation.builder()
                 .addAction(path("update-check"),
-                        (path, value) -> new Object[]{"update-check", "enabled"})
+                        (_, _) -> new Object[]{"update-check", "enabled"})
                 .addAction(path("tool"),
-                        (path, value) -> new Object[]{"editor", "tool"})
+                        (_, _) -> new Object[]{"editor", "tool"})
                 .addAction(path("editor-scale-min-distance"),
-                        (path, value) -> new Object[]{"editor", "scale", "min-distance"})
+                        (_, _) -> new Object[]{"editor", "scale", "min-distance"})
                 .addAction(path("editor-scale-max-distance"),
-                        (path, value) -> new Object[]{"editor", "scale", "max-distance"})
+                        (_, _) -> new Object[]{"editor", "scale", "max-distance"})
                 .addAction(path("editor-range"),
-                        (path, value) -> new Object[]{"editor", "button", "range"})
+                        (_, _) -> new Object[]{"editor", "button", "range"})
                 .addAction(path("editor-selection-range"),
-                        (path, value) -> new Object[]{"editor", "selection", "range"})
+                        (_, _) -> new Object[]{"editor", "selection", "range"})
                 .addAction(path("editor-selection-limit"),
-                        (path, value) -> new Object[]{"editor", "selection", "group", "limit"})
+                        (_, _) -> new Object[]{"editor", "selection", "group", "limit"})
                 .addAction(path("editor-selection-distance"),
-                        (path, value) -> new Object[]{"editor", "selection", "group", "range"})
+                        (_, _) -> new Object[]{"editor", "selection", "group", "range"})
                 .addAction(path("editor-button-limit"),
-                        (path, value) -> new Object[]{"editor", "discovery", "limit"})
+                        (_, _) -> new Object[]{"editor", "discovery", "limit"})
                 .addAction(path("editor-look-threshold"),
-                        (path, value) -> new Object[]{"editor", "button", "threshold"})
-                .addAction(path("interpolation-ticks"),
-                        (path, value) -> new Object[]{"editor", "button", "interpolation-ticks"})
+                        (_, _) -> new Object[]{"editor", "button", "threshold"})
+                .addAction(path("interpolation-ticks"), TransformAction.remove())
                 .addAction(path("menu-background"),
-                        (path, value) -> new Object[]{"editor", "menu", "background"})
+                        (_, _) -> new Object[]{"editor", "menu", "background"})
                 .addAction(path("message-formats"),
-                        (path, value) -> {
+                        (_, value) -> {
                             value.set(MessageConfig.formatType(), value.get(MessageConfig.formatType()));
                             return new Object[]{"message", "format"};
                         })
                 .addAction(path("server-side-translation"),
-                        (path, value) -> new Object[]{"message", "server-side-translation"})
+                        (_, _) -> new Object[]{"message", "server-side-translation"})
                 .addAction(path("swap-hands-button"), TransformAction.remove())
                 .build();
     }

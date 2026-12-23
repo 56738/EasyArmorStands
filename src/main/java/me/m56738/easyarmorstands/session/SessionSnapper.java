@@ -40,10 +40,6 @@ public class SessionSnapper implements Snapper {
         return snap(angle, angleIncrement);
     }
 
-    public double getOffsetIncrement() {
-        return offsetIncrement;
-    }
-
     public void setOffsetIncrement(double offsetIncrement) {
         this.offsetIncrement = offsetIncrement;
     }

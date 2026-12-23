@@ -3,7 +3,6 @@ package me.m56738.easyarmorstands.util;
 import me.m56738.easyarmorstands.platform.api.color.RGBColor;
 import me.m56738.easyarmorstands.platform.api.util.Location;
 import me.m56738.easyarmorstands.platform.api.util.Rotations;
-import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.joml.Math;
@@ -28,8 +27,6 @@ public class Util {
     public static final NumberFormat SCALE_FORMAT = new DecimalFormat("0.0000");
 
     public static final Vector3dc ZERO = new Vector3d();
-
-    public static final Quaterniondc IDENTITY = new Quaterniond();
 
     public static final double PIXEL = 1.0 / 16;
     public static final double LINE_WIDTH = PIXEL / 4;
@@ -64,29 +61,6 @@ public class Util {
         return formatDegrees(Math.toDegrees(angle));
     }
 
-    public static Component formatAngle(Vector3dc angle) {
-        return format3D(angle, ANGLE_FORMAT);
-    }
-
-    public static Component formatAngle(Rotations angle) {
-        return formatAngle(new Vector3d(
-                angle.x(),
-                angle.y(),
-                angle.z()));
-    }
-
-    public static Component formatRotation(Quaterniondc rotation) {
-        return Component.text()
-                .append(Component.text(rotation.x(), NamedTextColor.RED))
-                .append(Component.text(", "))
-                .append(Component.text(rotation.y(), NamedTextColor.GREEN))
-                .append(Component.text(", "))
-                .append(Component.text(rotation.z(), NamedTextColor.BLUE))
-                .append(Component.text(", "))
-                .append(Component.text(rotation.w(), NamedTextColor.WHITE))
-                .build();
-    }
-
     public static Component formatScale(double scale) {
         return Component.text(SCALE_FORMAT.format(scale));
     }
@@ -100,14 +74,6 @@ public class Util {
 
     public static Component formatScale(Vector3fc scale) {
         return formatScale(new Vector3d(scale));
-    }
-
-    public static Component formatYawPitch(float yaw, float pitch) {
-        return Component.text()
-                .append(Component.text(ANGLE_FORMAT.format(yaw)))
-                .append(Component.text(", "))
-                .append(Component.text(ANGLE_FORMAT.format(pitch)))
-                .build();
     }
 
     public static Quaterniond fromEuler(Rotations angle, Quaterniond dest) {
@@ -154,40 +120,8 @@ public class Util {
         return -Math.toRadians(roundEntityAngle(degrees));
     }
 
-    public static Quaterniond getRoundedYawRotation(float yaw, Quaterniond dest) {
-        return dest.rotationY(getRoundedYawAngle(yaw));
-    }
-
-    public static Quaterniond getRoundedYawRotation(Location location, Quaterniond dest) {
-        return getRoundedYawRotation(location.yaw(), dest);
-    }
-
-    public static Quaterniond getRoundedYawRotation(PlatformEntity entity, Quaterniond dest) {
-        return getRoundedYawRotation(entity.location(), dest);
-    }
-
     public static Quaternionf getRoundedYawRotation(float yaw, Quaternionf dest) {
         return dest.rotationY(getRoundedYawAngle(yaw));
-    }
-
-    public static Quaternionf getRoundedYawRotation(Location location, Quaternionf dest) {
-        return getRoundedYawRotation(location.yaw(), dest);
-    }
-
-    public static Quaternionf getRoundedYawRotation(PlatformEntity entity, Quaternionf dest) {
-        return getRoundedYawRotation(entity.location(), dest);
-    }
-
-    public static Quaterniond getRoundedYawPitchRotation(float yaw, float pitch, Quaterniond dest) {
-        return getRoundedYawRotation(yaw, dest).rotateX(Math.toRadians(pitch));
-    }
-
-    public static Quaterniond getRoundedYawPitchRotation(Location location, Quaterniond dest) {
-        return getRoundedYawPitchRotation(location.yaw(), location.pitch(), dest);
-    }
-
-    public static Quaterniond getRoundedYawPitchRotation(PlatformEntity entity, Quaterniond dest) {
-        return getRoundedYawPitchRotation(entity.location(), dest);
     }
 
     public static Quaternionf getRoundedYawPitchRotation(float yaw, float pitch, Quaternionf dest) {
@@ -198,14 +132,7 @@ public class Util {
         return getRoundedYawPitchRotation(location.yaw(), location.pitch(), dest);
     }
 
-    public static Quaternionf getRoundedYawPitchRotation(PlatformEntity entity, Quaternionf dest) {
-        return getRoundedYawPitchRotation(entity.location(), dest);
-    }
-
     public static Component formatColor(RGBColor color) {
-        if (color == null) {
-            color = RGBColor.of(0);
-        }
         String red = String.format("%02X", color.red());
         String green = String.format("%02X", color.green());
         String blue = String.format("%02X", color.blue());

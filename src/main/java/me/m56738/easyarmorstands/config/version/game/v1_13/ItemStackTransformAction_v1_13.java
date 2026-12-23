@@ -4,6 +4,7 @@ import me.m56738.easyarmorstands.lib.configurate.ConfigurationNode;
 import me.m56738.easyarmorstands.lib.configurate.NodePath;
 import me.m56738.easyarmorstands.lib.configurate.serialize.SerializationException;
 import me.m56738.easyarmorstands.lib.configurate.transformation.TransformAction;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Arrays;
 import java.util.List;
@@ -39,7 +40,7 @@ public class ItemStackTransformAction_v1_13 implements TransformAction {
     );
 
     @Override
-    public Object[] visitPath(NodePath path, ConfigurationNode value) throws SerializationException {
+    public Object @Nullable [] visitPath(NodePath path, ConfigurationNode value) throws SerializationException {
         ConfigurationNode typeNode = value.node("type");
         ConfigurationNode dataNode = value.node("data");
 
@@ -63,10 +64,7 @@ public class ItemStackTransformAction_v1_13 implements TransformAction {
             return null;
         }
 
-        if (processReplacement(typeNode, "double_plant", "sunflower")) {
-            return null;
-        }
-
+        processReplacement(typeNode, "double_plant", "sunflower");
         return null;
     }
 
@@ -86,7 +84,7 @@ public class ItemStackTransformAction_v1_13 implements TransformAction {
         return false;
     }
 
-    private boolean processBoneMeal(ConfigurationNode typeNode, ConfigurationNode dataNode) throws SerializationException {
+    private boolean processBoneMeal(ConfigurationNode typeNode, ConfigurationNode dataNode) {
         String type = typeNode.getString();
         if (dataNode.virtual()) {
             return false;
@@ -100,7 +98,7 @@ public class ItemStackTransformAction_v1_13 implements TransformAction {
         return false;
     }
 
-    private boolean processPlayerHead(ConfigurationNode typeNode, ConfigurationNode dataNode) throws SerializationException {
+    private boolean processPlayerHead(ConfigurationNode typeNode, ConfigurationNode dataNode) {
         String type = typeNode.getString();
         if (dataNode.virtual()) {
             return false;

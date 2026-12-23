@@ -9,10 +9,6 @@ public class LimitScaleConfig {
     public double minScale;
     public double maxScale;
 
-    public double clampScale(double scale) {
-        return Math.clamp(minScale, maxScale, scale);
-    }
-
     public float clampScale(float scale) {
         return Math.clamp((float) minScale, (float) maxScale, scale);
     }

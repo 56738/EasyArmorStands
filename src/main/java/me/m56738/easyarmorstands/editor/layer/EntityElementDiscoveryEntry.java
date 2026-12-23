@@ -4,6 +4,7 @@ import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.ElementDiscoveryEntry;
 import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Objects;
 
@@ -19,7 +20,7 @@ public class EntityElementDiscoveryEntry implements ElementDiscoveryEntry {
     }
 
     @Override
-    public Element getElement() {
+    public @Nullable Element getElement() {
         if (!player.canSee(entity)) {
             return null;
         }
@@ -28,7 +29,7 @@ public class EntityElementDiscoveryEntry implements ElementDiscoveryEntry {
     }
 
     @Override
-    public boolean equals(Object o) {
+    public boolean equals(@Nullable Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         EntityElementDiscoveryEntry that = (EntityElementDiscoveryEntry) o;
         return Objects.equals(source, that.source) && Objects.equals(player, that.player) && Objects.equals(entity, that.entity);

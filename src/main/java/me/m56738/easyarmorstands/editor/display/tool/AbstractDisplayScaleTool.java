@@ -20,15 +20,16 @@ import org.joml.Vector3d;
 import org.joml.Vector3dc;
 import org.joml.Vector3f;
 import org.joml.Vector3fc;
+import org.jspecify.annotations.Nullable;
 
 public abstract class AbstractDisplayScaleTool<S extends ToolSession> implements PositionedTool<S>, OrientedTool<S> {
     private final EasyArmorStandsCommon eas;
     private final ToolContext context;
     private final PropertyContainer properties;
     private final Property<Location> locationProperty;
-    private final Property<Vector3fc> translationProperty;
+    private final @Nullable Property<Vector3fc> translationProperty;
     private final Property<Vector3fc> scaleProperty;
-    private final Property<Float> heightProperty;
+    private final @Nullable Property<Float> heightProperty;
 
     public AbstractDisplayScaleTool(EasyArmorStandsCommon eas, ToolContext context, PropertyContainer properties) {
         this.eas = eas;

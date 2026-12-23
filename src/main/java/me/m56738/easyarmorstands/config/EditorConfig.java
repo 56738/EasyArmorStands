@@ -5,11 +5,12 @@ import me.m56738.easyarmorstands.lib.configurate.objectmapping.ConfigSerializabl
 
 @ConfigSerializable
 public class EditorConfig {
-    public EditorDiscoveryConfig discovery;
-    public EditorButtonConfig button;
-    public InputHintsConfig inputHints;
-    public EditorScaleConfig scale;
-    public EditorSelectionConfig selection;
+    public EditorDiscoveryConfig discovery = new EditorDiscoveryConfig();
+    public EditorButtonConfig button = new EditorButtonConfig();
+    public InputHintsConfig inputHints = new InputHintsConfig();
+    public EditorScaleConfig scale = new EditorScaleConfig();
+    public EditorSelectionConfig selection = new EditorSelectionConfig();
+    @SuppressWarnings("NotNullFieldNotInitialized")
     public SimpleItemTemplate tool;
     public boolean allowEntities;
     public boolean allowPlayers;

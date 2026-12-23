@@ -1,5 +1,6 @@
 package me.m56738.easyarmorstands.platform.paper;
 
+import io.papermc.paper.event.player.PlayerArmSwingEvent;
 import me.m56738.easyarmorstands.platform.api.block.Block;
 import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
@@ -21,8 +22,6 @@ import org.bukkit.event.inventory.DragType;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.event.inventory.InventoryDragEvent;
-import org.bukkit.event.player.PlayerAnimationEvent;
-import org.bukkit.event.player.PlayerAnimationType;
 import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.event.player.PlayerInteractAtEntityEvent;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
@@ -31,6 +30,7 @@ import org.bukkit.event.player.PlayerItemHeldEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.player.PlayerSwapHandItemsEvent;
+import org.bukkit.inventory.EquipmentSlot;
 
 import java.util.Optional;
 
@@ -119,9 +119,8 @@ class PaperPlatformListener implements Listener {
     }
 
     @EventHandler
-    public void onPlayerAnimation(PlayerAnimationEvent event) {
-        PlayerAnimationType type = event.getAnimationType();
-        if (type != PlayerAnimationType.ARM_SWING) {
+    public void onPlayerArmSwing(PlayerArmSwingEvent event) {
+        if (event.getHand() != EquipmentSlot.HAND) {
             return;
         }
         invoker(EventType.PLAYER_LEFT_CLICK).onPlayerLeftClick(PaperPlayer.fromNative(event.getPlayer()));

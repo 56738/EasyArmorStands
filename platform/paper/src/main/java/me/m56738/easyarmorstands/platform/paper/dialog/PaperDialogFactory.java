@@ -31,7 +31,6 @@ public class PaperDialogFactory implements DialogFactory {
         return inputProvider;
     }
 
-    @SuppressWarnings("UnstableApiUsage")
     @Override
     public PaperDialog createDialog(Component title, List<DialogBody> body, List<DialogInput> inputs, Component saveLabel, Component cancelLabel, Consumer<DialogResponseView> saveAction, ClickCallback.Options callbackOptions) {
         return PaperDialog.fromNative(Dialog.create(b -> b.empty()

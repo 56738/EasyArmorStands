@@ -8,7 +8,6 @@ import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 
@@ -25,7 +24,7 @@ public class SimpleItemTemplate implements ItemTemplate {
     public SimpleItemTemplate(PlatformItemStack template, String displayName, List<String> lore, TagResolver resolver, ItemRenderer renderer) {
         this.template = template;
         this.displayName = displayName;
-        this.lore = Collections.unmodifiableList(new ArrayList<>(lore));
+        this.lore = List.copyOf(lore);
         this.resolver = resolver;
         this.renderer = renderer;
     }

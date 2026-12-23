@@ -65,9 +65,9 @@ public class ElementSelectionLayerImpl implements ElementSelectionLayer {
     private @Nullable BoundingBox selectionBox;
     private boolean selectionBoxEditing;
     private double range;
-    private double boxSizeLimit;
-    private int buttonLimit;
-    private int multiSelectLimit;
+    private final double boxSizeLimit;
+    private final int buttonLimit;
+    private final int multiSelectLimit;
     private int buttonCount;
 
     public ElementSelectionLayerImpl(EasyArmorStandsCommon eas, Session session) {

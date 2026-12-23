@@ -20,7 +20,6 @@ import me.m56738.easyarmorstands.platform.api.util.Location;
 import me.m56738.easyarmorstands.util.Util;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextColor;
-import org.jspecify.annotations.Nullable;
 import org.joml.Quaterniond;
 import org.joml.Quaterniondc;
 import org.joml.Quaternionf;
@@ -29,6 +28,7 @@ import org.joml.Vector3d;
 import org.joml.Vector3dc;
 import org.joml.Vector3f;
 import org.joml.Vector3fc;
+import org.jspecify.annotations.Nullable;
 
 public class DisplayAxisRotateTool implements AxisRotateTool {
     private final ToolContext context;
@@ -36,7 +36,6 @@ public class DisplayAxisRotateTool implements AxisRotateTool {
     private final Property<Location> locationProperty;
     private final Property<Vector3fc> translationProperty;
     private final Property<Quaternionfc> rotationProperty;
-    private final Property<Vector3fc> scaleProperty;
     private final Property<Float> heightProperty;
     private final Axis axis;
     private final RotationProvider parentRotationProvider;
@@ -48,7 +47,6 @@ public class DisplayAxisRotateTool implements AxisRotateTool {
         this.translationProperty = properties.get(DisplayPropertyTypes.TRANSLATION);
         this.heightProperty = properties.get(DisplayPropertyTypes.BOX_HEIGHT);
         this.rotationProperty = properties.get(type);
-        this.scaleProperty = properties.get(DisplayPropertyTypes.SCALE);
         this.axis = axis;
         this.parentRotationProvider = parentRotationProvider;
     }

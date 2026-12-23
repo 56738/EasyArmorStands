@@ -6,6 +6,7 @@ import me.m56738.easyarmorstands.platform.Platform;
 import me.m56738.easyarmorstands.platform.PlatformTypes;
 import me.m56738.easyarmorstands.platform.api.inventory.ItemType;
 import net.kyori.adventure.key.Key;
+import org.intellij.lang.annotations.Subst;
 
 import java.lang.reflect.Type;
 import java.util.function.Predicate;
@@ -21,7 +22,8 @@ public class ItemTypeSerializer extends ScalarSerializer<ItemType> {
     @Override
     public ItemType deserialize(Type type, Object value) throws SerializationException {
         try {
-            return platform.getItemType(Key.key(value.toString()));
+            @Subst("stone") String key = value.toString();
+            return platform.getItemType(Key.key(key));
         } catch (Exception e) {
             throw new SerializationException(e);
         }

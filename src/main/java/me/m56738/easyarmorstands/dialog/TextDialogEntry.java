@@ -13,7 +13,6 @@ import net.kyori.adventure.translation.GlobalTranslator;
 import java.util.Collection;
 import java.util.Locale;
 
-@SuppressWarnings("UnstableApiUsage")
 public class TextDialogEntry implements DialogEntry {
     private final String key;
     private final Component name;

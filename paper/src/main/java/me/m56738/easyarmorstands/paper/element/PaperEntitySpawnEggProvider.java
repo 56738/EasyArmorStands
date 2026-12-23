@@ -39,10 +39,10 @@ public final class PaperEntitySpawnEggProvider {
 
         ItemStack item = new ItemStack(material);
         ItemMeta meta = item.getItemMeta();
-        if (!(meta instanceof SpawnEggMeta)) {
+        if (!(meta instanceof SpawnEggMeta spawnEggMeta)) {
             return null;
         }
-        ((SpawnEggMeta) meta).setSpawnedEntity(snapshot);
+        spawnEggMeta.setSpawnedEntity(snapshot);
         item.setItemMeta(meta);
         return item;
     }

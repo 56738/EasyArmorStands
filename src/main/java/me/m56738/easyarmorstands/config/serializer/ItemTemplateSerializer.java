@@ -35,7 +35,7 @@ public class ItemTemplateSerializer implements TypeSerializer<ItemTemplate> {
                 .withCustomModelData(node.node("custom-model-data").get(Integer.class))
                 .withItemModel(node.node("item-model").get(Key.class));
         String name = node.node("name").getString("");
-        List<String> description = node.node("description").getList(String.class);
+        List<String> description = node.node("description").getList(String.class, List.of());
         return new SimpleItemTemplate(template, name, description, TagResolver.empty(), ItemRenderer.button());
     }
 

@@ -9,13 +9,14 @@ import me.m56738.easyarmorstands.element.ElementAccessChecker;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.platform.PlatformTypes;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
+import org.jspecify.annotations.Nullable;
 
 class PermissionCheckedPropertyWrapper<T> implements Property<T> {
     private final Property<T> property;
     private final Element element;
     private final Player player;
     private final ElementAccessChecker accessChecker;
-    private Boolean hasPermissionCache;
+    private @Nullable Boolean hasPermissionCache;
 
     PermissionCheckedPropertyWrapper(Property<T> property, Element element, Player player, ElementAccessChecker accessChecker) {
         this.property = property;

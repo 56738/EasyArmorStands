@@ -130,6 +130,7 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
+import java.util.Objects;
 import java.util.concurrent.Callable;
 import java.util.function.BiConsumer;
 
@@ -370,7 +371,7 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
 
             @Override
             public void apply(CommentedConfigurationNode node) throws ConfigurateException {
-                config = node.get(EasConfig.class);
+                config = Objects.requireNonNull(node.get(EasConfig.class));
                 configNode = node;
             }
         });
@@ -547,7 +548,6 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
                 reason -> player.sendMessage(Message.error(reason)));
     }
 
-    @SuppressWarnings("PatternValidation")
     public abstract PlatformItemStack createEntitySpawnEgg(PlatformEntity entity);
 
     public abstract boolean isIgnored(PlatformEntity entity);
@@ -572,13 +572,6 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
             return true;
         }
         return false;
-    }
-
-    public void handleSwitchSlot(PlatformPlayer player) {
-        if (!sessionManager.isValid()) {
-            return;
-        }
-        sessionManager.get().updateHeldItem(player);
     }
 
     private interface ConfigProcessor {

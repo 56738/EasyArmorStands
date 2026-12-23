@@ -40,7 +40,7 @@ import java.util.function.BiFunction;
 import java.util.function.Supplier;
 
 public class NeoForgePlatformListener {
-    private static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, "easyarmorstands");
+    private static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, "easyarmorstands");
     private static final Supplier<AttachmentType<LastSelectedSlot>> LAST_SELECTED_SLOT = ATTACHMENT_TYPES.register("last_selected_slot", () -> AttachmentType.builder(LastSelectedSlot::new).build());
 
     private final NeoForgePlatform platform;
