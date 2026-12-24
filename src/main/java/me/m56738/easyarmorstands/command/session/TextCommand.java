@@ -83,10 +83,7 @@ public class TextCommand<S> implements CommandDefinition<S> {
             source.sendMessage(Message.error("easyarmorstands.error.text-unsupported"));
             return 0;
         }
-        helper.performChange(source, property, value);
-        source.sendMessage(Message.success("easyarmorstands.success.changed-text",
-                property.getDefinition().getFormatter().format(value)));
-        return Command.SINGLE_SUCCESS;
+        return helper.performChange(source, property, value);
     }
 
     private int setWidth(CommandContext<S> context) throws CommandSyntaxException {
@@ -98,10 +95,7 @@ public class TextCommand<S> implements CommandDefinition<S> {
             source.sendMessage(Message.error("easyarmorstands.error.text-line-width-unsupported"));
             return 0;
         }
-        helper.performChange(source, property, value);
-        source.sendMessage(Message.success("easyarmorstands.success.changed-text-line-width",
-                property.getDefinition().getFormatter().format(value)));
-        return Command.SINGLE_SUCCESS;
+        return helper.performChange(source, property, value);
     }
 
     private int resetBackground(CommandContext<S> context) throws CommandSyntaxException {
@@ -113,10 +107,7 @@ public class TextCommand<S> implements CommandDefinition<S> {
             return 0;
         }
         Optional<ARGBColor> value = Optional.empty();
-        helper.performChange(source, property, value);
-        source.sendMessage(Message.success("easyarmorstands.success.changed-text-background",
-                property.getDefinition().getFormatter().format(value)));
-        return Command.SINGLE_SUCCESS;
+        return helper.performChange(source, property, value);
     }
 
     private int hideBackground(CommandContext<S> context) throws CommandSyntaxException {
@@ -128,10 +119,7 @@ public class TextCommand<S> implements CommandDefinition<S> {
             return 0;
         }
         Optional<ARGBColor> value = Optional.of(ARGBColor.of(0));
-        helper.performChange(source, property, value);
-        source.sendMessage(Message.success("easyarmorstands.success.changed-text-background",
-                property.getDefinition().getFormatter().format(value)));
-        return Command.SINGLE_SUCCESS;
+        return helper.performChange(source, property, value);
     }
 
     private int setBackgroundColor(CommandContext<S> context, TextColor color) throws CommandSyntaxException {
@@ -143,10 +131,7 @@ public class TextCommand<S> implements CommandDefinition<S> {
             return 0;
         }
         Optional<ARGBColor> value = Optional.of(ARGBColor.of(0xFF000000 | color.value()));
-        helper.performChange(source, property, value);
-        source.sendMessage(Message.success("easyarmorstands.success.changed-text-background",
-                property.getDefinition().getFormatter().format(value)));
-        return Command.SINGLE_SUCCESS;
+        return helper.performChange(source, property, value);
     }
 
     private int setBackgroundAlpha(CommandContext<S> context) throws CommandSyntaxException {
@@ -164,9 +149,6 @@ public class TextCommand<S> implements CommandDefinition<S> {
             return 0;
         }
         Optional<ARGBColor> value = oldValue.map(v -> v.withAlpha(alpha));
-        helper.performChange(source, property, value);
-        source.sendMessage(Message.success("easyarmorstands.success.changed-text-background-alpha",
-                Component.text(alpha)));
-        return Command.SINGLE_SUCCESS;
+        return helper.performChange(source, property, value);
     }
 }

@@ -60,10 +60,5 @@ public class DisplayScaleTool extends AbstractDisplayScaleTool<ScaleToolSession>
         public @Nullable Component getStatus() {
             return Util.formatScale(getScale());
         }
-
-        @Override
-        public @Nullable Component getDescription() {
-            return null;
-        }
     }
 }

@@ -7,7 +7,7 @@ import me.m56738.easyarmorstands.api.editor.context.LayerContext;
 import me.m56738.easyarmorstands.api.editor.handle.ToolHandleSet;
 import me.m56738.easyarmorstands.api.editor.layer.ResettableLayer;
 import me.m56738.easyarmorstands.api.property.Property;
-import me.m56738.easyarmorstands.api.property.Transaction;
+import me.m56738.easyarmorstands.api.property.TransactionFactory;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.BlockDisplayPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.DisplayPropertyTypes;
@@ -15,7 +15,6 @@ import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
 import me.m56738.easyarmorstands.editor.input.OpenElementMenuInput;
 import me.m56738.easyarmorstands.editor.input.ReturnInput;
 import me.m56738.easyarmorstands.element.DisplayElement;
-import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.platform.PlatformTypes;
 import me.m56738.easyarmorstands.platform.api.block.Block;
 import me.m56738.easyarmorstands.platform.api.block.BlockData;
@@ -26,6 +25,7 @@ import org.joml.Vector3f;
 import org.jspecify.annotations.Nullable;
 
 public class DisplayRootLayer extends DisplayLayer implements ResettableLayer {
+    private final TransactionFactory transactionFactory;
     private final Session session;
     private final Property<Location> locationProperty;
     private final @Nullable Property<BlockData> blockDataProperty;
@@ -34,6 +34,7 @@ public class DisplayRootLayer extends DisplayLayer implements ResettableLayer {
 
     public DisplayRootLayer(EasyArmorStandsCommon eas, Session session, DisplayElement<?> element) {
         super(element);
+        this.transactionFactory = eas.getTransactionFactory();
         this.session = session;
         this.locationProperty = properties().get(EntityPropertyTypes.LOCATION);
         this.blockDataProperty = properties().getOrNull(BlockDisplayPropertyTypes.BLOCK);
@@ -48,15 +49,7 @@ public class DisplayRootLayer extends DisplayLayer implements ResettableLayer {
             Block block = context.getBlock();
             if (block != null) {
                 BlockData blockData = PlatformTypes.internal(block).getBlockData();
-                try (Transaction transaction = session.beginTransaction()) {
-                    transaction.set(blockDataProperty, blockData);
-                    transaction.commit();
-                } catch (ValueChangeException e) {
-                    player.sendMessage(Message.error(e.getReason()));
-                    return true;
-                }
-                player.sendMessage(Message.success("easyarmorstands.success.changed-block",
-                        blockDataProperty.getDefinition().getFormatter().format(blockData)));
+                transactionFactory.performWithFeedback(session.getPlayer(), writer -> writer.set(blockDataProperty, blockData));
                 return true;
             }
         }
@@ -75,16 +68,15 @@ public class DisplayRootLayer extends DisplayLayer implements ResettableLayer {
 
     @Override
     public void reset() throws ValueChangeException {
-        try (Transaction transaction = session.beginTransaction()) {
-            transaction.set(properties().get(DisplayPropertyTypes.TRANSLATION), new Vector3f());
-            transaction.set(properties().get(DisplayPropertyTypes.LEFT_ROTATION), new Quaternionf());
-            transaction.set(properties().get(DisplayPropertyTypes.SCALE), new Vector3f(1));
-            transaction.set(properties().get(DisplayPropertyTypes.RIGHT_ROTATION), new Quaternionf());
+        transactionFactory.perform(session.getPlayer(), writer -> {
+            writer.set(properties().get(DisplayPropertyTypes.TRANSLATION), new Vector3f());
+            writer.set(properties().get(DisplayPropertyTypes.LEFT_ROTATION), new Quaternionf());
+            writer.set(properties().get(DisplayPropertyTypes.SCALE), new Vector3f(1));
+            writer.set(properties().get(DisplayPropertyTypes.RIGHT_ROTATION), new Quaternionf());
 
-            transaction.set(locationProperty, locationProperty.getValue()
+            writer.set(locationProperty, locationProperty.getValue()
                     .withYaw(0)
                     .withPitch(0));
-            transaction.commit();
-        }
+        });
     }
 }

@@ -3,10 +3,14 @@ package me.m56738.easyarmorstands.history;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.Transaction;
+import me.m56738.easyarmorstands.api.property.TransactionResult;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
+import me.m56738.easyarmorstands.config.EasConfig;
 import me.m56738.easyarmorstands.event.EventCancelledException;
 import me.m56738.easyarmorstands.history.action.Action;
 import me.m56738.easyarmorstands.history.action.PropertyAction;
+import me.m56738.easyarmorstands.message.MessageManager;
+import me.m56738.easyarmorstands.message.MessageStyle;
 import me.m56738.easyarmorstands.multi.property.MultiPropertyContainer;
 import me.m56738.easyarmorstands.permission.PropertyPermissions;
 import me.m56738.easyarmorstands.platform.api.util.Location;
@@ -16,12 +20,16 @@ import me.m56738.easyarmorstands.property.PropertyRegistryImpl;
 import me.m56738.easyarmorstands.testing.TestAccessor;
 import me.m56738.easyarmorstands.testing.TestEnvironment;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.TextComponent;
+import net.kyori.adventure.text.TranslatableComponent;
 import org.joml.Vector3d;
 import org.joml.Vector3dc;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
+import org.mockito.ArgumentCaptor;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 import static me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes.LOCATION;
 import static me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes.PITCH;
@@ -33,11 +41,11 @@ import static me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes.SC
 import static me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes.YAW;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.atLeastOnce;
 import static org.mockito.Mockito.clearInvocations;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.mock;
@@ -372,24 +380,223 @@ class TransactionImplTest {
         assertEquals(2.0, scale.value);
     }
 
+    /**
+     * Turns a component into a string, writing translations as key[arguments].
+     */
+    private static String plain(Component component) {
+        StringBuilder builder = new StringBuilder();
+        if (component instanceof TextComponent text) {
+            builder.append(text.content());
+        } else if (component instanceof TranslatableComponent translatable) {
+            builder.append(translatable.key().replace("easyarmorstands.", ""));
+            if (!translatable.arguments().isEmpty()) {
+                builder.append(translatable.arguments().stream()
+                        .map(argument -> plain(argument.asComponent()))
+                        .collect(Collectors.joining("; ", "[", "]")));
+            }
+        }
+        component.children().forEach(child -> builder.append(plain(child)));
+        return builder.toString();
+    }
+
+    private static String plainHover(Component component) {
+        return plain((Component) component.hoverEvent().value());
+    }
+
     @Test
-    void descriptionIsUsedForSingleAndMultipleChanges() throws Exception {
-        Component description = Component.text("description");
+    void resultDescribesEffectiveChanges() throws Exception {
+        try (Transaction transaction = begin()) {
+            transaction.set(locationProperty, original.withYaw(90).withPitch(45));
+            transaction.set(scaleProperty, 1.25);
+            transaction.set(properties.get(PITCH), 20f);
+
+            TransactionResult result = transaction.commit();
+            assertTrue(result.hasChanges());
+            assertEquals("change.properties[property.yaw.name, property.scale.name]", plain(result.getDescription()));
+            assertEquals("property.yaw.name: +10.00° → +90.00°\nproperty.scale.name: 1.0 → 1.25", plainHover(result.getDescription()));
+            assertEquals(result.getDescription(), lastAction().describe());
+        }
+    }
+
+    @Test
+    void resultDoesNotContainRevertedChanges() throws Exception {
         try (Transaction transaction = begin()) {
             transaction.set(yawProperty, 90f);
-            transaction.setDescription(description);
-            transaction.commit();
-            assertEquals(description, lastAction().describe());
+            transaction.revert();
+            transaction.set(scaleProperty, 2.0);
+            assertEquals("change.properties[property.scale.name]", plain(transaction.commit().getDescription()));
+        }
+    }
 
-            transaction.set(yawProperty, 60f);
-            transaction.commit();
-            assertNotEquals(description, lastAction().describe());
+    @Test
+    void resultWithoutChanges() throws Exception {
+        try (Transaction transaction = begin()) {
+            transaction.set(yawProperty, 90f);
+            transaction.set(yawProperty, 10f);
 
-            transaction.set(positionProperty, TARGET);
-            transaction.set(yawProperty, 45f);
-            transaction.setDescription(description);
-            transaction.commit();
+            TransactionResult result = transaction.commit(Component.text("custom"));
+            assertFalse(result.hasChanges());
+            assertEquals("change.nothing", plain(result.getDescription()));
+        }
+    }
+
+    @Test
+    void nestedResultDescribesItsOwnChanges() throws Exception {
+        try (Transaction transaction = begin()) {
+            transaction.set(yawProperty, 90f);
+            try (Transaction nested = transaction.begin()) {
+                nested.set(scaleProperty, 2.0);
+                assertEquals("change.properties[property.scale.name]", plain(nested.commit().getDescription()));
+            }
+            assertEquals("change.properties[property.yaw.name, property.scale.name]", plain(transaction.commit().getDescription()));
+        }
+    }
+
+    @Test
+    void committedTransactionCannotBeUsed() throws Exception {
+        Transaction transaction = begin();
+        transaction.set(yawProperty, 90f);
+        transaction.commit();
+
+        assertThrows(IllegalStateException.class, () -> transaction.set(yawProperty, 45f));
+        assertThrows(IllegalStateException.class, transaction::begin);
+        assertThrows(IllegalStateException.class, transaction::commit);
+        assertThrows(IllegalStateException.class, transaction::revert);
+        transaction.close();
+        assertEquals(original.withYaw(90), location.value);
+        assertEquals(1, env.history.getPast().size());
+    }
+
+    @Test
+    void describesChangesOfMultipleElements() throws Exception {
+        PropertyRegistryImpl otherProperties = env.createElement();
+        otherProperties.register(LOCATION, new TestAccessor<>(Location.of(world, TARGET, 30, 20)));
+
+        try (Transaction transaction = begin()) {
+            MultiPropertyContainer both = new MultiPropertyContainer(List.of(properties, otherProperties));
+            transaction.set(both.get(YAW), 90f);
+            transaction.set(both.get(PITCH), 45f);
+            transaction.set(properties.get(POSITION_X), 8.0);
+            transaction.set(otherProperties.get(POSITION_X), 9.0);
+            Component description = transaction.commit().getDescription();
+            assertEquals("change.multiple[change.properties[X, property.yaw.name, property.pitch.name]; 2]", plain(description));
+            assertEquals("""
+                    X: change.different-values
+                    property.yaw.name: change.different-values.count[2] → +90.00°
+                    property.pitch.name: +20.00° → +45.00°""", plainHover(description));
             assertEquals(description, lastAction().describe());
+        }
+    }
+
+    @Test
+    void descriptionDoesNotDependOnOrderOfChanges() throws Exception {
+        try (Transaction transaction = begin()) {
+            transaction.set(properties.get(POSITION_Z), 7.0);
+            transaction.set(properties.get(POSITION_X), 5.0);
+            transaction.set(properties.get(POSITION_Y), 6.0);
+            Component description = transaction.commit().getDescription();
+            assertEquals("change.properties[X, Y, Z]", plain(description));
+            assertEquals("X: 1.0000 → 5.0000\nY: 2.0000 → 6.0000\nZ: 3.0000 → 7.0000", plainHover(description));
+        }
+    }
+
+    @Test
+    void customDescriptionKeepsCountAndValues() throws Exception {
+        PropertyRegistryImpl otherProperties = env.createElement();
+        otherProperties.register(LOCATION, new TestAccessor<>(Location.of(world, TARGET, 10, 20)));
+
+        try (Transaction transaction = begin()) {
+            transaction.set(yawProperty, 90f);
+            transaction.set(otherProperties.get(YAW), 90f);
+            Component description = transaction.commit(Component.text("custom")).getDescription();
+            assertEquals("change.multiple[custom; 2]", plain(description));
+            assertEquals("property.yaw.name: +10.00° → +90.00°", plainHover(description));
+            assertEquals(description, lastAction().describe());
+        }
+    }
+
+    @Test
+    void nestedCustomDescriptionIsNotUsedByOuterTransaction() throws Exception {
+        try (Transaction transaction = begin()) {
+            try (Transaction nested = transaction.begin()) {
+                nested.set(yawProperty, 90f);
+                assertEquals("custom", plain(nested.commit(Component.text("custom")).getDescription()));
+            }
+            transaction.commit();
+        }
+        assertEquals("change.properties[property.yaw.name]", plain(lastAction().describe()));
+    }
+
+    @Test
+    void performCommitsWithDescription() throws Exception {
+        TransactionResult result = env.transactions.perform(env.player, writer -> writer.set(yawProperty, 90f), Component.text("custom"));
+
+        assertTrue(result.hasChanges());
+        assertEquals("custom", plain(result.getDescription()));
+        assertEquals(result.getDescription(), lastAction().describe());
+        assertEquals(original.withYaw(90), location.value);
+    }
+
+    @Test
+    void failedPerformRevertsEverything() {
+        scale.broken = true;
+        ValueChangeException e = assertThrows(ValueChangeException.class, () -> env.transactions.perform(env.player, writer -> {
+            writer.set(yawProperty, 90f);
+            writer.set(scaleProperty, 2.0);
+        }));
+
+        assertEquals(Component.text("broken"), e.getReason());
+        assertEquals(original, location.value);
+        assertTrue(env.history.getPast().isEmpty());
+    }
+
+    @Test
+    void performWithFeedbackTellsPlayerTheResult() {
+        loadMessageStyles();
+
+        assertTrue(env.transactions.performWithFeedback(env.player, writer -> writer.set(yawProperty, 90f)));
+        assertEquals("SUCCESS change.properties[property.yaw.name]", lastMessage());
+
+        assertFalse(env.transactions.performWithFeedback(env.player, writer -> writer.set(yawProperty, 90f)));
+        assertEquals("WARNING change.nothing", lastMessage());
+
+        scale.broken = true;
+        assertFalse(env.transactions.performWithFeedback(env.player, writer -> writer.set(scaleProperty, 2.0)));
+        assertEquals("ERROR broken", lastMessage());
+        assertEquals(1, env.history.getPast().size());
+    }
+
+    @Test
+    void performWithFeedbackDoesNotHideBugs() {
+        assertThrows(IllegalArgumentException.class, () -> env.transactions.performWithFeedback(env.player, writer -> {
+            writer.set(yawProperty, 90f);
+            throw new IllegalArgumentException();
+        }));
+
+        assertEquals(original, location.value);
+        verify(env.player, never()).sendMessage(any(Component.class));
+    }
+
+    private static void loadMessageStyles() {
+        EasConfig config = new EasConfig();
+        for (MessageStyle style : MessageStyle.values()) {
+            config.message.format.put(style, style.name() + " <message>");
+        }
+        new MessageManager().load(config);
+    }
+
+    private String lastMessage() {
+        ArgumentCaptor<Component> message = ArgumentCaptor.forClass(Component.class);
+        verify(env.player, atLeastOnce()).sendMessage(message.capture());
+        return plain(message.getValue());
+    }
+
+    @Test
+    void longDescriptionsAreShortened() throws Exception {
+        try (Transaction transaction = begin()) {
+            transaction.set(locationProperty, Location.of(world, TARGET, 90, 45));
+            transaction.set(scaleProperty, 2.0);
+            assertEquals("change.properties[X, Y, Z change.more[3]]", plain(transaction.commit().getDescription()));
         }
     }
 

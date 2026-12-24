@@ -88,9 +88,8 @@ public class MultiAxisRotateTool implements AxisRotateTool {
 
         @Override
         public @Nullable Component getDescription() {
-            Component count = Component.text(sessions.size());
             Component axisName = Component.text(axis.getName(), TextColor.color(axis.getColor()));
-            return Message.component("easyarmorstands.history.multiple.rotate-axis", count, axisName);
+            return Message.component("easyarmorstands.change.rotate-axis", axisName);
         }
     }
 }

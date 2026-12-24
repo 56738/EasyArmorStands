@@ -6,6 +6,7 @@ import me.m56738.easyarmorstands.api.editor.context.InteractiveDrawContext;
 import me.m56738.easyarmorstands.api.editor.handle.ToolHandle;
 import me.m56738.easyarmorstands.api.editor.layer.Layer;
 import me.m56738.easyarmorstands.api.editor.tool.Tool;
+import me.m56738.easyarmorstands.api.property.TransactionFactory;
 import me.m56738.easyarmorstands.api.shape.ShapeColor;
 import me.m56738.easyarmorstands.editor.tool.button.ToolHandleButtonHandler;
 import net.kyori.adventure.text.Component;
@@ -13,6 +14,7 @@ import org.joml.Vector3dc;
 import org.jspecify.annotations.Nullable;
 
 public abstract class AbstractToolHandle<T extends Tool<?>> implements ToolHandle {
+    private final TransactionFactory transactionFactory;
     private final Session session;
     private final Component name;
     private final ShapeColor color;
@@ -20,11 +22,16 @@ public abstract class AbstractToolHandle<T extends Tool<?>> implements ToolHandl
     private @Nullable Button button;
     private @Nullable ToolHandleButtonHandler handler;
 
-    protected AbstractToolHandle(Session session, Component name, ShapeColor color, T tool) {
+    protected AbstractToolHandle(TransactionFactory transactionFactory, Session session, Component name, ShapeColor color, T tool) {
+        this.transactionFactory = transactionFactory;
         this.session = session;
         this.name = name;
         this.color = color;
         this.tool = tool;
+    }
+
+    public TransactionFactory getTransactionFactory() {
+        return transactionFactory;
     }
 
     public Session getSession() {

@@ -18,7 +18,7 @@ public interface PropertyWriter {
      *
      * @throws ValueChangeException     If the value could not be changed, for example because the player is not allowed to.
      * @throws IllegalArgumentException If the property does not belong to an element.
-     * @throws IllegalStateException    If the transaction was already closed.
+     * @throws IllegalStateException    If the transaction was already committed or closed.
      */
     <T> void set(Property<T> property, T value) throws ValueChangeException;
 
@@ -32,7 +32,7 @@ public interface PropertyWriter {
      *
      * @throws ValueChangeException     If a value could not be changed, for example because the player is not allowed to.
      * @throws IllegalArgumentException If a property does not belong to an element.
-     * @throws IllegalStateException    If the transaction was already closed.
+     * @throws IllegalStateException    If the transaction was already committed or closed.
      */
     void batch(Consumer<PropertyBatch> changes) throws ValueChangeException;
 
@@ -50,7 +50,7 @@ public interface PropertyWriter {
      * }</pre>
      * This writer must not be used until the nested transaction is closed.
      *
-     * @throws IllegalStateException If the transaction was already closed.
+     * @throws IllegalStateException If the transaction was already committed or closed.
      */
     Transaction begin();
 }

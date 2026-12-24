@@ -46,7 +46,7 @@ public class ShearCommand<S> implements CommandDefinition<S> {
             return 0;
         }
         Component name = element.getProperties().get(DisplayPropertyTypes.RIGHT_ROTATION).getDefinition().getName();
-        session.pushLayer(new DisplayShearLayer(session, displayElement, name));
+        session.pushLayer(new DisplayShearLayer(helper.transactionFactory(), session, displayElement, name));
         return Command.SINGLE_SUCCESS;
     }
 }

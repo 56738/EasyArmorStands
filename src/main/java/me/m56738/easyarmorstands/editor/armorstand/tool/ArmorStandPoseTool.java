@@ -95,10 +95,5 @@ public class ArmorStandPoseTool implements AxisRotateTool {
         public @Nullable Component getStatus() {
             return Util.formatAngle(change);
         }
-
-        @Override
-        public @Nullable Component getDescription() {
-            return null;
-        }
     }
 }

@@ -14,7 +14,6 @@ import me.m56738.easyarmorstands.permission.PropertyPermissions;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
 import me.m56738.easyarmorstands.platform.command.CommandSource;
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
 
 import java.util.Optional;
 
@@ -66,9 +65,7 @@ public class DescriptionCommand<S> implements CommandDefinition<S> {
             source.sendMessage(Message.error("easyarmorstands.error.description-unsupported"));
             return 0;
         }
-        helper.performChange(source, property, Optional.of(description));
-        source.sendMessage(Message.success("easyarmorstands.success.changed-description", description.colorIfAbsent(NamedTextColor.WHITE)));
-        return Command.SINGLE_SUCCESS;
+        return helper.performChange(source, property, Optional.of(description));
     }
 
     private int clear(CommandContext<S> context) throws CommandSyntaxException {
@@ -79,8 +76,6 @@ public class DescriptionCommand<S> implements CommandDefinition<S> {
             source.sendMessage(Message.error("easyarmorstands.error.description-unsupported"));
             return 0;
         }
-        helper.performChange(source, property, Optional.empty());
-        source.sendMessage(Message.success("easyarmorstands.success.removed-description"));
-        return Command.SINGLE_SUCCESS;
+        return helper.performChange(source, property, Optional.empty());
     }
 }

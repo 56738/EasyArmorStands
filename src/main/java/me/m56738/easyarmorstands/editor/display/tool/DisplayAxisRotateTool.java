@@ -146,8 +146,12 @@ public class DisplayAxisRotateTool implements AxisRotateTool {
 
         @Override
         public @Nullable Component getDescription() {
+            if (rotationProperty.getType() != DisplayPropertyTypes.LEFT_ROTATION) {
+                // This is the shearing, which the generated description names better
+                return null;
+            }
             Component axisName = Component.text(axis.getName(), TextColor.color(axis.getColor()));
-            return Message.component("easyarmorstands.history.rotate-axis", axisName);
+            return Message.component("easyarmorstands.change.rotate-axis", axisName);
         }
     }
 }

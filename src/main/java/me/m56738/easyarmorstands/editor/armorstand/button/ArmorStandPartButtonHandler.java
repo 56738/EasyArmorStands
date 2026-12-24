@@ -38,6 +38,6 @@ public class ArmorStandPartButtonHandler implements ButtonHandler {
     }
 
     private Layer createLayer() {
-        return new ArmorStandPartLayer(session, part, element);
+        return new ArmorStandPartLayer(eas.getTransactionFactory(), session, part, element);
     }
 }

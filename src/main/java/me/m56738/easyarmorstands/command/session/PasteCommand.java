@@ -56,7 +56,6 @@ public class PasteCommand<S> implements CommandDefinition<S> {
         try (Transaction transaction = helper.transaction(source)) {
             PropertyContainer properties = helper.properties(selection);
             copier.copyProperties(transaction, properties, clipboard.getProperties());
-            transaction.setDescription(Message.component("easyarmorstands.history.clipboard-pasted"));
             transaction.commit();
         }
 

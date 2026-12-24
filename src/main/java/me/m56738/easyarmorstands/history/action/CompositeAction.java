@@ -2,18 +2,15 @@ package me.m56738.easyarmorstands.history.action;
 
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.TextComponent;
-import net.kyori.adventure.text.format.NamedTextColor;
-import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.UUID;
 
 public class CompositeAction implements Action {
     private final Action[] actions;
-    private @Nullable Component description;
+    private final Component description;
 
-    public CompositeAction(List<? extends Action> actions, @Nullable Component description) {
+    public CompositeAction(List<? extends Action> actions, Component description) {
         this.description = description;
         this.actions = actions.toArray(new Action[0]);
     }
@@ -38,16 +35,6 @@ public class CompositeAction implements Action {
 
     @Override
     public Component describe() {
-        if (description == null) {
-            TextComponent.Builder builder = Component.text();
-            for (int i = 0; i < actions.length; i++) {
-                if (i != 0) {
-                    builder.append(Component.text(", ", NamedTextColor.DARK_GRAY));
-                }
-                builder.append(actions[i].describe());
-            }
-            description = builder.build();
-        }
         return description;
     }
 

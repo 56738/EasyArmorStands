@@ -24,32 +24,47 @@ import org.jspecify.annotations.Nullable;
 @ApiStatus.NonExtendable
 public interface Transaction extends PropertyWriter, AutoCloseable {
     /**
-     * Sets the description of the history entry, or {@code null} to describe the individual changes.
-     * <p>
-     * A nested transaction passes its description to the outer transaction when it is committed.
-     */
-    void setDescription(@Nullable Component description);
-
-    /**
      * Adds the changes to the history as a single entry, or to the outer transaction if this one is nested.
      * Does nothing if nothing was changed.
      * <p>
-     * The transaction is empty afterwards and can be used for further changes.
+     * A transaction can only be committed once, and can't be used for further changes afterwards.
+     *
+     * @return The changes made by this transaction. If it is nested, those of the outer transaction are not included.
+     * @throws IllegalStateException If the transaction was already committed or closed.
      */
-    void commit();
+    default TransactionResult commit() {
+        return commit(null);
+    }
 
     /**
-     * Restores the original values of all properties which were changed since the last commit, without permission checks.
+     * Commits the changes like {@link #commit()}, with a custom description for the history entry and the result.
+     * <p>
+     * Useful if the changed properties don't make it obvious what the player did.
+     * The number of elements and the changed values are added automatically.
+     * <p>
+     * If this transaction is nested, the description is only used for its own result. The outer transaction creates the
+     * history entry and has its own description.
+     *
+     * @param description The description, or {@code null} to list the changed properties.
+     * @return The changes made by this transaction. If it is nested, those of the outer transaction are not included.
+     * @throws IllegalStateException If the transaction was already committed or closed.
+     */
+    TransactionResult commit(@Nullable Component description);
+
+    /**
+     * Restores the original values of all properties which were changed, without permission checks.
+     * The transaction can still be used for further changes.
      * <p>
      * If a value can't be restored, the remaining ones are still restored. The change which couldn't be reverted
      * remains part of the transaction.
      *
-     * @throws ValueChangeException If at least one value could not be restored.
+     * @throws ValueChangeException  If at least one value could not be restored.
+     * @throws IllegalStateException If the transaction was already committed or closed.
      */
     void revert() throws ValueChangeException;
 
     /**
-     * Reverts all changes which were not committed.
+     * Reverts all changes if the transaction was not committed.
      * <p>
      * Changes which can't be reverted are committed instead, so that the player can still undo them.
      */

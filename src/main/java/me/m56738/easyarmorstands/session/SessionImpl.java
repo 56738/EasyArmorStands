@@ -17,7 +17,6 @@ import me.m56738.easyarmorstands.api.editor.layer.Layer;
 import me.m56738.easyarmorstands.api.editor.layer.LayerFactory;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.ElementSelector;
-import me.m56738.easyarmorstands.api.property.Transaction;
 import me.m56738.easyarmorstands.config.EasConfig;
 import me.m56738.easyarmorstands.config.InputHintsConfig;
 import me.m56738.easyarmorstands.editor.layer.ButtonElementSelector;
@@ -69,7 +68,7 @@ public final class SessionImpl implements Session {
     private final SessionSnapper snapper;
     private final ShapeManager shapes;
     private final ButtonFactory buttonFactory = new ButtonFactoryImpl(this);
-    private final ToolHandleFactory toolHandleFactory = new ToolHandleFactoryImpl(this);
+    private final ToolHandleFactory toolHandleFactory;
     private final LayerFactory layerFactory;
     private final InputFactory inputFactory;
     private final List<Input> inputs = new ArrayList<>();
@@ -90,6 +89,7 @@ public final class SessionImpl implements Session {
         this.player = player;
         this.snapper = new SessionSnapper(player);
         this.shapes = new ShapeManager(eas.shapeProviderFactory().get().createShapeProvider(player));
+        this.toolHandleFactory = new ToolHandleFactoryImpl(eas.getTransactionFactory(), this);
         this.layerFactory = new LayerFactoryImpl(eas, this);
         this.inputFactory = new InputFactoryImpl(eas, this);
     }
@@ -446,11 +446,6 @@ public final class SessionImpl implements Session {
 
     public void setPlayer(PlatformPlayer player) {
         this.player = player;
-    }
-
-    @Override
-    public Transaction beginTransaction() {
-        return eas.getTransactionFactory().begin(player);
     }
 
     @Override

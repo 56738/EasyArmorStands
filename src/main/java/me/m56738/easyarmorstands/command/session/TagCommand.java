@@ -75,29 +75,26 @@ public class TagCommand<S> implements CommandDefinition<S> {
 
     private int add(CommandContext<S> context) throws CommandSyntaxException {
         String tag = adapter.getString(context, "value");
-        Component tagName = Component.text(tag, NamedTextColor.WHITE);
         return changeTags(context, tags -> tags.add(tag),
-                Message.component("easyarmorstands.history.added-tag", tagName),
-                Message.success("easyarmorstands.success.added-tag", tagName),
+                Message.component("easyarmorstands.change.add-tag", Component.text(tag, NamedTextColor.WHITE)),
                 Message.error("easyarmorstands.error.cannot-add-tag"));
     }
 
     private int remove(CommandContext<S> context) throws CommandSyntaxException {
         String tag = adapter.getString(context, "value");
-        Component tagName = Component.text(tag, NamedTextColor.WHITE);
         return changeTags(context, tags -> tags.remove(tag),
-                Message.component("easyarmorstands.history.removed-tag", tagName),
-                Message.success("easyarmorstands.success.removed-tag", tagName),
+                Message.component("easyarmorstands.change.remove-tag", Component.text(tag, NamedTextColor.WHITE)),
                 Message.error("easyarmorstands.error.cannot-remove-tag"));
     }
 
     /**
      * Changes the tags of all selected elements.
      *
-     * @param change  Modifies the tags of an element. Returns false if there is nothing to change, which is not a failure.
-     * @param nothing The error message if there was nothing to change in any element.
+     * @param change      Modifies the tags of an element. Returns false if there is nothing to change, which is not a failure.
+     * @param description The description for the history and the success message.
+     * @param nothing     The error message if there was nothing to change in any element.
      */
-    private int changeTags(CommandContext<S> context, Predicate<Set<String>> change, Component description, Component success, Component nothing) throws CommandSyntaxException {
+    private int changeTags(CommandContext<S> context, Predicate<Set<String>> change, Component description, Component nothing) throws CommandSyntaxException {
         CommandSource source = adapter.getSource(context);
         Map<Property<Set<String>>, Set<String>> changes = new LinkedHashMap<>();
         for (Element element : helper.selection(source).elements()) {
@@ -113,12 +110,11 @@ public class TagCommand<S> implements CommandDefinition<S> {
             source.sendMessage(nothing);
             return 0;
         }
-        helper.performChange(source, description, writer -> {
+        helper.performChange(source, writer -> {
             for (Map.Entry<Property<Set<String>>, Set<String>> entry : changes.entrySet()) {
                 writer.set(entry.getKey(), entry.getValue());
             }
-        });
-        source.sendMessage(success);
+        }, description);
         return changes.size();
     }
 

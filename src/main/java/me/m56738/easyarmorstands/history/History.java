@@ -2,7 +2,7 @@ package me.m56738.easyarmorstands.history;
 
 import me.m56738.easyarmorstands.history.action.Action;
 import me.m56738.easyarmorstands.history.action.CompositeAction;
-import net.kyori.adventure.text.Component;
+import me.m56738.easyarmorstands.history.action.ElementPresenceAction;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayDeque;
@@ -25,11 +25,14 @@ public class History {
         }
     }
 
-    public void push(List<? extends Action> actions, @Nullable Component description) {
+    /**
+     * Adds an entry for elements which were spawned or destroyed together.
+     */
+    public void push(List<? extends ElementPresenceAction> actions) {
         if (actions.size() == 1) {
             push(actions.getFirst());
         } else if (actions.size() > 1) {
-            push(new CompositeAction(actions, description));
+            push(new CompositeAction(actions, ElementPresenceAction.describe(actions)));
         }
     }
 

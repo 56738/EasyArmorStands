@@ -4,13 +4,14 @@ import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.context.LayerContext;
 import me.m56738.easyarmorstands.api.editor.layer.Layer;
 import me.m56738.easyarmorstands.api.editor.tool.ToolSession;
+import me.m56738.easyarmorstands.api.property.PropertyChange;
 import me.m56738.easyarmorstands.api.property.Transaction;
+import me.m56738.easyarmorstands.api.property.TransactionFactory;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.editor.input.tool.AbortInput;
 import me.m56738.easyarmorstands.editor.input.tool.ConfirmInput;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.platform.PlatformTypes;
-import me.m56738.easyarmorstands.property.PropertyChange;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.TextComponent;
 import org.jspecify.annotations.Nullable;
@@ -22,18 +23,19 @@ public abstract class ToolLayer implements Layer {
     private final Component name;
     private @Nullable Component error;
     private @Nullable Component reportedError;
+    private boolean aborted;
 
-    public ToolLayer(Session session, ToolSession toolSession, Component name) {
+    public ToolLayer(TransactionFactory transactionFactory, Session session, ToolSession toolSession, Component name) {
         this.session = session;
-        this.transaction = session.beginTransaction();
+        this.transaction = transactionFactory.begin(session.getPlayer());
         this.toolSession = toolSession;
         this.name = name;
     }
 
     @Override
     public void onClose() {
-        transaction.setDescription(toolSession.getDescription());
-        transaction.commit();
+        // If aborted, only changes which couldn't be reverted are left, which is not what the tool did
+        transaction.commit(aborted ? null : toolSession.getDescription());
         transaction.close();
     }
 
@@ -43,7 +45,7 @@ public abstract class ToolLayer implements Layer {
         if (canConfirm()) {
             context.input(new ConfirmInput(this));
         }
-        context.input(new AbortInput(session, transaction));
+        context.input(new AbortInput(this));
     }
 
     protected void updateActionBar(LayerContext context) {
@@ -93,6 +95,16 @@ public abstract class ToolLayer implements Layer {
         if (error != null) {
             // The failed change is discarded, remind the player why
             sendError(error);
+        }
+        session.popLayer();
+    }
+
+    public void abort() {
+        aborted = true;
+        try {
+            transaction.revert();
+        } catch (ValueChangeException e) {
+            sendError(e.getReason());
         }
         session.popLayer();
     }

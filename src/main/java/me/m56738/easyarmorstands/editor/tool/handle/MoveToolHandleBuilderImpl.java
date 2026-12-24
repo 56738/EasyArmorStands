@@ -4,19 +4,22 @@ import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.handle.MoveToolHandleBuilder;
 import me.m56738.easyarmorstands.api.editor.handle.ToolHandle;
 import me.m56738.easyarmorstands.api.editor.tool.MoveTool;
+import me.m56738.easyarmorstands.api.property.TransactionFactory;
 import me.m56738.easyarmorstands.api.shape.ShapeColor;
 import me.m56738.easyarmorstands.message.Message;
 import net.kyori.adventure.text.Component;
 import org.jspecify.annotations.Nullable;
 
 public class MoveToolHandleBuilderImpl implements MoveToolHandleBuilder {
+    private final TransactionFactory transactionFactory;
     private final Session session;
     private @Nullable MoveTool tool;
     private Component name = Message.component("easyarmorstands.node.move");
     private ShapeColor color = ShapeColor.WHITE;
     private int priority;
 
-    public MoveToolHandleBuilderImpl(Session session) {
+    public MoveToolHandleBuilderImpl(TransactionFactory transactionFactory, Session session) {
+        this.transactionFactory = transactionFactory;
         this.session = session;
     }
 
@@ -49,6 +52,6 @@ public class MoveToolHandleBuilderImpl implements MoveToolHandleBuilder {
         if (tool == null) {
             throw new IllegalStateException("Tool not set");
         }
-        return new MoveToolHandle(session, tool, name, color, priority);
+        return new MoveToolHandle(transactionFactory, session, tool, name, color, priority);
     }
 }

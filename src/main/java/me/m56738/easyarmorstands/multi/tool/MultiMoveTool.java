@@ -7,7 +7,6 @@ import me.m56738.easyarmorstands.api.editor.tool.ToolContext;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.property.PropertyWriter;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
-import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
 import me.m56738.easyarmorstands.util.Util;
 import net.kyori.adventure.text.Component;
@@ -88,13 +87,6 @@ public class MultiMoveTool implements MoveTool {
         @Override
         public @Nullable Component getStatus() {
             return Util.formatOffset(offset);
-        }
-
-        @Override
-        public @Nullable Component getDescription() {
-            Component count = Component.text(sessions.size());
-            Component value = Util.formatOffset(offset);
-            return Message.component("easyarmorstands.history.multiple.move", count, value);
         }
     }
 }

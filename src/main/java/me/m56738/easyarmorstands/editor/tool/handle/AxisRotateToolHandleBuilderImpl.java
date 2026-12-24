@@ -5,6 +5,7 @@ import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.handle.AxisRotateToolHandleBuilder;
 import me.m56738.easyarmorstands.api.editor.handle.ToolHandle;
 import me.m56738.easyarmorstands.api.editor.tool.AxisRotateTool;
+import me.m56738.easyarmorstands.api.property.TransactionFactory;
 import me.m56738.easyarmorstands.api.shape.ShapeColor;
 import me.m56738.easyarmorstands.message.Message;
 import net.kyori.adventure.text.Component;
@@ -12,6 +13,7 @@ import net.kyori.adventure.text.format.TextColor;
 import org.jspecify.annotations.Nullable;
 
 public class AxisRotateToolHandleBuilderImpl implements AxisRotateToolHandleBuilder {
+    private final TransactionFactory transactionFactory;
     private final Session session;
     private @Nullable AxisRotateTool tool;
     private double radius = 1;
@@ -19,7 +21,8 @@ public class AxisRotateToolHandleBuilderImpl implements AxisRotateToolHandleBuil
     private @Nullable ShapeColor color;
     private @Nullable Component name;
 
-    public AxisRotateToolHandleBuilderImpl(Session session) {
+    public AxisRotateToolHandleBuilderImpl(TransactionFactory transactionFactory, Session session) {
+        this.transactionFactory = transactionFactory;
         this.session = session;
     }
 
@@ -71,6 +74,6 @@ public class AxisRotateToolHandleBuilderImpl implements AxisRotateToolHandleBuil
         if (color == null) {
             color = axis.getColor();
         }
-        return new AxisRotateToolHandle(session, tool, radius, length, name, color);
+        return new AxisRotateToolHandle(transactionFactory, session, tool, radius, length, name, color);
     }
 }

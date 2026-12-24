@@ -5,7 +5,6 @@ import de.oliver.fancyholograms.api.HologramManager;
 import de.oliver.fancyholograms.api.data.HologramData;
 import java.util.List;
 import me.m56738.easyarmorstands.addon.api.Addon;
-import me.m56738.easyarmorstands.addon.api.MessageFormatter;
 import me.m56738.easyarmorstands.addon.fancyholograms.element.HologramElementDiscoverySource;
 import me.m56738.easyarmorstands.addon.fancyholograms.element.HologramElementType;
 import me.m56738.easyarmorstands.addon.fancyholograms.property.HologramPropertyTypes;
@@ -20,19 +19,13 @@ import org.jspecify.annotations.Nullable;
 public class FancyHologramsAddon implements Addon {
     private final Plugin plugin;
     private final EasyArmorStandsPaper eas;
-    private final MessageFormatter messageFormatter;
 
     private @Nullable FancyHologramsListener listener;
 
     public FancyHologramsAddon(PaperAddonContext context) {
         this.plugin = context.plugin();
         this.eas = context.eas();
-        this.messageFormatter = context.messageFormatter();
         context.registerPermissions(FancyHologramsPermissions.class);
-    }
-
-    public MessageFormatter messageFormatter() {
-        return messageFormatter;
     }
 
     @Override
@@ -48,7 +41,7 @@ public class FancyHologramsAddon implements Addon {
                 .build());
 
         HologramManager manager = FancyHologramsPlugin.get().getHologramManager();
-        HologramElementType type = new HologramElementType(eas, manager, this);
+        HologramElementType type = new HologramElementType(eas, manager);
         HologramElementDiscoverySource discoverySource = new HologramElementDiscoverySource(eas.getAdapter(), type, manager);
         listener = new FancyHologramsListener(discoverySource);
         plugin.getServer().getPluginManager().registerEvents(listener, plugin);

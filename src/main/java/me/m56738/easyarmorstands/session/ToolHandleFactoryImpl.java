@@ -10,6 +10,7 @@ import me.m56738.easyarmorstands.api.editor.handle.ToolHandle;
 import me.m56738.easyarmorstands.api.editor.handle.ToolHandleFactory;
 import me.m56738.easyarmorstands.api.editor.handle.ToolHandleSet;
 import me.m56738.easyarmorstands.api.editor.tool.ToolProvider;
+import me.m56738.easyarmorstands.api.property.TransactionFactory;
 import me.m56738.easyarmorstands.editor.tool.handle.AxisMoveToolHandleBuilderImpl;
 import me.m56738.easyarmorstands.editor.tool.handle.AxisRotateToolHandleBuilderImpl;
 import me.m56738.easyarmorstands.editor.tool.handle.AxisScaleToolHandleBuilderImpl;
@@ -22,35 +23,37 @@ import java.util.ArrayList;
 import java.util.List;
 
 class ToolHandleFactoryImpl implements ToolHandleFactory {
+    private final TransactionFactory transactionFactory;
     private final Session session;
 
-    ToolHandleFactoryImpl(Session session) {
+    ToolHandleFactoryImpl(TransactionFactory transactionFactory, Session session) {
+        this.transactionFactory = transactionFactory;
         this.session = session;
     }
 
     @Override
     public AxisMoveToolHandleBuilder axisMove() {
-        return new AxisMoveToolHandleBuilderImpl(session);
+        return new AxisMoveToolHandleBuilderImpl(transactionFactory, session);
     }
 
     @Override
     public AxisScaleToolHandleBuilder axisScale() {
-        return new AxisScaleToolHandleBuilderImpl(session);
+        return new AxisScaleToolHandleBuilderImpl(transactionFactory, session);
     }
 
     @Override
     public AxisRotateToolHandleBuilder axisRotate() {
-        return new AxisRotateToolHandleBuilderImpl(session);
+        return new AxisRotateToolHandleBuilderImpl(transactionFactory, session);
     }
 
     @Override
     public MoveToolHandleBuilder move() {
-        return new MoveToolHandleBuilderImpl(session);
+        return new MoveToolHandleBuilderImpl(transactionFactory, session);
     }
 
     @Override
     public ScaleToolHandleBuilder scale() {
-        return new ScaleToolHandleBuilderImpl(session);
+        return new ScaleToolHandleBuilderImpl(transactionFactory, session);
     }
 
     @Override

@@ -5,7 +5,7 @@ import me.m56738.easyarmorstands.api.editor.context.LayerContext;
 import me.m56738.easyarmorstands.api.editor.handle.ToolHandleSet;
 import me.m56738.easyarmorstands.api.editor.layer.ResettableLayer;
 import me.m56738.easyarmorstands.api.property.Property;
-import me.m56738.easyarmorstands.api.property.Transaction;
+import me.m56738.easyarmorstands.api.property.TransactionFactory;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
 import me.m56738.easyarmorstands.editor.EntityPositionProvider;
@@ -16,11 +16,13 @@ import me.m56738.easyarmorstands.element.ArmorStandElement;
 import me.m56738.easyarmorstands.platform.api.util.Location;
 
 public class ArmorStandPositionLayer extends ArmorStandLayer implements ResettableLayer {
+    private final TransactionFactory transactionFactory;
     private final Session session;
     private final ToolHandleSet tools;
 
-    public ArmorStandPositionLayer(Session session, OffsetProvider offsetProvider, ArmorStandElement element) {
+    public ArmorStandPositionLayer(TransactionFactory transactionFactory, Session session, OffsetProvider offsetProvider, ArmorStandElement element) {
         super(session, element);
+        this.transactionFactory = transactionFactory;
         this.session = session;
         this.tools = session.getToolHandleFactory().tools(new DelegateToolProvider(element.getTools(),
                 new EntityPositionProvider(properties(), offsetProvider),
@@ -30,12 +32,9 @@ public class ArmorStandPositionLayer extends ArmorStandLayer implements Resettab
     @Override
     public void reset() throws ValueChangeException {
         Property<Location> locationProperty = properties().get(EntityPropertyTypes.LOCATION);
-        try (Transaction transaction = session.beginTransaction()) {
-            transaction.set(locationProperty, locationProperty.getValue()
-                    .withYaw(0)
-                    .withPitch(0));
-            transaction.commit();
-        }
+        transactionFactory.perform(session.getPlayer(), writer -> writer.set(locationProperty, locationProperty.getValue()
+                .withYaw(0)
+                .withPitch(0)));
     }
 
     @Override

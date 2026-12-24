@@ -22,9 +22,11 @@
     * `PropertyType` only identifies a property. Its name, formatter and permission are registered separately as a
       `PropertyTypeDefinition` in the `PropertyTypeRegistry`.
     * Elements provide their properties by registering a `ValueAccessor` for each property type.
-    * Properties are changed using a `Transaction`, which can be started using `EasyArmorStands.getTransactionFactory()`
-      or `Session.beginTransaction()`. It checks permissions, and is added to the history as a single entry when it is
-      committed. Closing it reverts all changes which weren't committed.
+    * Properties are changed using a `Transaction`, which can be started using
+      `EasyArmorStands.getTransactionFactory()`. It checks permissions, and is added to the history as a single entry
+      when it is committed. Closing it reverts all changes which weren't committed.
+    * `TransactionFactory.perform` performs a change as a single transaction. `performWithFeedback` also tells the player
+      what was changed, or why it failed.
     * Changing a property throws a `ValueChangeException` which explains why the change failed.
     * Properties can have child properties, declared using `PropertyTypeRegistry.registerChild`.
       `EntityPropertyTypes.LOCATION` contains `WORLD`, `POSITION`, `YAW` and `PITCH`, and `POSITION` contains

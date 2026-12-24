@@ -43,7 +43,6 @@ public class Clipboard {
         PropertyCopier copier = new PropertyCopier();
         try (Transaction transaction = eas.getTransactionFactory().begin(player)) {
             copier.copyProperties(transaction, element.getProperties(), properties);
-            transaction.setDescription(Message.component("easyarmorstands.history.clipboard-pasted-automatically"));
             transaction.commit();
         }
 

@@ -86,7 +86,7 @@ public class BoxMoveTool implements MoveTool {
 
         @Override
         public @Nullable Component getDescription() {
-            return Message.component("easyarmorstands.history.move-box", Util.formatOffset(offset));
+            return Message.component("easyarmorstands.change.move-box");
         }
     }
 }

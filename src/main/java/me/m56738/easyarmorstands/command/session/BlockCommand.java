@@ -65,11 +65,6 @@ public class BlockCommand<S> implements CommandDefinition<S> {
             source.sendMessage(Message.error("easyarmorstands.error.property-not-supported"));
             return 0;
         }
-        helper.performChange(source, property, value);
-        PropertyTypeDefinition<BlockData> definition = property.getDefinition();
-        source.sendMessage(Message.success("easyarmorstands.success.changed-property",
-                definition.getName(),
-                definition.getFormatter().format(value)));
-        return Command.SINGLE_SUCCESS;
+        return helper.performChange(source, property, value);
     }
 }

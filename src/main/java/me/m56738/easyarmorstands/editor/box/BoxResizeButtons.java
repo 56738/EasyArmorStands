@@ -6,6 +6,7 @@ import me.m56738.easyarmorstands.api.editor.button.Button;
 import me.m56738.easyarmorstands.api.editor.button.ButtonHandler;
 import me.m56738.easyarmorstands.api.editor.button.PointButton;
 import me.m56738.easyarmorstands.api.editor.context.InteractiveDrawContext;
+import me.m56738.easyarmorstands.api.property.TransactionFactory;
 import me.m56738.easyarmorstands.api.shape.ShapeColor;
 import me.m56738.easyarmorstands.api.util.RotationProvider;
 import me.m56738.easyarmorstands.editor.button.BoxResizeButtonHandler;
@@ -18,11 +19,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class BoxResizeButtons {
+    private final TransactionFactory transactionFactory;
     private final Session session;
     private final BoundingBoxEditor editor;
     private final List<Entry> buttons = new ArrayList<>();
 
-    public BoxResizeButtons(Session session, BoundingBoxEditor editor) {
+    public BoxResizeButtons(TransactionFactory transactionFactory, Session session, BoundingBoxEditor editor) {
+        this.transactionFactory = transactionFactory;
         this.session = session;
         this.editor = editor;
         for (Axis axis : Axis.values()) {
@@ -45,7 +48,7 @@ public class BoxResizeButtons {
         PointButton button = session.getButtonFactory().point(tool, tool)
                 .setPriority(2)
                 .setColor(color);
-        ButtonHandler handler = new BoxResizeButtonHandler(session, name.color(NamedTextColor.AQUA), color, tool);
+        ButtonHandler handler = new BoxResizeButtonHandler(transactionFactory, session, name.color(NamedTextColor.AQUA), color, tool);
         buttons.add(new Entry(button, handler));
     }
 

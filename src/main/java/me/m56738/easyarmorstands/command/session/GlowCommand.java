@@ -1,6 +1,5 @@
 package me.m56738.easyarmorstands.command.session;
 
-import com.mojang.brigadier.Command;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -54,10 +53,7 @@ public class GlowCommand<S> implements CommandDefinition<S> {
             return 0;
         }
         Optional<RGBColor> value = Optional.of(RGBColor.of(color.value()));
-        helper.performChange(source, property, value);
-        source.sendMessage(Message.success("easyarmorstands.success.changed-glow-color",
-                property.getDefinition().getFormatter().format(value)));
-        return Command.SINGLE_SUCCESS;
+        return helper.performChange(source, property, value);
     }
 
     private int reset(CommandContext<S> context) throws CommandSyntaxException {
@@ -69,9 +65,6 @@ public class GlowCommand<S> implements CommandDefinition<S> {
             return 0;
         }
         Optional<RGBColor> value = Optional.empty();
-        helper.performChange(source, property, value);
-        source.sendMessage(Message.success("easyarmorstands.success.changed-glow-color",
-                property.getDefinition().getFormatter().format(value)));
-        return Command.SINGLE_SUCCESS;
+        return helper.performChange(source, property, value);
     }
 }

@@ -37,6 +37,6 @@ public class ArmorStandPositionButtonHandler implements ButtonHandler {
     }
 
     private Layer createLayer() {
-        return new ArmorStandPositionLayer(session, offsetProvider, element);
+        return new ArmorStandPositionLayer(eas.getTransactionFactory(), session, offsetProvider, element);
     }
 }

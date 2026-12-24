@@ -7,7 +7,6 @@ import de.oliver.fancyholograms.api.data.HologramData;
 import de.oliver.fancyholograms.api.data.ItemHologramData;
 import de.oliver.fancyholograms.api.data.TextHologramData;
 import de.oliver.fancyholograms.api.hologram.Hologram;
-import me.m56738.easyarmorstands.addon.fancyholograms.FancyHologramsAddon;
 import me.m56738.easyarmorstands.addon.fancyholograms.FancyHologramsPermissions;
 import me.m56738.easyarmorstands.addon.fancyholograms.property.HologramDataAccessor;
 import me.m56738.easyarmorstands.addon.fancyholograms.property.HologramLocationAccessor;
@@ -42,16 +41,14 @@ public class HologramElementType implements ElementType {
 
     private final EasyArmorStandsPaper eas;
     private final HologramManager manager;
-    private final FancyHologramsAddon addon;
 
-    public HologramElementType(EasyArmorStandsPaper eas, HologramManager manager, FancyHologramsAddon addon) {
+    public HologramElementType(EasyArmorStandsPaper eas, HologramManager manager) {
         this.eas = eas;
         this.manager = manager;
-        this.addon = addon;
     }
 
     public HologramElement getElement(Hologram hologram) {
-        HologramElement element = new HologramElement(eas, this, manager, hologram, addon);
+        HologramElement element = new HologramElement(eas, this, manager, hologram);
         HologramData data = hologram.getData();
         PaperPlatformAdapter adapter = eas.getAdapter();
         element.getProperties().register(HologramPropertyTypes.DATA, new HologramDataAccessor(hologram));

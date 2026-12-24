@@ -5,7 +5,7 @@ import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.context.LayerContext;
 import me.m56738.easyarmorstands.api.editor.handle.ToolHandleSet;
 import me.m56738.easyarmorstands.api.editor.layer.ResettableLayer;
-import me.m56738.easyarmorstands.api.property.Transaction;
+import me.m56738.easyarmorstands.api.property.TransactionFactory;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.ArmorStandPropertyTypes;
 import me.m56738.easyarmorstands.editor.input.ReturnInput;
@@ -14,12 +14,14 @@ import me.m56738.easyarmorstands.element.ArmorStandPartToolProvider;
 import me.m56738.easyarmorstands.platform.api.util.Rotations;
 
 public class ArmorStandPartLayer extends ArmorStandLayer implements ResettableLayer {
+    private final TransactionFactory transactionFactory;
     private final Session session;
     private final ArmorStandPart part;
     private final ToolHandleSet tools;
 
-    public ArmorStandPartLayer(Session session, ArmorStandPart part, ArmorStandElement element) {
+    public ArmorStandPartLayer(TransactionFactory transactionFactory, Session session, ArmorStandPart part, ArmorStandElement element) {
         super(session, element);
+        this.transactionFactory = transactionFactory;
         this.session = session;
         this.part = part;
         this.tools = session.getToolHandleFactory().tools(new ArmorStandPartToolProvider(properties(), part, element, element.getTools()));
@@ -34,9 +36,6 @@ public class ArmorStandPartLayer extends ArmorStandLayer implements ResettableLa
 
     @Override
     public void reset() throws ValueChangeException {
-        try (Transaction transaction = session.beginTransaction()) {
-            transaction.set(properties().get(ArmorStandPropertyTypes.POSE.get(part)), Rotations.ZERO);
-            transaction.commit();
-        }
+        transactionFactory.perform(session.getPlayer(), writer -> writer.set(properties().get(ArmorStandPropertyTypes.POSE.get(part)), Rotations.ZERO));
     }
 }

@@ -142,7 +142,7 @@ public class EasyArmorStandsPaperImpl extends EasyArmorStandsCommon implements E
 
     @Override
     public Menu createColorPicker(PlatformPlayer player, Property<ItemStack> property) {
-        return ColorPicker.create(this, player, new PaperColorPickerContext(platform(), property, () -> getTransactionFactory().begin(player)));
+        return ColorPicker.create(this, player, new PaperColorPickerContext(platform(), property, getTransactionFactory(), player));
     }
 
     @Override

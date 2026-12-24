@@ -4,7 +4,6 @@ import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.menu.click.MenuClickContext;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyWriter;
-import me.m56738.easyarmorstands.api.property.Transaction;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.clipboard.Clipboard;
 import me.m56738.easyarmorstands.message.Message;
@@ -23,18 +22,14 @@ public abstract class ToggleHandler<T> implements ButtonHandler {
     @Override
     public void onClick(MenuClickContext context) {
         PlatformPlayer player = PlatformTypes.internal(context.getPlayer());
-        try (Transaction transaction = eas.getTransactionFactory().begin(player)) {
+        try {
             if (context.isShiftClick()) {
                 handlePropertyShiftClick(eas.getClipboard(player));
-                return;
             } else if (context.isLeftClick()) {
-                toggleNextValue(transaction);
+                eas.getTransactionFactory().perform(player, this::toggleNextValue);
             } else if (context.isRightClick()) {
-                togglePreviousValue(transaction);
-            } else {
-                return;
+                eas.getTransactionFactory().perform(player, this::togglePreviousValue);
             }
-            transaction.commit();
         } catch (ValueChangeException e) {
             player.sendMessage(Message.error(e.getReason()));
         }

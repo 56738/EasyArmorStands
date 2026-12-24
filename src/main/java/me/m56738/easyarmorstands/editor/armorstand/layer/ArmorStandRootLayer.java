@@ -6,7 +6,7 @@ import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.context.LayerContext;
 import me.m56738.easyarmorstands.api.editor.layer.ResettableLayer;
 import me.m56738.easyarmorstands.api.property.Property;
-import me.m56738.easyarmorstands.api.property.Transaction;
+import me.m56738.easyarmorstands.api.property.TransactionFactory;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.ArmorStandPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
@@ -19,12 +19,14 @@ import me.m56738.easyarmorstands.platform.api.util.Rotations;
 import net.kyori.adventure.text.Component;
 
 public class ArmorStandRootLayer extends ArmorStandLayer implements ResettableLayer {
+    private final TransactionFactory transactionFactory;
     private final Session session;
     private final Component name;
     private final ArmorStandButtons buttons;
 
     public ArmorStandRootLayer(EasyArmorStandsCommon eas, Session session, ArmorStandElement element) {
         super(session, element);
+        this.transactionFactory = eas.getTransactionFactory();
         this.session = session;
         this.name = Message.component("easyarmorstands.node.select-bone");
         this.buttons = new ArmorStandButtons(eas, session, element);
@@ -41,14 +43,13 @@ public class ArmorStandRootLayer extends ArmorStandLayer implements ResettableLa
     @Override
     public void reset() throws ValueChangeException {
         Property<Location> locationProperty = properties().get(EntityPropertyTypes.LOCATION);
-        try (Transaction transaction = session.beginTransaction()) {
-            transaction.set(locationProperty, locationProperty.getValue()
+        transactionFactory.perform(session.getPlayer(), writer -> {
+            writer.set(locationProperty, locationProperty.getValue()
                     .withYaw(0)
                     .withPitch(0));
             for (ArmorStandPart part : ArmorStandPart.values()) {
-                transaction.set(properties().get(ArmorStandPropertyTypes.POSE.get(part)), Rotations.ZERO);
+                writer.set(properties().get(ArmorStandPropertyTypes.POSE.get(part)), Rotations.ZERO);
             }
-            transaction.commit();
-        }
+        });
     }
 }

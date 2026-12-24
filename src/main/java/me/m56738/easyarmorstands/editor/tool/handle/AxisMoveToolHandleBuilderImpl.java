@@ -5,6 +5,7 @@ import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.handle.AxisMoveToolHandleBuilder;
 import me.m56738.easyarmorstands.api.editor.handle.ToolHandle;
 import me.m56738.easyarmorstands.api.editor.tool.AxisMoveTool;
+import me.m56738.easyarmorstands.api.property.TransactionFactory;
 import me.m56738.easyarmorstands.api.shape.ShapeColor;
 import me.m56738.easyarmorstands.message.Message;
 import net.kyori.adventure.text.Component;
@@ -12,13 +13,15 @@ import net.kyori.adventure.text.format.TextColor;
 import org.jspecify.annotations.Nullable;
 
 public class AxisMoveToolHandleBuilderImpl implements AxisMoveToolHandleBuilder {
+    private final TransactionFactory transactionFactory;
     private final Session session;
     private @Nullable AxisMoveTool tool;
     private double length = 3;
     private @Nullable Component name;
     private @Nullable ShapeColor color;
 
-    public AxisMoveToolHandleBuilderImpl(Session session) {
+    public AxisMoveToolHandleBuilderImpl(TransactionFactory transactionFactory, Session session) {
+        this.transactionFactory = transactionFactory;
         this.session = session;
     }
 
@@ -64,6 +67,6 @@ public class AxisMoveToolHandleBuilderImpl implements AxisMoveToolHandleBuilder 
         if (color == null) {
             color = axis.getColor();
         }
-        return new AxisMoveToolHandle(session, tool, length, name, color);
+        return new AxisMoveToolHandle(transactionFactory, session, tool, length, name, color);
     }
 }

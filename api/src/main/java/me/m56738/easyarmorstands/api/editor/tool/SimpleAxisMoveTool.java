@@ -74,10 +74,5 @@ class SimpleAxisMoveTool implements AxisMoveTool {
         public @Nullable Component getStatus() {
             return Component.text(OFFSET_FORMAT.format(change));
         }
-
-        @Override
-        public @Nullable Component getDescription() {
-            return moveToolSession.getDescription();
-        }
     }
 }

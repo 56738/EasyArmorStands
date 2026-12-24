@@ -7,6 +7,7 @@ import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.context.LayerContext;
 import me.m56738.easyarmorstands.api.editor.tool.AxisRotateTool;
 import me.m56738.easyarmorstands.api.editor.tool.AxisRotateToolSession;
+import me.m56738.easyarmorstands.api.property.TransactionFactory;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.shape.ShapeColor;
 import me.m56738.easyarmorstands.util.Cursor2D;
@@ -39,8 +40,8 @@ public class AxisRotateToolLayer extends ToolLayer implements ValueLayer<Double>
     private boolean valid;
     private boolean hasManualInput;
 
-    public AxisRotateToolLayer(Session session, AxisRotateTool tool, AxisRotateToolSession toolSession, double radius, double length, Component name, ShapeColor color, Vector3dc cursor) {
-        super(session, toolSession, name);
+    public AxisRotateToolLayer(TransactionFactory transactionFactory, Session session, AxisRotateTool tool, AxisRotateToolSession toolSession, double radius, double length, Component name, ShapeColor color, Vector3dc cursor) {
+        super(transactionFactory, session, toolSession, name);
         this.initialCursor = new Vector3d(cursor);
         this.session = session;
         this.toolSession = toolSession;

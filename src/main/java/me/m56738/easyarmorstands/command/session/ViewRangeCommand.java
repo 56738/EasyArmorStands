@@ -1,6 +1,5 @@
 package me.m56738.easyarmorstands.command.session;
 
-import com.mojang.brigadier.Command;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -45,9 +44,6 @@ public class ViewRangeCommand<S> implements CommandDefinition<S> {
             source.sendMessage(Message.error("easyarmorstands.error.view-range-unsupported"));
             return 0;
         }
-        helper.performChange(source, property, value);
-        source.sendMessage(Message.success("easyarmorstands.success.changed-view-range",
-                property.getDefinition().getFormatter().format(value)));
-        return Command.SINGLE_SUCCESS;
+        return helper.performChange(source, property, value);
     }
 }

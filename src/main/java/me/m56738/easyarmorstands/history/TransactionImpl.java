@@ -5,9 +5,11 @@ import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyBatch;
 import me.m56738.easyarmorstands.api.property.Transaction;
+import me.m56738.easyarmorstands.api.property.TransactionResult;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.PropertyType;
 import me.m56738.easyarmorstands.history.action.Action;
+import me.m56738.easyarmorstands.history.action.CompositeAction;
 import me.m56738.easyarmorstands.history.action.PropertyAction;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.multi.property.MultiProperty;
@@ -33,7 +35,7 @@ class TransactionImpl implements Transaction {
     private final @Nullable TransactionImpl parent;
     // Changes never overlap: Contains either the root property or some of its leaves, but not both
     private final Map<PropertyKey, Change<?, ?>> changes = new LinkedHashMap<>();
-    private @Nullable Component description;
+    private boolean committed;
     private boolean closed;
 
     TransactionImpl(EasyArmorStandsCommon eas, @Nullable PlatformPlayer player, boolean addToHistory) {
@@ -84,6 +86,9 @@ class TransactionImpl implements Transaction {
     }
 
     private void checkOpen() {
+        if (committed) {
+            throw new IllegalStateException("Transaction is already committed");
+        }
         if (closed) {
             throw new IllegalStateException("Transaction is closed");
         }
@@ -168,35 +173,19 @@ class TransactionImpl implements Transaction {
     }
 
     @Override
-    public void setDescription(@Nullable Component description) {
-        this.description = description;
-    }
-
-    @Override
-    public void commit() {
+    public TransactionResult commit(@Nullable Component description) {
+        checkOpen();
+        TransactionResultImpl result = new TransactionResultImpl(eas.getPropertyTypeRegistry(), effectiveChanges(), description);
         if (parent != null) {
-            commitTo(parent);
+            changes.values().forEach(parent::record);
         } else if (player != null) {
-            commitAs(player);
-        } else {
-            clear();
+            commitAs(player, result);
         }
+        committed = true;
+        return result;
     }
 
-    private void clear() {
-        changes.clear();
-        description = null;
-    }
-
-    private void commitTo(TransactionImpl parent) {
-        changes.values().forEach(parent::record);
-        if (description != null && !changes.isEmpty()) {
-            parent.description = description;
-        }
-        clear();
-    }
-
-    private void commitAs(PlatformPlayer player) {
+    private Map<Element, List<PropertyAction.Change<?>>> effectiveChanges() {
         Map<Element, List<PropertyAction.Change<?>>> elements = new LinkedHashMap<>();
         for (Change<?, ?> change : changes.values()) {
             if (change.isEffective()) {
@@ -204,34 +193,32 @@ class TransactionImpl implements Transaction {
                         .add(change.toActionChange());
             }
         }
+        return elements;
+    }
 
-        if (addToHistory) {
-            addToHistory(player, elements);
+    private void commitAs(PlatformPlayer player, TransactionResultImpl result) {
+        if (addToHistory && result.hasChanges()) {
+            addToHistory(player, result);
         }
 
         // Listeners must not be able to cause a revert of changes which are already in the history
-        clear();
+        committed = true;
 
-        for (Element element : elements.keySet()) {
+        for (Element element : result.changes().keySet()) {
             eas.eventDispatcher().dispatchCommitElement(player, element);
         }
     }
 
-    private void addToHistory(PlatformPlayer player, Map<Element, List<PropertyAction.Change<?>>> elements) {
-        boolean single = elements.size() == 1;
+    private void addToHistory(PlatformPlayer player, TransactionResultImpl result) {
+        Component description = result.getDescription();
         List<Action> actions = new ArrayList<>();
-        elements.forEach((element, elementChanges) -> actions.add(eas.actionFactory().changeProperties(
-                element, elementChanges, single ? description : null)));
-
-        Component description = this.description;
-        if (description == null && !single) {
-            description = Message.component("easyarmorstands.history.edit-multiple", Component.text(elements.size()));
-        }
-        eas.historyManager().getHistory(player).push(actions, description);
+        result.changes().forEach((element, changes) -> actions.add(eas.actionFactory().changeProperties(element, changes, description)));
+        eas.historyManager().getHistory(player).push(actions.size() == 1 ? actions.getFirst() : new CompositeAction(actions, description));
     }
 
     @Override
     public void revert() throws ValueChangeException {
+        checkOpen();
         changes.values().removeIf(change -> !change.property().root().element().isValid());
 
         List<Assignment<?, ?>> assignments = new ArrayList<>();
@@ -253,16 +240,17 @@ class TransactionImpl implements Transaction {
         if (failure != null) {
             throw failure;
         }
-        description = null;
     }
 
     @Override
     public void close() {
-        try {
-            revert();
-        } catch (ValueChangeException e) {
-            // Keep track of what is left
-            commit();
+        if (!committed && !closed) {
+            try {
+                revert();
+            } catch (ValueChangeException e) {
+                // Keep track of what is left
+                commit();
+            }
         }
         closed = true;
     }

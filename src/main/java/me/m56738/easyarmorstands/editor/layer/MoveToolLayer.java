@@ -3,6 +3,7 @@ package me.m56738.easyarmorstands.editor.layer;
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.context.LayerContext;
 import me.m56738.easyarmorstands.api.editor.tool.MoveToolSession;
+import me.m56738.easyarmorstands.api.property.TransactionFactory;
 import me.m56738.easyarmorstands.util.Cursor3D;
 import net.kyori.adventure.text.Component;
 import org.joml.Vector3d;
@@ -15,8 +16,8 @@ public class MoveToolLayer extends ToolLayer {
     private final Vector3dc initialPosition;
     private final Vector3d change = new Vector3d();
 
-    public MoveToolLayer(Session session, MoveToolSession toolSession, Component name, Vector3dc position) {
-        super(session, toolSession, name);
+    public MoveToolLayer(TransactionFactory transactionFactory, Session session, MoveToolSession toolSession, Component name, Vector3dc position) {
+        super(transactionFactory, session, toolSession, name);
         this.session = session;
         this.toolSession = toolSession;
         this.cursor = new Cursor3D(session);

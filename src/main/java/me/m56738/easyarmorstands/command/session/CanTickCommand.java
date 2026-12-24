@@ -1,6 +1,5 @@
 package me.m56738.easyarmorstands.command.session;
 
-import com.mojang.brigadier.Command;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -45,9 +44,6 @@ public class CanTickCommand<S> implements CommandDefinition<S> {
             source.sendMessage(Message.error("easyarmorstands.error.can-tick-unsupported-entity"));
             return 0;
         }
-        helper.performChange(source, property, canTick);
-        source.sendMessage(Message.success("easyarmorstands.success.changed-can-tick",
-                property.getDefinition().getFormatter().format(canTick)));
-        return Command.SINGLE_SUCCESS;
+        return helper.performChange(source, property, canTick);
     }
 }

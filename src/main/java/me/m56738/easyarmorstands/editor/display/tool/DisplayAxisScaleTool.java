@@ -74,7 +74,7 @@ public class DisplayAxisScaleTool extends AbstractDisplayScaleTool<AxisScaleTool
         @Override
         public @Nullable Component getDescription() {
             Component axisName = Component.text(axis.getName(), TextColor.color(axis.getColor()));
-            return Message.component("easyarmorstands.history.scale-axis", axisName);
+            return Message.component("easyarmorstands.change.scale-axis", axisName);
         }
     }
 }

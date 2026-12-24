@@ -70,7 +70,7 @@ public class DestroyCommand<S> implements CommandDefinition<S> {
         }
 
         int count = actions.size();
-        adapter.require(historyManager).getHistory(player).push(actions, Message.component("easyarmorstands.history.destroy-elements", Component.text(count)));
+        adapter.require(historyManager).getHistory(player).push(actions);
 
         if (count > 1) {
             source.sendMessage(Message.success("easyarmorstands.success.entity-destroyed.multiple", Component.text(count)));

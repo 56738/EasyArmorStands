@@ -81,11 +81,5 @@ public class LocationMoveTool implements MoveTool {
         public @Nullable Component getStatus() {
             return EasFormat.formatPosition(positionProperty.getValue());
         }
-
-        @Override
-        public @Nullable Component getDescription() {
-            Component value = EasFormat.formatPosition(positionProperty.getValue());
-            return Component.translatable("easyarmorstands.history.move", value);
-        }
     }
 }

@@ -35,7 +35,7 @@ public class InteractionRootLayer extends AbstractElementLayer<InteractionElemen
         this.heightProperty = properties().get(DisplayPropertyTypes.BOX_HEIGHT);
         this.allowMenu = element.canOpenMenu(session.getPlayer());
         this.tools = session.getToolHandleFactory().tools(element.getTools());
-        this.resizeButtons = new BoxResizeButtons(session, new InteractionBoxEditor(properties()));
+        this.resizeButtons = new BoxResizeButtons(eas.getTransactionFactory(), session, new InteractionBoxEditor(properties()));
     }
 
     @Override

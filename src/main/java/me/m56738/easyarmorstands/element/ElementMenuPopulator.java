@@ -148,7 +148,7 @@ public class ElementMenuPopulator {
         if (element instanceof DisplayElement<?> displayElement) {
             Session session = eas.getSessionManager().getSession(player);
             if (session != null) {
-                builder.addButton(new DisplayBoxButton(eas, session, new DisplayBoxLayer(session, displayElement)));
+                builder.addButton(new DisplayBoxButton(eas, session, new DisplayBoxLayer(eas.getTransactionFactory(), session, displayElement)));
             }
         }
 

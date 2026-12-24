@@ -3,7 +3,6 @@ package me.m56738.easyarmorstands.addon.fancyholograms.element;
 import de.oliver.fancyholograms.api.HologramManager;
 import de.oliver.fancyholograms.api.data.BlockHologramData;
 import de.oliver.fancyholograms.api.hologram.Hologram;
-import me.m56738.easyarmorstands.addon.fancyholograms.FancyHologramsAddon;
 import me.m56738.easyarmorstands.addon.fancyholograms.FancyHologramsPermissions;
 import me.m56738.easyarmorstands.addon.fancyholograms.editor.layer.HologramRootLayer;
 import me.m56738.easyarmorstands.api.editor.Session;
@@ -25,15 +24,13 @@ public class HologramElement implements Element {
     private final HologramElementType type;
     private final HologramManager manager;
     private final Hologram hologram;
-    private final FancyHologramsAddon addon;
     private final PropertyRegistry properties;
 
-    public HologramElement(EasyArmorStandsPaper eas, HologramElementType type, HologramManager manager, Hologram hologram, FancyHologramsAddon addon) {
+    public HologramElement(EasyArmorStandsPaper eas, HologramElementType type, HologramManager manager, Hologram hologram) {
         this.eas = eas;
         this.type = type;
         this.manager = manager;
         this.hologram = hologram;
-        this.addon = addon;
         this.properties = eas.getPropertyContainerFactory().createRegistry(this);
     }
 
@@ -60,7 +57,7 @@ public class HologramElement implements Element {
 
     @Override
     public Layer createLayer(Session session) {
-        return new HologramRootLayer(eas, addon.messageFormatter(), session, this);
+        return new HologramRootLayer(eas, session, this);
     }
 
     @Override

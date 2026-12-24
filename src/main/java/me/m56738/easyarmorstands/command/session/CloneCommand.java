@@ -88,23 +88,20 @@ public class CloneCommand<S> implements CommandDefinition<S> {
         }
 
         int count = clones.size();
-        Component description;
         if (count == 0) {
             source.sendMessage(Message.error(error != null ? error : Message.component("easyarmorstands.error.cannot-clone")));
             return 0;
         } else if (count == 1) {
             source.sendMessage(Message.success("easyarmorstands.success.entity-cloned"));
-            description = Message.component("easyarmorstands.history.clone-element");
         } else {
             source.sendMessage(Message.success("easyarmorstands.success.entity-cloned.multiple", Component.text(count)));
-            description = Message.component("easyarmorstands.history.clone-multiple");
         }
 
         List<ElementCreateAction> actions = new ArrayList<>();
         for (Element clone : clones) {
             actions.add(actionFactory.create(clone));
         }
-        adapter.require(historyManager).getHistory(player).push(actions, description);
+        adapter.require(historyManager).getHistory(player).push(actions);
         return count;
     }
 

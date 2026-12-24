@@ -23,8 +23,8 @@ import me.m56738.easyarmorstands.command.session.SessionCommandHelper;
 import me.m56738.easyarmorstands.element.ArmorStandElement;
 import me.m56738.easyarmorstands.element.ElementAccessChecker;
 import me.m56738.easyarmorstands.history.HistoryManager;
-import me.m56738.easyarmorstands.history.action.Action;
 import me.m56738.easyarmorstands.history.action.ActionFactory;
+import me.m56738.easyarmorstands.history.action.ElementPresenceAction;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.permission.Permissions;
 import me.m56738.easyarmorstands.platform.api.util.Rotations;
@@ -96,7 +96,7 @@ public class ConvertCommand implements CommandDefinition<CommandSourceStack> {
         ElementType itemDisplayType = adapter.require(elementTypeRegistry).get(EntityTypeKeys.ITEM_DISPLAY);
 
         List<Element> createdElements = new ArrayList<>();
-        List<Action> allActions = new ArrayList<>();
+        List<ElementPresenceAction> allActions = new ArrayList<>();
         boolean foundArmorStand = false;
         int count = 0;
         for (Element element : selection.elements()) {
@@ -132,7 +132,7 @@ public class ConvertCommand implements CommandDefinition<CommandSourceStack> {
             leftMatrix.translate(0.0625, -0.625, 0.125);
             leftMatrix.rotateX(org.joml.Math.PI / 2);
 
-            List<Action> actions = new ArrayList<>();
+            List<ElementPresenceAction> actions = new ArrayList<>();
             convert(actionFactory, accessChecker, player, entity, equipment.getHelmet(), ArmorStandPart.HEAD, ItemDisplay.ItemDisplayTransform.HEAD, headMatrix, actions, createdElements, itemDisplayType);
             convert(actionFactory, accessChecker, player, entity, equipment.getItemInMainHand(), ArmorStandPart.RIGHT_ARM, ItemDisplay.ItemDisplayTransform.THIRDPERSON_RIGHTHAND, rightMatrix, actions, createdElements, itemDisplayType);
             convert(actionFactory, accessChecker, player, entity, equipment.getItemInOffHand(), ArmorStandPart.LEFT_ARM, ItemDisplay.ItemDisplayTransform.THIRDPERSON_LEFTHAND, leftMatrix, actions, createdElements, itemDisplayType);
@@ -144,7 +144,7 @@ public class ConvertCommand implements CommandDefinition<CommandSourceStack> {
             allActions.addAll(actions);
         }
 
-        adapter.require(historyManager).getHistory(player).push(allActions, Message.component("easyarmorstands.history.converted-armor-stand"));
+        adapter.require(historyManager).getHistory(player).push(allActions);
 
         if (!foundArmorStand) {
             // None of the elements are armor stands
@@ -181,7 +181,7 @@ public class ConvertCommand implements CommandDefinition<CommandSourceStack> {
         return item != null && item.getItemMeta() instanceof SkullMeta;
     }
 
-    private void convert(ActionFactory actionFactory, ElementAccessChecker accessChecker, PlatformPlayer player, ArmorStand entity, @Nullable ItemStack item, ArmorStandPart part, ItemDisplay.ItemDisplayTransform itemTransform, Matrix4dc matrix, List<Action> actions, List<Element> elements, ElementType itemDisplayType) {
+    private void convert(ActionFactory actionFactory, ElementAccessChecker accessChecker, PlatformPlayer player, ArmorStand entity, @Nullable ItemStack item, ArmorStandPart part, ItemDisplay.ItemDisplayTransform itemTransform, Matrix4dc matrix, List<ElementPresenceAction> actions, List<Element> elements, ElementType itemDisplayType) {
         if (item == null || item.getType().isAir()) {
             return;
         }

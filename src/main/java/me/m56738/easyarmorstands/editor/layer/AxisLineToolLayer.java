@@ -6,6 +6,7 @@ import me.m56738.easyarmorstands.api.Axis;
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.context.LayerContext;
 import me.m56738.easyarmorstands.api.editor.tool.ScalarToolSession;
+import me.m56738.easyarmorstands.api.property.TransactionFactory;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.shape.ShapeColor;
 import me.m56738.easyarmorstands.util.Cursor3D;
@@ -36,8 +37,8 @@ public abstract class AxisLineToolLayer extends ToolLayer implements ValueLayer<
     private double initialOffset;
     private boolean hasManualInput;
 
-    public AxisLineToolLayer(Session session, ScalarToolSession toolSession, Component name, ShapeColor color, double length, Vector3dc position, Quaterniondc rotation, Axis axis, Vector3dc cursor) {
-        super(session, toolSession, name);
+    public AxisLineToolLayer(TransactionFactory transactionFactory, Session session, ScalarToolSession toolSession, Component name, ShapeColor color, double length, Vector3dc position, Quaterniondc rotation, Axis axis, Vector3dc cursor) {
+        super(transactionFactory, session, toolSession, name);
         this.initialCursor = new Vector3d(cursor);
         this.session = session;
         this.toolSession = toolSession;

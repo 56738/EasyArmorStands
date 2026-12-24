@@ -1,12 +1,13 @@
 package me.m56738.easyarmorstands.modded.color;
 
-import me.m56738.easyarmorstands.api.property.Transaction;
 import me.m56738.easyarmorstands.api.property.Property;
+import me.m56738.easyarmorstands.api.property.TransactionFactory;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.menu.color.ColorPickerContext;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.platform.Platform;
 import me.m56738.easyarmorstands.platform.api.color.RGBColor;
+import me.m56738.easyarmorstands.platform.api.entity.Player;
 import me.m56738.easyarmorstands.platform.api.inventory.ItemStack;
 import me.m56738.easyarmorstands.platform.modded.ModdedPlatform;
 import me.m56738.easyarmorstands.platform.modded.inventory.ModdedItemStack;
@@ -16,7 +17,6 @@ import net.minecraft.references.ItemIds;
 import net.minecraft.world.item.component.DyedItemColor;
 
 import java.util.List;
-import java.util.function.Supplier;
 
 public class ModdedColorPickerContext implements ColorPickerContext {
     private static final List<ItemColorAccessor> ACCESSORS = List.of(
@@ -33,10 +33,12 @@ public class ModdedColorPickerContext implements ColorPickerContext {
 
     private final ModdedPlatform platform;
     private final Property<ItemStack> property;
-    private final Supplier<Transaction> transactionFactory;
+    private final TransactionFactory transactionFactory;
+    private final Player player;
 
-    public ModdedColorPickerContext(ModdedPlatform platform, Property<ItemStack> property, Supplier<Transaction> transactionFactory) {
+    public ModdedColorPickerContext(ModdedPlatform platform, Property<ItemStack> property, TransactionFactory transactionFactory, Player player) {
         this.transactionFactory = transactionFactory;
+        this.player = player;
         this.platform = platform;
         this.property = property;
     }
@@ -81,11 +83,9 @@ public class ModdedColorPickerContext implements ColorPickerContext {
         for (ItemColorAccessor accessor : ACCESSORS) {
             if (accessor.isSupported(item)) {
                 accessor.setColor(item, color);
-                try (Transaction transaction = transactionFactory.get()) {
-                    transaction.set(property, ModdedItemStack.fromNative(platform, item));
-                    transaction.setDescription(Message.component("easyarmorstands.history.changed-color", Util.formatColor(color)));
-                    transaction.commit();
-                }
+                transactionFactory.perform(player,
+                        writer -> writer.set(property, ModdedItemStack.fromNative(platform, item)),
+                        Message.component("easyarmorstands.change.color", Util.formatColor(color)));
                 return;
             }
         }

@@ -14,7 +14,6 @@ import me.m56738.easyarmorstands.permission.PropertyPermissions;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
 import me.m56738.easyarmorstands.platform.command.CommandSource;
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
 
 import java.util.Optional;
 
@@ -72,14 +71,12 @@ public class NameCommand<S> implements CommandDefinition<S> {
         }
         Property<Boolean> nameVisibleProperty = properties.getOrNull(EntityPropertyTypes.CUSTOM_NAME_VISIBLE);
         boolean hadName = nameProperty.getValue().isPresent();
-        helper.performChange(source, writer -> {
+        return helper.performChange(source, writer -> {
             writer.set(nameProperty, Optional.of(name));
             if (!hadName && nameVisibleProperty != null) {
                 writer.set(nameVisibleProperty, true);
             }
         });
-        source.sendMessage(Message.success("easyarmorstands.success.changed-name", name.colorIfAbsent(NamedTextColor.WHITE)));
-        return Command.SINGLE_SUCCESS;
     }
 
     private int clear(CommandContext<S> context) throws CommandSyntaxException {
@@ -91,14 +88,12 @@ public class NameCommand<S> implements CommandDefinition<S> {
             return 0;
         }
         Property<Boolean> nameVisibleProperty = properties.getOrNull(EntityPropertyTypes.CUSTOM_NAME_VISIBLE);
-        helper.performChange(source, writer -> {
+        return helper.performChange(source, writer -> {
             writer.set(nameProperty, Optional.empty());
             if (nameVisibleProperty != null) {
                 writer.set(nameVisibleProperty, false);
             }
         });
-        source.sendMessage(Message.success("easyarmorstands.success.removed-name"));
-        return Command.SINGLE_SUCCESS;
     }
 
     private int setVisible(CommandContext<S> context) throws CommandSyntaxException {
@@ -110,8 +105,6 @@ public class NameCommand<S> implements CommandDefinition<S> {
             source.sendMessage(Message.error("easyarmorstands.error.name-unsupported"));
             return 0;
         }
-        helper.performChange(source, property, visible);
-        source.sendMessage(Message.success("easyarmorstands.success.changed-name-visibility", property.getDefinition().getFormatter().format(visible)));
-        return Command.SINGLE_SUCCESS;
+        return helper.performChange(source, property, visible);
     }
 }

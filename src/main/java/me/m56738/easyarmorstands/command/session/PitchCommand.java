@@ -64,8 +64,6 @@ public class PitchCommand<S> implements CommandDefinition<S> {
             source.sendMessage(Message.error("easyarmorstands.error.property-not-supported"));
             return 0;
         }
-        helper.performChange(source, property, property.getValue().withPitch(value));
-        source.sendMessage(Message.success("easyarmorstands.success.changed-pitch", Util.formatDegrees(value)));
-        return Command.SINGLE_SUCCESS;
+        return helper.performChange(source, property, property.getValue().withPitch(value));
     }
 }

@@ -1,6 +1,7 @@
 package me.m56738.easyarmorstands.message;
 
 import me.m56738.easyarmorstands.EasyArmorStandsCommon;
+import me.m56738.easyarmorstands.api.property.TransactionResult;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.ComponentLike;
 import net.kyori.adventure.text.event.ClickEvent;
@@ -39,6 +40,10 @@ public class Message {
         return format(MessageStyle.TITLE, key, args);
     }
 
+    public static Component success(Component component) {
+        return format(MessageStyle.SUCCESS, component);
+    }
+
     public static Component success(String key) {
         return format(MessageStyle.SUCCESS, key);
     }
@@ -47,12 +52,20 @@ public class Message {
         return format(MessageStyle.SUCCESS, key, args);
     }
 
+    public static Component warning(Component component) {
+        return format(MessageStyle.WARNING, component);
+    }
+
     public static Component warning(String key) {
         return format(MessageStyle.WARNING, key);
     }
 
     public static Component warning(String key, ComponentLike... args) {
         return format(MessageStyle.WARNING, key, args);
+    }
+
+    public static Component result(TransactionResult result) {
+        return result.hasChanges() ? success(result.getDescription()) : warning(result.getDescription());
     }
 
     public static Component error(Component component) {

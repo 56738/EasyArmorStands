@@ -8,14 +8,16 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.BiFunction;
 import java.util.function.Function;
 
 public class PropertyTypeRegistryImpl implements PropertyTypeRegistry {
-    private final Map<Key, PropertyType<?>> types = new HashMap<>();
+    private final Map<Key, PropertyType<?>> types = new LinkedHashMap<>();
     private final Map<PropertyType<?>, PropertyTypeDefinition<?>> definitions = new HashMap<>();
     private final Map<PropertyType<?>, List<ChildPropertyType<?, ?>>> children = new HashMap<>();
 
@@ -38,6 +40,15 @@ public class PropertyTypeRegistryImpl implements PropertyTypeRegistry {
     @SuppressWarnings({"unchecked", "rawtypes"})
     public <P> List<ChildPropertyType<P, ?>> getChildren(PropertyType<P> parent) {
         return (List) Collections.unmodifiableList(children.getOrDefault(parent, List.of()));
+    }
+
+    /**
+     * Sorts property types in the order in which they were registered. Types which are not registered come first.
+     */
+    public Comparator<PropertyType<?>> registrationOrder() {
+        List<Key> order = List.copyOf(types.keySet());
+        return Comparator.<PropertyType<?>>comparingInt(type -> order.indexOf(type.key()))
+                .thenComparing(PropertyType::key);
     }
 
     @Override

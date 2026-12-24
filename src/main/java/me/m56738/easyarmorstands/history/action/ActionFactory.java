@@ -6,7 +6,6 @@ import me.m56738.easyarmorstands.element.ElementAccessChecker;
 import me.m56738.easyarmorstands.history.HistoryManager;
 import me.m56738.easyarmorstands.history.TransactionFactoryImpl;
 import net.kyori.adventure.text.Component;
-import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
@@ -31,10 +30,7 @@ public class ActionFactory {
         return new ElementDestroyAction(referenceFactory, historyManager, accessChecker, element);
     }
 
-    /**
-     * @param description The description of the action, or null to describe the individual changes.
-     */
-    public PropertyAction changeProperties(Element element, List<PropertyAction.Change<?>> changes, @Nullable Component description) {
+    public PropertyAction changeProperties(Element element, List<PropertyAction.Change<?>> changes, Component description) {
         return new PropertyAction(transactionFactory, element.getReference(referenceFactory), changes, description);
     }
 }

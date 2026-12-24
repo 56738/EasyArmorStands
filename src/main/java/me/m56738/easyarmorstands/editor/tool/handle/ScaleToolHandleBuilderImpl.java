@@ -4,6 +4,7 @@ import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.handle.ScaleToolHandleBuilder;
 import me.m56738.easyarmorstands.api.editor.handle.ToolHandle;
 import me.m56738.easyarmorstands.api.editor.tool.ScaleTool;
+import me.m56738.easyarmorstands.api.property.TransactionFactory;
 import me.m56738.easyarmorstands.api.shape.ShapeColor;
 import me.m56738.easyarmorstands.message.Message;
 import net.kyori.adventure.text.Component;
@@ -11,13 +12,15 @@ import net.kyori.adventure.text.format.TextColor;
 import org.jspecify.annotations.Nullable;
 
 public class ScaleToolHandleBuilderImpl implements ScaleToolHandleBuilder {
+    private final TransactionFactory transactionFactory;
     private final Session session;
     private @Nullable ScaleTool tool;
     private @Nullable Component name;
     private ShapeColor color = ShapeColor.AQUA;
     private int priority;
 
-    public ScaleToolHandleBuilderImpl(Session session) {
+    public ScaleToolHandleBuilderImpl(TransactionFactory transactionFactory, Session session) {
+        this.transactionFactory = transactionFactory;
         this.session = session;
     }
 
@@ -54,6 +57,6 @@ public class ScaleToolHandleBuilderImpl implements ScaleToolHandleBuilder {
         if (name == null) {
             name = Message.component("easyarmorstands.node.scale").color(TextColor.color(color));
         }
-        return new ScaleToolHandle(session, tool, name, color, priority);
+        return new ScaleToolHandle(transactionFactory, session, tool, name, color, priority);
     }
 }

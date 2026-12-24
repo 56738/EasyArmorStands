@@ -25,6 +25,6 @@ public class ElementCreateAction extends ElementPresenceAction {
 
     @Override
     public Component describe() {
-        return Message.component("easyarmorstands.history.create-element", getType().getDisplayName());
+        return Message.component("easyarmorstands.change.spawn", getType().getDisplayName());
     }
 }

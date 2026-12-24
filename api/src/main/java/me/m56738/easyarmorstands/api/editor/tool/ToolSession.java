@@ -8,5 +8,14 @@ public interface ToolSession {
         return null;
     }
 
-    @Nullable Component getDescription();
+    /**
+     * Describes what the tool did, for the history. Called when the changes are committed.
+     * <p>
+     * The number of elements and the changed values are added automatically.
+     *
+     * @return The description, or {@code null} to list the changed properties.
+     */
+    default @Nullable Component getDescription() {
+        return null;
+    }
 }

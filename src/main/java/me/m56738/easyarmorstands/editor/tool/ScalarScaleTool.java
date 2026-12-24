@@ -101,10 +101,5 @@ public class ScalarScaleTool implements ScaleTool {
         public @Nullable Component getStatus() {
             return EasFormat.formatScale(scale);
         }
-
-        @Override
-        public @Nullable Component getDescription() {
-            return null;
-        }
     }
 }

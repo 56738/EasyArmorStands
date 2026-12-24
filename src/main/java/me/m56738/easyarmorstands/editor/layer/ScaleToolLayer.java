@@ -5,6 +5,7 @@ import com.mojang.brigadier.arguments.DoubleArgumentType;
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.context.LayerContext;
 import me.m56738.easyarmorstands.api.editor.tool.ScaleToolSession;
+import me.m56738.easyarmorstands.api.property.TransactionFactory;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.shape.ShapeColor;
 import me.m56738.easyarmorstands.editor.input.tool.ActivateInput;
@@ -32,8 +33,8 @@ public class ScaleToolLayer extends ToolLayer implements ValueLayer<Double> {
     private boolean active;
     private boolean hasManualInput;
 
-    public ScaleToolLayer(Session session, ScaleToolSession toolSession, Component name, ShapeColor color, Vector3dc position, Vector3dc cursor) {
-        super(session, toolSession, name);
+    public ScaleToolLayer(TransactionFactory transactionFactory, Session session, ScaleToolSession toolSession, Component name, ShapeColor color, Vector3dc position, Vector3dc cursor) {
+        super(transactionFactory, session, toolSession, name);
         this.session = session;
         this.toolSession = toolSession;
         this.position = new Vector3d(position);

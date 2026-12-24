@@ -96,10 +96,5 @@ public class LocationYawRotateTool implements AxisRotateTool {
         public @Nullable Component getStatus() {
             return EasFormat.formatDegrees(yawProperty.getValue());
         }
-
-        @Override
-        public @Nullable Component getDescription() {
-            return Component.translatable("easyarmorstands.history.rotate-yaw");
-        }
     }
 }

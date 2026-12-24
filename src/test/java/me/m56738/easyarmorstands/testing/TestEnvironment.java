@@ -56,6 +56,7 @@ public class TestEnvironment {
         when(eas.historyManager()).thenReturn(historyManager);
         when(eas.actionFactory()).thenReturn(actions);
         when(eas.eventDispatcher()).thenReturn(events);
+        when(eas.getPropertyTypeRegistry()).thenReturn(types);
     }
 
     public PropertyRegistryImpl createElement() {

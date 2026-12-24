@@ -101,10 +101,5 @@ public class LocationPitchRotateTool implements AxisRotateTool {
         public @Nullable Component getStatus() {
             return EasFormat.formatDegrees(pitchProperty.getValue());
         }
-
-        @Override
-        public @Nullable Component getDescription() {
-            return Component.translatable("easyarmorstands.history.rotate-pitch");
-        }
     }
 }

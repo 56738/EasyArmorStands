@@ -8,11 +8,9 @@ import me.m56738.easyarmorstands.api.editor.tool.ToolContext;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.property.PropertyWriter;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
-import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
 import me.m56738.easyarmorstands.util.Util;
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.TextColor;
 import org.jspecify.annotations.Nullable;
 import org.joml.Quaterniondc;
 import org.joml.Vector3dc;
@@ -84,13 +82,6 @@ public class MultiAxisMoveTool implements AxisMoveTool {
         @Override
         public @Nullable Component getStatus() {
             return Component.text(Util.OFFSET_FORMAT.format(change));
-        }
-
-        @Override
-        public @Nullable Component getDescription() {
-            Component count = Component.text(sessions.size());
-            Component axisName = Component.text(axis.getName(), TextColor.color(axis.getColor()));
-            return Message.component("easyarmorstands.history.multiple.move-axis", count, axisName);
         }
     }
 }

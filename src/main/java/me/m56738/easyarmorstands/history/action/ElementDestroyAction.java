@@ -25,6 +25,6 @@ public class ElementDestroyAction extends ElementPresenceAction {
 
     @Override
     public Component describe() {
-        return Message.component("easyarmorstands.history.destroy-element", getType().getDisplayName());
+        return Message.component("easyarmorstands.change.destroy", getType().getDisplayName());
     }
 }

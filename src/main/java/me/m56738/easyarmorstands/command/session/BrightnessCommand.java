@@ -1,6 +1,5 @@
 package me.m56738.easyarmorstands.command.session;
 
-import com.mojang.brigadier.Command;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -66,10 +65,7 @@ public class BrightnessCommand<S> implements CommandDefinition<S> {
                 .map(Brightness::skyLight)
                 .orElseGet(() -> PlatformTypes.internal(location.world()).getBlock(location).skyLight());
         Optional<Brightness> brightness = Optional.of(new Brightness(blockLight, skyLight));
-        helper.performChange(source, property, brightness);
-        source.sendMessage(Message.success("easyarmorstands.success.changed-brightness",
-                property.getDefinition().getFormatter().format(brightness)));
-        return Command.SINGLE_SUCCESS;
+        return helper.performChange(source, property, brightness);
     }
 
     private int setSkyLight(CommandContext<S> context) throws CommandSyntaxException {
@@ -86,10 +82,7 @@ public class BrightnessCommand<S> implements CommandDefinition<S> {
                 .map(Brightness::blockLight)
                 .orElseGet(() -> PlatformTypes.internal(location.world()).getBlock(location).blockLight());
         Optional<Brightness> brightness = Optional.of(new Brightness(blockLight, skyLight));
-        helper.performChange(source, property, brightness);
-        source.sendMessage(Message.success("easyarmorstands.success.changed-brightness",
-                property.getDefinition().getFormatter().format(brightness)));
-        return Command.SINGLE_SUCCESS;
+        return helper.performChange(source, property, brightness);
     }
 
     private int setHere(CommandContext<S> context) throws CommandSyntaxException {
@@ -103,10 +96,7 @@ public class BrightnessCommand<S> implements CommandDefinition<S> {
         }
         PlatformBlock block = player.world().getBlock(player.location());
         Optional<Brightness> brightness = Optional.of(new Brightness(block.blockLight(), block.skyLight()));
-        helper.performChange(source, property, brightness);
-        source.sendMessage(Message.success("easyarmorstands.success.changed-brightness",
-                property.getDefinition().getFormatter().format(brightness)));
-        return Command.SINGLE_SUCCESS;
+        return helper.performChange(source, property, brightness);
     }
 
     private int reset(CommandContext<S> context) throws CommandSyntaxException {
@@ -118,9 +108,6 @@ public class BrightnessCommand<S> implements CommandDefinition<S> {
             return 0;
         }
         Optional<Brightness> brightness = Optional.empty();
-        helper.performChange(source, property, brightness);
-        source.sendMessage(Message.success("easyarmorstands.success.changed-brightness",
-                property.getDefinition().getFormatter().format(brightness)));
-        return Command.SINGLE_SUCCESS;
+        return helper.performChange(source, property, brightness);
     }
 }

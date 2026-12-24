@@ -14,17 +14,22 @@ import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
 import me.m56738.easyarmorstands.element.ElementAccessChecker;
 import me.m56738.easyarmorstands.history.EntityReplacementListener;
 import me.m56738.easyarmorstands.history.HistoryManager;
+import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.permission.Permissions;
 import me.m56738.easyarmorstands.platform.PlatformTypes;
 import me.m56738.easyarmorstands.platform.api.entity.Entity;
 import me.m56738.easyarmorstands.platform.api.util.Location;
 import me.m56738.easyarmorstands.platform.entity.PlatformEntitySnapshot;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.JoinConfiguration;
 import org.jspecify.annotations.Nullable;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
-abstract class ElementPresenceAction implements Action {
+public abstract class ElementPresenceAction implements Action {
     private final ReferenceFactory referenceFactory;
     private final HistoryManager historyManager;
     private final ElementAccessChecker accessChecker;
@@ -39,6 +44,29 @@ abstract class ElementPresenceAction implements Action {
         this.properties = new PropertyMap(element.getProperties());
         this.snapshot = getSnapshot(element);
         this.reference = element.getReference(referenceFactory);
+    }
+
+    /**
+     * Describes elements which were spawned or destroyed together, by their type or their count.
+     */
+    public static Component describe(List<? extends ElementPresenceAction> actions) {
+        List<ElementPresenceAction> created = new ArrayList<>();
+        List<ElementPresenceAction> destroyed = new ArrayList<>();
+        for (ElementPresenceAction action : actions) {
+            (action instanceof ElementCreateAction ? created : destroyed).add(action);
+        }
+        List<Component> parts = new ArrayList<>();
+        describe(parts, created, "easyarmorstands.change.spawn.multiple");
+        describe(parts, destroyed, "easyarmorstands.change.destroy.multiple");
+        return Component.join(JoinConfiguration.commas(true), parts);
+    }
+
+    private static void describe(List<Component> parts, List<ElementPresenceAction> actions, String multipleKey) {
+        if (actions.size() == 1) {
+            parts.add(actions.getFirst().describe());
+        } else if (actions.size() > 1) {
+            parts.add(Message.component(multipleKey, Component.text(actions.size())));
+        }
     }
 
     private static @Nullable PlatformEntitySnapshot getSnapshot(Element element) {

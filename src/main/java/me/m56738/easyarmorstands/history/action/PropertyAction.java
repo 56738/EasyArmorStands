@@ -10,12 +10,8 @@ import me.m56738.easyarmorstands.api.property.type.PropertyType;
 import me.m56738.easyarmorstands.api.property.type.PropertyTypeDefinition;
 import me.m56738.easyarmorstands.history.EntityReplacementListener;
 import me.m56738.easyarmorstands.history.TransactionFactoryImpl;
-import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.JoinConfiguration;
-import net.kyori.adventure.text.format.NamedTextColor;
-import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.UUID;
@@ -27,9 +23,9 @@ public class PropertyAction implements Action {
     private final TransactionFactoryImpl transactionFactory;
     private final ElementReference elementReference;
     private final List<Change<?>> changes;
-    private final @Nullable Component description;
+    private final Component description;
 
-    PropertyAction(TransactionFactoryImpl transactionFactory, ElementReference elementReference, List<Change<?>> changes, @Nullable Component description) {
+    PropertyAction(TransactionFactoryImpl transactionFactory, ElementReference elementReference, List<Change<?>> changes, Component description) {
         this.transactionFactory = transactionFactory;
         this.elementReference = elementReference;
         this.changes = List.copyOf(changes);
@@ -76,12 +72,7 @@ public class PropertyAction implements Action {
 
     @Override
     public Component describe() {
-        if (description != null) {
-            return description;
-        }
-        return Component.join(
-                JoinConfiguration.separator(Component.text(", ", NamedTextColor.DARK_GRAY)),
-                changes.stream().map(Change::describe).toList());
+        return description;
     }
 
     @Override
@@ -102,13 +93,6 @@ public class PropertyAction implements Action {
 
         private void undo(PropertyBatch batch, PropertyContainer properties) {
             batch.set(properties.get(type), oldValue);
-        }
-
-        private Component describe() {
-            return Message.component("easyarmorstands.history.changed-property",
-                    definition.getName().colorIfAbsent(NamedTextColor.WHITE),
-                    definition.getFormatter().format(oldValue).colorIfAbsent(NamedTextColor.WHITE),
-                    definition.getFormatter().format(newValue).colorIfAbsent(NamedTextColor.WHITE));
         }
     }
 }

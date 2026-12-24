@@ -58,7 +58,7 @@ public class BoxCommand<S> implements CommandDefinition<S> {
             source.sendMessage(Message.error("easyarmorstands.error.box-unsupported"));
             return 0;
         }
-        session.pushLayer(new DisplayBoxLayer(session, displayElement));
+        session.pushLayer(new DisplayBoxLayer(helper.transactionFactory(), session, displayElement));
         return Command.SINGLE_SUCCESS;
     }
 
@@ -72,15 +72,12 @@ public class BoxCommand<S> implements CommandDefinition<S> {
             source.sendMessage(Message.error("easyarmorstands.error.box-unsupported"));
             return 0;
         }
-        helper.performChange(source, writer -> {
+        return helper.performChange(source, writer -> {
             writer.set(widthProperty, value);
             if (heightProperty.getValue() == 0f) {
                 writer.set(heightProperty, value);
             }
         });
-        source.sendMessage(Message.success("easyarmorstands.success.changed-box-width",
-                widthProperty.getDefinition().getFormatter().format(value)));
-        return Command.SINGLE_SUCCESS;
     }
 
     private int setHeight(CommandContext<S> context) throws CommandSyntaxException {
@@ -93,15 +90,12 @@ public class BoxCommand<S> implements CommandDefinition<S> {
             source.sendMessage(Message.error("easyarmorstands.error.box-unsupported"));
             return 0;
         }
-        helper.performChange(source, writer -> {
+        return helper.performChange(source, writer -> {
             writer.set(heightProperty, value);
             if (widthProperty.getValue() == 0f) {
                 writer.set(widthProperty, value);
             }
         });
-        source.sendMessage(Message.success("easyarmorstands.success.changed-box-height",
-                heightProperty.getDefinition().getFormatter().format(value)));
-        return Command.SINGLE_SUCCESS;
     }
 
     private int remove(CommandContext<S> context) throws CommandSyntaxException {
@@ -113,11 +107,9 @@ public class BoxCommand<S> implements CommandDefinition<S> {
             source.sendMessage(Message.error("easyarmorstands.error.box-unsupported"));
             return 0;
         }
-        helper.performChange(source, writer -> {
+        return helper.performChange(source, writer -> {
             writer.set(widthProperty, 0f);
             writer.set(heightProperty, 0f);
         });
-        source.sendMessage(Message.success("easyarmorstands.success.removed-box"));
-        return Command.SINGLE_SUCCESS;
     }
 }

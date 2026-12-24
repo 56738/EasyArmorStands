@@ -3,6 +3,7 @@ package me.m56738.easyarmorstands.editor.layer;
 import me.m56738.easyarmorstands.api.Axis;
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.tool.AxisMoveToolSession;
+import me.m56738.easyarmorstands.api.property.TransactionFactory;
 import me.m56738.easyarmorstands.api.shape.ShapeColor;
 import me.m56738.easyarmorstands.permission.Permissions;
 import me.m56738.easyarmorstands.platform.PlatformTypes;
@@ -13,8 +14,8 @@ import org.joml.Vector3dc;
 public class AxisMoveToolLayer extends AxisLineToolLayer {
     private final Session session;
 
-    public AxisMoveToolLayer(Session session, AxisMoveToolSession toolSession, Component name, ShapeColor color, double length, Vector3dc position, Quaterniondc rotation, Axis axis, Vector3dc cursor) {
-        super(session, toolSession, name, color, length, position, rotation, axis, cursor);
+    public AxisMoveToolLayer(TransactionFactory transactionFactory, Session session, AxisMoveToolSession toolSession, Component name, ShapeColor color, double length, Vector3dc position, Quaterniondc rotation, Axis axis, Vector3dc cursor) {
+        super(transactionFactory, session, toolSession, name, color, length, position, rotation, axis, cursor);
         this.session = session;
     }
 

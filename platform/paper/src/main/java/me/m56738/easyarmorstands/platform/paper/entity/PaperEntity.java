@@ -108,7 +108,7 @@ public interface PaperEntity extends PlatformEntity {
 
     @Override
     default Set<String> getScoreboardTags() {
-        return getNative().getScoreboardTags();
+        return Set.copyOf(getNative().getScoreboardTags()); // the native set is a live view
     }
 
     @Override

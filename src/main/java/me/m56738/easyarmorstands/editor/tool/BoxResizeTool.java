@@ -143,7 +143,7 @@ public class BoxResizeTool implements AxisMoveTool {
 
         @Override
         public @Nullable Component getDescription() {
-            return Message.component("easyarmorstands.history.resize-box");
+            return Message.component("easyarmorstands.change.resize-box");
         }
     }
 }

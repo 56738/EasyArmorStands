@@ -3,6 +3,7 @@ package me.m56738.easyarmorstands.editor.display.layer;
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.context.LayerContext;
 import me.m56738.easyarmorstands.api.editor.handle.ToolHandleSet;
+import me.m56738.easyarmorstands.api.property.TransactionFactory;
 import me.m56738.easyarmorstands.editor.box.BoxResizeButtons;
 import me.m56738.easyarmorstands.editor.display.DisplayBoxEditor;
 import me.m56738.easyarmorstands.editor.input.ReturnInput;
@@ -18,7 +19,7 @@ public class DisplayBoxLayer extends DisplayLayer {
     private final ToolHandleSet tools;
     private final BoxResizeButtons resizeButtons;
 
-    public DisplayBoxLayer(Session session, DisplayElement<?> element) {
+    public DisplayBoxLayer(TransactionFactory transactionFactory, Session session, DisplayElement<?> element) {
         super(element);
         this.session = session;
         this.name = Message.component("easyarmorstands.node.display.box").color(NamedTextColor.GOLD);
@@ -26,7 +27,7 @@ public class DisplayBoxLayer extends DisplayLayer {
 
         DisplayBoxEditor boxEditor = new DisplayBoxEditor(properties());
         this.tools = session.getToolHandleFactory().tools(new BoxToolProvider(boxEditor));
-        this.resizeButtons = new BoxResizeButtons(session, boxEditor);
+        this.resizeButtons = new BoxResizeButtons(transactionFactory, session, boxEditor);
     }
 
     @Override

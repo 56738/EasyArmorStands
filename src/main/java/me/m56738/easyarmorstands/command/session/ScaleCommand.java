@@ -6,14 +6,11 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import me.m56738.easyarmorstands.api.Axis;
 import me.m56738.easyarmorstands.api.editor.tool.ScaleTool;
-import me.m56738.easyarmorstands.api.editor.tool.ScaleToolSession;
 import me.m56738.easyarmorstands.api.editor.tool.ToolContext;
 import me.m56738.easyarmorstands.api.editor.tool.ToolProvider;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
-import me.m56738.easyarmorstands.api.property.Transaction;
-import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.DisplayPropertyTypes;
 import me.m56738.easyarmorstands.command.CommandDefinition;
 import me.m56738.easyarmorstands.message.Message;
@@ -68,17 +65,7 @@ public class ScaleCommand<S> implements CommandDefinition<S> {
             source.sendMessage(Message.error("easyarmorstands.error.scale-unsupported"));
             return 0;
         }
-        try (Transaction transaction = helper.transaction(source)) {
-            ScaleToolSession toolSession = scaleTool.start();
-            toolSession.setValue(transaction, value);
-            transaction.setDescription(toolSession.getDescription());
-            transaction.commit();
-        } catch (ValueChangeException e) {
-            source.sendMessage(Message.error(e.getReason()));
-            return 0;
-        }
-        source.sendMessage(Message.success("easyarmorstands.success.changed-scale", Util.formatScale(value)));
-        return Command.SINGLE_SUCCESS;
+        return helper.performChange(source, writer -> scaleTool.start().setValue(writer, value));
     }
 
     private int showAxis(CommandContext<S> context, Axis axis) throws CommandSyntaxException {
@@ -110,9 +97,6 @@ public class ScaleCommand<S> implements CommandDefinition<S> {
         }
         Vector3f scale = new Vector3f(property.getValue());
         axis.setValue(scale, value);
-        helper.performChange(source, property, scale);
-        source.sendMessage(Message.success("easyarmorstands.success.changed-scale.axis",
-                Component.text(axis.getName()), Util.formatScale(value)));
-        return Command.SINGLE_SUCCESS;
+        return helper.performChange(source, property, scale);
     }
 }
