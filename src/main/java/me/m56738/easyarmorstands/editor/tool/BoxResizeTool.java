@@ -4,8 +4,7 @@ import me.m56738.easyarmorstands.api.Axis;
 import me.m56738.easyarmorstands.api.editor.Snapper;
 import me.m56738.easyarmorstands.api.editor.tool.AxisMoveTool;
 import me.m56738.easyarmorstands.api.editor.tool.AxisMoveToolSession;
-import me.m56738.easyarmorstands.api.property.PropertyWriter;
-import me.m56738.easyarmorstands.api.property.ValueChangeException;
+import me.m56738.easyarmorstands.api.transaction.ChangeWriter;
 import me.m56738.easyarmorstands.api.util.PositionProvider;
 import me.m56738.easyarmorstands.api.util.RotationProvider;
 import me.m56738.easyarmorstands.editor.box.BoundingBoxEditor;
@@ -14,11 +13,11 @@ import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
 import me.m56738.easyarmorstands.util.Util;
 import net.kyori.adventure.text.Component;
-import org.jspecify.annotations.Nullable;
 import org.joml.Math;
 import org.joml.Quaterniondc;
 import org.joml.Vector3d;
 import org.joml.Vector3dc;
+import org.jspecify.annotations.Nullable;
 
 public class BoxResizeTool implements AxisMoveTool {
     private final BoundingBoxEditor editor;
@@ -80,7 +79,7 @@ public class BoxResizeTool implements AxisMoveTool {
         }
 
         @Override
-        public void setChange(PropertyWriter writer, double change) throws ValueChangeException {
+        public void setChange(ChangeWriter writer, double change) {
             if (!end) {
                 change = -change;
             }
@@ -90,20 +89,18 @@ public class BoxResizeTool implements AxisMoveTool {
                 if (!end) {
                     offset = -offset;
                 }
-                float height = originalHeight + (float) change;
+                float height = Math.abs(originalHeight + (float) change);
                 Vector3dc center = originalCenter.add(0, offset, 0, new Vector3d());
-                session.setHeight(writer, Math.abs(height));
-                session.setCenter(writer, center);
+                session.setBox(writer, center, originalWidth, height);
             } else {
                 Vector3d offset = new Vector3d();
                 axis.setValue(offset, change / 2);
                 if (!end) {
                     offset.negate();
                 }
-                float width = originalWidth + (float) change;
+                float width = Math.abs(originalWidth + (float) change);
                 Vector3dc center = originalCenter.add(offset, new Vector3d());
-                session.setWidth(writer, Math.abs(width));
-                session.setCenter(writer, center);
+                session.setBox(writer, center, width, originalHeight);
             }
         }
 
@@ -122,7 +119,7 @@ public class BoxResizeTool implements AxisMoveTool {
         }
 
         @Override
-        public void setValue(PropertyWriter writer, double value) throws ValueChangeException {
+        public void setValue(ChangeWriter writer, double value) {
             double change = value - originalValue;
             if (!end) {
                 change = -change;

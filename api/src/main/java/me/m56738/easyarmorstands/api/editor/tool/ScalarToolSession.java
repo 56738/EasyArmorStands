@@ -1,17 +1,14 @@
 package me.m56738.easyarmorstands.api.editor.tool;
 
 import me.m56738.easyarmorstands.api.editor.Snapper;
-import me.m56738.easyarmorstands.api.property.PropertyWriter;
-import me.m56738.easyarmorstands.api.property.ValueChangeException;
+import me.m56738.easyarmorstands.api.transaction.ChangeWriter;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
 
 public interface ScalarToolSession extends ToolSession {
     /**
-     * Changes the properties using the writer.
-     * <p>
-     * If this fails, the caller reverts everything which was already changed by this call.
+     * Changes the properties using the writer. The caller commits the changes afterwards.
      */
-    void setChange(PropertyWriter writer, double change) throws ValueChangeException;
+    void setChange(ChangeWriter writer, double change);
 
     double snapChange(double change, Snapper context);
 
@@ -19,7 +16,7 @@ public interface ScalarToolSession extends ToolSession {
         return true;
     }
 
-    default void setValue(PropertyWriter writer, double value) throws ValueChangeException {
+    default void setValue(ChangeWriter writer, double value) {
         setChange(writer, value);
     }
 }

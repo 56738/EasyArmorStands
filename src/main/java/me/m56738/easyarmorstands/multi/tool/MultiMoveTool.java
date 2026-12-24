@@ -5,15 +5,14 @@ import me.m56738.easyarmorstands.api.editor.tool.MoveTool;
 import me.m56738.easyarmorstands.api.editor.tool.MoveToolSession;
 import me.m56738.easyarmorstands.api.editor.tool.ToolContext;
 import me.m56738.easyarmorstands.api.element.Element;
-import me.m56738.easyarmorstands.api.property.PropertyWriter;
-import me.m56738.easyarmorstands.api.property.ValueChangeException;
+import me.m56738.easyarmorstands.api.transaction.ChangeWriter;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
 import me.m56738.easyarmorstands.util.Util;
 import net.kyori.adventure.text.Component;
-import org.jspecify.annotations.Nullable;
 import org.joml.Quaterniondc;
 import org.joml.Vector3d;
 import org.joml.Vector3dc;
+import org.jspecify.annotations.Nullable;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -62,7 +61,7 @@ public class MultiMoveTool implements MoveTool {
         }
 
         @Override
-        public void setChange(PropertyWriter writer, Vector3dc change) throws ValueChangeException {
+        public void setChange(ChangeWriter writer, Vector3dc change) {
             for (MoveToolSession session : getValidSessions()) {
                 session.setChange(writer, change);
             }
@@ -80,7 +79,7 @@ public class MultiMoveTool implements MoveTool {
         }
 
         @Override
-        public void setPosition(PropertyWriter writer, Vector3dc position) throws ValueChangeException {
+        public void setPosition(ChangeWriter writer, Vector3dc position) {
             setChange(writer, position.sub(originalPosition, new Vector3d()));
         }
 

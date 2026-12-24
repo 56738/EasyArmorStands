@@ -6,13 +6,12 @@ import me.m56738.easyarmorstands.api.editor.tool.ScaleTool;
 import me.m56738.easyarmorstands.api.editor.tool.ScaleToolSession;
 import me.m56738.easyarmorstands.api.editor.tool.ToolContext;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
-import me.m56738.easyarmorstands.api.property.PropertyWriter;
-import me.m56738.easyarmorstands.api.property.ValueChangeException;
+import me.m56738.easyarmorstands.api.transaction.ChangeWriter;
 import me.m56738.easyarmorstands.util.Util;
 import net.kyori.adventure.text.Component;
-import org.jspecify.annotations.Nullable;
 import org.joml.Vector3f;
 import org.joml.Vector3fc;
+import org.jspecify.annotations.Nullable;
 
 public class DisplayScaleTool extends AbstractDisplayScaleTool<ScaleToolSession> implements ScaleTool {
     public DisplayScaleTool(EasyArmorStandsCommon eas, ToolContext context, PropertyContainer properties) {
@@ -35,7 +34,7 @@ public class DisplayScaleTool extends AbstractDisplayScaleTool<ScaleToolSession>
         }
 
         @Override
-        public void setChange(PropertyWriter writer, double change) throws ValueChangeException {
+        public void setChange(ChangeWriter writer, double change) {
             setScale(writer, getOriginalScale().mul((float) change, currentScale));
         }
 
@@ -51,7 +50,7 @@ public class DisplayScaleTool extends AbstractDisplayScaleTool<ScaleToolSession>
         }
 
         @Override
-        public void setValue(PropertyWriter writer, double value) throws ValueChangeException {
+        public void setValue(ChangeWriter writer, double value) {
             currentScale.set(value);
             setScale(writer, currentScale);
         }

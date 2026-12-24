@@ -7,10 +7,9 @@ import me.m56738.easyarmorstands.api.editor.tool.ToolContext;
 import me.m56738.easyarmorstands.api.editor.tool.ToolSession;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
-import me.m56738.easyarmorstands.api.property.PropertyWriter;
-import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.DisplayPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
+import me.m56738.easyarmorstands.api.transaction.ChangeWriter;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
 import org.joml.Quaterniondc;
 import org.joml.Quaternionf;
@@ -94,7 +93,7 @@ public abstract class AbstractDisplayScaleTool<S extends ToolSession> implements
             return scaleProperty.getValue();
         }
 
-        public void setScale(PropertyWriter writer, Vector3fc scale) throws ValueChangeException {
+        public void setScale(ChangeWriter writer, Vector3fc scale) {
             currentScale.set(scale);
             eas.getConfiguration().limits.displayEntity.clampScale(currentScale);
             writer.set(scaleProperty, new Vector3f(currentScale));

@@ -1,63 +1,48 @@
 package me.m56738.easyarmorstands.history;
 
-import me.m56738.easyarmorstands.history.action.Action;
-import me.m56738.easyarmorstands.history.action.CompositeAction;
-import me.m56738.easyarmorstands.history.action.ElementPresenceAction;
+import me.m56738.easyarmorstands.api.element.ElementReference;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayDeque;
-import java.util.List;
-import java.util.UUID;
 
 public class History {
-    private final ArrayDeque<Action> past = new ArrayDeque<>();
-    private final ArrayDeque<Action> future = new ArrayDeque<>();
+    private final ArrayDeque<HistoryEntry> past = new ArrayDeque<>();
+    private final ArrayDeque<HistoryEntry> future = new ArrayDeque<>();
 
-    public ArrayDeque<Action> getPast() {
+    public ArrayDeque<HistoryEntry> getPast() {
         return past;
     }
 
-    public void push(Action action) {
-        past.push(action);
+    public void push(HistoryEntry entry) {
+        past.push(entry);
         future.clear();
         while (past.size() > 100) {
             past.removeLast();
         }
     }
 
-    /**
-     * Adds an entry for elements which were spawned or destroyed together.
-     */
-    public void push(List<? extends ElementPresenceAction> actions) {
-        if (actions.size() == 1) {
-            push(actions.getFirst());
-        } else if (actions.size() > 1) {
-            push(new CompositeAction(actions, ElementPresenceAction.describe(actions)));
+    public @Nullable HistoryEntry takeUndoEntry() {
+        HistoryEntry entry = past.poll();
+        if (entry != null) {
+            future.push(entry);
         }
+        return entry;
     }
 
-    public @Nullable Action takeUndoAction() {
-        Action action = past.poll();
-        if (action != null) {
-            future.push(action);
+    public @Nullable HistoryEntry takeRedoEntry() {
+        HistoryEntry entry = future.poll();
+        if (entry != null) {
+            past.push(entry);
         }
-        return action;
+        return entry;
     }
 
-    public @Nullable Action takeRedoAction() {
-        Action action = future.poll();
-        if (action != null) {
-            past.push(action);
+    void onElementReplaced(ElementReference reference, ElementReference replacement) {
+        for (HistoryEntry entry : past) {
+            entry.onElementReplaced(reference, replacement);
         }
-        return action;
-    }
-
-    public void onEntityReplaced(UUID oldId, UUID newId) {
-        for (Action action : past) {
-            action.onEntityReplaced(oldId, newId);
-        }
-        for (Action action : future) {
-            action.onEntityReplaced(oldId, newId);
+        for (HistoryEntry entry : future) {
+            entry.onElementReplaced(reference, replacement);
         }
     }
 }

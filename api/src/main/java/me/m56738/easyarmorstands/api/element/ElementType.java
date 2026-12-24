@@ -1,6 +1,8 @@
 package me.m56738.easyarmorstands.api.element;
 
 import me.m56738.easyarmorstands.api.property.PropertyMap;
+import me.m56738.easyarmorstands.api.transaction.ChangeException;
+import me.m56738.easyarmorstands.api.transaction.ChangeWriter;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
 import net.kyori.adventure.key.Keyed;
 import net.kyori.adventure.text.Component;
@@ -10,15 +12,17 @@ import net.kyori.adventure.text.Component;
  */
 public interface ElementType extends Keyed {
     /**
-     * Attempts to spawn an element with the specified properties.
+     * Spawns an element with the properties provided by the context.
+     * Only called by transactions, use {@link ChangeWriter#spawn(ElementType, PropertyMap)} instead.
      *
-     * @param properties the properties which should be applied to the element
-     * @return the spawned element
+     * @throws ChangeException If the element could not be spawned. Nothing may be left behind.
      */
-    Element spawn(PropertyMap properties) throws ElementSpawnException;
+    Element spawn(ElementSpawnContext context) throws ChangeException;
 
     /**
-     * Modify the default properties used when {@link ElementSpawnRequest spawning} an element.
+     * Modify the default properties of new elements.
+     *
+     * @see ElementTypeRegistry#createDefaultProperties
      *
      * @param properties the properties which may be modified
      */

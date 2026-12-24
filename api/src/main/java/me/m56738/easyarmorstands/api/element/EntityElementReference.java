@@ -7,9 +7,6 @@ import java.util.UUID;
 
 public interface EntityElementReference<E extends Entity> extends ElementReference {
     @Override
-    EntityElementType<E> getType();
-
-    @Override
     @Nullable EntityElement<E> getElement();
 
     UUID getId();

@@ -3,7 +3,7 @@ package me.m56738.easyarmorstands.addon.fancyholograms.property;
 import de.oliver.fancyholograms.api.data.HologramData;
 import de.oliver.fancyholograms.api.hologram.Hologram;
 import me.m56738.easyarmorstands.api.property.ValueAccessor;
-import me.m56738.easyarmorstands.api.property.ValueChangeException;
+import me.m56738.easyarmorstands.api.transaction.ChangeException;
 import net.kyori.adventure.text.Component;
 
 public class HologramDataAccessor implements ValueAccessor<HologramData> {
@@ -19,7 +19,7 @@ public class HologramDataAccessor implements ValueAccessor<HologramData> {
     }
 
     @Override
-    public void setValue(HologramData value) throws ValueChangeException {
-        throw new ValueChangeException(Component.translatable("easyarmorstands.error.cannot-change"));
+    public void setValue(HologramData value) throws ChangeException {
+        throw new ChangeException(Component.translatable("easyarmorstands.error.cannot-change"));
     }
 }

@@ -6,15 +6,14 @@ import me.m56738.easyarmorstands.api.editor.tool.AxisRotateTool;
 import me.m56738.easyarmorstands.api.editor.tool.AxisRotateToolSession;
 import me.m56738.easyarmorstands.api.editor.tool.ToolContext;
 import me.m56738.easyarmorstands.api.property.Property;
-import me.m56738.easyarmorstands.api.property.PropertyWriter;
-import me.m56738.easyarmorstands.api.property.ValueChangeException;
+import me.m56738.easyarmorstands.api.transaction.ChangeWriter;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
 import me.m56738.easyarmorstands.util.EasFormat;
 import net.kyori.adventure.text.Component;
-import org.jspecify.annotations.Nullable;
 import org.joml.Quaterniondc;
 import org.joml.Vector3d;
 import org.joml.Vector3dc;
+import org.jspecify.annotations.Nullable;
 
 public class LocationPitchRotateTool implements AxisRotateTool {
     private final ToolContext context;
@@ -67,7 +66,7 @@ public class LocationPitchRotateTool implements AxisRotateTool {
         }
 
         @Override
-        public void setChange(PropertyWriter writer, double change) throws ValueChangeException {
+        public void setChange(ChangeWriter writer, double change) {
             originalOffset.rotateAxis(change,
                             direction.x(),
                             direction.y(),
@@ -77,10 +76,8 @@ public class LocationPitchRotateTool implements AxisRotateTool {
             Vector3d position = new Vector3d(originalPosition);
             position.add(offsetChange.x(), offsetChange.y(), offsetChange.z());
             float pitch = originalPitch + (float) Math.toDegrees(change);
-            writer.batch(batch -> {
-                batch.set(positionProperty, position);
-                batch.set(pitchProperty, pitch);
-            });
+            writer.set(positionProperty, position);
+            writer.set(pitchProperty, pitch);
         }
 
         @Override
@@ -93,7 +90,7 @@ public class LocationPitchRotateTool implements AxisRotateTool {
         }
 
         @Override
-        public void setValue(PropertyWriter writer, double value) throws ValueChangeException {
+        public void setValue(ChangeWriter writer, double value) {
             setChange(writer, value - Math.toRadians(originalPitch));
         }
 

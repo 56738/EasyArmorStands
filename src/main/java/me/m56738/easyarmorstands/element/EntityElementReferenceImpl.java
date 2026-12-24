@@ -3,7 +3,6 @@ package me.m56738.easyarmorstands.element;
 import me.m56738.easyarmorstands.api.element.EntityElement;
 import me.m56738.easyarmorstands.api.element.EntityElementReference;
 import me.m56738.easyarmorstands.api.element.EntityElementType;
-import me.m56738.easyarmorstands.history.EntityReplacementListener;
 import me.m56738.easyarmorstands.platform.Platform;
 import me.m56738.easyarmorstands.platform.PlatformTypes;
 import me.m56738.easyarmorstands.platform.api.entity.Entity;
@@ -16,12 +15,12 @@ import org.joml.Vector3dc;
 
 import java.util.UUID;
 
-public class EntityElementReferenceImpl<E extends Entity> implements EntityElementReference<E>, EntityReplacementListener {
+public class EntityElementReferenceImpl<E extends Entity> implements EntityElementReference<E> {
     private final Platform platform;
     private final EntityElementType<E> type;
     private final Key worldKey;
     private final Vector3dc position;
-    private UUID id;
+    private final UUID id;
 
     public EntityElementReferenceImpl(Platform platform, EntityElementType<E> type, PlatformEntity entity) {
         Location location = entity.location();
@@ -30,11 +29,6 @@ public class EntityElementReferenceImpl<E extends Entity> implements EntityEleme
         this.worldKey = PlatformTypes.internal(location.world()).key();
         this.position = location.position();
         this.id = entity.uniqueId();
-    }
-
-    @Override
-    public EntityElementType<E> getType() {
-        return type;
     }
 
     @Override
@@ -58,14 +52,18 @@ public class EntityElementReferenceImpl<E extends Entity> implements EntityEleme
     }
 
     @Override
-    public void onEntityReplaced(UUID oldId, UUID newId) {
-        if (id.equals(oldId)) {
-            id = newId;
-        }
+    public UUID getId() {
+        return id;
+    }
+
+    // The position is only used to find it
+    @Override
+    public boolean equals(Object o) {
+        return o instanceof EntityElementReference<?> other && id.equals(other.getId());
     }
 
     @Override
-    public UUID getId() {
-        return id;
+    public int hashCode() {
+        return id.hashCode();
     }
 }

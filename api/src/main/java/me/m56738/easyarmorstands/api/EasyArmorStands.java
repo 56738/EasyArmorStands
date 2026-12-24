@@ -9,8 +9,8 @@ import me.m56738.easyarmorstands.api.element.ReferenceFactory;
 import me.m56738.easyarmorstands.api.formatter.ValueFormatters;
 import me.m56738.easyarmorstands.api.menu.MenuManager;
 import me.m56738.easyarmorstands.api.property.PropertyContainerFactory;
-import me.m56738.easyarmorstands.api.property.TransactionFactory;
 import me.m56738.easyarmorstands.api.property.type.PropertyTypeRegistry;
+import me.m56738.easyarmorstands.api.transaction.TransactionFactory;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.key.KeyPattern;
 

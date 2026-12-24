@@ -1,6 +1,7 @@
 package me.m56738.easyarmorstands.api.property;
 
 import me.m56738.easyarmorstands.api.element.Element;
+import me.m56738.easyarmorstands.api.transaction.Transaction;
 
 import java.util.Collection;
 

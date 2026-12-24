@@ -1,5 +1,6 @@
-package me.m56738.easyarmorstands.api.property;
+package me.m56738.easyarmorstands.api.transaction;
 
+import me.m56738.easyarmorstands.api.element.Element;
 import net.kyori.adventure.text.Component;
 import org.jetbrains.annotations.ApiStatus;
 
@@ -19,4 +20,11 @@ public interface TransactionResult {
      * If nothing was changed, the description says so.
      */
     Component getDescription();
+
+    /**
+     * Returns an element which was spawned by this transaction or one nested inside it.
+     *
+     * @throws IllegalArgumentException If it was spawned by a different transaction.
+     */
+    <E extends Element> E getElement(PendingElement<E> pendingElement);
 }

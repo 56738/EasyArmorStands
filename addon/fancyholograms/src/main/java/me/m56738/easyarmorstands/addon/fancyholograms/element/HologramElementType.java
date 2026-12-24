@@ -22,14 +22,15 @@ import me.m56738.easyarmorstands.addon.fancyholograms.property.text.TextHologram
 import me.m56738.easyarmorstands.addon.fancyholograms.property.text.TextHologramTextAccessor;
 import me.m56738.easyarmorstands.api.EasyArmorStands;
 import me.m56738.easyarmorstands.api.element.Element;
-import me.m56738.easyarmorstands.api.element.ElementSpawnException;
+import me.m56738.easyarmorstands.api.element.ElementSpawnContext;
 import me.m56738.easyarmorstands.api.element.ElementType;
-import me.m56738.easyarmorstands.api.property.PropertyMap;
 import me.m56738.easyarmorstands.api.property.type.BlockDisplayPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.DisplayPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.ItemDisplayPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.TextDisplayPropertyTypes;
+import me.m56738.easyarmorstands.api.transaction.ChangeException;
+import me.m56738.easyarmorstands.api.transaction.ElementAlreadyExistsException;
 import me.m56738.easyarmorstands.paper.api.EasyArmorStandsPaper;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
 import me.m56738.easyarmorstands.platform.paper.api.PaperPlatformAdapter;
@@ -79,14 +80,14 @@ public class HologramElementType implements ElementType {
     }
 
     @Override
-    public Element spawn(PropertyMap properties) throws ElementSpawnException {
-        HologramData data = properties.get(HologramPropertyTypes.DATA);
+    public Element spawn(ElementSpawnContext context) throws ChangeException {
+        HologramData data = context.getProperties().get(HologramPropertyTypes.DATA);
         if (data == null) {
-            throw new ElementSpawnException(Component.translatable("easyarmorstands.error.cannot-spawn"));
+            throw new ChangeException(Component.translatable("easyarmorstands.error.cannot-spawn"));
         }
 
         if (manager.getHologram(data.getName()).isPresent()) {
-            throw new ElementSpawnException(Component.translatable("easyarmorstands.error.cannot-spawn"));
+            throw new ElementAlreadyExistsException();
         }
 
         Hologram hologram = manager.create(data);

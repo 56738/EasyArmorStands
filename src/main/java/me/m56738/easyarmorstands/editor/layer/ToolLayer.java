@@ -4,10 +4,10 @@ import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.context.LayerContext;
 import me.m56738.easyarmorstands.api.editor.layer.Layer;
 import me.m56738.easyarmorstands.api.editor.tool.ToolSession;
-import me.m56738.easyarmorstands.api.property.PropertyChange;
-import me.m56738.easyarmorstands.api.property.Transaction;
-import me.m56738.easyarmorstands.api.property.TransactionFactory;
-import me.m56738.easyarmorstands.api.property.ValueChangeException;
+import me.m56738.easyarmorstands.api.transaction.Change;
+import me.m56738.easyarmorstands.api.transaction.ChangeException;
+import me.m56738.easyarmorstands.api.transaction.Transaction;
+import me.m56738.easyarmorstands.api.transaction.TransactionFactory;
 import me.m56738.easyarmorstands.editor.input.tool.AbortInput;
 import me.m56738.easyarmorstands.editor.input.tool.ConfirmInput;
 import me.m56738.easyarmorstands.message.Message;
@@ -35,8 +35,11 @@ public abstract class ToolLayer implements Layer {
     @Override
     public void onClose() {
         // If aborted, only changes which couldn't be reverted are left, which is not what the tool did
-        transaction.commit(aborted ? null : toolSession.getDescription());
-        transaction.close();
+        try (transaction) {
+            transaction.commit(aborted ? null : toolSession.getDescription());
+        } catch (ChangeException e) {
+            sendError(e.getReason());
+        }
     }
 
     @Override
@@ -59,7 +62,7 @@ public abstract class ToolLayer implements Layer {
             }
         } else {
             // The full message is sent to chat, it may not fit into the action bar
-            builder.append(Message.error("easyarmorstands.error.cannot-change"));
+            builder.append(Message.error("easyarmorstands.error.failed"));
         }
         context.actionBar(builder);
     }
@@ -69,11 +72,11 @@ public abstract class ToolLayer implements Layer {
      * If it fails, the action bar shows an error until a change succeeds.
      * The reason is sent to chat, but not again if it is the same as the last one.
      */
-    protected void applyChange(PropertyChange change) {
+    protected void applyChange(Change change) {
         try {
             performChange(change);
             error = null;
-        } catch (ValueChangeException e) {
+        } catch (ChangeException e) {
             error = e.getReason();
             if (!error.equals(reportedError)) {
                 sendError(error);
@@ -82,9 +85,9 @@ public abstract class ToolLayer implements Layer {
     }
 
     /**
-     * Performs a change. If it fails, everything which was already changed by it is reverted.
+     * Performs a change immediately, so that the player can see it. If it fails, nothing is changed.
      */
-    protected void performChange(PropertyChange change) throws ValueChangeException {
+    protected void performChange(Change change) throws ChangeException {
         try (Transaction step = transaction.begin()) {
             change.apply(step);
             step.commit();
@@ -103,7 +106,7 @@ public abstract class ToolLayer implements Layer {
         aborted = true;
         try {
             transaction.revert();
-        } catch (ValueChangeException e) {
+        } catch (ChangeException e) {
             sendError(e.getReason());
         }
         session.popLayer();

@@ -6,6 +6,7 @@ import me.m56738.easyarmorstands.api.editor.button.Button;
 import me.m56738.easyarmorstands.api.editor.layer.Layer;
 import me.m56738.easyarmorstands.api.editor.tool.ToolProvider;
 import me.m56738.easyarmorstands.api.element.ConfigurableEntityElement;
+import me.m56738.easyarmorstands.api.element.ElementDestroyContext;
 import me.m56738.easyarmorstands.api.element.ElementSelector;
 import me.m56738.easyarmorstands.api.property.PropertyRegistry;
 import me.m56738.easyarmorstands.api.util.BoundingBox;
@@ -106,7 +107,7 @@ public class SimpleEntityElement<E extends PlatformEntity> implements Configurab
     }
 
     @Override
-    public void destroy() {
+    public void destroy(ElementDestroyContext context) {
         entity.remove();
     }
 

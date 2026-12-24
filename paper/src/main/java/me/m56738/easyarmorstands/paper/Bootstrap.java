@@ -29,9 +29,6 @@ public class Bootstrap implements PluginBootstrap {
             PaperCommandAdapter mapper = new PaperCommandAdapter();
             EasyArmorStandsCommon.registerCommands(registrar, mapper, holder,
                     (builder, helper) -> builder.register(new ConvertCommand(mapper, helper,
-                            holder.map(EasyArmorStandsCommon::elementAccessChecker),
-                            holder.map(EasyArmorStandsCommon::historyManager),
-                            holder.map(EasyArmorStandsCommon::actionFactory),
                             holder.map(EasyArmorStandsCommon::getElementTypeRegistry))));
         });
 

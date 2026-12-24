@@ -4,7 +4,8 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
-import me.m56738.easyarmorstands.api.property.Transaction;
+import me.m56738.easyarmorstands.api.transaction.ChangeException;
+import me.m56738.easyarmorstands.api.transaction.Transaction;
 import me.m56738.easyarmorstands.clipboard.Clipboard;
 import me.m56738.easyarmorstands.clipboard.ClipboardManager;
 import me.m56738.easyarmorstands.command.CommandDefinition;
@@ -57,14 +58,17 @@ public class PasteCommand<S> implements CommandDefinition<S> {
             PropertyContainer properties = helper.properties(selection);
             copier.copyProperties(transaction, properties, clipboard.getProperties());
             transaction.commit();
+        } catch (ChangeException e) {
+            source.sendMessage(Message.error(e.getReason()));
+            return 0;
         }
 
         if (copier.getSuccessCount() > 0) {
             source.sendMessage(Message.success("easyarmorstands.success.clipboard-pasted"));
-            if (copier.getFailureCount() > 0) {
+            if (copier.getUnsupportedCount() > 0) {
                 source.sendMessage(Message.warning("easyarmorstands.warning.clipboard-partial"));
             }
-        } else if (copier.getFailureCount() > 0) {
+        } else if (copier.getUnsupportedCount() > 0) {
             source.sendMessage(Message.error("easyarmorstands.error.clipboard-failed"));
         }
         return copier.getSuccessCount();

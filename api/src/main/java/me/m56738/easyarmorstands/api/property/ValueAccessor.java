@@ -1,5 +1,6 @@
 package me.m56738.easyarmorstands.api.property;
 
+import me.m56738.easyarmorstands.api.transaction.ChangeException;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Optional;
@@ -50,7 +51,7 @@ public interface ValueAccessor<T> {
     T getValue();
 
     /**
-     * @throws ValueChangeException If the value could not be changed. The previous value must still be in effect.
+     * @throws ChangeException If the value could not be changed. The previous value must still be in effect.
      */
-    void setValue(T value) throws ValueChangeException;
+    void setValue(T value) throws ChangeException;
 }

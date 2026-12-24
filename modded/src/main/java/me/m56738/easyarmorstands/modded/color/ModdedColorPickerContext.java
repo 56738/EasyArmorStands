@@ -1,8 +1,8 @@
 package me.m56738.easyarmorstands.modded.color;
 
 import me.m56738.easyarmorstands.api.property.Property;
-import me.m56738.easyarmorstands.api.property.TransactionFactory;
-import me.m56738.easyarmorstands.api.property.ValueChangeException;
+import me.m56738.easyarmorstands.api.transaction.ChangeException;
+import me.m56738.easyarmorstands.api.transaction.TransactionFactory;
 import me.m56738.easyarmorstands.menu.color.ColorPickerContext;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.platform.Platform;
@@ -78,7 +78,7 @@ public class ModdedColorPickerContext implements ColorPickerContext {
     }
 
     @Override
-    public void setColor(RGBColor color) throws ValueChangeException {
+    public void setColor(RGBColor color) throws ChangeException {
         net.minecraft.world.item.ItemStack item = ModdedItemStack.toNative(property.getValue());
         for (ItemColorAccessor accessor : ACCESSORS) {
             if (accessor.isSupported(item)) {

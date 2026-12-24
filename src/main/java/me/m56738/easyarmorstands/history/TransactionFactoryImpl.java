@@ -1,11 +1,11 @@
 package me.m56738.easyarmorstands.history;
 
 import me.m56738.easyarmorstands.EasyArmorStandsCommon;
-import me.m56738.easyarmorstands.api.property.PropertyChange;
-import me.m56738.easyarmorstands.api.property.Transaction;
-import me.m56738.easyarmorstands.api.property.TransactionFactory;
-import me.m56738.easyarmorstands.api.property.TransactionResult;
-import me.m56738.easyarmorstands.api.property.ValueChangeException;
+import me.m56738.easyarmorstands.api.transaction.Change;
+import me.m56738.easyarmorstands.api.transaction.ChangeException;
+import me.m56738.easyarmorstands.api.transaction.Transaction;
+import me.m56738.easyarmorstands.api.transaction.TransactionFactory;
+import me.m56738.easyarmorstands.api.transaction.TransactionResult;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.platform.PlatformTypes;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
@@ -21,12 +21,12 @@ public class TransactionFactoryImpl implements TransactionFactory {
     }
 
     @Override
-    public Transaction begin(Player player) {
+    public TransactionImpl begin(Player player) {
         return new TransactionImpl(eas, PlatformTypes.internal(player), true);
     }
 
     @Override
-    public TransactionResult perform(Player player, PropertyChange change, @Nullable Component description) throws ValueChangeException {
+    public TransactionResult perform(Player player, Change change, @Nullable Component description) throws ChangeException {
         try (Transaction transaction = begin(player)) {
             change.apply(transaction);
             return transaction.commit(description);
@@ -34,12 +34,12 @@ public class TransactionFactoryImpl implements TransactionFactory {
     }
 
     @Override
-    public boolean performWithFeedback(Player player, PropertyChange change, @Nullable Component description) {
+    public boolean performWithFeedback(Player player, Change change, @Nullable Component description) {
         PlatformPlayer platformPlayer = PlatformTypes.internal(player);
         TransactionResult result;
         try {
             result = perform(player, change, description);
-        } catch (ValueChangeException e) {
+        } catch (ChangeException e) {
             platformPlayer.sendMessage(Message.error(e.getReason()));
             return false;
         }
@@ -48,15 +48,11 @@ public class TransactionFactoryImpl implements TransactionFactory {
     }
 
     @Override
-    public Transaction beginUnchecked() {
+    public TransactionImpl beginUnchecked() {
         return new TransactionImpl(eas, null, false);
     }
 
-    /**
-     * Starts a transaction which performs permission checks and events, but is not added to the history.
-     * Used to undo and redo changes which are already part of it.
-     */
-    public Transaction beginWithoutHistory(Player player) {
+    TransactionImpl beginUntracked(Player player) {
         return new TransactionImpl(eas, PlatformTypes.internal(player), false);
     }
 }

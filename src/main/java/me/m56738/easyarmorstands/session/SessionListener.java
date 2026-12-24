@@ -3,6 +3,8 @@ package me.m56738.easyarmorstands.session;
 import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.editor.context.ClickContext;
 import me.m56738.easyarmorstands.api.element.Element;
+import me.m56738.easyarmorstands.api.transaction.ChangeException;
+import me.m56738.easyarmorstands.history.TransactionImpl;
 import me.m56738.easyarmorstands.platform.api.block.Block;
 import me.m56738.easyarmorstands.platform.entity.PlatformArmorStand;
 import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
@@ -153,8 +155,12 @@ public class SessionListener implements
         }
         Element element = eas.getEntityElementResolver().resolve(entity);
         if (element != null) {
-            eas.historyManager().getHistory(player).push(eas.actionFactory().create(element));
-            eas.clipboardManager().getClipboard(player).handleAutoApply(element);
+            try (TransactionImpl transaction = eas.getTransactionFactory().begin(player)) {
+                transaction.recordSpawned(element);
+                eas.getClipboard(player).handleAutoApply(transaction, element);
+                transaction.commit();
+            } catch (ChangeException ignored) {
+            }
         }
     }
 
@@ -167,6 +173,10 @@ public class SessionListener implements
         if (element == null) {
             return;
         }
-        eas.getHistory(player).push(eas.actionFactory().destroy(element));
+        try (TransactionImpl transaction = eas.getTransactionFactory().begin(player)) {
+            transaction.recordDestroyed(element);
+            transaction.commit();
+        } catch (ChangeException ignored) {
+        }
     }
 }

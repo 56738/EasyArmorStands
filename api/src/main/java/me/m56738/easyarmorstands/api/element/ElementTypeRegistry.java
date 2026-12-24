@@ -1,5 +1,8 @@
 package me.m56738.easyarmorstands.api.element;
 
+import me.m56738.easyarmorstands.api.property.PropertyMap;
+import me.m56738.easyarmorstands.api.transaction.ChangeWriter;
+import me.m56738.easyarmorstands.platform.api.entity.Player;
 import net.kyori.adventure.key.Key;
 import org.jspecify.annotations.Nullable;
 
@@ -21,5 +24,10 @@ public interface ElementTypeRegistry {
         return elementType;
     }
 
-    ElementSpawnRequest spawnRequest(ElementType type);
+    /**
+     * Creates the properties of a new element which is placed in front of the player, aligned to the grid of their editor.
+     *
+     * @see ChangeWriter#spawn(ElementType, PropertyMap)
+     */
+    PropertyMap createDefaultProperties(ElementType type, Player player);
 }

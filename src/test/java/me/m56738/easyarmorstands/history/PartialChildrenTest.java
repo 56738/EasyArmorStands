@@ -1,22 +1,18 @@
 package me.m56738.easyarmorstands.history;
 
 import me.m56738.easyarmorstands.api.property.Property;
-import me.m56738.easyarmorstands.api.property.Transaction;
 import me.m56738.easyarmorstands.api.property.type.PropertyType;
-import me.m56738.easyarmorstands.history.action.PropertyAction;
+import me.m56738.easyarmorstands.api.transaction.Transaction;
 import me.m56738.easyarmorstands.property.PropertyRegistryImpl;
 import me.m56738.easyarmorstands.testing.TestAccessor;
 import me.m56738.easyarmorstands.testing.TestEnvironment;
 import org.junit.jupiter.api.Test;
-import org.mockito.ArgumentCaptor;
 
 import java.util.List;
 
+import static me.m56738.easyarmorstands.testing.TestEnvironment.change;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.verify;
 
 /**
  * Tests a property whose children don't cover its entire value.
@@ -43,23 +39,13 @@ class PartialChildrenTest {
         secondProperty = properties.get(secondType);
     }
 
-    private Transaction begin() {
-        return env.transactions.begin(env.player);
-    }
-
-    private void assertRecorded(PropertyAction.Change<?>... changes) {
-        ArgumentCaptor<List<PropertyAction.Change<?>>> captor = ArgumentCaptor.captor();
-        verify(env.actions).changeProperties(any(), captor.capture(), any());
-        assertEquals(List.of(changes), captor.getValue());
-    }
-
-    private <T> PropertyAction.Change<T> change(Property<T> property, T oldValue, T newValue) {
-        return new PropertyAction.Change<>(property.getType(), property.getDefinition(), oldValue, newValue);
+    private void assertRecorded(TestEnvironment.RecordedChange<?>... changes) {
+        assertEquals(List.of(changes), env.recordedChanges());
     }
 
     @Test
     void childIsRecordedSeparately() throws Exception {
-        try (Transaction transaction = begin()) {
+        try (Transaction transaction = env.begin()) {
             transaction.set(firstProperty, 10);
             transaction.commit();
         }
@@ -70,7 +56,7 @@ class PartialChildrenTest {
 
     @Test
     void coveredChangesAreRecordedSeparately() throws Exception {
-        try (Transaction transaction = begin()) {
+        try (Transaction transaction = env.begin()) {
             transaction.set(dataProperty, new Data(10, 20, 3));
             transaction.commit();
         }
@@ -80,22 +66,23 @@ class PartialChildrenTest {
 
     @Test
     void uncoveredChangeRecordsParent() throws Exception {
-        try (Transaction transaction = begin()) {
+        try (Transaction transaction = env.begin()) {
             transaction.set(dataProperty, new Data(1, 2, 30));
             transaction.commit();
         }
 
         assertRecorded(change(dataProperty, ORIGINAL, new Data(1, 2, 30)));
-        assertTrue(env.history.getPast().getFirst().undo(env.player));
+        env.undo();
         assertEquals(ORIGINAL, data.value);
     }
 
     @Test
     void uncoveredChangeIsReverted() throws Exception {
-        try (Transaction transaction = begin()) {
-            transaction.set(firstProperty, 10);
-            transaction.set(dataProperty, new Data(11, 2, 30));
-            transaction.set(secondProperty, 20);
+        try (Transaction transaction = env.begin()) {
+            env.step(transaction, writer -> writer.set(firstProperty, 10));
+            env.step(transaction, writer -> writer.set(dataProperty, new Data(11, 2, 30)));
+            env.step(transaction, writer -> writer.set(secondProperty, 20));
+            assertEquals(new Data(11, 20, 30), data.value);
         }
 
         assertEquals(ORIGINAL, data.value);
@@ -103,7 +90,7 @@ class PartialChildrenTest {
 
     @Test
     void parentIncludesPreviousAndLaterChildChanges() throws Exception {
-        try (Transaction transaction = begin()) {
+        try (Transaction transaction = env.begin()) {
             transaction.set(firstProperty, 10);
             transaction.set(dataProperty, new Data(10, 2, 30));
             transaction.set(secondProperty, 20);
@@ -115,12 +102,9 @@ class PartialChildrenTest {
 
     @Test
     void nestedParentIncludesOuterChildChanges() throws Exception {
-        try (Transaction transaction = begin()) {
-            transaction.set(firstProperty, 10);
-            try (Transaction nested = transaction.begin()) {
-                nested.set(dataProperty, new Data(10, 2, 30));
-                nested.commit();
-            }
+        try (Transaction transaction = env.begin()) {
+            env.step(transaction, writer -> writer.set(firstProperty, 10));
+            env.step(transaction, writer -> writer.set(dataProperty, new Data(10, 2, 30)));
             transaction.commit();
         }
 
@@ -129,12 +113,9 @@ class PartialChildrenTest {
 
     @Test
     void outerParentIncludesNestedChildChanges() throws Exception {
-        try (Transaction transaction = begin()) {
-            transaction.set(dataProperty, new Data(1, 2, 30));
-            try (Transaction nested = transaction.begin()) {
-                nested.set(firstProperty, 10);
-                nested.commit();
-            }
+        try (Transaction transaction = env.begin()) {
+            env.step(transaction, writer -> writer.set(dataProperty, new Data(1, 2, 30)));
+            env.step(transaction, writer -> writer.set(firstProperty, 10));
             transaction.commit();
         }
 
@@ -150,13 +131,13 @@ class PartialChildrenTest {
         TestAccessor<int[]> array = new TestAccessor<>(original);
         properties.register(arrayType, array);
 
-        try (Transaction transaction = begin()) {
-            transaction.set(properties.get(elementType), 1);
+        try (Transaction transaction = env.begin()) {
+            env.step(transaction, writer -> writer.set(properties.get(elementType), 1));
             assertEquals(0, array.writes);
 
-            transaction.set(properties.get(elementType), 10);
+            env.step(transaction, writer -> writer.set(properties.get(elementType), 10));
             int[] changed = {10, 2};
-            transaction.set(properties.get(arrayType), changed);
+            env.step(transaction, writer -> writer.set(properties.get(arrayType), changed));
             assertSame(changed, array.value);
         }
 

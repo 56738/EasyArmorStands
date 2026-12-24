@@ -2,6 +2,7 @@ package me.m56738.easyarmorstands.api.property;
 
 import me.m56738.easyarmorstands.api.property.type.PropertyType;
 import me.m56738.easyarmorstands.api.property.type.PropertyTypeDefinition;
+import me.m56738.easyarmorstands.api.transaction.Transaction;
 import org.jetbrains.annotations.ApiStatus;
 
 /**

@@ -2,14 +2,13 @@ package me.m56738.easyarmorstands.api.editor.tool;
 
 import me.m56738.easyarmorstands.api.Axis;
 import me.m56738.easyarmorstands.api.editor.Snapper;
-import me.m56738.easyarmorstands.api.property.PropertyWriter;
-import me.m56738.easyarmorstands.api.property.ValueChangeException;
+import me.m56738.easyarmorstands.api.transaction.ChangeWriter;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
 import net.kyori.adventure.text.Component;
-import org.jspecify.annotations.Nullable;
 import org.joml.Quaterniondc;
 import org.joml.Vector3d;
 import org.joml.Vector3dc;
+import org.jspecify.annotations.Nullable;
 
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
@@ -60,7 +59,7 @@ class SimpleAxisMoveTool implements AxisMoveTool {
         }
 
         @Override
-        public void setChange(PropertyWriter writer, double change) throws ValueChangeException {
+        public void setChange(ChangeWriter writer, double change) {
             moveToolSession.setChange(writer, direction.mul(change, new Vector3d()));
             this.change = change;
         }

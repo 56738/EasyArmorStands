@@ -5,12 +5,15 @@ import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.layer.ElementSelectionLayer;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.ElementSelectException;
-import me.m56738.easyarmorstands.api.element.ElementSpawnException;
-import me.m56738.easyarmorstands.api.element.ElementSpawnRequest;
 import me.m56738.easyarmorstands.api.element.ElementType;
 import me.m56738.easyarmorstands.api.menu.button.MenuButton;
 import me.m56738.easyarmorstands.api.menu.button.MenuIcon;
 import me.m56738.easyarmorstands.api.menu.click.MenuClickContext;
+import me.m56738.easyarmorstands.api.property.PropertyMap;
+import me.m56738.easyarmorstands.api.transaction.ChangeException;
+import me.m56738.easyarmorstands.api.transaction.PendingElement;
+import me.m56738.easyarmorstands.api.transaction.Transaction;
+import me.m56738.easyarmorstands.clipboard.Clipboard;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import net.kyori.adventure.key.Key;
@@ -54,15 +57,19 @@ public class SpawnButton implements MenuButton {
     @Override
     public void onClick(MenuClickContext context) {
         if (context.isLeftClick()) {
-            ElementSpawnRequest spawnRequest = eas.getElementTypeRegistry().spawnRequest(type);
-            spawnRequest.setPlayer(player);
+            Clipboard clipboard = eas.getClipboard(player);
+            PropertyMap properties = eas.getElementTypeRegistry().createDefaultProperties(type, player);
+            clipboard.applyTo(properties);
+
             Element element;
-            try {
-                element = spawnRequest.spawn();
-            } catch (ElementSpawnException e) {
+            try (Transaction transaction = eas.getTransactionFactory().begin(player)) {
+                PendingElement<Element> pendingElement = transaction.spawn(type, properties);
+                element = transaction.commit().getElement(pendingElement);
+            } catch (ChangeException e) {
                 player.sendMessage(Message.error(e.getReason()));
                 return;
             }
+            clipboard.sendAutoApplyHint(element);
 
             Session session = eas.getSessionManager().getSession(player);
             if (session != null) {

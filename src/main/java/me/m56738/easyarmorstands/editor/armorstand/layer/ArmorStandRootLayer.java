@@ -6,10 +6,10 @@ import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.context.LayerContext;
 import me.m56738.easyarmorstands.api.editor.layer.ResettableLayer;
 import me.m56738.easyarmorstands.api.property.Property;
-import me.m56738.easyarmorstands.api.property.TransactionFactory;
-import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.ArmorStandPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
+import me.m56738.easyarmorstands.api.transaction.ChangeException;
+import me.m56738.easyarmorstands.api.transaction.TransactionFactory;
 import me.m56738.easyarmorstands.editor.armorstand.ArmorStandButtons;
 import me.m56738.easyarmorstands.editor.input.ReturnInput;
 import me.m56738.easyarmorstands.element.ArmorStandElement;
@@ -41,7 +41,7 @@ public class ArmorStandRootLayer extends ArmorStandLayer implements ResettableLa
     }
 
     @Override
-    public void reset() throws ValueChangeException {
+    public void reset() throws ChangeException {
         Property<Location> locationProperty = properties().get(EntityPropertyTypes.LOCATION);
         transactionFactory.perform(session.getPlayer(), writer -> {
             writer.set(locationProperty, locationProperty.getValue()

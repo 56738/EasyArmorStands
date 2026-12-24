@@ -1,17 +1,18 @@
 package me.m56738.easyarmorstands.element;
 
 import me.m56738.easyarmorstands.api.element.Element;
-import me.m56738.easyarmorstands.api.element.ElementDestroyException;
 import me.m56738.easyarmorstands.api.element.ElementSelectException;
-import me.m56738.easyarmorstands.api.element.ElementSpawnException;
 import me.m56738.easyarmorstands.api.element.ElementType;
-import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyMap;
-import me.m56738.easyarmorstands.api.property.ValueChangeException;
+import me.m56738.easyarmorstands.api.transaction.ChangeDeniedException;
+import me.m56738.easyarmorstands.api.transaction.ChangeException;
+import me.m56738.easyarmorstands.api.transaction.ElementNotFoundException;
 import me.m56738.easyarmorstands.event.EventCancelledException;
 import me.m56738.easyarmorstands.event.EventDispatcher;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
+import me.m56738.easyarmorstands.property.ElementProperty;
+import me.m56738.easyarmorstands.property.RootProperty;
 import net.kyori.adventure.text.Component;
 
 import java.util.Objects;
@@ -27,25 +28,25 @@ public class ElementAccessChecker {
         return Objects.requireNonNullElseGet(e.getReason(), () -> Message.component(fallbackKey));
     }
 
-    public void checkSpawn(PlatformPlayer player, ElementType type, PropertyMap properties) throws ElementSpawnException {
+    public void checkSpawn(PlatformPlayer player, ElementType type, PropertyMap properties) throws ChangeException {
         if (!type.canSpawn(player)) {
-            throw new ElementSpawnException(Message.component("easyarmorstands.error.cannot-spawn"));
+            throw new ChangeDeniedException(Message.component("easyarmorstands.error.cannot-spawn"));
         }
         try {
             eventDispatcher.dispatchSpawnElement(player, type, properties);
         } catch (EventCancelledException e) {
-            throw new ElementSpawnException(getReason(e, "easyarmorstands.error.cannot-spawn"));
+            throw new ChangeDeniedException(getReason(e, "easyarmorstands.error.cannot-spawn"));
         }
     }
 
-    public void checkDestroy(PlatformPlayer player, Element element) throws ElementDestroyException {
+    public void checkDestroy(PlatformPlayer player, Element element) throws ChangeException {
         if (!element.canDestroy(player)) {
-            throw new ElementDestroyException(Message.component("easyarmorstands.error.cannot-destroy"));
+            throw new ChangeDeniedException(Message.component("easyarmorstands.error.cannot-destroy"));
         }
         try {
             eventDispatcher.dispatchDestroyElement(player, element);
         } catch (EventCancelledException e) {
-            throw new ElementDestroyException(getReason(e, "easyarmorstands.error.cannot-destroy"));
+            throw new ChangeDeniedException(getReason(e, "easyarmorstands.error.cannot-destroy"));
         }
     }
 
@@ -76,14 +77,22 @@ public class ElementAccessChecker {
         return eventDispatcher.dispatchDiscoverElement(player, element);
     }
 
-    public <T> void checkChangeProperty(PlatformPlayer player, Element element, Property<T> property, T value) throws ValueChangeException {
-        if (!element.isValid() || !property.getDefinition().canChange(player)) {
-            throw new ValueChangeException(Message.component("easyarmorstands.error.cannot-change"));
+    /**
+     * Checks the property and all of its descendants which are affected by the change.
+     */
+    public <R> void checkChangeProperty(PlatformPlayer player, RootProperty<R> root, R oldValue, R newValue) throws ChangeException {
+        if (!root.element().isValid()) {
+            throw new ElementNotFoundException();
+        }
+        for (ElementProperty<R, ?> property : root.properties().values()) {
+            if (!Objects.equals(property.extract(oldValue), property.extract(newValue)) && !property.getDefinition().canChange(player)) {
+                throw new ChangeDeniedException(Message.component("easyarmorstands.error.cannot-change"));
+            }
         }
         try {
-            eventDispatcher.dispatchEditProperty(player, element, property, property.getValue(), value);
+            eventDispatcher.dispatchEditProperty(player, root.element(), root.property(), oldValue, newValue);
         } catch (EventCancelledException e) {
-            throw new ValueChangeException(getReason(e, "easyarmorstands.error.cannot-change"));
+            throw new ChangeDeniedException(getReason(e, "easyarmorstands.error.cannot-change"));
         }
     }
 }

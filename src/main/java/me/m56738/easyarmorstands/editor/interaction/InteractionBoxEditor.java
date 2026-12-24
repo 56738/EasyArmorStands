@@ -2,10 +2,9 @@ package me.m56738.easyarmorstands.editor.interaction;
 
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
-import me.m56738.easyarmorstands.api.property.PropertyWriter;
-import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.DisplayPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
+import me.m56738.easyarmorstands.api.transaction.ChangeWriter;
 import me.m56738.easyarmorstands.api.util.BoundingBox;
 import me.m56738.easyarmorstands.editor.box.BoundingBoxEditor;
 import me.m56738.easyarmorstands.editor.box.BoundingBoxEditorSession;
@@ -62,8 +61,10 @@ public class InteractionBoxEditor implements BoundingBoxEditor {
         }
 
         @Override
-        public void setCenter(PropertyWriter writer, Vector3dc center) throws ValueChangeException {
-            writer.set(positionProperty, center.sub(0, getHeight() / 2, 0, new Vector3d()));
+        public void setBox(ChangeWriter writer, Vector3dc center, float width, float height) {
+            writer.set(positionProperty, center.sub(0, height / 2, 0, new Vector3d()));
+            writer.set(widthProperty, width);
+            writer.set(heightProperty, height);
         }
 
         @Override
@@ -72,18 +73,8 @@ public class InteractionBoxEditor implements BoundingBoxEditor {
         }
 
         @Override
-        public void setWidth(PropertyWriter writer, float width) throws ValueChangeException {
-            writer.set(widthProperty, width);
-        }
-
-        @Override
         public float getHeight() {
             return heightProperty.getValue();
-        }
-
-        @Override
-        public void setHeight(PropertyWriter writer, float height) throws ValueChangeException {
-            writer.set(heightProperty, height);
         }
     }
 }

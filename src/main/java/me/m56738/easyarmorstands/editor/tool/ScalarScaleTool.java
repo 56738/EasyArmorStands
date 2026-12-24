@@ -5,16 +5,15 @@ import me.m56738.easyarmorstands.api.editor.tool.ScaleTool;
 import me.m56738.easyarmorstands.api.editor.tool.ScaleToolSession;
 import me.m56738.easyarmorstands.api.editor.tool.ToolContext;
 import me.m56738.easyarmorstands.api.property.Property;
-import me.m56738.easyarmorstands.api.property.PropertyWriter;
-import me.m56738.easyarmorstands.api.property.ValueChangeException;
+import me.m56738.easyarmorstands.api.transaction.ChangeWriter;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
 import me.m56738.easyarmorstands.util.EasFormat;
 import net.kyori.adventure.text.Component;
-import org.jspecify.annotations.Nullable;
 import org.joml.Math;
 import org.joml.Quaterniondc;
 import org.joml.Vector3d;
 import org.joml.Vector3dc;
+import org.jspecify.annotations.Nullable;
 
 public class ScalarScaleTool implements ScaleTool {
     private final ToolContext context;
@@ -70,7 +69,7 @@ public class ScalarScaleTool implements ScaleTool {
             return Math.clamp(0.0625, 16.0, scale);
         }
 
-        private void apply(PropertyWriter writer, double scale) throws ValueChangeException {
+        private void apply(ChangeWriter writer, double scale) {
             double delta = getEffectiveScale(scale) / originalEffectiveScale - 1;
             Vector3d position = new Vector3d(originalPosition);
             position.add(offset.x() * delta, offset.y() * delta, offset.z() * delta);
@@ -80,7 +79,7 @@ public class ScalarScaleTool implements ScaleTool {
         }
 
         @Override
-        public void setChange(PropertyWriter writer, double change) throws ValueChangeException {
+        public void setChange(ChangeWriter writer, double change) {
             apply(writer, Math.clamp(minScale, maxScale, originalEffectiveScale * change));
         }
 
@@ -93,7 +92,7 @@ public class ScalarScaleTool implements ScaleTool {
         }
 
         @Override
-        public void setValue(PropertyWriter writer, double value) throws ValueChangeException {
+        public void setValue(ChangeWriter writer, double value) {
             apply(writer, Math.clamp(minScale, maxScale, value));
         }
 

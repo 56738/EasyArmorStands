@@ -5,9 +5,9 @@ import me.m56738.easyarmorstands.api.editor.context.LayerContext;
 import me.m56738.easyarmorstands.api.editor.handle.ToolHandleSet;
 import me.m56738.easyarmorstands.api.editor.layer.ResettableLayer;
 import me.m56738.easyarmorstands.api.property.Property;
-import me.m56738.easyarmorstands.api.property.TransactionFactory;
-import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
+import me.m56738.easyarmorstands.api.transaction.ChangeException;
+import me.m56738.easyarmorstands.api.transaction.TransactionFactory;
 import me.m56738.easyarmorstands.editor.EntityPositionProvider;
 import me.m56738.easyarmorstands.editor.OffsetProvider;
 import me.m56738.easyarmorstands.editor.input.ReturnInput;
@@ -30,7 +30,7 @@ public class ArmorStandPositionLayer extends ArmorStandLayer implements Resettab
     }
 
     @Override
-    public void reset() throws ValueChangeException {
+    public void reset() throws ChangeException {
         Property<Location> locationProperty = properties().get(EntityPropertyTypes.LOCATION);
         transactionFactory.perform(session.getPlayer(), writer -> writer.set(locationProperty, locationProperty.getValue()
                 .withYaw(0)

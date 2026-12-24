@@ -3,7 +3,7 @@ package me.m56738.easyarmorstands.editor.layer;
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.context.LayerContext;
 import me.m56738.easyarmorstands.api.editor.tool.MoveToolSession;
-import me.m56738.easyarmorstands.api.property.TransactionFactory;
+import me.m56738.easyarmorstands.api.transaction.TransactionFactory;
 import me.m56738.easyarmorstands.util.Cursor3D;
 import net.kyori.adventure.text.Component;
 import org.joml.Vector3d;

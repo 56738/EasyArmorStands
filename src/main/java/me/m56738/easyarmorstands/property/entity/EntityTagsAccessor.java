@@ -1,7 +1,7 @@
 package me.m56738.easyarmorstands.property.entity;
 
 import me.m56738.easyarmorstands.api.property.ValueAccessor;
-import me.m56738.easyarmorstands.api.property.ValueChangeException;
+import me.m56738.easyarmorstands.api.transaction.ChangeException;
 import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
 import net.kyori.adventure.text.Component;
 
@@ -21,7 +21,7 @@ public class EntityTagsAccessor implements ValueAccessor<Set<String>> {
     }
 
     @Override
-    public void setValue(Set<String> value) throws ValueChangeException {
+    public void setValue(Set<String> value) throws ChangeException {
         Set<String> currentTags = new HashSet<>(entity.getScoreboardTags());
 
         // handle removed tags
@@ -35,7 +35,7 @@ public class EntityTagsAccessor implements ValueAccessor<Set<String>> {
         for (String tag : value) {
             if (!currentTags.contains(tag)) {
                 if (!entity.addScoreboardTag(tag)) {
-                    throw new ValueChangeException(Component.translatable("easyarmorstands.error.cannot-add-tag"));
+                    throw new ChangeException(Component.translatable("easyarmorstands.error.cannot-add-tag"));
                 }
             }
         }

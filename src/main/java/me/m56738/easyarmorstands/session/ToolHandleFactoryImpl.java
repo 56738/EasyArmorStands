@@ -10,7 +10,7 @@ import me.m56738.easyarmorstands.api.editor.handle.ToolHandle;
 import me.m56738.easyarmorstands.api.editor.handle.ToolHandleFactory;
 import me.m56738.easyarmorstands.api.editor.handle.ToolHandleSet;
 import me.m56738.easyarmorstands.api.editor.tool.ToolProvider;
-import me.m56738.easyarmorstands.api.property.TransactionFactory;
+import me.m56738.easyarmorstands.api.transaction.TransactionFactory;
 import me.m56738.easyarmorstands.editor.tool.handle.AxisMoveToolHandleBuilderImpl;
 import me.m56738.easyarmorstands.editor.tool.handle.AxisRotateToolHandleBuilderImpl;
 import me.m56738.easyarmorstands.editor.tool.handle.AxisScaleToolHandleBuilderImpl;

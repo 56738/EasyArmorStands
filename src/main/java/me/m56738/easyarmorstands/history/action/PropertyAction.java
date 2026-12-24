@@ -2,97 +2,90 @@ package me.m56738.easyarmorstands.history.action;
 
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.ElementReference;
-import me.m56738.easyarmorstands.api.property.PropertyBatch;
-import me.m56738.easyarmorstands.api.property.PropertyContainer;
-import me.m56738.easyarmorstands.api.property.Transaction;
-import me.m56738.easyarmorstands.api.property.ValueChangeException;
+import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.type.PropertyType;
-import me.m56738.easyarmorstands.api.property.type.PropertyTypeDefinition;
-import me.m56738.easyarmorstands.history.EntityReplacementListener;
-import me.m56738.easyarmorstands.history.TransactionFactoryImpl;
-import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
-import net.kyori.adventure.text.Component;
+import me.m56738.easyarmorstands.api.transaction.ChangeException;
+import me.m56738.easyarmorstands.api.transaction.PropertyNotSupportedException;
+import me.m56738.easyarmorstands.history.ActionContext;
+import me.m56738.easyarmorstands.history.PropertyChange;
+import me.m56738.easyarmorstands.history.PropertyChanges;
+import me.m56738.easyarmorstands.history.TransactionRecorder;
+import me.m56738.easyarmorstands.property.ElementProperty;
+import me.m56738.easyarmorstands.property.RootProperty;
+import org.jspecify.annotations.Nullable;
 
-import java.util.List;
-import java.util.UUID;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
-/**
- * Changes to the properties of one element. Either all of them are performed or none.
- */
-public class PropertyAction implements Action {
-    private final TransactionFactoryImpl transactionFactory;
-    private final ElementReference elementReference;
-    private final List<Change<?>> changes;
-    private final Component description;
+public record PropertyAction(ElementReference reference, PropertyChanges changes) implements Action {
+    @Override
+    public @Nullable Action merge(Action next) {
+        return switch (next) {
+            case PropertyAction change -> mergeProperty(change);
+            case DestroyAction destroy -> destroy.withChanges(changes.reverse());
+            case ReplaceAction replace ->
+                    new ReplaceAction(replace.destroy().withChanges(changes.reverse()), replace.create());
+            // Something else destroyed it in between
+            case CreateAction create -> create;
+        };
+    }
 
-    PropertyAction(TransactionFactoryImpl transactionFactory, ElementReference elementReference, List<Change<?>> changes, Component description) {
-        this.transactionFactory = transactionFactory;
-        this.elementReference = elementReference;
-        this.changes = List.copyOf(changes);
-        this.description = description;
+    private @Nullable Action mergeProperty(PropertyAction change) {
+        PropertyChanges combined = changes.merge(change.changes);
+        return combined.isEmpty() ? null : new PropertyAction(change.reference, combined);
     }
 
     @Override
-    public boolean execute(PlatformPlayer player) {
-        return perform(player, (batch, properties) -> {
-            for (Change<?> change : changes) {
-                change.execute(batch, properties);
-            }
-        });
-    }
-
-    @Override
-    public boolean undo(PlatformPlayer player) {
-        return perform(player, (batch, properties) -> {
-            for (Change<?> change : changes.reversed()) {
-                change.undo(batch, properties);
-            }
-        });
-    }
-
-    private boolean perform(PlatformPlayer player, Operation operation) {
-        Element element = elementReference.getElement();
-        if (element == null) {
-            return false;
-        }
-        PropertyContainer properties = element.getProperties();
-        for (Change<?> change : changes) {
-            if (properties.getOrNull(change.type()) == null) {
-                return false;
+    public Action check(ActionContext context) throws ChangeException {
+        Element element = context.getElement(reference);
+        Map<PropertyType<?>, PropertyChange<?>> effective = new LinkedHashMap<>();
+        for (PropertyChange<?> change : changes.values()) {
+            PropertyChange<?> actual = check(context, element, change);
+            if (actual.isEffective()) {
+                effective.put(actual.type(), actual);
             }
         }
-        try (Transaction transaction = transactionFactory.beginWithoutHistory(player)) {
-            transaction.batch(batch -> operation.perform(batch, properties));
-            transaction.commit();
-        } catch (ValueChangeException e) {
-            return false;
+        return new PropertyAction(reference, new PropertyChanges(effective));
+    }
+
+    private static <R> PropertyChange<R> check(ActionContext context, Element element, PropertyChange<R> change) throws ChangeException {
+        RootProperty<R> root = getRoot(element, change);
+        PropertyChange<R> actual = change.startingFrom(root.getValue());
+        if (actual.isEffective()) {
+            context.checkChangeProperty(root, actual.original(), actual.value());
         }
-        return true;
+        return actual;
     }
 
     @Override
-    public Component describe() {
-        return description;
+    public void perform(ActionContext context, TransactionRecorder recorder) throws ChangeException {
+        Element element = context.getElement(reference);
+        for (PropertyChange<?> change : changes.values()) {
+            perform(element, change);
+            recorder.record(new PropertyAction(context.getReference(element), PropertyChanges.of(change)));
+        }
+    }
+
+    private static <R> void perform(Element element, PropertyChange<R> change) throws ChangeException {
+        getRoot(element, change).setValue(change.value());
+    }
+
+    @SuppressWarnings("unchecked")
+    private static <R> RootProperty<R> getRoot(Element element, PropertyChange<R> change) throws ChangeException {
+        Property<R> property = element.getProperties().getOrNull(change.type());
+        if (property == null) {
+            throw new PropertyNotSupportedException();
+        }
+        return ((ElementProperty<R, R>) property).root();
     }
 
     @Override
-    public void onEntityReplaced(UUID oldId, UUID newId) {
-        if (elementReference instanceof EntityReplacementListener listener) {
-            listener.onEntityReplaced(oldId, newId);
-        }
+    public Action reverse() {
+        return new PropertyAction(reference, changes.reverse());
     }
 
-    private interface Operation {
-        void perform(PropertyBatch batch, PropertyContainer properties);
-    }
-
-    public record Change<T>(PropertyType<T> type, PropertyTypeDefinition<T> definition, T oldValue, T newValue) {
-        private void execute(PropertyBatch batch, PropertyContainer properties) {
-            batch.set(properties.get(type), newValue);
-        }
-
-        private void undo(PropertyBatch batch, PropertyContainer properties) {
-            batch.set(properties.get(type), oldValue);
-        }
+    @Override
+    public PropertyAction withReference(ElementReference replacement) {
+        return new PropertyAction(replacement, changes);
     }
 }

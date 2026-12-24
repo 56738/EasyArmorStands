@@ -4,9 +4,6 @@ import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.type.PropertyType;
 import me.m56738.easyarmorstands.api.property.type.PropertyTypeDefinition;
 
-import java.util.function.BiFunction;
-import java.util.function.Function;
-
 /**
  * A property of a single element, which is either the root property itself or one of its descendants.
  *
@@ -14,31 +11,29 @@ import java.util.function.Function;
  */
 public final class ElementProperty<R, T> implements Property<T> {
     private final RootProperty<R> root;
-    private final PropertyType<T> type;
-    private final PropertyTypeDefinition<T> definition;
-    private final Function<R, T> getter;
-    private final BiFunction<R, T, R> setter;
+    private final PropertyTree.Node<R, T> node;
 
-    ElementProperty(RootProperty<R> root, PropertyType<T> type, PropertyTypeDefinition<T> definition, Function<R, T> getter, BiFunction<R, T, R> setter) {
+    ElementProperty(RootProperty<R> root, PropertyTree.Node<R, T> node) {
         this.root = root;
-        this.type = type;
-        this.definition = definition;
-        this.getter = getter;
-        this.setter = setter;
+        this.node = node;
     }
 
     public RootProperty<R> root() {
         return root;
     }
 
+    public PropertyTree.Node<R, T> node() {
+        return node;
+    }
+
     @Override
     public PropertyType<T> getType() {
-        return type;
+        return node.type();
     }
 
     @Override
     public PropertyTypeDefinition<T> getDefinition() {
-        return definition;
+        return node.definition();
     }
 
     @Override
@@ -47,10 +42,10 @@ public final class ElementProperty<R, T> implements Property<T> {
     }
 
     public T extract(R rootValue) {
-        return getter.apply(rootValue);
+        return node.extract(rootValue);
     }
 
     public R replace(R rootValue, T value) {
-        return setter.apply(rootValue, value);
+        return node.replace(rootValue, value);
     }
 }

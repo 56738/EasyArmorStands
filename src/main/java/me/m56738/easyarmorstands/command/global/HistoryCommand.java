@@ -5,8 +5,8 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import me.m56738.easyarmorstands.command.CommandDefinition;
 import me.m56738.easyarmorstands.history.History;
+import me.m56738.easyarmorstands.history.HistoryEntry;
 import me.m56738.easyarmorstands.history.HistoryManager;
-import me.m56738.easyarmorstands.history.action.Action;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.permission.Permissions;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
@@ -48,12 +48,12 @@ public class HistoryCommand<S> implements CommandDefinition<S> {
             return 0;
         }
         source.sendMessage(Message.title("easyarmorstands.title.history"));
-        for (Iterator<Action> it = history.getPast().descendingIterator(); it.hasNext(); ) {
-            Action action = it.next();
+        for (Iterator<HistoryEntry> it = history.getPast().descendingIterator(); it.hasNext(); ) {
+            HistoryEntry entry = it.next();
             source.sendMessage(Component.text()
                     .content("* ")
                     .color(NamedTextColor.GRAY)
-                    .append(action.describe()));
+                    .append(entry.description()));
         }
         return history.getPast().size();
     }

@@ -7,11 +7,11 @@ import me.m56738.easyarmorstands.api.editor.context.LayerContext;
 import me.m56738.easyarmorstands.api.editor.handle.ToolHandleSet;
 import me.m56738.easyarmorstands.api.editor.layer.ResettableLayer;
 import me.m56738.easyarmorstands.api.property.Property;
-import me.m56738.easyarmorstands.api.property.TransactionFactory;
-import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.BlockDisplayPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.DisplayPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
+import me.m56738.easyarmorstands.api.transaction.ChangeException;
+import me.m56738.easyarmorstands.api.transaction.TransactionFactory;
 import me.m56738.easyarmorstands.editor.input.OpenElementMenuInput;
 import me.m56738.easyarmorstands.editor.input.ReturnInput;
 import me.m56738.easyarmorstands.element.DisplayElement;
@@ -67,7 +67,7 @@ public class DisplayRootLayer extends DisplayLayer implements ResettableLayer {
     }
 
     @Override
-    public void reset() throws ValueChangeException {
+    public void reset() throws ChangeException {
         transactionFactory.perform(session.getPlayer(), writer -> {
             writer.set(properties().get(DisplayPropertyTypes.TRANSLATION), new Vector3f());
             writer.set(properties().get(DisplayPropertyTypes.LEFT_ROTATION), new Quaternionf());

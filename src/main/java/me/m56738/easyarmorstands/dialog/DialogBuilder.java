@@ -1,8 +1,7 @@
 package me.m56738.easyarmorstands.dialog;
 
-import me.m56738.easyarmorstands.api.property.Transaction;
-import java.util.function.Consumer;
-import me.m56738.easyarmorstands.api.property.ValueChangeException;
+import me.m56738.easyarmorstands.api.transaction.ChangeException;
+import me.m56738.easyarmorstands.api.transaction.Transaction;
 import me.m56738.easyarmorstands.platform.dialog.Dialog;
 import me.m56738.easyarmorstands.platform.dialog.DialogBody;
 import me.m56738.easyarmorstands.platform.dialog.DialogFactory;
@@ -18,6 +17,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
+import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 public class DialogBuilder {
@@ -75,14 +75,22 @@ public class DialogBuilder {
 
     private void save(DialogResponseView response) {
         try (Transaction transaction = transactionFactory.get()) {
+            boolean failed = false;
             for (DialogEntry entry : entries) {
-                try {
-                    entry.save(transaction, response);
-                } catch (ValueChangeException e) {
+                // Separately, so that all problems are reported
+                try (Transaction step = transaction.begin()) {
+                    entry.save(step, response);
+                    step.commit();
+                } catch (ChangeException e) {
                     onError.accept(e.getReason());
+                    failed = true;
                 }
             }
-            transaction.commit();
+            if (!failed) {
+                transaction.commit();
+            }
+        } catch (ChangeException e) {
+            onError.accept(e.getReason());
         }
     }
 }

@@ -1,8 +1,7 @@
 package me.m56738.easyarmorstands.dialog;
 
 import me.m56738.easyarmorstands.api.property.Property;
-import me.m56738.easyarmorstands.api.property.PropertyWriter;
-import me.m56738.easyarmorstands.api.property.ValueChangeException;
+import me.m56738.easyarmorstands.api.transaction.ChangeWriter;
 import me.m56738.easyarmorstands.platform.dialog.DialogInput;
 import me.m56738.easyarmorstands.platform.dialog.DialogInputProvider;
 import me.m56738.easyarmorstands.platform.dialog.DialogResponseView;
@@ -30,7 +29,7 @@ public class BooleanDialogEntry implements DialogEntry {
     }
 
     @Override
-    public void save(PropertyWriter writer, DialogResponseView response) throws ValueChangeException {
+    public void save(ChangeWriter writer, DialogResponseView response) {
         Boolean value = response.getBoolean(key);
         if (value != null) {
             writer.set(property, value);

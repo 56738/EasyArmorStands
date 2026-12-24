@@ -5,22 +5,10 @@ import de.oliver.fancyholograms.api.hologram.Hologram;
 import me.m56738.easyarmorstands.api.element.ElementReference;
 import org.jspecify.annotations.Nullable;
 
-public class HologramElementReference implements ElementReference {
-    private final HologramElementType type;
-    private final HologramManager manager;
-    private final String name;
-
-    public HologramElementReference(HologramElementType type, HologramManager manager, String name) {
-        this.type = type;
-        this.manager = manager;
-        this.name = name;
-    }
-
-    @Override
-    public HologramElementType getType() {
-        return type;
-    }
-
+public record HologramElementReference(
+        HologramElementType type,
+        HologramManager manager,
+        String name) implements ElementReference {
     @Override
     public @Nullable HologramElement getElement() {
         Hologram hologram = manager.getHologram(name).orElse(null);

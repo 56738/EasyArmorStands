@@ -4,36 +4,22 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import me.m56738.easyarmorstands.api.element.Element;
-import me.m56738.easyarmorstands.api.element.ElementDestroyException;
+import me.m56738.easyarmorstands.api.transaction.ChangeException;
 import me.m56738.easyarmorstands.command.CommandDefinition;
-import me.m56738.easyarmorstands.element.ElementAccessChecker;
-import me.m56738.easyarmorstands.history.HistoryManager;
-import me.m56738.easyarmorstands.history.action.ActionFactory;
-import me.m56738.easyarmorstands.history.action.ElementDestroyAction;
+import me.m56738.easyarmorstands.history.TransactionImpl;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.permission.Permissions;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
 import me.m56738.easyarmorstands.platform.command.CommandSource;
-import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
-import me.m56738.easyarmorstands.platform.reference.Reference;
 import net.kyori.adventure.text.Component;
-
-import java.util.ArrayList;
-import java.util.List;
 
 public class DestroyCommand<S> implements CommandDefinition<S> {
     private final CommandAdapter<S> adapter;
     private final SessionCommandHelper<S> helper;
-    private final Reference<ElementAccessChecker> accessChecker;
-    private final Reference<HistoryManager> historyManager;
-    private final Reference<ActionFactory> actionFactory;
 
-    public DestroyCommand(CommandAdapter<S> adapter, SessionCommandHelper<S> helper, Reference<ElementAccessChecker> accessChecker, Reference<HistoryManager> historyManager, Reference<ActionFactory> actionFactory) {
+    public DestroyCommand(CommandAdapter<S> adapter, SessionCommandHelper<S> helper) {
         this.adapter = adapter;
         this.helper = helper;
-        this.accessChecker = accessChecker;
-        this.historyManager = historyManager;
-        this.actionFactory = actionFactory;
     }
 
     @Override
@@ -50,36 +36,22 @@ public class DestroyCommand<S> implements CommandDefinition<S> {
 
     private int run(CommandContext<S> context) throws CommandSyntaxException {
         CommandSource source = adapter.getSource(context);
-        PlatformPlayer player = adapter.requireExecutorPlayer(source);
         ElementSelection selection = helper.selection(source);
-        ElementAccessChecker accessChecker = adapter.require(this.accessChecker);
-        ActionFactory actionFactory = adapter.require(this.actionFactory);
-
-        List<ElementDestroyAction> actions = new ArrayList<>();
-        Component error = null;
-        for (Element element : selection.elements()) {
-            ElementDestroyAction action = actionFactory.destroy(element);
-            try {
-                accessChecker.checkDestroy(player, element);
-                element.destroy();
-            } catch (ElementDestroyException e) {
-                error = e.getReason();
-                continue;
+        try (TransactionImpl transaction = helper.transaction(source)) {
+            for (Element element : selection.elements()) {
+                transaction.destroy(element);
             }
-            actions.add(action);
+            transaction.commit();
+        } catch (ChangeException e) {
+            source.sendMessage(Message.error(e.getReason()));
+            return 0;
         }
 
-        int count = actions.size();
-        adapter.require(historyManager).getHistory(player).push(actions);
-
-        if (count > 1) {
-            source.sendMessage(Message.success("easyarmorstands.success.entity-destroyed.multiple", Component.text(count)));
-        } else if (count == 1) {
+        int count = selection.elements().size();
+        if (count == 1) {
             source.sendMessage(Message.success("easyarmorstands.success.entity-destroyed"));
-        } else if (error != null) {
-            source.sendMessage(Message.error(error));
         } else {
-            source.sendMessage(Message.error("easyarmorstands.error.destroy-unsupported"));
+            source.sendMessage(Message.success("easyarmorstands.success.entity-destroyed.multiple", Component.text(count)));
         }
         return count;
     }

@@ -6,9 +6,9 @@ import me.m56738.easyarmorstands.api.Axis;
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.context.LayerContext;
 import me.m56738.easyarmorstands.api.editor.tool.ScalarToolSession;
-import me.m56738.easyarmorstands.api.property.TransactionFactory;
-import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.shape.ShapeColor;
+import me.m56738.easyarmorstands.api.transaction.ChangeException;
+import me.m56738.easyarmorstands.api.transaction.TransactionFactory;
 import me.m56738.easyarmorstands.util.Cursor3D;
 import me.m56738.easyarmorstands.util.EasMath;
 import me.m56738.easyarmorstands.util.Util;
@@ -128,7 +128,7 @@ public abstract class AxisLineToolLayer extends ToolLayer implements ValueLayer<
     }
 
     @Override
-    public void setValue(Double value) throws ValueChangeException {
+    public void setValue(Double value) throws ChangeException {
         performChange(writer -> toolSession.setValue(writer, value));
         hasManualInput = true;
     }

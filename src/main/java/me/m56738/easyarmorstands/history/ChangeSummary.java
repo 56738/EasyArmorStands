@@ -1,9 +1,15 @@
 package me.m56738.easyarmorstands.history;
 
+import me.m56738.easyarmorstands.api.element.ElementType;
 import me.m56738.easyarmorstands.api.property.type.PropertyType;
 import me.m56738.easyarmorstands.api.property.type.PropertyTypeDefinition;
+import me.m56738.easyarmorstands.history.action.Action;
+import me.m56738.easyarmorstands.history.action.CreateAction;
+import me.m56738.easyarmorstands.history.action.DestroyAction;
 import me.m56738.easyarmorstands.history.action.PropertyAction;
+import me.m56738.easyarmorstands.history.action.ReplaceAction;
 import me.m56738.easyarmorstands.message.Message;
+import me.m56738.easyarmorstands.property.PropertyTree;
 import me.m56738.easyarmorstands.property.type.PropertyTypeRegistryImpl;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.JoinConfiguration;
@@ -18,9 +24,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
 
-/**
- * Describes property changes of one or more elements in a single line, with the values in its hover text.
- */
 final class ChangeSummary {
     private static final int MAX_NAMES = 4;
     private static final int MAX_DETAILS = 16;
@@ -29,30 +32,66 @@ final class ChangeSummary {
     }
 
     /**
-     * @param elements    The changes of each element. Must not be empty.
-     * @param description The text of the line, or null to list the changed properties.
+     * @param description The text of the line, or null to describe the spawned and destroyed elements, or the changed
+     *                    properties if there are none.
      */
-    static Component create(PropertyTypeRegistryImpl registry, Collection<List<PropertyAction.Change<?>>> elements, @Nullable Component description) {
-        // Tools may change the coordinates in any order, which would be confusing to read
+    static Component create(PropertyTypeRegistryImpl registry, List<Action> actions, @Nullable Component description) {
         Map<PropertyType<?>, Entry<?>> entries = new TreeMap<>(registry.registrationOrder());
-        for (List<PropertyAction.Change<?>> changes : elements) {
-            for (PropertyAction.Change<?> change : changes) {
-                add(entries, change);
+        List<ElementType> spawned = new ArrayList<>();
+        List<ElementType> destroyed = new ArrayList<>();
+        for (Action action : actions) {
+            switch (action) {
+                case CreateAction create -> spawned.add(create.state().type());
+                case DestroyAction destroy -> destroyed.add(destroy.state().type());
+                case ReplaceAction replace -> {
+                    destroyed.add(replace.destroy().state().type());
+                    spawned.add(replace.create().state().type());
+                }
+                case PropertyAction property -> {
+                    for (PropertyChange<?> change : property.changes().values()) {
+                        add(entries, change);
+                    }
+                }
             }
         }
 
-        Component line = description != null ? description : describe(entries.values());
-        if (elements.size() > 1) {
-            line = Message.component("easyarmorstands.change.multiple", line, Component.text(elements.size()));
+        boolean onlyProperties = spawned.isEmpty() && destroyed.isEmpty();
+        Component line = description;
+        if (line == null) {
+            line = onlyProperties ? describe(entries.values()) : describe(spawned, destroyed);
         }
-        return line.hoverEvent(describeValues(entries.values()));
+        if (onlyProperties && actions.size() > 1) {
+            line = Message.component("easyarmorstands.change.multiple", line, Component.text(actions.size()));
+        }
+        return entries.isEmpty() ? line : line.hoverEvent(describeValues(entries.values()));
+    }
+
+    private static Component describe(List<ElementType> spawned, List<ElementType> destroyed) {
+        List<Component> parts = new ArrayList<>();
+        describe(parts, spawned, "easyarmorstands.change.spawn");
+        describe(parts, destroyed, "easyarmorstands.change.destroy");
+        return Component.join(JoinConfiguration.commas(true), parts);
+    }
+
+    private static void describe(List<Component> parts, List<ElementType> types, String key) {
+        if (types.size() == 1) {
+            parts.add(Message.component(key, types.getFirst().getDisplayName()));
+        } else if (types.size() > 1) {
+            parts.add(Message.component(key + ".multiple", Component.text(types.size())));
+        }
+    }
+
+    private static <R> void add(Map<PropertyType<?>, Entry<?>> entries, PropertyChange<R> change) {
+        for (PropertyTree.Node<R, ?> node : change.nodes()) {
+            add(entries, node, change);
+        }
     }
 
     @SuppressWarnings("unchecked")
-    private static <T> void add(Map<PropertyType<?>, Entry<?>> entries, PropertyAction.Change<T> change) {
-        Entry<T> entry = (Entry<T>) entries.computeIfAbsent(change.type(), _ -> new Entry<>(change.definition()));
-        entry.oldValues.add(change.oldValue());
-        entry.newValues.add(change.newValue());
+    private static <R, T> void add(Map<PropertyType<?>, Entry<?>> entries, PropertyTree.Node<R, T> node, PropertyChange<R> change) {
+        Entry<T> entry = (Entry<T>) entries.computeIfAbsent(node.type(), _ -> new Entry<>(node.definition()));
+        entry.oldValues.add(node.extract(change.original()));
+        entry.newValues.add(node.extract(change.value()));
     }
 
     private static Component describe(Collection<Entry<?>> entries) {

@@ -9,6 +9,7 @@ import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.layer.Layer;
 import me.m56738.easyarmorstands.api.editor.tool.ToolProvider;
 import me.m56738.easyarmorstands.api.element.Element;
+import me.m56738.easyarmorstands.api.element.ElementDestroyContext;
 import me.m56738.easyarmorstands.api.element.ElementSelector;
 import me.m56738.easyarmorstands.api.element.ReferenceFactory;
 import me.m56738.easyarmorstands.api.property.PropertyRegistry;
@@ -45,7 +46,7 @@ public class HologramElement implements Element {
     }
 
     @Override
-    public void destroy() {
+    public void destroy(ElementDestroyContext context) {
         manager.removeHologram(hologram);
     }
 

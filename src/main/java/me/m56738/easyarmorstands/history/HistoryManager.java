@@ -1,25 +1,19 @@
 package me.m56738.easyarmorstands.history;
 
-import me.m56738.easyarmorstands.api.element.ReferenceFactory;
-import me.m56738.easyarmorstands.element.ElementAccessChecker;
-import me.m56738.easyarmorstands.history.action.ActionFactory;
+import me.m56738.easyarmorstands.api.element.Element;
+import me.m56738.easyarmorstands.api.element.ElementReference;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
+import java.util.WeakHashMap;
 
 public class HistoryManager {
-    private final ActionFactory actionFactory;
     private final Map<UUID, History> history = new HashMap<>();
-
-    public HistoryManager(ReferenceFactory referenceFactory, ElementAccessChecker accessChecker, TransactionFactoryImpl transactionFactory) {
-        this.actionFactory = new ActionFactory(referenceFactory, this, accessChecker, transactionFactory);
-    }
-
-    public ActionFactory getActionFactory() {
-        return actionFactory;
-    }
+    private final Set<TransactionImpl> openTransactions = Collections.newSetFromMap(new WeakHashMap<>());
 
     public History getHistory(PlatformPlayer player) {
         if (!player.isOnline()) {
@@ -32,9 +26,23 @@ public class HistoryManager {
         history.remove(player.uniqueId());
     }
 
-    public void onEntityReplaced(UUID oldId, UUID newId) {
+    void addOpenTransaction(TransactionImpl transaction) {
+        openTransactions.add(transaction);
+    }
+
+    void removeOpenTransaction(TransactionImpl transaction) {
+        openTransactions.remove(transaction);
+    }
+
+    /**
+     * Called when an element was destroyed and replaced by a copy. For example, a copied entity has a different UUID.
+     */
+    void onElementReplaced(ElementReference reference, ElementReference replacement, Element element) {
         for (History history : history.values()) {
-            history.onEntityReplaced(oldId, newId);
+            history.onElementReplaced(reference, replacement);
+        }
+        for (TransactionImpl transaction : openTransactions) {
+            transaction.onElementReplaced(reference, replacement, element);
         }
     }
 }

@@ -3,7 +3,7 @@ package me.m56738.easyarmorstands.menu.slot;
 import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.menu.button.MenuIcon;
 import me.m56738.easyarmorstands.api.property.Property;
-import me.m56738.easyarmorstands.api.property.ValueChangeException;
+import me.m56738.easyarmorstands.api.transaction.ChangeException;
 import me.m56738.easyarmorstands.menu.click.MenuClick;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.platform.PlatformTypes;
@@ -64,14 +64,12 @@ public class ItemPropertySlot implements MenuSlot {
             ItemStack itemInCursor = click.cursor();
             ItemStack itemInProperty = property.getValue();
             try {
-                eas.getTransactionFactory().perform(click.player(), writer -> {
-                    writer.set(property, itemInCursor);
-                    click.player().setItemOnCursor(itemInProperty);
-                });
-            } catch (ValueChangeException e) {
+                eas.getTransactionFactory().perform(click.player(), writer -> writer.set(property, itemInCursor));
+            } catch (ChangeException e) {
                 PlatformTypes.internal(click.player()).sendMessage(Message.error(e.getReason()));
                 return;
             }
+            click.player().setItemOnCursor(itemInProperty);
             click.menu().updateItem(click.index());
         });
     }

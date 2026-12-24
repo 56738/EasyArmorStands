@@ -95,12 +95,6 @@ public interface PaperEntity extends PlatformEntity {
         return PaperWorld.fromNative(getNative().getWorld());
     }
 
-    @SuppressWarnings("UnstableApiUsage")
-    @Override
-    default PlatformEntity copy(Location location) {
-        return PaperEntity.fromNative(getNative().copy(PaperAdapter.toNative(location)));
-    }
-
     @Override
     default int id() {
         return getNative().getEntityId();

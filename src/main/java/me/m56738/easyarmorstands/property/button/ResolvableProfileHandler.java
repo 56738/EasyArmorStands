@@ -4,7 +4,7 @@ import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.menu.button.MenuIcon;
 import me.m56738.easyarmorstands.api.menu.click.MenuClickContext;
 import me.m56738.easyarmorstands.api.property.Property;
-import me.m56738.easyarmorstands.api.property.ValueChangeException;
+import me.m56738.easyarmorstands.api.transaction.ChangeException;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.platform.PlatformTypes;
 import me.m56738.easyarmorstands.platform.api.profile.Profile;
@@ -43,7 +43,7 @@ public class ResolvableProfileHandler implements ButtonHandler {
             if (profile != null) {
                 try {
                     eas.getTransactionFactory().perform(player, writer -> writer.set(property, profile));
-                } catch (ValueChangeException e) {
+                } catch (ChangeException e) {
                     player.sendMessage(Message.error(e.getReason()));
                 }
             } else {

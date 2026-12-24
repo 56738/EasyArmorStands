@@ -7,14 +7,13 @@ import me.m56738.easyarmorstands.api.editor.tool.AxisScaleTool;
 import me.m56738.easyarmorstands.api.editor.tool.AxisScaleToolSession;
 import me.m56738.easyarmorstands.api.editor.tool.ToolContext;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
-import me.m56738.easyarmorstands.api.property.PropertyWriter;
-import me.m56738.easyarmorstands.api.property.ValueChangeException;
+import me.m56738.easyarmorstands.api.transaction.ChangeWriter;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.util.Util;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextColor;
-import org.jspecify.annotations.Nullable;
 import org.joml.Vector3f;
+import org.jspecify.annotations.Nullable;
 
 public class DisplayAxisScaleTool extends AbstractDisplayScaleTool<AxisScaleToolSession> implements AxisScaleTool {
     private final Axis axis;
@@ -42,7 +41,7 @@ public class DisplayAxisScaleTool extends AbstractDisplayScaleTool<AxisScaleTool
         }
 
         @Override
-        public void setChange(PropertyWriter writer, double change) throws ValueChangeException {
+        public void setChange(ChangeWriter writer, double change) {
             float original = axis.getValue(getOriginalScale());
             setValue(writer, original * change);
         }
@@ -60,7 +59,7 @@ public class DisplayAxisScaleTool extends AbstractDisplayScaleTool<AxisScaleTool
         }
 
         @Override
-        public void setValue(PropertyWriter writer, double value) throws ValueChangeException {
+        public void setValue(ChangeWriter writer, double value) {
             currentScale.set(getOriginalScale());
             axis.setValue(currentScale, (float) value);
             setScale(writer, currentScale);

@@ -2,8 +2,7 @@ package me.m56738.easyarmorstands.property.button;
 
 import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.property.Property;
-import me.m56738.easyarmorstands.api.property.PropertyWriter;
-import me.m56738.easyarmorstands.api.property.ValueChangeException;
+import me.m56738.easyarmorstands.api.transaction.ChangeWriter;
 
 import java.util.function.Function;
 
@@ -17,7 +16,7 @@ public class BooleanHandler extends ToggleHandler<Boolean> {
     }
 
     @Override
-    protected void toggleNextValue(PropertyWriter writer) throws ValueChangeException {
+    protected void toggleNextValue(ChangeWriter writer) {
         writer.set(property, !property.getValue());
     }
 }

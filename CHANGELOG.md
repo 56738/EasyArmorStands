@@ -5,7 +5,11 @@
 * Rewrote the commands.
     * `/eas help` was removed.
 * Renamed the `easyarmorstands.group` permission to `easyarmorstands.edit.multiple`.
-* Editing multiple entities at once either changes all of them or none, if one of them can't be changed.
+* Editing, cloning, converting or destroying multiple entities at once either affects all of them or none, if one of them
+  can't be changed. The same applies to undoing and redoing changes, pasting the clipboard and saving a dialog.
+* `/eas convert` requires permission to destroy the armor stand.
+* Undoing a spawn also undoes the properties which were automatically applied from the clipboard.
+* `/eas undo` and `/eas redo` show why a change couldn't be undone or redone.
 
 # API changes
 
@@ -23,15 +27,20 @@
       `PropertyTypeDefinition` in the `PropertyTypeRegistry`.
     * Elements provide their properties by registering a `ValueAccessor` for each property type.
     * Properties are changed using a `Transaction`, which can be started using
-      `EasyArmorStands.getTransactionFactory()`. It checks permissions, and is added to the history as a single entry
-      when it is committed. Closing it reverts all changes which weren't committed.
+      `EasyArmorStands.getTransactionFactory()`. Committing it checks permissions, performs all changes together and
+      adds them to the history as a single entry. If one of the changes fails, none of them are performed.
+    * Nested transactions perform their changes immediately when they are committed. They are reverted if the outer
+      transaction isn't committed.
     * `TransactionFactory.perform` performs a change as a single transaction. `performWithFeedback` also tells the player
       what was changed, or why it failed.
-    * Changing a property throws a `ValueChangeException` which explains why the change failed.
+    * Committing a transaction throws a `ChangeException` which explains why it failed.
+    * Elements are spawned and destroyed using a `Transaction` as well, together with property changes if necessary.
+      This replaces `ElementSpawnRequest`. `ElementTypeRegistry.createDefaultProperties` provides the default location and
+      properties. The spawned element is available from the `TransactionResult`. `ElementType.spawn` and
+      `Element.destroy` receive a context and are only called by transactions.
     * Properties can have child properties, declared using `PropertyTypeRegistry.registerChild`.
       `EntityPropertyTypes.LOCATION` contains `WORLD`, `POSITION`, `YAW` and `PITCH`, and `POSITION` contains
       `POSITION_X`, `POSITION_Y` and `POSITION_Z`. The history only contains the ones which were changed.
-    * Multiple properties can be changed at once using `PropertyWriter.batch`.
     * The built-in value formatters are available from `EasyArmorStands.getValueFormatters()`.
 * Reworked the editor API:
     * Layers are updated every tick with a `LayerContext` and add their shapes, buttons, inputs and text to it.
@@ -42,8 +51,8 @@
       instead of being created and shown manually.
     * `Node` was removed. Layers add buttons directly, and the handles of tools are created using
       `Session.getToolHandleFactory()`.
-    * Tool sessions receive a `PropertyWriter` for each change and no longer commit or revert changes themselves.
-      If a change fails, everything it already changed is reverted.
+    * Tool sessions receive a `ChangeWriter` for each change and no longer commit or revert changes themselves.
+      The changes are performed afterwards, so reading a property still returns the old value.
     * Selectable elements implement `createSelector`, which decides how the element is shown in the selection layer.
       `Session.createElementSelector` creates the default selector consisting of a single button.
 * Cancellable events accept a reason which is shown to the player, e.g. `setCancelled(Component)` on Paper,

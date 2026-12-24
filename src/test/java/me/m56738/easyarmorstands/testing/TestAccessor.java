@@ -1,7 +1,7 @@
 package me.m56738.easyarmorstands.testing;
 
 import me.m56738.easyarmorstands.api.property.ValueAccessor;
-import me.m56738.easyarmorstands.api.property.ValueChangeException;
+import me.m56738.easyarmorstands.api.transaction.ChangeException;
 import net.kyori.adventure.text.Component;
 
 /**
@@ -22,9 +22,9 @@ public class TestAccessor<T> implements ValueAccessor<T> {
     }
 
     @Override
-    public void setValue(T value) throws ValueChangeException {
+    public void setValue(T value) throws ChangeException {
         if (broken) {
-            throw new ValueChangeException(Component.text("broken"));
+            throw new ChangeException(Component.text("broken"));
         }
         this.value = value;
         writes++;

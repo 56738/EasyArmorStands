@@ -3,8 +3,8 @@ package me.m56738.easyarmorstands.editor.tool.handle;
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.button.Button;
 import me.m56738.easyarmorstands.api.editor.tool.AxisTool;
-import me.m56738.easyarmorstands.api.property.TransactionFactory;
 import me.m56738.easyarmorstands.api.shape.ShapeColor;
+import me.m56738.easyarmorstands.api.transaction.TransactionFactory;
 import me.m56738.easyarmorstands.editor.tool.button.AxisToolButton;
 import net.kyori.adventure.text.Component;
 

@@ -10,27 +10,25 @@ import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.layer.ElementSelectionLayer;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.ElementSelectException;
-import me.m56738.easyarmorstands.api.element.ElementSpawnException;
 import me.m56738.easyarmorstands.api.element.ElementType;
 import me.m56738.easyarmorstands.api.element.ElementTypeRegistry;
 import me.m56738.easyarmorstands.api.property.PropertyMap;
 import me.m56738.easyarmorstands.api.property.type.DisplayPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.ItemDisplayPropertyTypes;
+import me.m56738.easyarmorstands.api.transaction.ChangeException;
+import me.m56738.easyarmorstands.api.transaction.PendingElement;
+import me.m56738.easyarmorstands.api.transaction.TransactionResult;
 import me.m56738.easyarmorstands.command.CommandDefinition;
 import me.m56738.easyarmorstands.command.session.ElementSelection;
 import me.m56738.easyarmorstands.command.session.SessionCommandHelper;
 import me.m56738.easyarmorstands.element.ArmorStandElement;
-import me.m56738.easyarmorstands.element.ElementAccessChecker;
-import me.m56738.easyarmorstands.history.HistoryManager;
-import me.m56738.easyarmorstands.history.action.ActionFactory;
-import me.m56738.easyarmorstands.history.action.ElementPresenceAction;
+import me.m56738.easyarmorstands.history.TransactionImpl;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.permission.Permissions;
 import me.m56738.easyarmorstands.platform.api.util.Rotations;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
 import me.m56738.easyarmorstands.platform.command.CommandSource;
-import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import me.m56738.easyarmorstands.platform.paper.PaperAdapter;
 import me.m56738.easyarmorstands.platform.paper.entity.PaperArmorStand;
 import me.m56738.easyarmorstands.platform.paper.inventory.PaperItemStack;
@@ -60,17 +58,11 @@ import java.util.List;
 public class ConvertCommand implements CommandDefinition<CommandSourceStack> {
     private final CommandAdapter<CommandSourceStack> adapter;
     private final SessionCommandHelper<CommandSourceStack> helper;
-    private final Reference<ElementAccessChecker> accessChecker;
-    private final Reference<HistoryManager> historyManager;
-    private final Reference<ActionFactory> actionFactory;
     private final Reference<ElementTypeRegistry> elementTypeRegistry;
 
-    public ConvertCommand(CommandAdapter<CommandSourceStack> adapter, SessionCommandHelper<CommandSourceStack> helper, Reference<ElementAccessChecker> accessChecker, Reference<HistoryManager> historyManager, Reference<ActionFactory> actionFactory, Reference<ElementTypeRegistry> elementTypeRegistry) {
+    public ConvertCommand(CommandAdapter<CommandSourceStack> adapter, SessionCommandHelper<CommandSourceStack> helper, Reference<ElementTypeRegistry> elementTypeRegistry) {
         this.adapter = adapter;
         this.helper = helper;
-        this.accessChecker = accessChecker;
-        this.historyManager = historyManager;
-        this.actionFactory = actionFactory;
         this.elementTypeRegistry = elementTypeRegistry;
     }
 
@@ -88,63 +80,65 @@ public class ConvertCommand implements CommandDefinition<CommandSourceStack> {
 
     private int run(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         CommandSource source = adapter.getSource(context);
-        PlatformPlayer player = adapter.requireExecutorPlayer(source);
         Session session = helper.session(source);
         ElementSelection selection = helper.selection(source);
-        ElementAccessChecker accessChecker = adapter.require(this.accessChecker);
-        ActionFactory actionFactory = adapter.require(this.actionFactory);
         ElementType itemDisplayType = adapter.require(elementTypeRegistry).get(EntityTypeKeys.ITEM_DISPLAY);
 
+        List<PendingElement<Element>> pendingElements = new ArrayList<>();
         List<Element> createdElements = new ArrayList<>();
-        List<ElementPresenceAction> allActions = new ArrayList<>();
         boolean foundArmorStand = false;
         int count = 0;
-        for (Element element : selection.elements()) {
-            if (!(element instanceof ArmorStandElement armorStandElement)) {
-                continue;
+        try (TransactionImpl transaction = helper.transaction(source)) {
+            for (Element element : selection.elements()) {
+                if (!(element instanceof ArmorStandElement armorStandElement)) {
+                    continue;
+                }
+                foundArmorStand = true;
+                ArmorStand entity = PaperArmorStand.toNative(armorStandElement.getEntity());
+                EntityEquipment equipment = entity.getEquipment();
+
+                Matrix4d headMatrix = new Matrix4d();
+                Matrix4d rightMatrix = new Matrix4d();
+                Matrix4d leftMatrix = new Matrix4d();
+
+                if (entity.isSmall()) {
+                    headMatrix.scale(0.7);
+                    rightMatrix.scale(0.5);
+                    leftMatrix.scale(0.5);
+                }
+
+                if (isSkull(equipment.getHelmet())) {
+                    headMatrix.scale(1.1875);
+                    headMatrix.translate(0, 0.5, 0);
+                    headMatrix.rotateY(org.joml.Math.PI);
+                } else {
+                    headMatrix.translate(0, 0.25, 0);
+                    headMatrix.scale(0.625);
+                }
+
+                rightMatrix.translate(-0.0625, -0.625, 0.125);
+                rightMatrix.rotateX(org.joml.Math.PI / 2);
+
+                leftMatrix.translate(0.0625, -0.625, 0.125);
+                leftMatrix.rotateX(org.joml.Math.PI / 2);
+
+                int previousCount = pendingElements.size();
+                convert(transaction, entity, equipment.getHelmet(), ArmorStandPart.HEAD, ItemDisplay.ItemDisplayTransform.HEAD, headMatrix, pendingElements, itemDisplayType);
+                convert(transaction, entity, equipment.getItemInMainHand(), ArmorStandPart.RIGHT_ARM, ItemDisplay.ItemDisplayTransform.THIRDPERSON_RIGHTHAND, rightMatrix, pendingElements, itemDisplayType);
+                convert(transaction, entity, equipment.getItemInOffHand(), ArmorStandPart.LEFT_ARM, ItemDisplay.ItemDisplayTransform.THIRDPERSON_LEFTHAND, leftMatrix, pendingElements, itemDisplayType);
+                if (pendingElements.size() > previousCount) {
+                    transaction.destroy(element);
+                    count++;
+                }
             }
-            foundArmorStand = true;
-            ArmorStand entity = PaperArmorStand.toNative(armorStandElement.getEntity());
-            EntityEquipment equipment = entity.getEquipment();
-
-            Matrix4d headMatrix = new Matrix4d();
-            Matrix4d rightMatrix = new Matrix4d();
-            Matrix4d leftMatrix = new Matrix4d();
-
-            if (entity.isSmall()) {
-                headMatrix.scale(0.7);
-                rightMatrix.scale(0.5);
-                leftMatrix.scale(0.5);
+            TransactionResult result = transaction.commit();
+            for (PendingElement<Element> pendingElement : pendingElements) {
+                createdElements.add(result.getElement(pendingElement));
             }
-
-            if (isSkull(equipment.getHelmet())) {
-                headMatrix.scale(1.1875);
-                headMatrix.translate(0, 0.5, 0);
-                headMatrix.rotateY(org.joml.Math.PI);
-            } else {
-                headMatrix.translate(0, 0.25, 0);
-                headMatrix.scale(0.625);
-            }
-
-            rightMatrix.translate(-0.0625, -0.625, 0.125);
-            rightMatrix.rotateX(org.joml.Math.PI / 2);
-
-            leftMatrix.translate(0.0625, -0.625, 0.125);
-            leftMatrix.rotateX(org.joml.Math.PI / 2);
-
-            List<ElementPresenceAction> actions = new ArrayList<>();
-            convert(actionFactory, accessChecker, player, entity, equipment.getHelmet(), ArmorStandPart.HEAD, ItemDisplay.ItemDisplayTransform.HEAD, headMatrix, actions, createdElements, itemDisplayType);
-            convert(actionFactory, accessChecker, player, entity, equipment.getItemInMainHand(), ArmorStandPart.RIGHT_ARM, ItemDisplay.ItemDisplayTransform.THIRDPERSON_RIGHTHAND, rightMatrix, actions, createdElements, itemDisplayType);
-            convert(actionFactory, accessChecker, player, entity, equipment.getItemInOffHand(), ArmorStandPart.LEFT_ARM, ItemDisplay.ItemDisplayTransform.THIRDPERSON_LEFTHAND, leftMatrix, actions, createdElements, itemDisplayType);
-            if (!actions.isEmpty()) {
-                actions.add(actionFactory.destroy(element));
-                entity.remove();
-                count++;
-            }
-            allActions.addAll(actions);
+        } catch (ChangeException e) {
+            source.sendMessage(Message.error(e.getReason()));
+            return 0;
         }
-
-        adapter.require(historyManager).getHistory(player).push(allActions);
 
         if (!foundArmorStand) {
             // None of the elements are armor stands
@@ -181,7 +175,7 @@ public class ConvertCommand implements CommandDefinition<CommandSourceStack> {
         return item != null && item.getItemMeta() instanceof SkullMeta;
     }
 
-    private void convert(ActionFactory actionFactory, ElementAccessChecker accessChecker, PlatformPlayer player, ArmorStand entity, @Nullable ItemStack item, ArmorStandPart part, ItemDisplay.ItemDisplayTransform itemTransform, Matrix4dc matrix, List<ElementPresenceAction> actions, List<Element> elements, ElementType itemDisplayType) {
+    private void convert(TransactionImpl transaction, ArmorStand entity, @Nullable ItemStack item, ArmorStandPart part, ItemDisplay.ItemDisplayTransform itemTransform, Matrix4dc matrix, List<PendingElement<Element>> elements, ElementType itemDisplayType) {
         if (item == null || item.getType().isAir()) {
             return;
         }
@@ -208,15 +202,6 @@ public class ConvertCommand implements CommandDefinition<CommandSourceStack> {
         properties.put(DisplayPropertyTypes.LEFT_ROTATION, transform.getUnnormalizedRotation(new Quaternionf()));
         properties.put(DisplayPropertyTypes.SCALE, transform.getScale(new Vector3d()).get(new Vector3f()));
 
-        Element element;
-        try {
-            accessChecker.checkSpawn(player, itemDisplayType, properties);
-            element = itemDisplayType.spawn(properties);
-        } catch (ElementSpawnException e) {
-            return;
-        }
-
-        actions.add(actionFactory.create(element));
-        elements.add(element);
+        elements.add(transaction.spawn(itemDisplayType, properties));
     }
 }

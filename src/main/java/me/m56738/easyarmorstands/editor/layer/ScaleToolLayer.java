@@ -5,9 +5,9 @@ import com.mojang.brigadier.arguments.DoubleArgumentType;
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.context.LayerContext;
 import me.m56738.easyarmorstands.api.editor.tool.ScaleToolSession;
-import me.m56738.easyarmorstands.api.property.TransactionFactory;
-import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.shape.ShapeColor;
+import me.m56738.easyarmorstands.api.transaction.ChangeException;
+import me.m56738.easyarmorstands.api.transaction.TransactionFactory;
 import me.m56738.easyarmorstands.editor.input.tool.ActivateInput;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.util.Cursor3D;
@@ -135,7 +135,7 @@ public class ScaleToolLayer extends ToolLayer implements ValueLayer<Double> {
     }
 
     @Override
-    public void setValue(Double value) throws ValueChangeException {
+    public void setValue(Double value) throws ChangeException {
         performChange(writer -> toolSession.setValue(writer, value));
         hasManualInput = true;
     }

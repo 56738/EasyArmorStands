@@ -1,7 +1,7 @@
 package me.m56738.easyarmorstands.message;
 
 import me.m56738.easyarmorstands.EasyArmorStandsCommon;
-import me.m56738.easyarmorstands.api.property.TransactionResult;
+import me.m56738.easyarmorstands.api.transaction.TransactionResult;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.ComponentLike;
 import net.kyori.adventure.text.event.ClickEvent;

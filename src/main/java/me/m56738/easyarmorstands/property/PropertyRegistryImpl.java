@@ -27,7 +27,7 @@ public class PropertyRegistryImpl implements PropertyRegistry {
 
     @Override
     public <T> void register(PropertyType<T> type, ValueAccessor<T> accessor) {
-        RootProperty<T> root = new RootProperty<>(element, type, accessor, propertyTypeRegistry);
+        RootProperty<T> root = new RootProperty<>(element, propertyTypeRegistry.getTree(type), accessor);
         RootProperty<?> previous = roots.get(type.key());
         for (PropertyType<?> added : root.properties().keySet()) {
             ElementProperty<?, ?> existing = properties.get(added);

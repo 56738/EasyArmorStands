@@ -7,7 +7,7 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.layer.Layer;
 import me.m56738.easyarmorstands.api.editor.layer.ResettableLayer;
-import me.m56738.easyarmorstands.api.property.ValueChangeException;
+import me.m56738.easyarmorstands.api.transaction.ChangeException;
 import me.m56738.easyarmorstands.command.CommandDefinition;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.permission.Permissions;
@@ -46,7 +46,7 @@ public class ResetCommand<S> implements CommandDefinition<S> {
         }
         try {
             resettableLayer.reset();
-        } catch (ValueChangeException e) {
+        } catch (ChangeException e) {
             source.sendMessage(Message.error(e.getReason()));
             return 0;
         }

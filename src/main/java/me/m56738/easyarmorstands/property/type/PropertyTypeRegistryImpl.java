@@ -3,6 +3,7 @@ package me.m56738.easyarmorstands.property.type;
 import me.m56738.easyarmorstands.api.property.type.PropertyType;
 import me.m56738.easyarmorstands.api.property.type.PropertyTypeDefinition;
 import me.m56738.easyarmorstands.api.property.type.PropertyTypeRegistry;
+import me.m56738.easyarmorstands.property.PropertyTree;
 import net.kyori.adventure.key.Key;
 import org.jspecify.annotations.Nullable;
 
@@ -20,6 +21,7 @@ public class PropertyTypeRegistryImpl implements PropertyTypeRegistry {
     private final Map<Key, PropertyType<?>> types = new LinkedHashMap<>();
     private final Map<PropertyType<?>, PropertyTypeDefinition<?>> definitions = new HashMap<>();
     private final Map<PropertyType<?>, List<ChildPropertyType<?, ?>>> children = new HashMap<>();
+    private final Map<PropertyType<?>, PropertyTree<?>> trees = new HashMap<>();
 
     @Override
     public <T> void register(PropertyType<T> type, PropertyTypeDefinition<T> definition) {
@@ -34,12 +36,18 @@ public class PropertyTypeRegistryImpl implements PropertyTypeRegistry {
         // Make sure that both are registered
         getDefinition(parent);
         getDefinition(child);
+        trees.clear();
         children.computeIfAbsent(parent, _ -> new ArrayList<>()).add(new ChildPropertyType<>(child, getter, setter));
     }
 
     @SuppressWarnings({"unchecked", "rawtypes"})
     public <P> List<ChildPropertyType<P, ?>> getChildren(PropertyType<P> parent) {
         return (List) Collections.unmodifiableList(children.getOrDefault(parent, List.of()));
+    }
+
+    @SuppressWarnings("unchecked")
+    public <R> PropertyTree<R> getTree(PropertyType<R> type) {
+        return (PropertyTree<R>) trees.computeIfAbsent(type, _ -> new PropertyTree<>(type, this));
     }
 
     /**
@@ -56,6 +64,7 @@ public class PropertyTypeRegistryImpl implements PropertyTypeRegistry {
         types.remove(type.key());
         definitions.remove(type);
         children.remove(type);
+        trees.clear();
     }
 
     @Override

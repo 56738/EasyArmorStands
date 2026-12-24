@@ -17,8 +17,6 @@ public interface PlatformEntity extends Entity {
 
     PlatformEntityType type();
 
-    PlatformEntity copy(Location location);
-
     int id();
 
     UUID uniqueId();

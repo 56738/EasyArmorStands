@@ -7,9 +7,9 @@ import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.context.LayerContext;
 import me.m56738.easyarmorstands.api.editor.tool.AxisRotateTool;
 import me.m56738.easyarmorstands.api.editor.tool.AxisRotateToolSession;
-import me.m56738.easyarmorstands.api.property.TransactionFactory;
-import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.shape.ShapeColor;
+import me.m56738.easyarmorstands.api.transaction.ChangeException;
+import me.m56738.easyarmorstands.api.transaction.TransactionFactory;
 import me.m56738.easyarmorstands.util.Cursor2D;
 import me.m56738.easyarmorstands.util.Util;
 import net.kyori.adventure.text.Component;
@@ -146,7 +146,7 @@ public class AxisRotateToolLayer extends ToolLayer implements ValueLayer<Double>
     }
 
     @Override
-    public void setValue(Double value) throws ValueChangeException {
+    public void setValue(Double value) throws ChangeException {
         performChange(writer -> toolSession.setValue(writer, Math.toRadians(value)));
         hasManualInput = true;
     }

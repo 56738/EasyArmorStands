@@ -1,45 +1,49 @@
 package me.m56738.easyarmorstands.history;
 
 import me.m56738.easyarmorstands.api.element.Element;
-import me.m56738.easyarmorstands.api.property.TransactionResult;
-import me.m56738.easyarmorstands.history.action.PropertyAction;
+import me.m56738.easyarmorstands.api.element.ElementReference;
+import me.m56738.easyarmorstands.api.transaction.PendingElement;
+import me.m56738.easyarmorstands.api.transaction.TransactionResult;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.property.type.PropertyTypeRegistryImpl;
 import net.kyori.adventure.text.Component;
 import org.jspecify.annotations.Nullable;
 
-import java.util.List;
-import java.util.Map;
-
 class TransactionResultImpl implements TransactionResult {
     private final PropertyTypeRegistryImpl registry;
-    private final Map<Element, List<PropertyAction.Change<?>>> changes;
+    private final TransactionRecorder recorder;
     private final @Nullable Component customDescription;
     // Created when needed, because tools commit a nested transaction every tick and ignore its result
     private @Nullable Component description;
 
-    TransactionResultImpl(PropertyTypeRegistryImpl registry, Map<Element, List<PropertyAction.Change<?>>> changes, @Nullable Component customDescription) {
+    TransactionResultImpl(PropertyTypeRegistryImpl registry, TransactionRecorder recorder, @Nullable Component customDescription) {
         this.registry = registry;
-        this.changes = changes;
+        this.recorder = recorder;
         this.customDescription = customDescription;
-    }
-
-    Map<Element, List<PropertyAction.Change<?>>> changes() {
-        return changes;
     }
 
     @Override
     public boolean hasChanges() {
-        return !changes.isEmpty();
+        return !recorder.isEmpty();
     }
 
     @Override
     public Component getDescription() {
         if (description == null) {
             description = hasChanges()
-                    ? ChangeSummary.create(registry, changes.values(), customDescription)
+                    ? ChangeSummary.create(registry, recorder.getActions(), customDescription)
                     : Message.component("easyarmorstands.change.nothing");
         }
         return description;
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public <E extends Element> E getElement(PendingElement<E> pendingElement) {
+        Element element = pendingElement instanceof ElementReference reference ? recorder.getSpawnedElement(reference) : null;
+        if (element == null) {
+            throw new IllegalArgumentException("Element was not spawned by this transaction");
+        }
+        return (E) element;
     }
 }

@@ -1,11 +1,11 @@
 package me.m56738.easyarmorstands.element;
 
 import me.m56738.easyarmorstands.EasyArmorStandsCommon;
-import me.m56738.easyarmorstands.api.element.ElementSpawnException;
+import me.m56738.easyarmorstands.api.element.ElementSpawnContext;
 import me.m56738.easyarmorstands.api.element.EntityElementType;
 import me.m56738.easyarmorstands.api.property.PropertyMap;
-import me.m56738.easyarmorstands.api.property.Transaction;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
+import me.m56738.easyarmorstands.api.transaction.ChangeException;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.permission.Permissions;
 import me.m56738.easyarmorstands.platform.PlatformTypes;
@@ -61,10 +61,11 @@ public abstract class SimpleEntityElementType<E extends PlatformEntity> implemen
     }
 
     @Override
-    public SimpleEntityElement<E> spawn(PropertyMap properties) throws ElementSpawnException {
+    public SimpleEntityElement<E> spawn(ElementSpawnContext context) throws ChangeException {
+        PropertyMap properties = context.getProperties();
         Location location = properties.get(EntityPropertyTypes.LOCATION);
         if (location == null) {
-            throw new ElementSpawnException(Message.component("easyarmorstands.error.cannot-spawn"));
+            throw new ChangeException(Message.component("easyarmorstands.error.cannot-spawn"));
         }
         SpawnedEntityConfigurator configurator = new SpawnedEntityConfigurator(properties);
         @SuppressWarnings("unchecked")
@@ -72,7 +73,7 @@ public abstract class SimpleEntityElementType<E extends PlatformEntity> implemen
         SimpleEntityElement<E> element = configurator.getElement();
         if (element == null) {
             entity.remove();
-            throw new ElementSpawnException(Message.component("easyarmorstands.error.cannot-spawn"));
+            throw new ChangeException(Message.component("easyarmorstands.error.cannot-spawn"));
         }
         entity.teleport(location);
         return element;
@@ -89,13 +90,11 @@ public abstract class SimpleEntityElementType<E extends PlatformEntity> implemen
     }
 
     private class SpawnedEntityConfigurator implements Consumer<E> {
-        private final PropertyMap properties = new PropertyMap();
+        private final PropertyMap properties;
         private @Nullable SimpleEntityElement<E> element;
 
         private SpawnedEntityConfigurator(PropertyMap properties) {
-            this.properties.putAll(properties);
-            // Ignore the location property, we spawn the entity at that location
-            this.properties.remove(EntityPropertyTypes.LOCATION);
+            this.properties = properties;
         }
 
         @Override
@@ -103,10 +102,7 @@ public abstract class SimpleEntityElementType<E extends PlatformEntity> implemen
             EntityElementKeys.setProvider(entity, SimpleEntityElementType.this.key());
             SimpleEntityElement<E> element = SimpleEntityElementType.this.getElement(entity);
             this.element = element;
-            try (Transaction transaction = eas.getTransactionFactory().beginUnchecked()) {
-                new PropertyCopier().copyProperties(transaction, element.getProperties(), properties);
-                transaction.commit();
-            }
+            PropertyCopier.initializeBeforeSpawn(element, properties);
         }
 
         public @Nullable SimpleEntityElement<E> getElement() {

@@ -72,15 +72,6 @@ public interface ModdedEntity extends PlatformEntity, ModdedPlatformHolder {
     }
 
     @Override
-    default PlatformEntity copy(Location location) {
-        PlatformEntitySnapshot snapshot = createSnapshot();
-        if (snapshot == null) {
-            throw new IllegalArgumentException();
-        }
-        return snapshot.createEntity(location);
-    }
-
-    @Override
     default int id() {
         return getNative().getId();
     }

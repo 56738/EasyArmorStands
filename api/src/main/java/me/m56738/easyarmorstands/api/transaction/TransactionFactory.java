@@ -1,4 +1,4 @@
-package me.m56738.easyarmorstands.api.property;
+package me.m56738.easyarmorstands.api.transaction;
 
 import me.m56738.easyarmorstands.platform.api.entity.Player;
 import net.kyori.adventure.text.Component;
@@ -18,20 +18,20 @@ public interface TransactionFactory {
      * Performs a change as a single transaction. If it fails, everything is reverted.
      *
      * @param player The player who is making the changes. Used for permission checks and to store the history.
-     * @throws ValueChangeException If the change threw it.
+     * @throws ChangeException If the change could not be performed.
      */
-    default TransactionResult perform(Player player, PropertyChange change) throws ValueChangeException {
+    default TransactionResult perform(Player player, Change change) throws ChangeException {
         return perform(player, change, null);
     }
 
     /**
-     * Performs a change like {@link #perform(Player, PropertyChange)}, with a custom description for the history entry.
+     * Performs a change like {@link #perform(Player, Change)}, with a custom description for the history entry.
      *
-     * @param description The description, or {@code null} to list the changed properties.
-     * @throws ValueChangeException If the change threw it.
+     * @param description The description, or {@code null} to generate one from the changes.
+     * @throws ChangeException If the change could not be performed.
      * @see Transaction#commit(Component)
      */
-    TransactionResult perform(Player player, PropertyChange change, @Nullable Component description) throws ValueChangeException;
+    TransactionResult perform(Player player, Change change, @Nullable Component description) throws ChangeException;
 
     /**
      * Performs a change as a single transaction and tells the player what was changed, or why it failed.
@@ -40,19 +40,19 @@ public interface TransactionFactory {
      * @param player The player who is making the changes. Used for permission checks and to store the history.
      * @return Whether anything was changed. False if the change failed.
      */
-    default boolean performWithFeedback(Player player, PropertyChange change) {
+    default boolean performWithFeedback(Player player, Change change) {
         return performWithFeedback(player, change, null);
     }
 
     /**
-     * Performs a change like {@link #performWithFeedback(Player, PropertyChange)}, with a custom description for the
+     * Performs a change like {@link #performWithFeedback(Player, Change)}, with a custom description for the
      * history entry and the message.
      *
-     * @param description The description, or {@code null} to list the changed properties.
+     * @param description The description, or {@code null} to generate one from the changes.
      * @return Whether anything was changed. False if the change failed.
      * @see Transaction#commit(Component)
      */
-    boolean performWithFeedback(Player player, PropertyChange change, @Nullable Component description);
+    boolean performWithFeedback(Player player, Change change, @Nullable Component description);
 
     /**
      * Starts a transaction which is not associated with a player, for example to configure an element while spawning it.

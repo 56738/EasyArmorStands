@@ -1,7 +1,7 @@
 package me.m56738.easyarmorstands.property.entity;
 
 import me.m56738.easyarmorstands.api.property.ValueAccessor;
-import me.m56738.easyarmorstands.api.property.ValueChangeException;
+import me.m56738.easyarmorstands.api.transaction.ChangeException;
 import me.m56738.easyarmorstands.platform.api.util.Location;
 import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
 import net.kyori.adventure.text.Component;
@@ -22,12 +22,12 @@ public class EntityLocationAccessor implements ValueAccessor<Location> {
     }
 
     @Override
-    public void setValue(Location value) throws ValueChangeException {
+    public void setValue(Location value) throws ChangeException {
         if (!isValid(value)) {
-            throw new ValueChangeException(Component.translatable("easyarmorstands.error.outside-world"));
+            throw new ChangeException(Component.translatable("easyarmorstands.error.outside-world"));
         }
         if (!entity.teleport(value)) {
-            throw new ValueChangeException(Component.translatable("easyarmorstands.error.cannot-move"));
+            throw new ChangeException(Component.translatable("easyarmorstands.error.cannot-move"));
         }
         entity.setFallDistance(0);
     }

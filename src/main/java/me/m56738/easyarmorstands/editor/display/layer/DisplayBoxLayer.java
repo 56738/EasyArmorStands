@@ -3,7 +3,7 @@ package me.m56738.easyarmorstands.editor.display.layer;
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.context.LayerContext;
 import me.m56738.easyarmorstands.api.editor.handle.ToolHandleSet;
-import me.m56738.easyarmorstands.api.property.TransactionFactory;
+import me.m56738.easyarmorstands.api.transaction.TransactionFactory;
 import me.m56738.easyarmorstands.editor.box.BoxResizeButtons;
 import me.m56738.easyarmorstands.editor.display.DisplayBoxEditor;
 import me.m56738.easyarmorstands.editor.input.ReturnInput;

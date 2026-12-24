@@ -5,7 +5,9 @@ import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.layer.Layer;
 import me.m56738.easyarmorstands.api.editor.tool.ToolProvider;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
-import me.m56738.easyarmorstands.api.property.Transaction;
+import me.m56738.easyarmorstands.api.transaction.ChangeException;
+import me.m56738.easyarmorstands.api.transaction.ChangeWriter;
+import me.m56738.easyarmorstands.api.transaction.Transaction;
 import me.m56738.easyarmorstands.api.util.BoundingBoxProvider;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
 import net.kyori.adventure.text.Component;
@@ -51,7 +53,12 @@ public interface Element extends BoundingBoxProvider {
      */
     boolean canDestroy(Player player);
 
-    void destroy() throws ElementDestroyException;
+    /**
+     * Destroys the element. Only called by transactions, use {@link ChangeWriter#destroy(Element)} instead.
+     *
+     * @throws ChangeException If the element could not be destroyed. It must still exist.
+     */
+    void destroy(ElementDestroyContext context) throws ChangeException;
 
     /**
      * Returns whether the player may open the menu of this element. Return {@code false} for elements which don't

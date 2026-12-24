@@ -4,45 +4,23 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import me.m56738.easyarmorstands.api.element.Element;
-import me.m56738.easyarmorstands.api.element.ElementSpawnException;
-import me.m56738.easyarmorstands.api.element.ElementType;
-import me.m56738.easyarmorstands.api.element.EntityElement;
-import me.m56738.easyarmorstands.api.property.PropertyMap;
-import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
+import me.m56738.easyarmorstands.api.transaction.ChangeException;
 import me.m56738.easyarmorstands.command.CommandDefinition;
-import me.m56738.easyarmorstands.element.ElementAccessChecker;
-import me.m56738.easyarmorstands.history.HistoryManager;
-import me.m56738.easyarmorstands.history.action.ActionFactory;
-import me.m56738.easyarmorstands.history.action.ElementCreateAction;
+import me.m56738.easyarmorstands.history.ElementState;
+import me.m56738.easyarmorstands.history.TransactionImpl;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.permission.Permissions;
-import me.m56738.easyarmorstands.platform.PlatformTypes;
-import me.m56738.easyarmorstands.platform.api.entity.Entity;
-import me.m56738.easyarmorstands.platform.api.util.Location;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
 import me.m56738.easyarmorstands.platform.command.CommandSource;
-import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
-import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
-import me.m56738.easyarmorstands.platform.reference.Reference;
 import net.kyori.adventure.text.Component;
-import org.jspecify.annotations.Nullable;
-
-import java.util.ArrayList;
-import java.util.List;
 
 public class CloneCommand<S> implements CommandDefinition<S> {
     private final CommandAdapter<S> adapter;
     private final SessionCommandHelper<S> helper;
-    private final Reference<ElementAccessChecker> accessChecker;
-    private final Reference<HistoryManager> historyManager;
-    private final Reference<ActionFactory> actionFactory;
 
-    public CloneCommand(CommandAdapter<S> adapter, SessionCommandHelper<S> helper, Reference<ElementAccessChecker> accessChecker, Reference<HistoryManager> historyManager, Reference<ActionFactory> actionFactory) {
+    public CloneCommand(CommandAdapter<S> adapter, SessionCommandHelper<S> helper) {
         this.adapter = adapter;
         this.helper = helper;
-        this.accessChecker = accessChecker;
-        this.historyManager = historyManager;
-        this.actionFactory = actionFactory;
     }
 
     @Override
@@ -59,55 +37,23 @@ public class CloneCommand<S> implements CommandDefinition<S> {
 
     private int run(CommandContext<S> context) throws CommandSyntaxException {
         CommandSource source = adapter.getSource(context);
-        PlatformPlayer player = adapter.requireExecutorPlayer(source);
         ElementSelection selection = helper.selection(source);
-        ElementAccessChecker accessChecker = adapter.require(this.accessChecker);
-        ActionFactory actionFactory = adapter.require(this.actionFactory);
-
-        List<Element> clones = new ArrayList<>();
-        Component error = null;
-        for (Element element : selection.elements()) {
-            ElementType type = element.getType();
-            PropertyMap properties = new PropertyMap(element.getProperties());
-            Element clone;
-            try {
-                accessChecker.checkSpawn(player, type, properties);
-                Location location = properties.get(EntityPropertyTypes.LOCATION);
-                if (location != null && element instanceof EntityElement<?> entityElement && player.hasPermission(Permissions.COPY_ENTITY)) {
-                    clone = cloneEntity(entityElement, location);
-                } else {
-                    clone = type.spawn(properties);
-                }
-            } catch (ElementSpawnException e) {
-                error = e.getReason();
-                continue;
+        try (TransactionImpl transaction = helper.transaction(source)) {
+            for (Element element : selection.elements()) {
+                transaction.create(ElementState.capture(element));
             }
-            if (clone != null) {
-                clones.add(clone);
-            }
+            transaction.commit();
+        } catch (ChangeException e) {
+            source.sendMessage(Message.error(e.getReason()));
+            return 0;
         }
 
-        int count = clones.size();
-        if (count == 0) {
-            source.sendMessage(Message.error(error != null ? error : Message.component("easyarmorstands.error.cannot-clone")));
-            return 0;
-        } else if (count == 1) {
+        int count = selection.elements().size();
+        if (count == 1) {
             source.sendMessage(Message.success("easyarmorstands.success.entity-cloned"));
         } else {
             source.sendMessage(Message.success("easyarmorstands.success.entity-cloned.multiple", Component.text(count)));
         }
-
-        List<ElementCreateAction> actions = new ArrayList<>();
-        for (Element clone : clones) {
-            actions.add(actionFactory.create(clone));
-        }
-        adapter.require(historyManager).getHistory(player).push(actions);
         return count;
-    }
-
-    private <E extends Entity> @Nullable EntityElement<E> cloneEntity(EntityElement<E> element, Location location) {
-        PlatformEntity entity = PlatformTypes.internal(element.getEntity());
-        E copy = element.getType().getEntityClass().cast(entity.copy(location));
-        return element.getType().getElement(copy);
     }
 }
