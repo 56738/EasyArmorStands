@@ -23,8 +23,10 @@ public class DisplayElementType<E extends PlatformDisplay> extends SimpleEntityE
     @Override
     public void applyDefaultProperties(PropertyMap properties) {
         super.applyDefaultProperties(properties);
-        Location location = properties.get(EntityPropertyTypes.LOCATION).getValue().withYaw(0).withPitch(0);
-        properties.put(EntityPropertyTypes.LOCATION, location);
+        Location location = properties.get(EntityPropertyTypes.LOCATION);
+        if (location != null) {
+            properties.put(EntityPropertyTypes.LOCATION, location.withYaw(0).withPitch(0));
+        }
         properties.put(DisplayPropertyTypes.INTERPOLATION_DURATION, 3);
         properties.put(DisplayPropertyTypes.TELEPORT_DURATION, 3);
         if (EntityTypeKeys.BLOCK_DISPLAY.equals(getEntityType().key()) && eas.getConfiguration().editor.centeredPivot) {

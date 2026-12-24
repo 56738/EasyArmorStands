@@ -25,8 +25,7 @@ import me.m56738.easyarmorstands.api.EasyArmorStands;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.ElementSpawnException;
 import me.m56738.easyarmorstands.api.element.ElementType;
-import me.m56738.easyarmorstands.api.property.Property;
-import me.m56738.easyarmorstands.api.property.PropertyContainer;
+import me.m56738.easyarmorstands.api.property.PropertyMap;
 import me.m56738.easyarmorstands.api.property.type.BlockDisplayPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.DisplayPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
@@ -83,13 +82,11 @@ public class HologramElementType implements ElementType {
     }
 
     @Override
-    public Element spawn(PropertyContainer properties) throws ElementSpawnException {
-        Property<HologramData> property = properties.getOrNull(HologramPropertyTypes.DATA);
-        if (property == null) {
+    public Element spawn(PropertyMap properties) throws ElementSpawnException {
+        HologramData data = properties.get(HologramPropertyTypes.DATA);
+        if (data == null) {
             throw new ElementSpawnException(Component.translatable("easyarmorstands.error.cannot-spawn"));
         }
-
-        HologramData data = property.getValue();
 
         if (manager.getHologram(data.getName()).isPresent()) {
             throw new ElementSpawnException(Component.translatable("easyarmorstands.error.cannot-spawn"));

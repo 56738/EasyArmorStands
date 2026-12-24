@@ -2,7 +2,6 @@ package me.m56738.easyarmorstands.history.action;
 
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.ReferenceFactory;
-import me.m56738.easyarmorstands.api.property.PropertyContainerFactory;
 import me.m56738.easyarmorstands.element.ElementAccessChecker;
 import me.m56738.easyarmorstands.history.HistoryManager;
 import me.m56738.easyarmorstands.message.Message;
@@ -10,8 +9,8 @@ import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import net.kyori.adventure.text.Component;
 
 public class ElementDestroyAction extends ElementPresenceAction {
-    ElementDestroyAction(ReferenceFactory referenceFactory, HistoryManager historyManager, ElementAccessChecker accessChecker, PropertyContainerFactory propertyContainerFactory, Element element) {
-        super(referenceFactory, historyManager, accessChecker, propertyContainerFactory, element);
+    ElementDestroyAction(ReferenceFactory referenceFactory, HistoryManager historyManager, ElementAccessChecker accessChecker, Element element) {
+        super(referenceFactory, historyManager, accessChecker, element);
     }
 
     @Override

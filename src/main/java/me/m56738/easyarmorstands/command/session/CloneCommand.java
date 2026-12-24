@@ -7,7 +7,8 @@ import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.ElementSpawnException;
 import me.m56738.easyarmorstands.api.element.ElementType;
 import me.m56738.easyarmorstands.api.element.EntityElement;
-import me.m56738.easyarmorstands.api.property.PropertyContainer;
+import me.m56738.easyarmorstands.api.property.PropertyMap;
+import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
 import me.m56738.easyarmorstands.command.CommandDefinition;
 import me.m56738.easyarmorstands.element.ElementAccessChecker;
 import me.m56738.easyarmorstands.history.HistoryManager;
@@ -17,6 +18,7 @@ import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.permission.Permissions;
 import me.m56738.easyarmorstands.platform.PlatformTypes;
 import me.m56738.easyarmorstands.platform.api.entity.Entity;
+import me.m56738.easyarmorstands.platform.api.util.Location;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
 import me.m56738.easyarmorstands.platform.command.CommandSource;
 import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
@@ -66,12 +68,13 @@ public class CloneCommand<S> implements CommandDefinition<S> {
         Component error = null;
         for (Element element : selection.elements()) {
             ElementType type = element.getType();
-            PropertyContainer properties = element.getProperties();
+            PropertyMap properties = new PropertyMap(element.getProperties());
             Element clone;
             try {
                 accessChecker.checkSpawn(player, type, properties);
-                if (element instanceof EntityElement<?> entityElement && player.hasPermission(Permissions.COPY_ENTITY)) {
-                    clone = cloneEntity(entityElement);
+                Location location = properties.get(EntityPropertyTypes.LOCATION);
+                if (location != null && element instanceof EntityElement<?> entityElement && player.hasPermission(Permissions.COPY_ENTITY)) {
+                    clone = cloneEntity(entityElement, location);
                 } else {
                     clone = type.spawn(properties);
                 }
@@ -105,9 +108,9 @@ public class CloneCommand<S> implements CommandDefinition<S> {
         return count;
     }
 
-    private <E extends Entity> @Nullable EntityElement<E> cloneEntity(EntityElement<E> element) {
+    private <E extends Entity> @Nullable EntityElement<E> cloneEntity(EntityElement<E> element, Location location) {
         PlatformEntity entity = PlatformTypes.internal(element.getEntity());
-        E copy = element.getType().getEntityClass().cast(entity.copy(entity.location()));
+        E copy = element.getType().getEntityClass().cast(entity.copy(location));
         return element.getType().getElement(copy);
     }
 }

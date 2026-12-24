@@ -7,6 +7,7 @@ import me.m56738.easyarmorstands.api.element.ElementType;
 import me.m56738.easyarmorstands.api.menu.MenuBuilder;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
+import me.m56738.easyarmorstands.api.property.PropertyMap;
 import me.m56738.easyarmorstands.event.EventCancelledException;
 import me.m56738.easyarmorstands.event.EventDispatcher;
 import me.m56738.easyarmorstands.neoforge.api.event.EntityElementInitializeEvent;
@@ -28,7 +29,7 @@ import static me.m56738.easyarmorstands.platform.modded.entity.ModdedPlayer.toNa
 
 public class NeoForgeEventDispatcher implements EventDispatcher {
     @Override
-    public void dispatchSpawnElement(PlatformPlayer player, ElementType type, PropertyContainer properties) throws EventCancelledException {
+    public void dispatchSpawnElement(PlatformPlayer player, ElementType type, PropertyMap properties) throws EventCancelledException {
         PlayerSpawnElementEvent event = new PlayerSpawnElementEvent(toNative(player), type, properties);
         if (NeoForge.EVENT_BUS.post(event).isCanceled()) {
             throw new EventCancelledException(event.getCancelReason());

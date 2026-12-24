@@ -2,8 +2,10 @@ package me.m56738.easyarmorstands.util;
 
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
+import me.m56738.easyarmorstands.api.property.PropertyMap;
 import me.m56738.easyarmorstands.api.property.PropertyWriter;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
+import me.m56738.easyarmorstands.api.property.type.PropertyType;
 
 public class PropertyCopier {
     private int successCount;
@@ -17,10 +19,10 @@ public class PropertyCopier {
         return failureCount;
     }
 
-    public void copyProperties(PropertyWriter writer, PropertyContainer destination, PropertyContainer source) {
-        source.forEach(p -> {
+    public void copyProperties(PropertyWriter writer, PropertyContainer destination, PropertyMap source) {
+        for (PropertyType<?> type : source.getTypes()) {
             try {
-                if (copyProperty(writer, destination, p)) {
+                if (copyProperty(writer, destination, source, type)) {
                     successCount++;
                 } else {
                     failureCount++;
@@ -28,13 +30,14 @@ public class PropertyCopier {
             } catch (ValueChangeException e) {
                 failureCount++;
             }
-        });
+        }
     }
 
-    private <T> boolean copyProperty(PropertyWriter writer, PropertyContainer destination, Property<T> source) throws ValueChangeException {
-        Property<T> property = destination.getOrNull(source.getType());
-        if (property != null) {
-            writer.set(property, source.getValue());
+    private <T> boolean copyProperty(PropertyWriter writer, PropertyContainer destination, PropertyMap source, PropertyType<T> type) throws ValueChangeException {
+        Property<T> property = destination.getOrNull(type);
+        T value = source.get(type);
+        if (property != null && value != null) {
+            writer.set(property, value);
             return true;
         }
         return false;

@@ -46,7 +46,7 @@ public class CopyCommand<S> implements CommandDefinition<S> {
         Element element = helper.element(source);
         Clipboard clipboard = adapter.require(clipboardManager).getClipboard(player);
         element.getProperties().forEach(property -> {
-            if (clipboard.canCopy(property)) {
+            if (clipboard.canCopy(property.getType())) {
                 copyProperty(clipboard, property);
             }
         });

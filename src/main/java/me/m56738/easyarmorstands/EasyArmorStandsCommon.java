@@ -211,7 +211,7 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
         builder.register(new AlignCommand<>(adapter, helper));
         builder.register(new RegisterCommand<>(adapter, holder.map(EasyArmorStandsCommon::getEntityElementResolver)));
         builder.register(new UnregisterCommand<>(adapter, holder.map(EasyArmorStandsCommon::getEntityElementResolver)));
-        builder.register(new ClipboardCommand<>(adapter, holder.map(EasyArmorStandsCommon::clipboardManager)));
+        builder.register(new ClipboardCommand<>(adapter, holder.map(EasyArmorStandsCommon::clipboardManager), holder.map(EasyArmorStandsCommon::getPropertyTypeRegistry)));
         builder.register(new HistoryCommand<>(adapter, holder.map(EasyArmorStandsCommon::historyManager)));
         builder.register(new UndoCommand<>(adapter, holder.map(EasyArmorStandsCommon::historyManager)));
         builder.register(new RedoCommand<>(adapter, holder.map(EasyArmorStandsCommon::historyManager)));
@@ -335,7 +335,7 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
         sessionManager.set(new SessionManagerImpl(eventDispatcher(), sessionToolProvider(), this));
         elementAccessChecker.set(new ElementAccessChecker(eventDispatcher()));
         propertyContainerFactory.set(new PropertyContainerFactoryImpl(this));
-        historyManager.set(new HistoryManager(getReferenceFactory(), elementAccessChecker.get(), eventDispatcher(), propertyContainerFactory.get(), transactionFactory));
+        historyManager.set(new HistoryManager(getReferenceFactory(), elementAccessChecker.get(), eventDispatcher(), transactionFactory));
         clipboardManager.set(new ClipboardManager(this));
         entityElementResolver.set(new EntityElementResolverImpl(shapeProviderFactory(), entityElementProviderRegistry.get()));
     }

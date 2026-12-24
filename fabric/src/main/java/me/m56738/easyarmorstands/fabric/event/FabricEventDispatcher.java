@@ -7,6 +7,7 @@ import me.m56738.easyarmorstands.api.element.ElementType;
 import me.m56738.easyarmorstands.api.menu.MenuBuilder;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
+import me.m56738.easyarmorstands.api.property.PropertyMap;
 import me.m56738.easyarmorstands.event.EventCancelledException;
 import me.m56738.easyarmorstands.event.EventDispatcher;
 import me.m56738.easyarmorstands.fabric.api.event.EasyArmorStandsEvents;
@@ -18,7 +19,7 @@ import static me.m56738.easyarmorstands.platform.modded.entity.ModdedPlayer.toNa
 
 public class FabricEventDispatcher implements EventDispatcher {
     @Override
-    public void dispatchSpawnElement(PlatformPlayer player, ElementType type, PropertyContainer properties) throws EventCancelledException {
+    public void dispatchSpawnElement(PlatformPlayer player, ElementType type, PropertyMap properties) throws EventCancelledException {
         EventResult result = EasyArmorStandsEvents.SPAWN_ELEMENT.invoker().onSpawnElement(toNative(player), type, properties);
         if (result.isDenied()) {
             throw new EventCancelledException(result.getReason());

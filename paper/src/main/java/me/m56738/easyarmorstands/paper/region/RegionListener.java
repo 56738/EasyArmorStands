@@ -77,7 +77,11 @@ public class RegionListener implements Listener {
         if (canBypass(event.getPlayer())) {
             return;
         }
-        RegionCheckResult result = check(event.getPlayer(), event.getProperties().get(EntityPropertyTypes.LOCATION).getValue());
+        Location location = event.getProperties().get(EntityPropertyTypes.LOCATION);
+        if (location == null) {
+            return;
+        }
+        RegionCheckResult result = check(event.getPlayer(), location);
         if (result.isAllowed()) {
             return;
         }

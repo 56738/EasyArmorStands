@@ -7,10 +7,11 @@ import me.m56738.easyarmorstands.api.element.ElementType;
 import me.m56738.easyarmorstands.api.menu.MenuBuilder;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
+import me.m56738.easyarmorstands.api.property.PropertyMap;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 
 public interface EventDispatcher {
-    void dispatchSpawnElement(PlatformPlayer player, ElementType type, PropertyContainer properties) throws EventCancelledException;
+    void dispatchSpawnElement(PlatformPlayer player, ElementType type, PropertyMap properties) throws EventCancelledException;
 
     void dispatchDestroyElement(PlatformPlayer player, Element element) throws EventCancelledException;
 

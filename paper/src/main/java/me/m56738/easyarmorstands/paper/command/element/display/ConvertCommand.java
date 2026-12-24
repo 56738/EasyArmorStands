@@ -13,7 +13,6 @@ import me.m56738.easyarmorstands.api.element.ElementSelectException;
 import me.m56738.easyarmorstands.api.element.ElementSpawnException;
 import me.m56738.easyarmorstands.api.element.ElementType;
 import me.m56738.easyarmorstands.api.element.ElementTypeRegistry;
-import me.m56738.easyarmorstands.api.property.PropertyContainerFactory;
 import me.m56738.easyarmorstands.api.property.PropertyMap;
 import me.m56738.easyarmorstands.api.property.type.DisplayPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
@@ -65,16 +64,14 @@ public class ConvertCommand implements CommandDefinition<CommandSourceStack> {
     private final Reference<HistoryManager> historyManager;
     private final Reference<ActionFactory> actionFactory;
     private final Reference<ElementTypeRegistry> elementTypeRegistry;
-    private final Reference<PropertyContainerFactory> propertyContainerFactory;
 
-    public ConvertCommand(CommandAdapter<CommandSourceStack> adapter, SessionCommandHelper<CommandSourceStack> helper, Reference<ElementAccessChecker> accessChecker, Reference<HistoryManager> historyManager, Reference<ActionFactory> actionFactory, Reference<ElementTypeRegistry> elementTypeRegistry, Reference<PropertyContainerFactory> propertyContainerFactory) {
+    public ConvertCommand(CommandAdapter<CommandSourceStack> adapter, SessionCommandHelper<CommandSourceStack> helper, Reference<ElementAccessChecker> accessChecker, Reference<HistoryManager> historyManager, Reference<ActionFactory> actionFactory, Reference<ElementTypeRegistry> elementTypeRegistry) {
         this.adapter = adapter;
         this.helper = helper;
         this.accessChecker = accessChecker;
         this.historyManager = historyManager;
         this.actionFactory = actionFactory;
         this.elementTypeRegistry = elementTypeRegistry;
-        this.propertyContainerFactory = propertyContainerFactory;
     }
 
     @Override
@@ -96,7 +93,6 @@ public class ConvertCommand implements CommandDefinition<CommandSourceStack> {
         ElementSelection selection = helper.selection(source);
         ElementAccessChecker accessChecker = adapter.require(this.accessChecker);
         ActionFactory actionFactory = adapter.require(this.actionFactory);
-        PropertyContainerFactory propertyContainerFactory = adapter.require(this.propertyContainerFactory);
         ElementType itemDisplayType = adapter.require(elementTypeRegistry).get(EntityTypeKeys.ITEM_DISPLAY);
 
         List<Element> createdElements = new ArrayList<>();
@@ -137,9 +133,9 @@ public class ConvertCommand implements CommandDefinition<CommandSourceStack> {
             leftMatrix.rotateX(org.joml.Math.PI / 2);
 
             List<Action> actions = new ArrayList<>();
-            convert(actionFactory, accessChecker, propertyContainerFactory, player, entity, equipment.getHelmet(), ArmorStandPart.HEAD, ItemDisplay.ItemDisplayTransform.HEAD, headMatrix, actions, createdElements, itemDisplayType);
-            convert(actionFactory, accessChecker, propertyContainerFactory, player, entity, equipment.getItemInMainHand(), ArmorStandPart.RIGHT_ARM, ItemDisplay.ItemDisplayTransform.THIRDPERSON_RIGHTHAND, rightMatrix, actions, createdElements, itemDisplayType);
-            convert(actionFactory, accessChecker, propertyContainerFactory, player, entity, equipment.getItemInOffHand(), ArmorStandPart.LEFT_ARM, ItemDisplay.ItemDisplayTransform.THIRDPERSON_LEFTHAND, leftMatrix, actions, createdElements, itemDisplayType);
+            convert(actionFactory, accessChecker, player, entity, equipment.getHelmet(), ArmorStandPart.HEAD, ItemDisplay.ItemDisplayTransform.HEAD, headMatrix, actions, createdElements, itemDisplayType);
+            convert(actionFactory, accessChecker, player, entity, equipment.getItemInMainHand(), ArmorStandPart.RIGHT_ARM, ItemDisplay.ItemDisplayTransform.THIRDPERSON_RIGHTHAND, rightMatrix, actions, createdElements, itemDisplayType);
+            convert(actionFactory, accessChecker, player, entity, equipment.getItemInOffHand(), ArmorStandPart.LEFT_ARM, ItemDisplay.ItemDisplayTransform.THIRDPERSON_LEFTHAND, leftMatrix, actions, createdElements, itemDisplayType);
             if (!actions.isEmpty()) {
                 actions.add(actionFactory.destroy(element));
                 entity.remove();
@@ -185,7 +181,7 @@ public class ConvertCommand implements CommandDefinition<CommandSourceStack> {
         return item != null && item.getItemMeta() instanceof SkullMeta;
     }
 
-    private void convert(ActionFactory actionFactory, ElementAccessChecker accessChecker, PropertyContainerFactory propertyContainerFactory, PlatformPlayer player, ArmorStand entity, @Nullable ItemStack item, ArmorStandPart part, ItemDisplay.ItemDisplayTransform itemTransform, Matrix4dc matrix, List<Action> actions, List<Element> elements, ElementType itemDisplayType) {
+    private void convert(ActionFactory actionFactory, ElementAccessChecker accessChecker, PlatformPlayer player, ArmorStand entity, @Nullable ItemStack item, ArmorStandPart part, ItemDisplay.ItemDisplayTransform itemTransform, Matrix4dc matrix, List<Action> actions, List<Element> elements, ElementType itemDisplayType) {
         if (item == null || item.getType().isAir()) {
             return;
         }
@@ -204,7 +200,7 @@ public class ConvertCommand implements CommandDefinition<CommandSourceStack> {
         location.setYaw(0);
         location.setPitch(0);
 
-        PropertyMap properties = propertyContainerFactory.createMap();
+        PropertyMap properties = new PropertyMap();
         properties.put(EntityPropertyTypes.LOCATION, PaperAdapter.fromNative(location));
         properties.put(ItemDisplayPropertyTypes.ITEM, PaperItemStack.fromNative(item));
         properties.put(ItemDisplayPropertyTypes.TRANSFORM, PaperAdapter.fromNative(itemTransform));

@@ -28,12 +28,11 @@ public class Bootstrap implements PluginBootstrap {
             PaperCommandRegistrar registrar = new PaperCommandRegistrar(event.registrar());
             PaperCommandAdapter mapper = new PaperCommandAdapter();
             EasyArmorStandsCommon.registerCommands(registrar, mapper, holder,
-                    (builder, resolver) -> builder.register(new ConvertCommand(mapper, resolver,
+                    (builder, helper) -> builder.register(new ConvertCommand(mapper, helper,
                             holder.map(EasyArmorStandsCommon::elementAccessChecker),
                             holder.map(EasyArmorStandsCommon::historyManager),
                             holder.map(EasyArmorStandsCommon::actionFactory),
-                            holder.map(EasyArmorStandsCommon::getElementTypeRegistry),
-                            holder.map(EasyArmorStandsCommon::getPropertyContainerFactory))));
+                            holder.map(EasyArmorStandsCommon::getElementTypeRegistry))));
         });
 
         result = new BootstrapResult(holder, translationManager);

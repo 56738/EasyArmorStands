@@ -25,7 +25,7 @@ public class ElementSpawnRequestImpl implements ElementSpawnRequest {
     public ElementSpawnRequestImpl(EasyArmorStandsCommon eas, ElementType type) {
         this.eas = eas;
         this.type = type;
-        this.properties = eas.getPropertyContainerFactory().createMap();
+        this.properties = new PropertyMap();
     }
 
     @Override
@@ -50,7 +50,7 @@ public class ElementSpawnRequestImpl implements ElementSpawnRequest {
 
     @Override
     public Element spawn() throws ElementSpawnException {
-        PropertyMap properties = eas.getPropertyContainerFactory().createMap();
+        PropertyMap properties = new PropertyMap();
         if (player != null) {
             Location originLocation;
             if (type.isSpawnedAtEyeHeight()) {

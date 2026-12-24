@@ -1,7 +1,7 @@
 package me.m56738.easyarmorstands.paper.api.event;
 
 import me.m56738.easyarmorstands.api.element.ElementType;
-import me.m56738.easyarmorstands.api.property.PropertyContainer;
+import me.m56738.easyarmorstands.api.property.PropertyMap;
 import net.kyori.adventure.text.Component;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Cancellable;
@@ -12,11 +12,11 @@ import org.jspecify.annotations.Nullable;
 public class PlayerSpawnElementEvent extends PlayerEvent implements Cancellable {
     private static final HandlerList handlerList = new HandlerList();
     private final ElementType type;
-    private final PropertyContainer properties;
+    private final PropertyMap properties;
     private boolean cancelled;
     private @Nullable Component cancelReason;
 
-    public PlayerSpawnElementEvent(Player player, ElementType type, PropertyContainer properties) {
+    public PlayerSpawnElementEvent(Player player, ElementType type, PropertyMap properties) {
         super(player);
         this.type = type;
         this.properties = properties;
@@ -35,7 +35,10 @@ public class PlayerSpawnElementEvent extends PlayerEvent implements Cancellable 
         return type;
     }
 
-    public PropertyContainer getProperties() {
+    /**
+     * Returns the properties which will be applied to the element. Can be modified.
+     */
+    public PropertyMap getProperties() {
         return properties;
     }
 

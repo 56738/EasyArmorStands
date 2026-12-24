@@ -7,6 +7,7 @@ import me.m56738.easyarmorstands.api.element.ElementType;
 import me.m56738.easyarmorstands.api.menu.MenuBuilder;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
+import me.m56738.easyarmorstands.api.property.PropertyMap;
 import net.fabricmc.fabric.api.event.Event;
 import net.fabricmc.fabric.api.event.EventFactory;
 import net.minecraft.server.level.ServerPlayer;
@@ -117,7 +118,10 @@ public final class EasyArmorStandsEvents {
             });
 
     public interface SpawnElement {
-        EventResult onSpawnElement(ServerPlayer player, ElementType type, PropertyContainer properties);
+        /**
+         * @param properties The properties which will be applied to the element. Can be modified.
+         */
+        EventResult onSpawnElement(ServerPlayer player, ElementType type, PropertyMap properties);
     }
 
     public interface DestroyElement {

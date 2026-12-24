@@ -7,6 +7,7 @@ import me.m56738.easyarmorstands.api.element.ElementType;
 import me.m56738.easyarmorstands.api.menu.MenuBuilder;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
+import me.m56738.easyarmorstands.api.property.PropertyMap;
 import me.m56738.easyarmorstands.event.EventCancelledException;
 import me.m56738.easyarmorstands.event.EventDispatcher;
 import me.m56738.easyarmorstands.paper.api.event.EntityElementInitializeEvent;
@@ -27,7 +28,7 @@ import org.bukkit.Bukkit;
 
 public class PaperEventDispatcher implements EventDispatcher {
     @Override
-    public void dispatchSpawnElement(PlatformPlayer player, ElementType type, PropertyContainer properties) throws EventCancelledException {
+    public void dispatchSpawnElement(PlatformPlayer player, ElementType type, PropertyMap properties) throws EventCancelledException {
         PlayerSpawnElementEvent event = new PlayerSpawnElementEvent(PaperPlayer.toNative(player), type, properties);
         Bukkit.getPluginManager().callEvent(event);
         if (event.isCancelled()) {

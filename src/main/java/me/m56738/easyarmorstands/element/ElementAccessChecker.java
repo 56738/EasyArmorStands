@@ -6,7 +6,7 @@ import me.m56738.easyarmorstands.api.element.ElementSelectException;
 import me.m56738.easyarmorstands.api.element.ElementSpawnException;
 import me.m56738.easyarmorstands.api.element.ElementType;
 import me.m56738.easyarmorstands.api.property.Property;
-import me.m56738.easyarmorstands.api.property.PropertyContainer;
+import me.m56738.easyarmorstands.api.property.PropertyMap;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.event.EventCancelledException;
 import me.m56738.easyarmorstands.event.EventDispatcher;
@@ -27,7 +27,7 @@ public class ElementAccessChecker {
         return Objects.requireNonNullElseGet(e.getReason(), () -> Message.component(fallbackKey));
     }
 
-    public void checkSpawn(PlatformPlayer player, ElementType type, PropertyContainer properties) throws ElementSpawnException {
+    public void checkSpawn(PlatformPlayer player, ElementType type, PropertyMap properties) throws ElementSpawnException {
         if (!type.canSpawn(player)) {
             throw new ElementSpawnException(Message.component("easyarmorstands.error.cannot-spawn"));
         }

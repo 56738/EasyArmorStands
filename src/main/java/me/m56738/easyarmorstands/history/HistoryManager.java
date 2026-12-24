@@ -1,7 +1,6 @@
 package me.m56738.easyarmorstands.history;
 
 import me.m56738.easyarmorstands.api.element.ReferenceFactory;
-import me.m56738.easyarmorstands.api.property.PropertyContainerFactory;
 import me.m56738.easyarmorstands.api.property.TransactionFactory;
 import me.m56738.easyarmorstands.element.ElementAccessChecker;
 import me.m56738.easyarmorstands.event.EventDispatcher;
@@ -16,8 +15,8 @@ public class HistoryManager {
     private final ActionFactory actionFactory;
     private final Map<UUID, History> history = new HashMap<>();
 
-    public HistoryManager(ReferenceFactory referenceFactory, ElementAccessChecker accessChecker, EventDispatcher eventDispatcher, PropertyContainerFactory propertyContainerFactory, TransactionFactory transactionFactory) {
-        this.actionFactory = new ActionFactory(referenceFactory, this, accessChecker, eventDispatcher, propertyContainerFactory, transactionFactory);
+    public HistoryManager(ReferenceFactory referenceFactory, ElementAccessChecker accessChecker, EventDispatcher eventDispatcher, TransactionFactory transactionFactory) {
+        this.actionFactory = new ActionFactory(referenceFactory, this, accessChecker, eventDispatcher, transactionFactory);
     }
 
     public ActionFactory getActionFactory() {

@@ -9,7 +9,6 @@ import me.m56738.easyarmorstands.api.element.EntityElement;
 import me.m56738.easyarmorstands.api.element.EntityElementReference;
 import me.m56738.easyarmorstands.api.element.EntityElementType;
 import me.m56738.easyarmorstands.api.element.ReferenceFactory;
-import me.m56738.easyarmorstands.api.property.PropertyContainerFactory;
 import me.m56738.easyarmorstands.api.property.PropertyMap;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
 import me.m56738.easyarmorstands.element.ElementAccessChecker;
@@ -18,6 +17,7 @@ import me.m56738.easyarmorstands.history.HistoryManager;
 import me.m56738.easyarmorstands.permission.Permissions;
 import me.m56738.easyarmorstands.platform.PlatformTypes;
 import me.m56738.easyarmorstands.platform.api.entity.Entity;
+import me.m56738.easyarmorstands.platform.api.util.Location;
 import me.m56738.easyarmorstands.platform.entity.PlatformEntitySnapshot;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import org.jspecify.annotations.Nullable;
@@ -32,12 +32,11 @@ abstract class ElementPresenceAction implements Action {
     private final @Nullable PlatformEntitySnapshot snapshot;
     private ElementReference reference;
 
-    ElementPresenceAction(ReferenceFactory referenceFactory, HistoryManager historyManager, ElementAccessChecker accessChecker, PropertyContainerFactory propertyContainerFactory, Element element) {
+    ElementPresenceAction(ReferenceFactory referenceFactory, HistoryManager historyManager, ElementAccessChecker accessChecker, Element element) {
         this.referenceFactory = referenceFactory;
         this.historyManager = historyManager;
         this.accessChecker = accessChecker;
-        this.properties = propertyContainerFactory.createMap();
-        this.properties.putAll(element.getProperties());
+        this.properties = new PropertyMap(element.getProperties());
         this.snapshot = getSnapshot(element);
         this.reference = element.getReference(referenceFactory);
     }
@@ -52,6 +51,9 @@ abstract class ElementPresenceAction implements Action {
 
     protected boolean create(PlatformPlayer player) {
         ElementType type = reference.getType();
+        // Listeners may modify the properties
+        PropertyMap properties = new PropertyMap();
+        properties.putAll(this.properties);
         try {
             accessChecker.checkSpawn(player, type, properties);
         } catch (ElementSpawnException e) {
@@ -60,7 +62,7 @@ abstract class ElementPresenceAction implements Action {
 
         Element element = null;
         if (type instanceof EntityElementType<?> entityElementType && player.hasPermission(Permissions.COPY_ENTITY)) {
-            element = createEntity(entityElementType);
+            element = createEntity(entityElementType, properties.get(EntityPropertyTypes.LOCATION));
         }
         if (element == null) {
             try {
@@ -95,11 +97,11 @@ abstract class ElementPresenceAction implements Action {
         return true;
     }
 
-    private <E extends Entity> @Nullable Element createEntity(EntityElementType<E> type) {
-        if (snapshot == null) {
+    private <E extends Entity> @Nullable Element createEntity(EntityElementType<E> type, @Nullable Location location) {
+        if (snapshot == null || location == null) {
             return null;
         }
-        E entity = type.getEntityClass().cast(snapshot.createEntity(properties.get(EntityPropertyTypes.LOCATION).getValue()));
+        E entity = type.getEntityClass().cast(snapshot.createEntity(location));
         return type.getElement(entity);
     }
 
