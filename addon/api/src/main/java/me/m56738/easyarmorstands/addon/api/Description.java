@@ -1,4 +1,4 @@
-package me.m56738.easyarmorstands.permission;
+package me.m56738.easyarmorstands.addon.api;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
@@ -7,6 +7,6 @@ import java.lang.annotation.Target;
 
 @Target(ElementType.FIELD)
 @Retention(RetentionPolicy.RUNTIME)
-@interface Description {
+public @interface Description {
     String value();
 }

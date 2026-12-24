@@ -5,34 +5,24 @@ import me.m56738.easyarmorstands.api.property.PendingChange;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.PropertyType;
+import me.m56738.easyarmorstands.api.property.type.PropertyTypeDefinition;
 import me.m56738.easyarmorstands.element.ElementAccessChecker;
-import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.platform.PlatformTypes;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
-import org.jspecify.annotations.Nullable;
 
 class PermissionCheckedPropertyWrapper<T> implements Property<T> {
     private final Property<T> property;
+    private final PropertyTypeDefinition<T> definition;
     private final Element element;
     private final Player player;
     private final ElementAccessChecker accessChecker;
-    private @Nullable Boolean hasPermissionCache;
 
-    PermissionCheckedPropertyWrapper(Property<T> property, Element element, Player player, ElementAccessChecker accessChecker) {
+    PermissionCheckedPropertyWrapper(Property<T> property, PropertyTypeDefinition<T> definition, Element element, Player player, ElementAccessChecker accessChecker) {
         this.property = property;
+        this.definition = definition;
         this.element = element;
         this.player = player;
         this.accessChecker = accessChecker;
-    }
-
-    private boolean hasPermission() {
-        if (hasPermissionCache != null) {
-            return hasPermissionCache;
-        }
-
-        boolean result = accessChecker.hasPropertyPermission(PlatformTypes.internal(player), property.getType());
-        hasPermissionCache = result;
-        return result;
     }
 
     @Override
@@ -46,10 +36,7 @@ class PermissionCheckedPropertyWrapper<T> implements Property<T> {
     }
 
     private void checkAllowed(T value) throws ValueChangeException {
-        if (!hasPermission()) {
-            throw new ValueChangeException(Message.component("easyarmorstands.error.cannot-change"));
-        }
-        accessChecker.checkChangeProperty(PlatformTypes.internal(player), element, property, value);
+        accessChecker.checkChangeProperty(PlatformTypes.internal(player), element, property, definition, value);
     }
 
     @Override
@@ -65,7 +52,7 @@ class PermissionCheckedPropertyWrapper<T> implements Property<T> {
     }
 
     @Override
-    public boolean canChange(Player player) {
-        return hasPermission();
+    public boolean canChange() {
+        return definition.canChange(player);
     }
 }

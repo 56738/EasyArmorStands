@@ -11,6 +11,7 @@ import me.m56738.easyarmorstands.api.property.type.DisplayPropertyTypes;
 import me.m56738.easyarmorstands.command.CommandDefinition;
 import me.m56738.easyarmorstands.command.selection.SelectionResolver;
 import me.m56738.easyarmorstands.message.Message;
+import me.m56738.easyarmorstands.permission.PropertyPermissions;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
 import me.m56738.easyarmorstands.platform.command.CommandSource;
 import me.m56738.easyarmorstands.platform.reference.Reference;
@@ -31,7 +32,7 @@ public class ViewRangeCommand<S> implements CommandDefinition<S> {
     @Override
     public LiteralArgumentBuilder<S> create() {
         return adapter.literal("viewrange")
-                .requires(selectionResolver.propertyPermission(DisplayPropertyTypes.VIEW_RANGE))
+                .requires(adapter.permission(PropertyPermissions.DISPLAY_VIEW_RANGE))
                 .then(adapter.floatArgument("value")
                         .executes(this::run));
     }

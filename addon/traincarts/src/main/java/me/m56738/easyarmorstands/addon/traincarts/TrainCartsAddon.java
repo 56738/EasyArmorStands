@@ -16,6 +16,7 @@ public class TrainCartsAddon implements Addon {
     public TrainCartsAddon(PaperAddonContext context) {
         this.plugin = context.plugin();
         this.eas = context.eas();
+        context.registerPermissions(TrainCartsPermissions.class);
     }
 
     @Override

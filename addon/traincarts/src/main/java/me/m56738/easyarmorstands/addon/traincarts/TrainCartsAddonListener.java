@@ -7,8 +7,6 @@ import org.bukkit.event.Listener;
 import org.bukkit.plugin.Plugin;
 
 public class TrainCartsAddonListener implements Listener {
-    private static final String MODEL_PERMISSION = "easyarmorstands.traincarts.model";
-
     private final Plugin plugin;
     private final EasyArmorStandsPaper eas;
 
@@ -19,7 +17,7 @@ public class TrainCartsAddonListener implements Listener {
 
     @EventHandler
     public void onOpen(ElementMenuOpenEvent event) {
-        if (event.getPlayer().hasPermission(MODEL_PERMISSION)) {
+        if (event.getPlayer().hasPermission(TrainCartsPermissions.MODEL)) {
             event.getMenuBuilder().addButton(new TrainCartsModelListingButton(plugin, eas, event.getElement()));
         }
     }

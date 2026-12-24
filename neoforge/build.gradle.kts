@@ -20,6 +20,7 @@ dependencies {
     jarJar(libs.geantyref)
     jarJar(libs.gizmo.neoforge)
     jarJar(project(":"))
+    jarJar(project(":easyarmorstands-addon-api"))
     jarJar(project(":easyarmorstands-api"))
     jarJar(project(":easyarmorstands-dependencies", configuration = "shadow"))
     jarJar(project(":easyarmorstands-modded"))

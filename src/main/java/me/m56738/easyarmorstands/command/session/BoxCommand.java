@@ -16,6 +16,7 @@ import me.m56738.easyarmorstands.command.selection.SelectionResolver;
 import me.m56738.easyarmorstands.editor.display.layer.DisplayBoxLayer;
 import me.m56738.easyarmorstands.element.DisplayElement;
 import me.m56738.easyarmorstands.message.Message;
+import me.m56738.easyarmorstands.permission.PropertyPermissions;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
 import me.m56738.easyarmorstands.platform.command.CommandSource;
 import me.m56738.easyarmorstands.platform.reference.Reference;
@@ -36,18 +37,18 @@ public class BoxCommand<S> implements CommandDefinition<S> {
     @Override
     public LiteralArgumentBuilder<S> create() {
         return adapter.literal("box")
-                .requires(selectionResolver.propertyPermission(DisplayPropertyTypes.TRANSLATION))
+                .requires(adapter.permission(PropertyPermissions.DISPLAY_TRANSLATION))
                 .executes(this::edit)
                 .then(adapter.literal("width")
-                        .requires(selectionResolver.propertyPermission(DisplayPropertyTypes.BOX_WIDTH))
+                        .requires(adapter.permission(PropertyPermissions.DISPLAY_SIZE))
                         .then(adapter.floatArgument("width")
                                 .executes(this::setWidth)))
                 .then(adapter.literal("height")
-                        .requires(selectionResolver.propertyPermission(DisplayPropertyTypes.BOX_HEIGHT))
+                        .requires(adapter.permission(PropertyPermissions.DISPLAY_SIZE))
                         .then(adapter.floatArgument("height")
                                 .executes(this::setHeight)))
                 .then(adapter.literal("remove")
-                        .requires(selectionResolver.propertyPermission(DisplayPropertyTypes.BOX_HEIGHT))
+                        .requires(adapter.permission(PropertyPermissions.DISPLAY_SIZE))
                         .executes(this::remove));
     }
 

@@ -8,6 +8,7 @@ import de.oliver.fancyholograms.api.data.ItemHologramData;
 import de.oliver.fancyholograms.api.data.TextHologramData;
 import de.oliver.fancyholograms.api.hologram.Hologram;
 import me.m56738.easyarmorstands.addon.fancyholograms.FancyHologramsAddon;
+import me.m56738.easyarmorstands.addon.fancyholograms.FancyHologramsPermissions;
 import me.m56738.easyarmorstands.addon.fancyholograms.property.HologramDataAccessor;
 import me.m56738.easyarmorstands.addon.fancyholograms.property.HologramLocationAccessor;
 import me.m56738.easyarmorstands.addon.fancyholograms.property.HologramPropertyTypes;
@@ -39,7 +40,6 @@ import net.kyori.adventure.text.Component;
 
 public class HologramElementType implements ElementType {
     public static final Key KEY = EasyArmorStands.key("fancyholograms");
-    private static final String SPAWN_PERMISSION = "easyarmorstands.fancyholograms.spawn";
 
     private final EasyArmorStandsPaper eas;
     private final HologramManager manager;
@@ -79,7 +79,7 @@ public class HologramElementType implements ElementType {
 
     @Override
     public boolean canSpawn(Player player) {
-        return eas.getAdapter().toNative(player).hasPermission(SPAWN_PERMISSION);
+        return eas.getAdapter().toNative(player).hasPermission(FancyHologramsPermissions.SPAWN);
     }
 
     @Override

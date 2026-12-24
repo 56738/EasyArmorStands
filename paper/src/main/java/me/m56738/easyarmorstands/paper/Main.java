@@ -30,13 +30,13 @@ public class Main extends JavaPlugin {
     public void onLoad() {
         platform.initialize(this);
 
-        eas = new EasyArmorStandsPaperImpl(this, translationManager, platform);
+        eas = new EasyArmorStandsPaperImpl(this, translationManager, platform, permissionRegistrar);
         holder.set(eas);
         EasyArmorStandsPaperHolder.setInstance(eas);
 
         eas.onLoad();
 
-        Permissions.registerAll(platform, holder.get().getPropertyTypeRegistry(), permissionRegistrar);
+        Permissions.registerAll(platform, permissionRegistrar);
     }
 
     @Override

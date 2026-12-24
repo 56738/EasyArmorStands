@@ -8,8 +8,6 @@ import org.bukkit.Material;
 import org.bukkit.entity.Player;
 
 public class TownyPrivilegeChecker implements RegionPrivilegeChecker {
-    private static final String BYPASS_PERMISSION = "easyarmorstands.towny.bypass";
-
     @Override
     public RegionCheckResult check(Player player, Location location) {
         return isAllowed(player, location) ? RegionCheckResult.allow() : RegionCheckResult.deny();
@@ -21,6 +19,6 @@ public class TownyPrivilegeChecker implements RegionPrivilegeChecker {
 
     @Override
     public boolean canBypass(Player player) {
-        return player.hasPermission(BYPASS_PERMISSION);
+        return player.hasPermission(TownyPermissions.BYPASS);
     }
 }

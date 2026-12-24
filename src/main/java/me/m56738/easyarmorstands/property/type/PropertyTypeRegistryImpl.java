@@ -7,8 +7,6 @@ import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
 import org.jspecify.annotations.Nullable;
 
-import java.util.Collection;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -39,10 +37,6 @@ public class PropertyTypeRegistryImpl implements PropertyTypeRegistry {
     @SuppressWarnings("unchecked")
     public <T> @Nullable PropertyTypeDefinition<T> getDefinitionOrNull(PropertyType<T> type) {
         return (PropertyTypeDefinition<T>) definitions.get(type);
-    }
-
-    public Collection<PropertyTypeDefinition<?>> getDefinitions() {
-        return Collections.unmodifiableCollection(definitions.values());
     }
 
     public Component name(PropertyType<?> type) {

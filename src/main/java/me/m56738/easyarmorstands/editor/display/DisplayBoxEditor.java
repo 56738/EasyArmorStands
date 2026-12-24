@@ -11,7 +11,6 @@ import me.m56738.easyarmorstands.editor.box.AbstractBoundingBoxEditorSession;
 import me.m56738.easyarmorstands.editor.box.BoundingBoxEditor;
 import me.m56738.easyarmorstands.editor.box.BoundingBoxEditorSession;
 import me.m56738.easyarmorstands.platform.api.util.Location;
-import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import me.m56738.easyarmorstands.util.Util;
 import org.joml.Quaternionf;
 import org.joml.Vector3d;
@@ -43,13 +42,13 @@ public class DisplayBoxEditor implements BoundingBoxEditor {
     }
 
     @Override
-    public boolean canMove(PlatformPlayer player) {
-        return locationProperty.canChange(player) && translationProperty.canChange(player);
+    public boolean canMove() {
+        return locationProperty.canChange() && translationProperty.canChange();
     }
 
     @Override
-    public boolean canResize(PlatformPlayer player) {
-        return widthProperty.canChange(player) && heightProperty.canChange(player);
+    public boolean canResize() {
+        return widthProperty.canChange() && heightProperty.canChange();
     }
 
     @Override

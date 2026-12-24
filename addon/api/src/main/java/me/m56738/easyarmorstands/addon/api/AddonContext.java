@@ -6,4 +6,6 @@ public interface AddonContext {
     MessageFormatter messageFormatter();
 
     ConfigurationNode config();
+
+    void registerPermissions(Class<?> type);
 }

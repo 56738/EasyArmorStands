@@ -50,7 +50,7 @@ public class LocationPitchRotateTool implements AxisRotateTool {
 
     @Override
     public boolean canUse(Player player) {
-        return locationProperty.canChange(player);
+        return locationProperty.canChange();
     }
 
     private class SessionImpl implements AxisRotateToolSession {

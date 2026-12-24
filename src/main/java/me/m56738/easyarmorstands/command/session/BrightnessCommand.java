@@ -12,6 +12,7 @@ import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
 import me.m56738.easyarmorstands.command.CommandDefinition;
 import me.m56738.easyarmorstands.command.selection.SelectionResolver;
 import me.m56738.easyarmorstands.message.Message;
+import me.m56738.easyarmorstands.permission.PropertyPermissions;
 import me.m56738.easyarmorstands.platform.PlatformTypes;
 import me.m56738.easyarmorstands.platform.api.entity.Display.Brightness;
 import me.m56738.easyarmorstands.platform.api.util.Location;
@@ -39,7 +40,7 @@ public class BrightnessCommand<S> implements CommandDefinition<S> {
     @Override
     public LiteralArgumentBuilder<S> create() {
         return adapter.literal("brightness")
-                .requires(selectionResolver.propertyPermission(DisplayPropertyTypes.BRIGHTNESS))
+                .requires(adapter.permission(PropertyPermissions.DISPLAY_BRIGHTNESS))
                 .then(adapter.literal("block")
                         .then(adapter.integerArgument("value", 0, 15)
                                 .executes(this::setBlockLight)))

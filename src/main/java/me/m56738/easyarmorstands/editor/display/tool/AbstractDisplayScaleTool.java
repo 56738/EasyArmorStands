@@ -53,7 +53,7 @@ public abstract class AbstractDisplayScaleTool<S extends ToolSession> implements
 
     @Override
     public boolean canUse(Player player) {
-        return scaleProperty.canChange(player);
+        return scaleProperty.canChange();
     }
 
     protected PropertyContainer getProperties() {

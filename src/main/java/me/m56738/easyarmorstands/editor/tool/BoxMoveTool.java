@@ -8,7 +8,6 @@ import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.editor.box.BoundingBoxEditor;
 import me.m56738.easyarmorstands.editor.box.BoundingBoxEditorSession;
 import me.m56738.easyarmorstands.message.Message;
-import me.m56738.easyarmorstands.platform.PlatformTypes;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
 import me.m56738.easyarmorstands.util.Util;
 import net.kyori.adventure.text.Component;
@@ -43,7 +42,7 @@ public class BoxMoveTool implements MoveTool {
 
     @Override
     public boolean canUse(Player player) {
-        return editor.canMove(PlatformTypes.internal(player));
+        return editor.canMove();
     }
 
     private static class SessionImpl implements MoveToolSession {

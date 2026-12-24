@@ -17,6 +17,7 @@ import me.m56738.easyarmorstands.command.selection.SelectionResolver;
 import me.m56738.easyarmorstands.element.ElementAccessChecker;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.permission.Permissions;
+import me.m56738.easyarmorstands.permission.PropertyPermissions;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
 import me.m56738.easyarmorstands.platform.command.CommandSource;
 import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
@@ -50,16 +51,16 @@ public class TagCommand<S> implements CommandDefinition<S> {
     public LiteralArgumentBuilder<S> create() {
         return adapter.literal("tag")
                 .then(adapter.literal("add")
-                        .requires(selectionResolver.propertyPermission(EntityPropertyTypes.TAGS))
+                        .requires(adapter.permission(PropertyPermissions.TAGS))
                         .then(adapter.wordArgument("value")
                                 .executes(this::add)))
                 .then(adapter.literal("remove")
-                        .requires(selectionResolver.propertyPermission(EntityPropertyTypes.TAGS))
+                        .requires(adapter.permission(PropertyPermissions.TAGS))
                         .then(adapter.wordArgument("value")
                                 .suggests(adapter.suggestions(this::suggestSelectionTags))
                                 .executes(this::remove)))
                 .then(adapter.literal("list")
-                        .requires(selectionResolver.propertyPermission(EntityPropertyTypes.TAGS))
+                        .requires(adapter.permission(PropertyPermissions.TAGS))
                         .executes(this::list))
                 .then(adapter.literal("select")
                         .requires(adapter.permission(Permissions.SELECT_TAG))

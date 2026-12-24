@@ -15,7 +15,6 @@ import org.bukkit.Location;
 import org.bukkit.entity.Player;
 
 public class WorldGuardPrivilegeChecker implements RegionPrivilegeChecker {
-    private static final String BYPASS_PERMISSION = "easyarmorstands.worldguard.bypass";
     private final SessionManager sessionManager;
     private final RegionContainer regionContainer;
 
@@ -41,6 +40,6 @@ public class WorldGuardPrivilegeChecker implements RegionPrivilegeChecker {
 
     @Override
     public boolean canBypass(Player player) {
-        return player.hasPermission(BYPASS_PERMISSION);
+        return player.hasPermission(WorldGuardPermissions.BYPASS);
     }
 }

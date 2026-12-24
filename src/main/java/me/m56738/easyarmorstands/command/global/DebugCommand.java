@@ -109,11 +109,6 @@ public class DebugCommand<S> implements CommandDefinition<S> {
         hover.append(debugLine(Component.text("Type"), Component.text(type.getClass().getName())));
         hover.appendNewline();
         hover.append(debugLine(Component.text("Value"), propertyTypeRegistry.format(type, value)));
-        String permission = propertyTypeRegistry.getDefinition(type).getPermission();
-        if (permission != null) {
-            hover.appendNewline();
-            hover.append(debugLine(Component.text("Permission"), Component.text(permission)));
-        }
 
         if (!builder.children().isEmpty()) {
             builder.append(Component.text(", "));

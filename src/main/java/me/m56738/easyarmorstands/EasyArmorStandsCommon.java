@@ -191,8 +191,7 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
         CommandBuilder<S> builder = new CommandBuilder<>(root);
         SelectionResolver<S> resolver = new SelectionResolver<>(adapter,
                 holder.map(EasyArmorStandsCommon::getSessionManager),
-                holder.map(EasyArmorStandsCommon::getPropertyContainerFactory),
-                holder.map(EasyArmorStandsCommon::getPropertyTypeRegistry));
+                holder.map(EasyArmorStandsCommon::getPropertyContainerFactory));
 
         GiveCommand<S> giveCommand = new GiveCommand<>(adapter,
                 holder.map(EasyArmorStandsCommon::getSessionManager),
@@ -329,7 +328,7 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
         messageManager.get().load(config);
 
         sessionManager.set(new SessionManagerImpl(eventDispatcher(), sessionToolProvider(), this));
-        elementAccessChecker.set(new ElementAccessChecker(eventDispatcher(), propertyTypeRegistry.get()));
+        elementAccessChecker.set(new ElementAccessChecker(eventDispatcher()));
         historyManager.set(new HistoryManager(getReferenceFactory(), elementAccessChecker.get(), eventDispatcher(), propertyTypeRegistry.get()));
         clipboardManager.set(new ClipboardManager(this));
         propertyContainerFactory.set(new PropertyContainerFactoryImpl(this));

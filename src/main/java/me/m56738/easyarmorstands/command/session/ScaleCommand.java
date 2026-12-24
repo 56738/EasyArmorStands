@@ -14,10 +14,10 @@ import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.DisplayPropertyTypes;
-import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
 import me.m56738.easyarmorstands.command.CommandDefinition;
 import me.m56738.easyarmorstands.command.selection.SelectionResolver;
 import me.m56738.easyarmorstands.message.Message;
+import me.m56738.easyarmorstands.permission.PropertyPermissions;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
 import me.m56738.easyarmorstands.platform.command.CommandSource;
 import me.m56738.easyarmorstands.platform.reference.Reference;
@@ -45,11 +45,11 @@ public class ScaleCommand<S> implements CommandDefinition<S> {
     public LiteralArgumentBuilder<S> create() {
         LiteralArgumentBuilder<S> builder = adapter.literal("scale")
                 .then(adapter.doubleArgument("value")
-                        .requires(selectionResolver.propertyPermission(EntityPropertyTypes.SCALE))
+                        .requires(adapter.permission(PropertyPermissions.SCALE))
                         .executes(this::run));
         for (Axis axis : Axis.values()) {
             builder.then(adapter.literal(axis.getName().toLowerCase(Locale.ROOT))
-                    .requires(selectionResolver.propertyPermission(DisplayPropertyTypes.SCALE))
+                    .requires(adapter.permission(PropertyPermissions.DISPLAY_SCALE))
                     .executes(context -> showAxis(context, axis))
                     .then(adapter.floatArgument("value", 0)
                             .executes(context -> setAxis(context, axis))));

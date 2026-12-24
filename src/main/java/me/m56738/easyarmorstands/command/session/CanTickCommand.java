@@ -11,6 +11,7 @@ import me.m56738.easyarmorstands.api.property.type.ArmorStandPropertyTypes;
 import me.m56738.easyarmorstands.command.CommandDefinition;
 import me.m56738.easyarmorstands.command.selection.SelectionResolver;
 import me.m56738.easyarmorstands.message.Message;
+import me.m56738.easyarmorstands.permission.PropertyPermissions;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
 import me.m56738.easyarmorstands.platform.command.CommandSource;
 import me.m56738.easyarmorstands.platform.reference.Reference;
@@ -31,7 +32,7 @@ public class CanTickCommand<S> implements CommandDefinition<S> {
     @Override
     public LiteralArgumentBuilder<S> create() {
         return adapter.literal("cantick")
-                .requires(selectionResolver.propertyPermission(ArmorStandPropertyTypes.CAN_TICK))
+                .requires(adapter.permission(PropertyPermissions.ARMOR_STAND_CAN_TICK))
                 .then(adapter.booleanArgument("value")
                         .executes(this::run));
     }

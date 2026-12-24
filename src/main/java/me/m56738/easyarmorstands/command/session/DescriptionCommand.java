@@ -12,6 +12,7 @@ import me.m56738.easyarmorstands.api.property.type.MannequinPropertyTypes;
 import me.m56738.easyarmorstands.command.CommandDefinition;
 import me.m56738.easyarmorstands.command.selection.SelectionResolver;
 import me.m56738.easyarmorstands.message.Message;
+import me.m56738.easyarmorstands.permission.PropertyPermissions;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
 import me.m56738.easyarmorstands.platform.command.CommandSource;
 import me.m56738.easyarmorstands.platform.reference.Reference;
@@ -35,7 +36,7 @@ public class DescriptionCommand<S> implements CommandDefinition<S> {
     @Override
     public LiteralArgumentBuilder<S> create() {
         return adapter.literal("description")
-                .requires(selectionResolver.propertyPermission(MannequinPropertyTypes.DESCRIPTION))
+                .requires(adapter.permission(PropertyPermissions.MANNEQUIN_DESCRIPTION))
                 .executes(this::show)
                 .then(adapter.literal("set")
                         .then(adapter.greedyStringArgument("value")

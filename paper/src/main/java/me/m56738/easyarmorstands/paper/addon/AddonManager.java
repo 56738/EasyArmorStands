@@ -3,6 +3,7 @@ package me.m56738.easyarmorstands.paper.addon;
 import me.m56738.easyarmorstands.addon.api.Addon;
 import me.m56738.easyarmorstands.addon.paper.api.PaperAddonFactory;
 import me.m56738.easyarmorstands.paper.EasyArmorStandsPaperImpl;
+import me.m56738.easyarmorstands.paper.permission.PaperPermissionRegistrar;
 import net.kyori.adventure.text.logger.slf4j.ComponentLogger;
 import org.bukkit.plugin.Plugin;
 
@@ -14,11 +15,13 @@ public class AddonManager {
     private final List<LoadedAddon> addons = new ArrayList<>();
     private final Plugin plugin;
     private final EasyArmorStandsPaperImpl eas;
+    private final PaperPermissionRegistrar permissionRegistrar;
     private final ComponentLogger logger;
 
-    public AddonManager(Plugin plugin, EasyArmorStandsPaperImpl eas, ComponentLogger logger) {
+    public AddonManager(Plugin plugin, EasyArmorStandsPaperImpl eas, PaperPermissionRegistrar permissionRegistrar, ComponentLogger logger) {
         this.plugin = plugin;
         this.eas = eas;
+        this.permissionRegistrar = permissionRegistrar;
         this.logger = logger;
     }
 
@@ -30,7 +33,7 @@ public class AddonManager {
 
     private void load(PaperAddonFactory factory) {
         String name = factory.name();
-        PaperAddonContextImpl context = new PaperAddonContextImpl(plugin, eas, name);
+        PaperAddonContextImpl context = new PaperAddonContextImpl(plugin, eas, permissionRegistrar, name);
         try {
             if (!context.config().node("enabled").getBoolean()) {
                 return;

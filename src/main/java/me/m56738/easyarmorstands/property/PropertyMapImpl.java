@@ -5,7 +5,6 @@ import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.api.property.PropertyMap;
 import me.m56738.easyarmorstands.api.property.type.PropertyType;
-import me.m56738.easyarmorstands.platform.api.entity.Player;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
 import org.jspecify.annotations.Nullable;
@@ -104,7 +103,7 @@ public class PropertyMapImpl implements PropertyMap {
         }
 
         @Override
-        public boolean canChange(Player player) {
+        public boolean canChange() {
             return true;
         }
     }

@@ -9,8 +9,6 @@ import org.bukkit.Location;
 import org.bukkit.entity.Player;
 
 public class HuskClaimsPrivilegeChecker implements RegionPrivilegeChecker {
-    private static final String BYPASS_PERMISSION = "easyarmorstands.huskclaims.bypass";
-
     private final BukkitHuskClaimsAPI api;
     private final OperationType operationType;
 
@@ -35,6 +33,6 @@ public class HuskClaimsPrivilegeChecker implements RegionPrivilegeChecker {
 
     @Override
     public boolean canBypass(Player player) {
-        return player.hasPermission(BYPASS_PERMISSION);
+        return player.hasPermission(HuskClaimsPermissions.BYPASS);
     }
 }

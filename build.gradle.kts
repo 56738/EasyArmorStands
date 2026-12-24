@@ -6,6 +6,7 @@ plugins {
 }
 
 dependencies {
+    api(project(":easyarmorstands-addon-api"))
     api(project(":easyarmorstands-api"))
     api(project(":easyarmorstands-dependencies", configuration = "shadow"))
     api(project(":easyarmorstands-platform"))

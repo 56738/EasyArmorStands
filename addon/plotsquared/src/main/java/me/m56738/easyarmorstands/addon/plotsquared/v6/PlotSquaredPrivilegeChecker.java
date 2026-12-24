@@ -10,7 +10,6 @@ import org.bukkit.Location;
 import org.bukkit.entity.Player;
 
 public class PlotSquaredPrivilegeChecker implements RegionPrivilegeChecker {
-    private static final String BYPASS_PERMISSION = "easyarmorstands.plotsquared.bypass";
     private final PlotAPI api;
 
     public PlotSquaredPrivilegeChecker() {
@@ -40,6 +39,6 @@ public class PlotSquaredPrivilegeChecker implements RegionPrivilegeChecker {
 
     @Override
     public boolean canBypass(Player player) {
-        return player.hasPermission(BYPASS_PERMISSION);
+        return player.hasPermission(PlotSquaredPermissions.BYPASS);
     }
 }

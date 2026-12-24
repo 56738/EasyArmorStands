@@ -4,6 +4,7 @@ import de.oliver.fancyholograms.api.HologramManager;
 import de.oliver.fancyholograms.api.data.BlockHologramData;
 import de.oliver.fancyholograms.api.hologram.Hologram;
 import me.m56738.easyarmorstands.addon.fancyholograms.FancyHologramsAddon;
+import me.m56738.easyarmorstands.addon.fancyholograms.FancyHologramsPermissions;
 import me.m56738.easyarmorstands.addon.fancyholograms.editor.layer.HologramRootLayer;
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.layer.Layer;
@@ -19,8 +20,6 @@ import me.m56738.easyarmorstands.platform.api.entity.Player;
 import net.kyori.adventure.text.Component;
 
 public class HologramElement implements Element {
-    private static final String EDIT_PERMISSION = "easyarmorstands.fancyholograms.edit";
-    private static final String DESTROY_PERMISSION = "easyarmorstands.fancyholograms.destroy";
     private static final String OPEN_PERMISSION = "easyarmorstands.open";
 
     private final EasyArmorStandsPaper eas;
@@ -41,12 +40,12 @@ public class HologramElement implements Element {
 
     @Override
     public boolean canEdit(Player player) {
-        return eas.getAdapter().toNative(player).hasPermission(EDIT_PERMISSION);
+        return eas.getAdapter().toNative(player).hasPermission(FancyHologramsPermissions.EDIT);
     }
 
     @Override
     public boolean canDestroy(Player player) {
-        return eas.getAdapter().toNative(player).hasPermission(DESTROY_PERMISSION);
+        return eas.getAdapter().toNative(player).hasPermission(FancyHologramsPermissions.DESTROY);
     }
 
     @Override

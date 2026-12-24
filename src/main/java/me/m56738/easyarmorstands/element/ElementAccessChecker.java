@@ -8,33 +8,25 @@ import me.m56738.easyarmorstands.api.element.ElementType;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
-import me.m56738.easyarmorstands.api.property.type.PropertyType;
+import me.m56738.easyarmorstands.api.property.type.PropertyTypeDefinition;
 import me.m56738.easyarmorstands.event.EventCancelledException;
 import me.m56738.easyarmorstands.event.EventDispatcher;
 import me.m56738.easyarmorstands.message.Message;
-import me.m56738.easyarmorstands.permission.Permissions;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import me.m56738.easyarmorstands.property.ImmutablePropertyContainer;
-import me.m56738.easyarmorstands.property.type.PropertyTypeRegistryImpl;
 import net.kyori.adventure.text.Component;
 
 import java.util.Objects;
 
 public class ElementAccessChecker {
     private final EventDispatcher eventDispatcher;
-    private final PropertyTypeRegistryImpl propertyTypeRegistry;
 
-    public ElementAccessChecker(EventDispatcher eventDispatcher, PropertyTypeRegistryImpl propertyTypeRegistry) {
+    public ElementAccessChecker(EventDispatcher eventDispatcher) {
         this.eventDispatcher = eventDispatcher;
-        this.propertyTypeRegistry = propertyTypeRegistry;
     }
 
     private static Component getReason(EventCancelledException e, String fallbackKey) {
         return Objects.requireNonNullElseGet(e.getReason(), () -> Message.component(fallbackKey));
-    }
-
-    public boolean hasPropertyPermission(PlatformPlayer player, PropertyType<?> type) {
-        return Permissions.canChange(player, propertyTypeRegistry.getDefinition(type));
     }
 
     public void checkSpawn(PlatformPlayer player, ElementType type, PropertyContainer properties) throws ElementSpawnException {
@@ -86,8 +78,8 @@ public class ElementAccessChecker {
         return eventDispatcher.dispatchDiscoverElement(player, element);
     }
 
-    public <T> void checkChangeProperty(PlatformPlayer player, Element element, Property<T> property, T value) throws ValueChangeException {
-        if (!element.isValid()) {
+    public <T> void checkChangeProperty(PlatformPlayer player, Element element, Property<T> property, PropertyTypeDefinition<T> definition, T value) throws ValueChangeException {
+        if (!element.isValid() || !definition.canChange(player)) {
             throw new ValueChangeException(Message.component("easyarmorstands.error.cannot-change"));
         }
         try {

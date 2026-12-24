@@ -52,7 +52,7 @@ public class PropertyAction<T> implements Action {
         if (element == null) {
             return false;
         }
-        PropertyContainer properties = new PermissionCheckedPropertyContainer(accessChecker, eventDispatcher, element, player);
+        PropertyContainer properties = new PermissionCheckedPropertyContainer(accessChecker, eventDispatcher, propertyTypeRegistry, element, player);
         Property<T> property = properties.getOrNull(propertyType);
         if (property == null) {
             return false;

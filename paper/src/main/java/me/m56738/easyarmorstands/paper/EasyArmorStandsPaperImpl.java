@@ -11,6 +11,7 @@ import me.m56738.easyarmorstands.paper.api.region.RegionPrivilegeCheckerRegistry
 import me.m56738.easyarmorstands.paper.color.PaperColorPickerContext;
 import me.m56738.easyarmorstands.paper.element.PaperEntitySpawnEggProvider;
 import me.m56738.easyarmorstands.paper.event.PaperEventDispatcher;
+import me.m56738.easyarmorstands.paper.permission.PaperPermissionRegistrar;
 import me.m56738.easyarmorstands.paper.region.RegionPrivilegeCheckerRegistryImpl;
 import me.m56738.easyarmorstands.paper.session.PaperSessionToolProvider;
 import me.m56738.easyarmorstands.paper.shape.PaperGizmoShapeProviderFactory;
@@ -46,12 +47,12 @@ public class EasyArmorStandsPaperImpl extends EasyArmorStandsCommon implements E
     private final Holder<ShapeProviderFactory> shapeProviderFactory = new Holder<>();
     private final Holder<UpdateManager> updateManager = new Holder<>();
 
-    public EasyArmorStandsPaperImpl(Plugin plugin, TranslationManager translationManager, PaperPlatform platform) {
+    public EasyArmorStandsPaperImpl(Plugin plugin, TranslationManager translationManager, PaperPlatform platform, PaperPermissionRegistrar permissionRegistrar) {
         super(translationManager, platform);
         this.plugin = plugin;
         this.sessionToolProvider = new PaperSessionToolProvider(this);
         this.regionPrivilegeCheckerRegistry = new RegionPrivilegeCheckerRegistryImpl();
-        this.addonManager = new AddonManager(plugin, this, getLogger());
+        this.addonManager = new AddonManager(plugin, this, permissionRegistrar, getLogger());
         this.eventDispatcher = new PaperEventDispatcher();
     }
 

@@ -1,11 +1,13 @@
 package me.m56738.easyarmorstands.permission;
 
+import me.m56738.easyarmorstands.addon.api.Description;
+import me.m56738.easyarmorstands.api.ArmorStandPart;
+import me.m56738.easyarmorstands.api.SkinPart;
 import me.m56738.easyarmorstands.api.property.type.PropertyTypeDefinition;
 import me.m56738.easyarmorstands.platform.Platform;
+import me.m56738.easyarmorstands.platform.api.inventory.EquipmentSlot;
 import me.m56738.easyarmorstands.platform.entity.PlatformEntityType;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
-import me.m56738.easyarmorstands.property.type.PropertyTypeRegistryImpl;
-import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.intellij.lang.annotations.MagicConstant;
 
 import java.lang.reflect.Field;
@@ -17,9 +19,6 @@ import java.util.Map;
 public class Permissions {
     @Description("Allow aligning entities to the block grid")
     public static final String ALIGN = "easyarmorstands.align";
-
-    @Description("Allow bypassing BentoBox restrictions")
-    public static final String BENTOBOX_BYPASS = "easyarmorstands.bentobox.bypass";
 
     @Description("Allow copying properties")
     public static final String CLIPBOARD = "easyarmorstands.clipboard";
@@ -45,47 +44,23 @@ public class Permissions {
     @Description("Allow selecting and editing multiple entities at once")
     public static final String EDIT_MULTIPLE = "easyarmorstands.edit.multiple";
 
-    @Description("Allow destroying FancyHolograms holograms")
-    public static final String FANCYHOLOGRAMS_DESTROY = "easyarmorstands.fancyholograms.destroy";
-
-    @Description("Allow editing FancyHolograms holograms")
-    public static final String FANCYHOLOGRAMS_EDIT = "easyarmorstands.fancyholograms.edit";
-
-    @Description("Allow spawning FancyHolograms holograms")
-    public static final String FANCYHOLOGRAMS_SPAWN = "easyarmorstands.fancyholograms.spawn";
-
     @Description("Allow spawning the tool item")
     public static final String GIVE = "easyarmorstands.give";
 
     @Description("Allow spawning the tool item into the inventory of another player")
     public static final String GIVE_OTHER = "easyarmorstands.give.other";
 
-    @Description("Allow bypassing GriefDefender restrictions")
-    public static final String GRIEFDEFENDER_BYPASS = "easyarmorstands.griefdefender.bypass";
-
-    @Description("Allow bypassing GriefPrevention restrictions")
-    public static final String GRIEFPREVENTION_BYPASS = "easyarmorstands.griefprevention.bypass";
-
     @Description("Allow showing the history")
     public static final String HISTORY = "easyarmorstands.history";
 
-    @Description("Allow bypassing HuskClaims restrictions")
-    public static final String HUSKCLAIMS_BYPASS = "easyarmorstands.huskclaims.bypass";
-
     @Description("Allow viewing details of the selected entity")
     public static final String INFO = "easyarmorstands.info";
-
-    @Description("Allow bypassing Lands restrictions")
-    public static final String LANDS_BYPASS = "easyarmorstands.lands.bypass";
 
     @Description("Allow opening the menu")
     public static final String OPEN = "easyarmorstands.open";
 
     @Description("Allow teleporting entities")
     public static final String POSITION = "easyarmorstands.position";
-
-    @Description("Allow bypassing PlotSquared restrictions")
-    public static final String PLOTSQUARED_BYPASS = "easyarmorstands.plotsquared.bypass";
 
     @Description("Allow redoing changes")
     public static final String REDO = "easyarmorstands.redo";
@@ -95,9 +70,6 @@ public class Permissions {
 
     @Description("Allow reloading the configuration")
     public static final String RELOAD = "easyarmorstands.reload";
-
-    @Description("Allow bypassing Residence restrictions")
-    public static final String RESIDENCE_BYPASS = "easyarmorstands.residence.bypass";
 
     @Description("Allow configuring the snapping increment")
     public static final String SNAP = "easyarmorstands.snap";
@@ -111,12 +83,6 @@ public class Permissions {
     @Description("Allow spawning entities")
     public static final String SPAWN = "easyarmorstands.spawn";
 
-    @Description("Allow bypassing Towny restrictions")
-    public static final String TOWNY_BYPASS = "easyarmorstands.towny.bypass";
-
-    @Description("Allow using the TrainCarts resource pack model browser")
-    public static final String TRAINCARTS_MODEL = "easyarmorstands.traincarts.model";
-
     @Description("Allow undoing changes")
     public static final String UNDO = "easyarmorstands.undo";
 
@@ -125,9 +91,6 @@ public class Permissions {
 
     @Description("Allow viewing the plugin version")
     public static final String VERSION = "easyarmorstands.version";
-
-    @Description("Allow bypassing WorldGuard restrictions")
-    public static final String WORLDGUARD_BYPASS = "easyarmorstands.worldguard.bypass";
 
     @Description("Allow using the editor")
     @Child(EDIT_MULTIPLE)
@@ -140,17 +103,9 @@ public class Permissions {
     private Permissions() {
     }
 
-    public static void registerAll(Platform platform, PropertyTypeRegistryImpl propertyTypeRegistry, PermissionRegistrar registrar) {
-        try {
-            for (Field field : Permissions.class.getDeclaredFields()) {
-                int modifiers = field.getModifiers();
-                if (Modifier.isPublic(modifiers) && Modifier.isStatic(modifiers) && Modifier.isFinal(modifiers)) {
-                    register(field, registrar);
-                }
-            }
-        } catch (ReflectiveOperationException e) {
-            throw new RuntimeException(e);
-        }
+    public static void registerAll(Platform platform, PermissionRegistrar registrar) {
+        registerFields(Permissions.class, registrar);
+        registerFields(PropertyPermissions.class, registrar);
 
         for (PlatformEntityType entityType : platform.getEntityTypes()) {
             register(entityType, SPAWN, "spawning", registrar);
@@ -158,12 +113,19 @@ public class Permissions {
             register(entityType, EDIT, "editing", registrar);
         }
 
-        for (PropertyTypeDefinition<?> definition : propertyTypeRegistry.getDefinitions()) {
-            String permission = definition.getPermission();
-            if (permission != null) {
-                registrar.registerPermission(permission, "Allow editing " + PlainTextComponentSerializer.plainText().serialize(definition.getName()), Map.of());
-            }
+        for (EquipmentSlot slot : EquipmentSlot.values()) {
+            registrar.registerPermission(PropertyPermissions.equipment(slot), "Allow editing the " + describe(slot) + " equipment of entities", Map.of());
         }
+        for (ArmorStandPart part : ArmorStandPart.values()) {
+            registrar.registerPermission(PropertyPermissions.armorStandPose(part), "Allow editing the " + describe(part) + " pose of armor stands", Map.of());
+        }
+        for (SkinPart part : SkinPart.values()) {
+            registrar.registerPermission(PropertyPermissions.mannequinPartVisible(part), "Allow editing the " + describe(part) + " visibility of mannequins", Map.of());
+        }
+    }
+
+    private static String describe(Enum<?> value) {
+        return value.name().toLowerCase(Locale.ROOT).replace('_', ' ');
     }
 
     public static String entityType(
@@ -186,6 +148,19 @@ public class Permissions {
                 children);
     }
 
+    public static void registerFields(Class<?> type, PermissionRegistrar registrar) {
+        try {
+            for (Field field : type.getDeclaredFields()) {
+                int modifiers = field.getModifiers();
+                if (Modifier.isPublic(modifiers) && Modifier.isStatic(modifiers) && Modifier.isFinal(modifiers)) {
+                    register(field, registrar);
+                }
+            }
+        } catch (ReflectiveOperationException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
     private static void register(Field field, PermissionRegistrar registrar) throws ReflectiveOperationException {
         String name = (String) field.get(null);
 
@@ -201,11 +176,6 @@ public class Permissions {
         }
 
         registrar.registerPermission(name, description, children);
-    }
-
-    public static boolean canChange(PlatformPlayer player, PropertyTypeDefinition<?> definition) {
-        String permission = definition.getPermission();
-        return permission == null || player.hasPermission(permission);
     }
 
     public static boolean canCopy(PlatformPlayer player, PropertyTypeDefinition<?> definition) {

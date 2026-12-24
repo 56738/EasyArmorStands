@@ -9,7 +9,6 @@ import org.bukkit.Location;
 import org.bukkit.entity.Player;
 
 public class LandsPrivilegeChecker implements RegionPrivilegeChecker {
-    private static final String BYPASS_PERMISSION = "easyarmorstands.lands.bypass";
     private final LandsIntegration integration;
     private final RoleFlag flag;
 
@@ -36,6 +35,6 @@ public class LandsPrivilegeChecker implements RegionPrivilegeChecker {
 
     @Override
     public boolean canBypass(Player player) {
-        return player.hasPermission(BYPASS_PERMISSION);
+        return player.hasPermission(LandsPermissions.BYPASS);
     }
 }

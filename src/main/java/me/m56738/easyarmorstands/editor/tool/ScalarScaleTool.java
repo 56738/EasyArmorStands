@@ -51,7 +51,7 @@ public class ScalarScaleTool implements ScaleTool {
 
     @Override
     public boolean canUse(Player player) {
-        return scaleProperty.canChange(player);
+        return scaleProperty.canChange();
     }
 
     private class SessionImpl implements ScaleToolSession {

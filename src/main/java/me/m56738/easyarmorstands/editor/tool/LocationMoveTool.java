@@ -44,7 +44,7 @@ public class LocationMoveTool implements MoveTool {
 
     @Override
     public boolean canUse(Player player) {
-        return locationProperty.canChange(player);
+        return locationProperty.canChange();
     }
 
     private class SessionImpl implements MoveToolSession {

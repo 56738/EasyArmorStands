@@ -17,6 +17,7 @@ dependencies {
     include(libs.geantyref)
     include(libs.gizmo.fabric)
     include(project(":"))
+    include(project(":easyarmorstands-addon-api"))
     include(project(":easyarmorstands-api"))
     include(project(":easyarmorstands-dependencies", configuration = "shadow"))
     include(project(":easyarmorstands-fabric-api"))

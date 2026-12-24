@@ -11,6 +11,7 @@ import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
 import me.m56738.easyarmorstands.command.CommandDefinition;
 import me.m56738.easyarmorstands.command.selection.SelectionResolver;
 import me.m56738.easyarmorstands.message.Message;
+import me.m56738.easyarmorstands.permission.PropertyPermissions;
 import me.m56738.easyarmorstands.platform.api.util.Location;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
 import me.m56738.easyarmorstands.platform.command.CommandSource;
@@ -29,7 +30,7 @@ public class YawCommand<S> implements CommandDefinition<S> {
     @Override
     public LiteralArgumentBuilder<S> create() {
         return adapter.literal("yaw")
-                .requires(selectionResolver.propertyPermission(EntityPropertyTypes.LOCATION))
+                .requires(adapter.permission(PropertyPermissions.LOCATION))
                 .executes(this::show)
                 .then(adapter.floatArgument("value")
                         .executes(this::set));

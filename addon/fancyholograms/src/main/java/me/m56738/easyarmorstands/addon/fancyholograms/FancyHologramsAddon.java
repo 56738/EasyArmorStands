@@ -28,6 +28,7 @@ public class FancyHologramsAddon implements Addon {
         this.plugin = context.plugin();
         this.eas = context.eas();
         this.messageFormatter = context.messageFormatter();
+        context.registerPermissions(FancyHologramsPermissions.class);
     }
 
     public MessageFormatter messageFormatter() {
@@ -43,7 +44,7 @@ public class FancyHologramsAddon implements Addon {
         eas.getPropertyTypeRegistry().register(HologramPropertyTypes.TEXT, PropertyTypeDefinition.<List<String>>builder()
                 .name(Component.translatable("easyarmorstands.property.text-display.text.name"))
                 .formatter(value -> Component.text(String.join("\n", value)))
-                .permission("easyarmorstands.property.fancyholograms.text")
+                .canChange(player -> eas.getAdapter().toNative(player).hasPermission(FancyHologramsPermissions.PROPERTY_TEXT))
                 .build());
 
         HologramManager manager = FancyHologramsPlugin.get().getHologramManager();

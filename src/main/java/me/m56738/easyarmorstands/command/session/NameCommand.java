@@ -12,6 +12,7 @@ import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
 import me.m56738.easyarmorstands.command.CommandDefinition;
 import me.m56738.easyarmorstands.command.selection.SelectionResolver;
 import me.m56738.easyarmorstands.message.Message;
+import me.m56738.easyarmorstands.permission.PropertyPermissions;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
 import me.m56738.easyarmorstands.platform.command.CommandSource;
 import me.m56738.easyarmorstands.platform.reference.Reference;
@@ -35,7 +36,7 @@ public class NameCommand<S> implements CommandDefinition<S> {
     @Override
     public LiteralArgumentBuilder<S> create() {
         return adapter.literal("name")
-                .requires(selectionResolver.propertyPermission(EntityPropertyTypes.CUSTOM_NAME))
+                .requires(adapter.permission(PropertyPermissions.NAME))
                 .executes(this::show)
                 .then(adapter.literal("set")
                         .then(adapter.greedyStringArgument("value")
@@ -43,7 +44,7 @@ public class NameCommand<S> implements CommandDefinition<S> {
                 .then(adapter.literal("clear")
                         .executes(this::clear))
                 .then(adapter.literal("visible")
-                        .requires(selectionResolver.propertyPermission(EntityPropertyTypes.CUSTOM_NAME_VISIBLE))
+                        .requires(adapter.permission(PropertyPermissions.NAME_VISIBLE))
                         .then(adapter.booleanArgument("value")
                                 .executes(this::setVisible)));
     }

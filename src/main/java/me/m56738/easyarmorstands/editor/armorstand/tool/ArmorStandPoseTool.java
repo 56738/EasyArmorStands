@@ -61,7 +61,7 @@ public class ArmorStandPoseTool implements AxisRotateTool {
 
     @Override
     public boolean canUse(Player player) {
-        return poseProperty.canChange(player);
+        return poseProperty.canChange();
     }
 
     private class SessionImpl extends AbstractToolSession implements AxisRotateToolSession {

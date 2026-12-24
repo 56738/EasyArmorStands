@@ -19,7 +19,7 @@ public class TrackedPropertyContainer extends PropertyWrapperContainer {
     private final ChangeTracker tracker;
 
     public TrackedPropertyContainer(EasyArmorStandsCommon eas, Element element, PlatformPlayer player) {
-        super(new PermissionCheckedPropertyContainer(eas.elementAccessChecker(), eas.eventDispatcher(), element, player));
+        super(new PermissionCheckedPropertyContainer(eas.elementAccessChecker(), eas.eventDispatcher(), eas.getPropertyTypeRegistry(), element, player));
         this.element = element;
         this.tracker = eas.historyManager().getHistory(player).getTracker();
     }

@@ -33,6 +33,7 @@ public class LandsAddon implements Addon {
         this.eas = context.eas();
         this.integration = LandsIntegration.of(plugin);
         integration.onLoad(this::onLoad);
+        context.registerPermissions(LandsPermissions.class);
     }
 
     private static boolean hasSimilarFlag(@Nullable Role role) {

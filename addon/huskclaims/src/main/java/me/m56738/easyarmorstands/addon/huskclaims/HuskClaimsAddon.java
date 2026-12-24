@@ -21,6 +21,7 @@ public class HuskClaimsAddon implements Addon {
     public HuskClaimsAddon(PaperAddonContext context) {
         this.plugin = context.plugin();
         this.eas = context.eas();
+        context.registerPermissions(HuskClaimsPermissions.class);
     }
 
     @Override

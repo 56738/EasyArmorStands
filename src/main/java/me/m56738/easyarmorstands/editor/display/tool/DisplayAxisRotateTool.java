@@ -73,9 +73,9 @@ public class DisplayAxisRotateTool implements AxisRotateTool {
 
     @Override
     public boolean canUse(Player player) {
-        return rotationProperty.canChange(player) &&
-                locationProperty.canChange(player) &&
-                translationProperty.canChange(player);
+        return rotationProperty.canChange() &&
+                locationProperty.canChange() &&
+                translationProperty.canChange();
     }
 
     private class SessionImpl extends AbstractToolSession implements AxisRotateToolSession {

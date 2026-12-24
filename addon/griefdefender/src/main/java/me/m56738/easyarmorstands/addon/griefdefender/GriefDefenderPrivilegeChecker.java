@@ -10,7 +10,6 @@ import org.bukkit.Location;
 import org.bukkit.entity.Player;
 
 public class GriefDefenderPrivilegeChecker implements RegionPrivilegeChecker {
-    private static final String BYPASS_PERMISSION = "easyarmorstands.griefdefender.bypass";
     private final Core core;
 
     public GriefDefenderPrivilegeChecker() {
@@ -35,6 +34,6 @@ public class GriefDefenderPrivilegeChecker implements RegionPrivilegeChecker {
 
     @Override
     public boolean canBypass(Player player) {
-        return player.hasPermission(BYPASS_PERMISSION);
+        return player.hasPermission(GriefDefenderPermissions.BYPASS);
     }
 }

@@ -9,8 +9,6 @@ import org.bukkit.Material;
 import org.bukkit.entity.Player;
 
 public class GriefPreventionPrivilegeChecker implements RegionPrivilegeChecker {
-    private static final String BYPASS_PERMISSION = "easyarmorstands.griefprevention.bypass";
-
     @Override
     public RegionCheckResult check(Player player, Location location) {
         String reason = GriefPrevention.instance.allowBuild(player, location, Material.ARMOR_STAND);
@@ -25,6 +23,6 @@ public class GriefPreventionPrivilegeChecker implements RegionPrivilegeChecker {
 
     @Override
     public boolean canBypass(Player player) {
-        return player.hasPermission(BYPASS_PERMISSION);
+        return player.hasPermission(GriefPreventionPermissions.BYPASS);
     }
 }

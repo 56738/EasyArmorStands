@@ -1,7 +1,6 @@
 package me.m56738.easyarmorstands.api.property;
 
 import me.m56738.easyarmorstands.api.property.type.PropertyType;
-import me.m56738.easyarmorstands.platform.api.entity.Player;
 import org.jetbrains.annotations.ApiStatus;
 
 @ApiStatus.NonExtendable
@@ -40,5 +39,11 @@ public interface Property<T> {
      */
     PendingChange prepareChange(T value) throws ValueChangeException;
 
-    boolean canChange(Player player);
+    /**
+     * Returns whether this property can be changed.
+     * If this property was obtained for a player, this checks whether that player is allowed to change it.
+     * <p>
+     * Changing the value may still fail, for example because the new value is not allowed.
+     */
+    boolean canChange();
 }

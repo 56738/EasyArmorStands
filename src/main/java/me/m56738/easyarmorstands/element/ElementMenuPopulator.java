@@ -119,19 +119,19 @@ public class ElementMenuPopulator {
 
         for (EquipmentSlot slot : EquipmentSlot.values()) {
             Property<ItemStack> property = container.getOrNull(EntityPropertyTypes.EQUIPMENT.get(slot));
-            if (property != null && property.canChange(player)) {
+            if (property != null && property.canChange()) {
                 builder.addButton(MenuSlotButton.toButton(property.getType().key(), new EquipmentPropertySlot(eas, property, slot)));
             }
         }
 
         Property<ItemStack> itemDisplayItemProperty = container.getOrNull(ItemDisplayPropertyTypes.ITEM);
-        if (itemDisplayItemProperty != null && itemDisplayItemProperty.canChange(player)) {
+        if (itemDisplayItemProperty != null && itemDisplayItemProperty.canChange()) {
             builder.addButton(MenuSlotButton.toButton(itemDisplayItemProperty.getType().key(),
                     new ItemPropertySlot(eas, itemDisplayItemProperty)));
         }
 
         Property<ItemStack> itemFrameItemProperty = container.getOrNull(ItemFramePropertyTypes.ITEM);
-        if (itemFrameItemProperty != null && itemFrameItemProperty.canChange(player)) {
+        if (itemFrameItemProperty != null && itemFrameItemProperty.canChange()) {
             builder.addButton(MenuSlotButton.toButton(itemFrameItemProperty.getType().key(),
                     new ItemPropertySlot(eas, itemFrameItemProperty)));
         }
@@ -164,7 +164,7 @@ public class ElementMenuPopulator {
                                  PlatformPlayer player) {
         private <T> void addButton(PropertyType<T> type, Function<Property<T>, PropertyButtonBuilder<T>> provider) {
             Property<T> property = container.getOrNull(type);
-            if (property != null && property.canChange(player)) {
+            if (property != null && property.canChange()) {
                 builder.addButton(provider.apply(property).build());
             }
         }

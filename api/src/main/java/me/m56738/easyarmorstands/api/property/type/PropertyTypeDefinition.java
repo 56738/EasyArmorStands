@@ -1,9 +1,11 @@
 package me.m56738.easyarmorstands.api.property.type;
 
 import me.m56738.easyarmorstands.api.formatter.ValueFormatter;
+import me.m56738.easyarmorstands.platform.api.entity.Player;
 import net.kyori.adventure.text.Component;
 import org.jetbrains.annotations.ApiStatus;
-import org.jspecify.annotations.Nullable;
+
+import java.util.function.Predicate;
 
 /**
  * Describes how values of a {@link PropertyType} are named, formatted and guarded.
@@ -21,9 +23,9 @@ public interface PropertyTypeDefinition<T> {
     ValueFormatter<T> getFormatter();
 
     /**
-     * The permission required to change values of this property type, or null if none is required.
+     * Whether the player is allowed to change values of this property type.
      */
-    @Nullable String getPermission();
+    boolean canChange(Player player);
 
     boolean isCopyable();
 
@@ -38,7 +40,10 @@ public interface PropertyTypeDefinition<T> {
 
         Builder<T> formatter(ValueFormatter<T> formatter);
 
-        Builder<T> permission(String permission);
+        /**
+         * Restricts who can change values of this property type. By default, every player can.
+         */
+        Builder<T> canChange(Predicate<Player> predicate);
 
         Builder<T> copyable(boolean copyable);
 

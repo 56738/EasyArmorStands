@@ -13,8 +13,6 @@ import world.bentobox.bentobox.api.user.User;
 import world.bentobox.bentobox.lists.Flags;
 
 public class BentoBoxPrivilegeChecker extends FlagListener implements RegionPrivilegeChecker {
-    private static final String BYPASS_PERMISSION = "easyarmorstands.bentobox.bypass";
-
     @Override
     public RegionCheckResult check(Player player, Location location) {
         BentoBoxActionEvent event = new BentoBoxActionEvent();
@@ -46,6 +44,6 @@ public class BentoBoxPrivilegeChecker extends FlagListener implements RegionPriv
 
     @Override
     public boolean canBypass(Player player) {
-        return player.hasPermission(BYPASS_PERMISSION);
+        return player.hasPermission(BentoBoxPermissions.BYPASS);
     }
 }

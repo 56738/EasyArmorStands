@@ -5,7 +5,6 @@ import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.PropertyType;
 import me.m56738.easyarmorstands.message.Message;
-import me.m56738.easyarmorstands.platform.api.entity.Player;
 
 import java.util.Objects;
 
@@ -39,7 +38,7 @@ class ImmutableProperty<T> implements Property<T> {
     }
 
     @Override
-    public boolean canChange(Player player) {
+    public boolean canChange() {
         return false;
     }
 }

@@ -10,7 +10,6 @@ import me.m56738.easyarmorstands.api.util.RotationProvider;
 import me.m56738.easyarmorstands.editor.box.BoundingBoxEditor;
 import me.m56738.easyarmorstands.editor.box.BoundingBoxEditorSession;
 import me.m56738.easyarmorstands.message.Message;
-import me.m56738.easyarmorstands.platform.PlatformTypes;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
 import me.m56738.easyarmorstands.util.Util;
 import net.kyori.adventure.text.Component;
@@ -52,7 +51,7 @@ public class BoxResizeTool implements AxisMoveTool {
 
     @Override
     public boolean canUse(Player player) {
-        return editor.canResize(PlatformTypes.internal(player));
+        return editor.canResize();
     }
 
     @Override

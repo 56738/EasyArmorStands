@@ -12,6 +12,7 @@ import me.m56738.easyarmorstands.api.property.type.PropertyType;
 import me.m56738.easyarmorstands.command.CommandDefinition;
 import me.m56738.easyarmorstands.command.selection.SelectionResolver;
 import me.m56738.easyarmorstands.message.Message;
+import me.m56738.easyarmorstands.permission.PropertyPermissions;
 import me.m56738.easyarmorstands.platform.api.block.BlockData;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
 import me.m56738.easyarmorstands.platform.command.CommandSource;
@@ -33,7 +34,7 @@ public class BlockCommand<S> implements CommandDefinition<S> {
     @Override
     public LiteralArgumentBuilder<S> create() {
         return adapter.literal("block")
-                .requires(selectionResolver.propertyPermission(BlockDisplayPropertyTypes.BLOCK))
+                .requires(adapter.permission(PropertyPermissions.DISPLAY_BLOCK))
                 .executes(this::show)
                 .then(adapter.blockDataArgument("value")
                         .executes(this::set));

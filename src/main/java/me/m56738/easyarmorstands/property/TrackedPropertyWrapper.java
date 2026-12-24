@@ -6,7 +6,6 @@ import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.PropertyType;
 import me.m56738.easyarmorstands.history.ChangeTracker;
-import me.m56738.easyarmorstands.platform.api.entity.Player;
 
 import java.util.Objects;
 
@@ -49,7 +48,7 @@ class TrackedPropertyWrapper<T> implements Property<T> {
     }
 
     @Override
-    public boolean canChange(Player player) {
-        return property.canChange(player);
+    public boolean canChange() {
+        return property.canChange();
     }
 }

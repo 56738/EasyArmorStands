@@ -13,6 +13,7 @@ import me.m56738.easyarmorstands.command.selection.SelectionResolver;
 import me.m56738.easyarmorstands.editor.display.layer.DisplayShearLayer;
 import me.m56738.easyarmorstands.element.DisplayElement;
 import me.m56738.easyarmorstands.message.Message;
+import me.m56738.easyarmorstands.permission.PropertyPermissions;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
 import me.m56738.easyarmorstands.platform.command.CommandSource;
 import me.m56738.easyarmorstands.platform.reference.Reference;
@@ -33,7 +34,7 @@ public class ShearCommand<S> implements CommandDefinition<S> {
     @Override
     public LiteralArgumentBuilder<S> create() {
         return adapter.literal("shear")
-                .requires(selectionResolver.propertyPermission(DisplayPropertyTypes.RIGHT_ROTATION))
+                .requires(adapter.permission(PropertyPermissions.DISPLAY_SHEARING))
                 .executes(this::run);
     }
 

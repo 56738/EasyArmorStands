@@ -4,7 +4,6 @@ import me.m56738.easyarmorstands.api.property.PendingChange;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.PropertyType;
-import me.m56738.easyarmorstands.platform.api.entity.Player;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -93,9 +92,9 @@ public class MultiProperty<T> implements Property<T> {
     }
 
     @Override
-    public boolean canChange(Player player) {
+    public boolean canChange() {
         for (Property<T> property : properties) {
-            if (property.canChange(player)) {
+            if (property.canChange()) {
                 return true;
             }
         }

@@ -11,6 +11,7 @@ import me.m56738.easyarmorstands.api.property.type.DisplayPropertyTypes;
 import me.m56738.easyarmorstands.command.CommandDefinition;
 import me.m56738.easyarmorstands.command.selection.SelectionResolver;
 import me.m56738.easyarmorstands.message.Message;
+import me.m56738.easyarmorstands.permission.PropertyPermissions;
 import me.m56738.easyarmorstands.platform.api.color.RGBColor;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
 import me.m56738.easyarmorstands.platform.command.CommandSource;
@@ -35,7 +36,7 @@ public class GlowCommand<S> implements CommandDefinition<S> {
     @Override
     public LiteralArgumentBuilder<S> create() {
         return adapter.literal("glow")
-                .requires(selectionResolver.propertyPermission(DisplayPropertyTypes.GLOW_COLOR))
+                .requires(adapter.permission(PropertyPermissions.DISPLAY_GLOW_COLOR))
                 .then(adapter.literal("color")
                         .then(adapter.namedColorArgument("name")
                                 .executes(context -> setColor(context, adapter.getNamedColor(context, "name"))))

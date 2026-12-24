@@ -51,7 +51,7 @@ public class ItemPropertySlot implements MenuSlot {
             return;
         }
 
-        if (!property.canChange(click.player())) {
+        if (!property.canChange()) {
             return;
         }
 

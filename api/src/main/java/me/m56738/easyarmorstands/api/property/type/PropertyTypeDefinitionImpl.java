@@ -1,15 +1,17 @@
 package me.m56738.easyarmorstands.api.property.type;
 
 import me.m56738.easyarmorstands.api.formatter.ValueFormatter;
+import me.m56738.easyarmorstands.platform.api.entity.Player;
 import net.kyori.adventure.text.Component;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Objects;
+import java.util.function.Predicate;
 
 record PropertyTypeDefinitionImpl<T>(
         Component name,
         ValueFormatter<T> formatter,
-        @Nullable String permission,
+        Predicate<Player> changePredicate,
         boolean copyable,
         boolean copyCreativeOnly) implements PropertyTypeDefinition<T> {
     @Override
@@ -23,8 +25,8 @@ record PropertyTypeDefinitionImpl<T>(
     }
 
     @Override
-    public @Nullable String getPermission() {
-        return permission;
+    public boolean canChange(Player player) {
+        return changePredicate.test(player);
     }
 
     @Override
@@ -40,7 +42,7 @@ record PropertyTypeDefinitionImpl<T>(
     static class Builder<T> implements PropertyTypeDefinition.Builder<T> {
         private @Nullable Component name;
         private @Nullable ValueFormatter<T> formatter;
-        private @Nullable String permission;
+        private Predicate<Player> changePredicate = _ -> true;
         private boolean copyable = true;
         private boolean copyCreativeOnly;
 
@@ -57,8 +59,8 @@ record PropertyTypeDefinitionImpl<T>(
         }
 
         @Override
-        public Builder<T> permission(String permission) {
-            this.permission = Objects.requireNonNull(permission);
+        public Builder<T> canChange(Predicate<Player> predicate) {
+            this.changePredicate = Objects.requireNonNull(predicate);
             return this;
         }
 
@@ -79,7 +81,7 @@ record PropertyTypeDefinitionImpl<T>(
             return new PropertyTypeDefinitionImpl<>(
                     Objects.requireNonNull(name, "name"),
                     Objects.requireNonNull(formatter, "formatter"),
-                    permission,
+                    changePredicate,
                     copyable,
                     copyCreativeOnly);
         }
