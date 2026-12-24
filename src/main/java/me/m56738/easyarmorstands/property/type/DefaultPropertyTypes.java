@@ -17,6 +17,7 @@ import me.m56738.easyarmorstands.api.property.type.PropertyTypeRegistry;
 import me.m56738.easyarmorstands.api.property.type.TextDisplayPropertyTypes;
 import me.m56738.easyarmorstands.permission.PermissionPredicate;
 import me.m56738.easyarmorstands.permission.PropertyPermissions;
+import me.m56738.easyarmorstands.platform.PlatformTypes;
 import me.m56738.easyarmorstands.platform.api.block.BlockData;
 import me.m56738.easyarmorstands.platform.api.color.ARGBColor;
 import me.m56738.easyarmorstands.platform.api.color.RGBColor;
@@ -30,10 +31,14 @@ import me.m56738.easyarmorstands.platform.api.profile.Profile;
 import me.m56738.easyarmorstands.platform.api.util.Location;
 import me.m56738.easyarmorstands.platform.api.util.MainHand;
 import me.m56738.easyarmorstands.platform.api.util.Rotations;
+import me.m56738.easyarmorstands.platform.api.world.World;
+import me.m56738.easyarmorstands.util.EasFormat;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
 import org.joml.Quaternionfc;
+import org.joml.Vector3d;
+import org.joml.Vector3dc;
 import org.joml.Vector3fc;
 
 import java.util.Locale;
@@ -99,6 +104,55 @@ public final class DefaultPropertyTypes {
                 .canChange(PermissionPredicate.of(PropertyPermissions.LOCATION))
                 .copyable(false)
                 .build());
+        registry.register(EntityPropertyTypes.WORLD, PropertyTypeDefinition.<World>builder()
+                .name(translatable("easyarmorstands.property.world.name"))
+                .formatter(value -> text(PlatformTypes.internal(value).key().asString()))
+                .canChange(PermissionPredicate.of(PropertyPermissions.LOCATION))
+                .copyable(false)
+                .build());
+        registry.register(EntityPropertyTypes.POSITION, PropertyTypeDefinition.<Vector3dc>builder()
+                .name(translatable("easyarmorstands.property.position.name"))
+                .formatter(EasFormat::formatPosition)
+                .canChange(PermissionPredicate.of(PropertyPermissions.LOCATION))
+                .copyable(false)
+                .build());
+        registry.register(EntityPropertyTypes.YAW, PropertyTypeDefinition.<Float>builder()
+                .name(translatable("easyarmorstands.property.yaw.name"))
+                .formatter(EasFormat::formatDegrees)
+                .canChange(PermissionPredicate.of(PropertyPermissions.LOCATION))
+                .copyable(false)
+                .build());
+        registry.register(EntityPropertyTypes.PITCH, PropertyTypeDefinition.<Float>builder()
+                .name(translatable("easyarmorstands.property.pitch.name"))
+                .formatter(EasFormat::formatDegrees)
+                .canChange(PermissionPredicate.of(PropertyPermissions.LOCATION))
+                .copyable(false)
+                .build());
+        registry.register(EntityPropertyTypes.POSITION_X, PropertyTypeDefinition.<Double>builder()
+                .name(text("X"))
+                .formatter(EasFormat::formatCoordinate)
+                .canChange(PermissionPredicate.of(PropertyPermissions.LOCATION))
+                .copyable(false)
+                .build());
+        registry.register(EntityPropertyTypes.POSITION_Y, PropertyTypeDefinition.<Double>builder()
+                .name(text("Y"))
+                .formatter(EasFormat::formatCoordinate)
+                .canChange(PermissionPredicate.of(PropertyPermissions.LOCATION))
+                .copyable(false)
+                .build());
+        registry.register(EntityPropertyTypes.POSITION_Z, PropertyTypeDefinition.<Double>builder()
+                .name(text("Z"))
+                .formatter(EasFormat::formatCoordinate)
+                .canChange(PermissionPredicate.of(PropertyPermissions.LOCATION))
+                .copyable(false)
+                .build());
+        registry.registerChild(EntityPropertyTypes.LOCATION, EntityPropertyTypes.WORLD, Location::world, Location::withWorld);
+        registry.registerChild(EntityPropertyTypes.LOCATION, EntityPropertyTypes.POSITION, Location::position, Location::withPosition);
+        registry.registerChild(EntityPropertyTypes.LOCATION, EntityPropertyTypes.YAW, Location::yaw, Location::withYaw);
+        registry.registerChild(EntityPropertyTypes.LOCATION, EntityPropertyTypes.PITCH, Location::pitch, Location::withPitch);
+        registry.registerChild(EntityPropertyTypes.POSITION, EntityPropertyTypes.POSITION_X, Vector3dc::x, (position, x) -> new Vector3d(x, position.y(), position.z()));
+        registry.registerChild(EntityPropertyTypes.POSITION, EntityPropertyTypes.POSITION_Y, Vector3dc::y, (position, y) -> new Vector3d(position.x(), y, position.z()));
+        registry.registerChild(EntityPropertyTypes.POSITION, EntityPropertyTypes.POSITION_Z, Vector3dc::z, (position, z) -> new Vector3d(position.x(), position.y(), z));
         registry.register(EntityPropertyTypes.SCALE, PropertyTypeDefinition.<Double>builder()
                 .name(translatable("easyarmorstands.property.scale.name"))
                 .formatter(f.number("0.0"))

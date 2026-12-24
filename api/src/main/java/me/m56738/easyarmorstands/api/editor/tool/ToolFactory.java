@@ -3,8 +3,8 @@ package me.m56738.easyarmorstands.api.editor.tool;
 import me.m56738.easyarmorstands.api.Axis;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
-import me.m56738.easyarmorstands.platform.api.util.Location;
 import org.jetbrains.annotations.ApiStatus;
+import org.joml.Vector3dc;
 
 /**
  * Creates the tools used by the built-in elements, for reuse by custom elements.
@@ -18,16 +18,16 @@ public interface ToolFactory {
      */
     ToolProvider entity(PropertyContainer properties);
 
-    MoveTool move(ToolContext context, Property<Location> locationProperty);
+    MoveTool move(ToolContext context, Property<Vector3dc> positionProperty);
 
-    AxisRotateTool yawRotate(ToolContext context, Property<Location> locationProperty);
+    AxisRotateTool yawRotate(ToolContext context, Property<Vector3dc> positionProperty, Property<Float> yawProperty);
 
-    AxisRotateTool pitchRotate(ToolContext context, Property<Location> locationProperty);
+    AxisRotateTool pitchRotate(ToolContext context, Property<Vector3dc> positionProperty, Property<Float> pitchProperty);
 
     /**
      * Scales {@code scaleProperty} uniformly, clamped to {@code minScale} and {@code maxScale}.
      */
-    ScaleTool scale(ToolContext context, Property<Location> locationProperty,
+    ScaleTool scale(ToolContext context, Property<Vector3dc> positionProperty,
                     Property<Double> scaleProperty, double minScale, double maxScale);
 
     /**

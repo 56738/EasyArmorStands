@@ -13,6 +13,7 @@ import me.m56738.easyarmorstands.permission.Permissions;
 import me.m56738.easyarmorstands.platform.api.util.Location;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
 import me.m56738.easyarmorstands.platform.command.CommandSource;
+import me.m56738.easyarmorstands.util.EasFormat;
 import me.m56738.easyarmorstands.util.Util;
 import net.kyori.adventure.text.Component;
 import org.joml.Vector3dc;
@@ -67,7 +68,8 @@ public class PositionCommand<S> implements CommandDefinition<S> {
             return 0;
         }
         Location location = property.getValue().withPosition(position);
-        helper.performChange(source, property, location);
+        Component description = Component.translatable("easyarmorstands.history.move", EasFormat.formatPosition(position));
+        helper.performChange(source, description, writer -> writer.set(property, location));
         source.sendMessage(Message.success("easyarmorstands.success.moved", Util.formatLocation(location)));
         return Command.SINGLE_SUCCESS;
     }

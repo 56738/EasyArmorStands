@@ -21,6 +21,10 @@ public interface Location {
 
     float pitch();
 
+    default Location withWorld(World world) {
+        return new LocationImpl(world, position(), yaw(), pitch());
+    }
+
     default Location withPosition(Vector3dc position) {
         return new LocationImpl(world(), new Vector3d(position), yaw(), pitch());
     }

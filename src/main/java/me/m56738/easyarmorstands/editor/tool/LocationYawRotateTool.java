@@ -9,7 +9,6 @@ import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyWriter;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
-import me.m56738.easyarmorstands.platform.api.util.Location;
 import me.m56738.easyarmorstands.util.EasFormat;
 import net.kyori.adventure.text.Component;
 import org.jspecify.annotations.Nullable;
@@ -19,11 +18,13 @@ import org.joml.Vector3dc;
 
 public class LocationYawRotateTool implements AxisRotateTool {
     private final ToolContext context;
-    private final Property<Location> locationProperty;
+    private final Property<Vector3dc> positionProperty;
+    private final Property<Float> yawProperty;
 
-    public LocationYawRotateTool(ToolContext context, Property<Location> locationProperty) {
+    public LocationYawRotateTool(ToolContext context, Property<Vector3dc> positionProperty, Property<Float> yawProperty) {
         this.context = context;
-        this.locationProperty = locationProperty;
+        this.positionProperty = positionProperty;
+        this.yawProperty = yawProperty;
     }
 
     @Override
@@ -48,34 +49,38 @@ public class LocationYawRotateTool implements AxisRotateTool {
 
     @Override
     public boolean canUse(Player player) {
-        return locationProperty.getDefinition().canChange(player);
+        return positionProperty.getDefinition().canChange(player) && yawProperty.getDefinition().canChange(player);
     }
 
     private class SessionImpl implements AxisRotateToolSession {
-        private final Location originalLocation;
+        private final Vector3dc originalPosition;
+        private final float originalYaw;
         private final Vector3dc originalOffset;
         private final Vector3d offsetChange = new Vector3d();
 
         public SessionImpl() {
-            this.originalLocation = locationProperty.getValue();
-            this.originalOffset = originalLocation.position().sub(getPosition(), new Vector3d());
+            this.originalPosition = new Vector3d(positionProperty.getValue());
+            this.originalYaw = yawProperty.getValue();
+            this.originalOffset = originalPosition.sub(getPosition(), new Vector3d());
         }
 
         @Override
         public void setChange(PropertyWriter writer, double change) throws ValueChangeException {
             originalOffset.rotateY(change, offsetChange).sub(originalOffset);
 
-            Vector3d position = new Vector3d(originalLocation.position());
+            Vector3d position = new Vector3d(originalPosition);
             position.add(offsetChange.x(), offsetChange.y(), offsetChange.z());
 
-            writer.set(locationProperty, originalLocation
-                    .withPosition(position)
-                    .withYaw(originalLocation.yaw() - (float) Math.toDegrees(change)));
+            float yaw = originalYaw - (float) Math.toDegrees(change);
+            writer.batch(batch -> {
+                batch.set(positionProperty, position);
+                batch.set(yawProperty, yaw);
+            });
         }
 
         @Override
         public double snapChange(double change, Snapper context) {
-            double original = Math.toRadians(originalLocation.yaw());
+            double original = Math.toRadians(originalYaw);
             change -= original;
             change = context.snapAngle(change);
             change += original;
@@ -84,12 +89,12 @@ public class LocationYawRotateTool implements AxisRotateTool {
 
         @Override
         public void setValue(PropertyWriter writer, double value) throws ValueChangeException {
-            setChange(writer, Math.toRadians(originalLocation.yaw()) - value);
+            setChange(writer, Math.toRadians(originalYaw) - value);
         }
 
         @Override
         public @Nullable Component getStatus() {
-            return EasFormat.formatDegrees(locationProperty.getValue().yaw());
+            return EasFormat.formatDegrees(yawProperty.getValue());
         }
 
         @Override

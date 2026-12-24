@@ -12,7 +12,6 @@ import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.DisplayPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
-import me.m56738.easyarmorstands.platform.api.util.Location;
 import org.joml.Quaterniondc;
 import org.joml.Quaternionf;
 import org.joml.Quaternionfc;
@@ -25,7 +24,7 @@ import org.jspecify.annotations.Nullable;
 public abstract class AbstractDisplayScaleTool<S extends ToolSession> implements PositionedTool<S>, OrientedTool<S> {
     private final EasyArmorStandsCommon eas;
     private final ToolContext context;
-    private final Property<Location> locationProperty;
+    private final Property<Vector3dc> positionProperty;
     private final @Nullable Property<Vector3fc> translationProperty;
     private final Property<Vector3fc> scaleProperty;
     private final @Nullable Property<Float> heightProperty;
@@ -33,7 +32,7 @@ public abstract class AbstractDisplayScaleTool<S extends ToolSession> implements
     public AbstractDisplayScaleTool(EasyArmorStandsCommon eas, ToolContext context, PropertyContainer properties) {
         this.eas = eas;
         this.context = context;
-        this.locationProperty = properties.get(EntityPropertyTypes.LOCATION);
+        this.positionProperty = properties.get(EntityPropertyTypes.POSITION);
         this.translationProperty = properties.getOrNull(DisplayPropertyTypes.TRANSLATION);
         this.scaleProperty = properties.get(DisplayPropertyTypes.SCALE);
         this.heightProperty = properties.getOrNull(DisplayPropertyTypes.BOX_HEIGHT);
@@ -55,7 +54,7 @@ public abstract class AbstractDisplayScaleTool<S extends ToolSession> implements
     }
 
     public abstract class AbstractDisplayScaleToolSession implements ToolSession {
-        private final Location originalLocation;
+        private final Vector3dc originalPosition;
         private final Vector3fc originalTranslation;
         private final Vector3f currentTranslation;
         private final Vector3f originalTranslationOffset;
@@ -68,7 +67,7 @@ public abstract class AbstractDisplayScaleTool<S extends ToolSession> implements
 
         public AbstractDisplayScaleToolSession() {
             float height = heightProperty != null ? heightProperty.getValue() : 0;
-            this.originalLocation = locationProperty.getValue();
+            this.originalPosition = new Vector3d(positionProperty.getValue());
             this.originalTranslation = translationProperty != null ? new Vector3f(translationProperty.getValue()) : new Vector3f();
             this.currentTranslation = new Vector3f(originalTranslation);
             this.originalTranslationOffset = new Vector3f(originalTranslation)
@@ -76,7 +75,7 @@ public abstract class AbstractDisplayScaleTool<S extends ToolSession> implements
             this.originalRotation = new Quaternionf(getRotation());
             this.originalScale = new Vector3f(scaleProperty.getValue());
             this.currentScale = new Vector3f(originalScale);
-            this.originalOffset = new Vector3d(originalLocation.position())
+            this.originalOffset = new Vector3d(originalPosition)
                     .add(0, height / 2, 0)
                     .sub(getPosition());
             this.offsetChange = new Vector3d();
@@ -108,8 +107,7 @@ public abstract class AbstractDisplayScaleTool<S extends ToolSession> implements
             originalRotation.transform(offsetChange);
             offsetChange.sub(originalOffset);
 
-            writer.set(locationProperty, originalLocation
-                    .withPosition(originalLocation.position().add(offsetChange, new Vector3d())));
+            writer.set(positionProperty, originalPosition.add(offsetChange, new Vector3d()));
 
             if (translationProperty != null) {
                 offsetChange.set(originalTranslationOffset);

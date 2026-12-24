@@ -10,7 +10,6 @@ import me.m56738.easyarmorstands.api.element.ReferenceFactory;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainerFactory;
 import me.m56738.easyarmorstands.api.property.TransactionFactory;
-import me.m56738.easyarmorstands.api.property.type.PropertyTypeRegistry;
 import me.m56738.easyarmorstands.clipboard.Clipboard;
 import me.m56738.easyarmorstands.clipboard.ClipboardManager;
 import me.m56738.easyarmorstands.command.CommandBuilder;
@@ -151,13 +150,13 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
     private final Holder<MessageManager> messageManager = new Holder<>();
     private final Holder<ReferenceFactory> referenceFactory = new Holder<>();
     private final Holder<ElementTypeRegistryImpl> elementTypeRegistry = new Holder<>();
-    private final Holder<PropertyTypeRegistry> propertyTypeRegistry = new Holder<>();
+    private final Holder<PropertyTypeRegistryImpl> propertyTypeRegistry = new Holder<>();
     private final Holder<EntityElementProviderRegistryImpl> entityElementProviderRegistry = new Holder<>();
     private final Holder<SessionManagerImpl> sessionManager = new Holder<>();
     private final ValueFormattersImpl valueFormatters = new ValueFormattersImpl();
     private final MenuManagerImpl menuManager = new MenuManagerImpl(this);
     private final Holder<PropertyContainerFactoryImpl> propertyContainerFactory = new Holder<>();
-    private final TransactionFactory transactionFactory = new TransactionFactoryImpl(this);
+    private final TransactionFactoryImpl transactionFactory = new TransactionFactoryImpl(this);
     private final Holder<ElementAccessChecker> elementAccessChecker = new Holder<>();
     private final Holder<EntityElementResolverImpl> entityElementResolver = new Holder<>();
     private final Holder<HistoryManager> historyManager = new Holder<>();
@@ -335,7 +334,7 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
         sessionManager.set(new SessionManagerImpl(eventDispatcher(), sessionToolProvider(), this));
         elementAccessChecker.set(new ElementAccessChecker(eventDispatcher()));
         propertyContainerFactory.set(new PropertyContainerFactoryImpl(this));
-        historyManager.set(new HistoryManager(getReferenceFactory(), elementAccessChecker.get(), eventDispatcher(), transactionFactory));
+        historyManager.set(new HistoryManager(getReferenceFactory(), elementAccessChecker.get(), transactionFactory));
         clipboardManager.set(new ClipboardManager(this));
         entityElementResolver.set(new EntityElementResolverImpl(shapeProviderFactory(), entityElementProviderRegistry.get()));
     }
@@ -542,7 +541,7 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
     }
 
     @Override
-    public PropertyTypeRegistry getPropertyTypeRegistry() {
+    public PropertyTypeRegistryImpl getPropertyTypeRegistry() {
         return propertyTypeRegistry.get();
     }
 

@@ -20,12 +20,14 @@ import org.joml.Vector3fc;
 
 public class DisplayBoxEditor implements BoundingBoxEditor {
     private final Property<Location> locationProperty;
+    private final Property<Vector3dc> positionProperty;
     private final Property<Vector3fc> translationProperty;
     private final Property<Float> widthProperty;
     private final Property<Float> heightProperty;
 
     public DisplayBoxEditor(PropertyContainer properties) {
         this.locationProperty = properties.get(EntityPropertyTypes.LOCATION);
+        this.positionProperty = properties.get(EntityPropertyTypes.POSITION);
         this.translationProperty = properties.get(DisplayPropertyTypes.TRANSLATION);
         this.widthProperty = properties.get(DisplayPropertyTypes.BOX_WIDTH);
         this.heightProperty = properties.get(DisplayPropertyTypes.BOX_HEIGHT);
@@ -34,14 +36,14 @@ public class DisplayBoxEditor implements BoundingBoxEditor {
     @Override
     public BoundingBox getBoundingBox() {
         return BoundingBox.of(
-                locationProperty.getValue().position(),
+                positionProperty.getValue(),
                 (double) widthProperty.getValue(),
                 (double) heightProperty.getValue());
     }
 
     @Override
     public boolean canMove(Player player) {
-        return locationProperty.getDefinition().canChange(player) && translationProperty.getDefinition().canChange(player);
+        return positionProperty.getDefinition().canChange(player) && translationProperty.getDefinition().canChange(player);
     }
 
     @Override
@@ -55,13 +57,13 @@ public class DisplayBoxEditor implements BoundingBoxEditor {
     }
 
     private class SessionImpl implements BoundingBoxEditorSession {
-        private final Location originalLocation;
+        private final Vector3dc originalPosition;
         private final Vector3fc originalTranslation;
         private final float originalWidth;
         private final float originalHeight;
 
         private SessionImpl() {
-            this.originalLocation = locationProperty.getValue();
+            this.originalPosition = new Vector3d(positionProperty.getValue());
             this.originalTranslation = new Vector3f(translationProperty.getValue());
             this.originalWidth = widthProperty.getValue();
             this.originalHeight = heightProperty.getValue();
@@ -74,18 +76,20 @@ public class DisplayBoxEditor implements BoundingBoxEditor {
 
         @Override
         public void setCenter(PropertyWriter writer, Vector3dc center) throws ValueChangeException {
-            Vector3d delta = center.sub(0, getHeight() / 2, 0, new Vector3d()).sub(originalLocation.position());
+            Vector3d delta = center.sub(0, getHeight() / 2, 0, new Vector3d()).sub(originalPosition);
 
-            // Move box by modifying the location
-            Location location = originalLocation.withPosition(originalLocation.position().add(delta, new Vector3d()));
+            // Move box by modifying the position
+            Vector3dc position = originalPosition.add(delta, new Vector3d());
 
             // Make sure the display stays in the same place by performing the inverse using the translation
             Vector3fc rotatedDelta = delta.get(new Vector3f())
-                    .rotate(Util.getRoundedYawPitchRotation(location, new Quaternionf()).conjugate());
+                    .rotate(Util.getRoundedYawPitchRotation(locationProperty.getValue(), new Quaternionf()).conjugate());
             Vector3fc translation = originalTranslation.sub(rotatedDelta, new Vector3f());
 
-            writer.set(locationProperty, location);
-            writer.set(translationProperty, translation);
+            writer.batch(batch -> {
+                batch.set(positionProperty, position);
+                batch.set(translationProperty, translation);
+            });
         }
 
         @Override

@@ -8,7 +8,6 @@ import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyWriter;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
-import me.m56738.easyarmorstands.platform.api.util.Location;
 import me.m56738.easyarmorstands.util.EasFormat;
 import net.kyori.adventure.text.Component;
 import org.jspecify.annotations.Nullable;
@@ -18,11 +17,11 @@ import org.joml.Vector3dc;
 
 public class LocationMoveTool implements MoveTool {
     private final ToolContext context;
-    private final Property<Location> locationProperty;
+    private final Property<Vector3dc> positionProperty;
 
-    public LocationMoveTool(ToolContext context, Property<Location> locationProperty) {
+    public LocationMoveTool(ToolContext context, Property<Vector3dc> positionProperty) {
         this.context = context;
-        this.locationProperty = locationProperty;
+        this.positionProperty = positionProperty;
     }
 
     @Override
@@ -42,50 +41,50 @@ public class LocationMoveTool implements MoveTool {
 
     @Override
     public boolean canUse(Player player) {
-        return locationProperty.getDefinition().canChange(player);
+        return positionProperty.getDefinition().canChange(player);
     }
 
     private class SessionImpl implements MoveToolSession {
-        private final Location originalLocation;
+        private final Vector3dc originalPosition;
         private final Vector3d offset = new Vector3d();
 
         public SessionImpl() {
-            this.originalLocation = locationProperty.getValue();
+            this.originalPosition = new Vector3d(positionProperty.getValue());
         }
 
         @Override
         public void setChange(PropertyWriter writer, Vector3dc change) throws ValueChangeException {
-            Vector3d position = new Vector3d(originalLocation.position());
+            Vector3d position = new Vector3d(originalPosition);
             position.add(change.x(), change.y(), change.z());
-            writer.set(locationProperty, originalLocation.withPosition(position));
+            writer.set(positionProperty, position);
             this.offset.set(change);
         }
 
         @Override
         public void snapChange(Vector3d change, Snapper context) {
-            change.add(originalLocation.position());
+            change.add(originalPosition);
             context.snapPosition(change);
-            change.sub(originalLocation.position());
+            change.sub(originalPosition);
         }
 
         @Override
         public Vector3dc getPosition() {
-            return locationProperty.getValue().position();
+            return positionProperty.getValue();
         }
 
         @Override
         public void setPosition(PropertyWriter writer, Vector3dc position) throws ValueChangeException {
-            setChange(writer, position.sub(originalLocation.position(), new Vector3d()));
+            setChange(writer, position.sub(originalPosition, new Vector3d()));
         }
 
         @Override
         public @Nullable Component getStatus() {
-            return EasFormat.formatLocation(locationProperty.getValue());
+            return EasFormat.formatPosition(positionProperty.getValue());
         }
 
         @Override
         public @Nullable Component getDescription() {
-            Component value = EasFormat.formatLocation(locationProperty.getValue());
+            Component value = EasFormat.formatPosition(positionProperty.getValue());
             return Component.translatable("easyarmorstands.history.move", value);
         }
     }

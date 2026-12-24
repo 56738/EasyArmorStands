@@ -2,25 +2,24 @@ package me.m56738.easyarmorstands.history.action;
 
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.ReferenceFactory;
-import me.m56738.easyarmorstands.api.property.TransactionFactory;
-import me.m56738.easyarmorstands.api.property.type.PropertyType;
-import me.m56738.easyarmorstands.api.property.type.PropertyTypeDefinition;
 import me.m56738.easyarmorstands.element.ElementAccessChecker;
-import me.m56738.easyarmorstands.event.EventDispatcher;
 import me.m56738.easyarmorstands.history.HistoryManager;
+import me.m56738.easyarmorstands.history.TransactionFactoryImpl;
+import net.kyori.adventure.text.Component;
+import org.jspecify.annotations.Nullable;
+
+import java.util.List;
 
 public class ActionFactory {
     private final ReferenceFactory referenceFactory;
     private final HistoryManager historyManager;
     private final ElementAccessChecker accessChecker;
-    private final EventDispatcher eventDispatcher;
-    private final TransactionFactory transactionFactory;
+    private final TransactionFactoryImpl transactionFactory;
 
-    public ActionFactory(ReferenceFactory referenceFactory, HistoryManager historyManager, ElementAccessChecker accessChecker, EventDispatcher eventDispatcher, TransactionFactory transactionFactory) {
+    public ActionFactory(ReferenceFactory referenceFactory, HistoryManager historyManager, ElementAccessChecker accessChecker, TransactionFactoryImpl transactionFactory) {
         this.referenceFactory = referenceFactory;
         this.historyManager = historyManager;
         this.accessChecker = accessChecker;
-        this.eventDispatcher = eventDispatcher;
         this.transactionFactory = transactionFactory;
     }
 
@@ -32,7 +31,10 @@ public class ActionFactory {
         return new ElementDestroyAction(referenceFactory, historyManager, accessChecker, element);
     }
 
-    public <T> PropertyAction<T> changeProperty(Element element, PropertyType<T> type, PropertyTypeDefinition<T> definition, T oldValue, T newValue) {
-        return new PropertyAction<>(accessChecker, eventDispatcher, transactionFactory, element.getReference(referenceFactory), type, definition, oldValue, newValue);
+    /**
+     * @param description The description of the action, or null to describe the individual changes.
+     */
+    public PropertyAction changeProperties(Element element, List<PropertyAction.Change<?>> changes, @Nullable Component description) {
+        return new PropertyAction(transactionFactory, element.getReference(referenceFactory), changes, description);
     }
 }

@@ -26,7 +26,6 @@ public interface Transaction extends PropertyWriter, AutoCloseable {
     /**
      * Sets the description of the history entry, or {@code null} to describe the individual changes.
      * <p>
-     * It is only used if multiple properties were changed. A single change is always described by its old and new value.
      * A nested transaction passes its description to the outer transaction when it is committed.
      */
     void setDescription(@Nullable Component description);

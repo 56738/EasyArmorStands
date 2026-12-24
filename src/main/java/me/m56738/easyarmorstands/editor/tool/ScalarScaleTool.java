@@ -8,7 +8,6 @@ import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyWriter;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
-import me.m56738.easyarmorstands.platform.api.util.Location;
 import me.m56738.easyarmorstands.util.EasFormat;
 import net.kyori.adventure.text.Component;
 import org.jspecify.annotations.Nullable;
@@ -19,12 +18,12 @@ import org.joml.Vector3dc;
 
 public class ScalarScaleTool implements ScaleTool {
     private final ToolContext context;
-    private final Property<Location> positionProperty;
+    private final Property<Vector3dc> positionProperty;
     private final Property<Double> scaleProperty;
     private final double minScale;
     private final double maxScale;
 
-    public ScalarScaleTool(ToolContext context, Property<Location> positionProperty, Property<Double> scaleProperty, double minScale, double maxScale) {
+    public ScalarScaleTool(ToolContext context, Property<Vector3dc> positionProperty, Property<Double> scaleProperty, double minScale, double maxScale) {
         this.context = context;
         this.positionProperty = positionProperty;
         this.scaleProperty = scaleProperty;
@@ -53,17 +52,17 @@ public class ScalarScaleTool implements ScaleTool {
     }
 
     private class SessionImpl implements ScaleToolSession {
-        private final Location originalLocation;
+        private final Vector3dc originalPosition;
         private final double originalScale;
         private final double originalEffectiveScale;
         private final Vector3dc offset;
         private double scale;
 
         public SessionImpl() {
-            this.originalLocation = positionProperty.getValue();
+            this.originalPosition = new Vector3d(positionProperty.getValue());
             this.originalScale = scaleProperty.getValue();
             this.originalEffectiveScale = getEffectiveScale(originalScale);
-            this.offset = originalLocation.position().sub(getPosition(), new Vector3d());
+            this.offset = originalPosition.sub(getPosition(), new Vector3d());
             this.scale = originalScale;
         }
 
@@ -73,10 +72,10 @@ public class ScalarScaleTool implements ScaleTool {
 
         private void apply(PropertyWriter writer, double scale) throws ValueChangeException {
             double delta = getEffectiveScale(scale) / originalEffectiveScale - 1;
-            Vector3d position = new Vector3d(originalLocation.position());
+            Vector3d position = new Vector3d(originalPosition);
             position.add(offset.x() * delta, offset.y() * delta, offset.z() * delta);
             writer.set(scaleProperty, scale);
-            writer.set(positionProperty, originalLocation.withPosition(position));
+            writer.set(positionProperty, position);
             this.scale = scale;
         }
 

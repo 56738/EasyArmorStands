@@ -26,6 +26,10 @@
       or `Session.beginTransaction()`. It checks permissions, and is added to the history as a single entry when it is
       committed. Closing it reverts all changes which weren't committed.
     * Changing a property throws a `ValueChangeException` which explains why the change failed.
+    * Properties can have child properties, declared using `PropertyTypeRegistry.registerChild`.
+      `EntityPropertyTypes.LOCATION` contains `WORLD`, `POSITION`, `YAW` and `PITCH`, and `POSITION` contains
+      `POSITION_X`, `POSITION_Y` and `POSITION_Z`. The history only contains the ones which were changed.
+    * Multiple properties can be changed at once using `PropertyWriter.batch`.
     * The built-in value formatters are available from `EasyArmorStands.getValueFormatters()`.
 * Reworked the editor API:
     * Layers are updated every tick with a `LayerContext` and add their shapes, buttons, inputs and text to it.

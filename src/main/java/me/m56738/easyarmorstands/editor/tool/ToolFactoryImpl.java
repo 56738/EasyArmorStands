@@ -14,7 +14,7 @@ import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.editor.display.tool.DisplayAxisScaleTool;
 import me.m56738.easyarmorstands.editor.display.tool.DisplayScaleTool;
 import me.m56738.easyarmorstands.element.SimpleEntityToolProvider;
-import me.m56738.easyarmorstands.platform.api.util.Location;
+import org.joml.Vector3dc;
 
 public record ToolFactoryImpl(EasyArmorStandsCommon eas) implements ToolFactory {
     @Override
@@ -23,24 +23,24 @@ public record ToolFactoryImpl(EasyArmorStandsCommon eas) implements ToolFactory 
     }
 
     @Override
-    public MoveTool move(ToolContext context, Property<Location> locationProperty) {
-        return new LocationMoveTool(context, locationProperty);
+    public MoveTool move(ToolContext context, Property<Vector3dc> positionProperty) {
+        return new LocationMoveTool(context, positionProperty);
     }
 
     @Override
-    public AxisRotateTool yawRotate(ToolContext context, Property<Location> locationProperty) {
-        return new LocationYawRotateTool(context, locationProperty);
+    public AxisRotateTool yawRotate(ToolContext context, Property<Vector3dc> positionProperty, Property<Float> yawProperty) {
+        return new LocationYawRotateTool(context, positionProperty, yawProperty);
     }
 
     @Override
-    public AxisRotateTool pitchRotate(ToolContext context, Property<Location> locationProperty) {
-        return new LocationPitchRotateTool(context, locationProperty);
+    public AxisRotateTool pitchRotate(ToolContext context, Property<Vector3dc> positionProperty, Property<Float> pitchProperty) {
+        return new LocationPitchRotateTool(context, positionProperty, pitchProperty);
     }
 
     @Override
-    public ScaleTool scale(ToolContext context, Property<Location> locationProperty,
+    public ScaleTool scale(ToolContext context, Property<Vector3dc> positionProperty,
                            Property<Double> scaleProperty, double minScale, double maxScale) {
-        return new ScalarScaleTool(context, locationProperty, scaleProperty, minScale, maxScale);
+        return new ScalarScaleTool(context, positionProperty, scaleProperty, minScale, maxScale);
     }
 
     @Override

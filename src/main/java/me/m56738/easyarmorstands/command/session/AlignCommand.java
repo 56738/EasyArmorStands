@@ -15,6 +15,7 @@ import me.m56738.easyarmorstands.platform.api.util.Location;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
 import me.m56738.easyarmorstands.platform.command.CommandSource;
 import me.m56738.easyarmorstands.util.AlignAxis;
+import me.m56738.easyarmorstands.util.EasFormat;
 import me.m56738.easyarmorstands.util.Util;
 import net.kyori.adventure.text.Component;
 import org.joml.Vector3d;
@@ -67,10 +68,10 @@ public class AlignCommand<S> implements CommandDefinition<S> {
         } else if (offset != null) {
             offsetVector.set(offset, offset, offset);
         }
-        Location location = property.getValue();
-        Vector3dc position = axis.snap(location.position(), value, offsetVector, new Vector3d());
-        location = location.withPosition(position);
-        helper.performChange(source, property, location);
+        Vector3dc position = axis.snap(property.getValue().position(), value, offsetVector, new Vector3d());
+        Location location = property.getValue().withPosition(position);
+        Component description = Component.translatable("easyarmorstands.history.move", EasFormat.formatPosition(position));
+        helper.performChange(source, description, writer -> writer.set(property, location));
         source.sendMessage(Message.success("easyarmorstands.success.moved", Util.formatPosition(position)));
         return Command.SINGLE_SUCCESS;
     }

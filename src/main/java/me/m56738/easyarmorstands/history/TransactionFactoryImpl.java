@@ -15,11 +15,19 @@ public class TransactionFactoryImpl implements TransactionFactory {
 
     @Override
     public Transaction begin(Player player) {
-        return new TransactionImpl(eas, PlatformTypes.internal(player));
+        return new TransactionImpl(eas, PlatformTypes.internal(player), true);
     }
 
     @Override
     public Transaction beginUnchecked() {
-        return new TransactionImpl(eas, null);
+        return new TransactionImpl(eas, null, false);
+    }
+
+    /**
+     * Starts a transaction which performs permission checks and events, but is not added to the history.
+     * Used to undo and redo changes which are already part of it.
+     */
+    public Transaction beginWithoutHistory(Player player) {
+        return new TransactionImpl(eas, PlatformTypes.internal(player), false);
     }
 }

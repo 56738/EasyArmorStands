@@ -10,17 +10,16 @@ import me.m56738.easyarmorstands.api.util.BoundingBox;
 import me.m56738.easyarmorstands.editor.box.BoundingBoxEditor;
 import me.m56738.easyarmorstands.editor.box.BoundingBoxEditorSession;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
-import me.m56738.easyarmorstands.platform.api.util.Location;
 import org.joml.Vector3d;
 import org.joml.Vector3dc;
 
 public class InteractionBoxEditor implements BoundingBoxEditor {
-    private final Property<Location> locationProperty;
+    private final Property<Vector3dc> positionProperty;
     private final Property<Float> widthProperty;
     private final Property<Float> heightProperty;
 
     public InteractionBoxEditor(PropertyContainer properties) {
-        this.locationProperty = properties.get(EntityPropertyTypes.LOCATION);
+        this.positionProperty = properties.get(EntityPropertyTypes.POSITION);
         this.widthProperty = properties.get(DisplayPropertyTypes.BOX_WIDTH);
         this.heightProperty = properties.get(DisplayPropertyTypes.BOX_HEIGHT);
     }
@@ -28,14 +27,14 @@ public class InteractionBoxEditor implements BoundingBoxEditor {
     @Override
     public BoundingBox getBoundingBox() {
         return BoundingBox.of(
-                locationProperty.getValue().position(),
+                positionProperty.getValue(),
                 (double) widthProperty.getValue(),
                 (double) heightProperty.getValue());
     }
 
     @Override
     public boolean canMove(Player player) {
-        return locationProperty.getDefinition().canChange(player);
+        return positionProperty.getDefinition().canChange(player);
     }
 
     @Override
@@ -49,12 +48,10 @@ public class InteractionBoxEditor implements BoundingBoxEditor {
     }
 
     private class SessionImpl implements BoundingBoxEditorSession {
-        private final Location originalLocation;
         private final float originalWidth;
         private final float originalHeight;
 
         private SessionImpl() {
-            this.originalLocation = locationProperty.getValue();
             this.originalWidth = widthProperty.getValue();
             this.originalHeight = heightProperty.getValue();
         }
@@ -66,9 +63,7 @@ public class InteractionBoxEditor implements BoundingBoxEditor {
 
         @Override
         public void setCenter(PropertyWriter writer, Vector3dc center) throws ValueChangeException {
-            Vector3d delta = center.sub(0, getHeight() / 2, 0, new Vector3d()).sub(originalLocation.position());
-            Location location = originalLocation.withPosition(originalLocation.position().add(delta, new Vector3d()));
-            writer.set(locationProperty, location);
+            writer.set(positionProperty, center.sub(0, getHeight() / 2, 0, new Vector3d()));
         }
 
         @Override

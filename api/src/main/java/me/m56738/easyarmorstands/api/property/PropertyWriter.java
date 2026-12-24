@@ -2,6 +2,8 @@ package me.m56738.easyarmorstands.api.property;
 
 import org.jetbrains.annotations.ApiStatus;
 
+import java.util.function.Consumer;
+
 /**
  * Changes properties as part of a {@link Transaction} which is controlled by someone else.
  * <p>
@@ -19,6 +21,20 @@ public interface PropertyWriter {
      * @throws IllegalStateException    If the transaction was already closed.
      */
     <T> void set(Property<T> property, T value) throws ValueChangeException;
+
+    /**
+     * Changes multiple properties at once, if the player is allowed to. Either all of them are changed or none.
+     * <p>
+     * Properties which are children of the same property are changed in a single step. For example, changing the
+     * position and yaw of an entity only teleports it once.
+     * <p>
+     * The changes are performed after the consumer returns, reading a property inside it returns the old value.
+     *
+     * @throws ValueChangeException     If a value could not be changed, for example because the player is not allowed to.
+     * @throws IllegalArgumentException If a property does not belong to an element.
+     * @throws IllegalStateException    If the transaction was already closed.
+     */
+    void batch(Consumer<PropertyBatch> changes) throws ValueChangeException;
 
     /**
      * Begins a nested transaction, for changes which should only be performed together.

@@ -44,6 +44,9 @@ public interface ValueAccessor<T> {
         };
     }
 
+    /**
+     * Returns the current value. The returned object must not be affected by later changes, return a copy if necessary.
+     */
     T getValue();
 
     /**

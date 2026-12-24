@@ -9,7 +9,6 @@ import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyWriter;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
-import me.m56738.easyarmorstands.platform.api.util.Location;
 import me.m56738.easyarmorstands.util.EasFormat;
 import net.kyori.adventure.text.Component;
 import org.jspecify.annotations.Nullable;
@@ -19,11 +18,13 @@ import org.joml.Vector3dc;
 
 public class LocationPitchRotateTool implements AxisRotateTool {
     private final ToolContext context;
-    private final Property<Location> locationProperty;
+    private final Property<Vector3dc> positionProperty;
+    private final Property<Float> pitchProperty;
 
-    public LocationPitchRotateTool(ToolContext context, Property<Location> locationProperty) {
+    public LocationPitchRotateTool(ToolContext context, Property<Vector3dc> positionProperty, Property<Float> pitchProperty) {
         this.context = context;
-        this.locationProperty = locationProperty;
+        this.positionProperty = positionProperty;
+        this.pitchProperty = pitchProperty;
     }
 
     @Override
@@ -48,18 +49,20 @@ public class LocationPitchRotateTool implements AxisRotateTool {
 
     @Override
     public boolean canUse(Player player) {
-        return locationProperty.getDefinition().canChange(player);
+        return positionProperty.getDefinition().canChange(player) && pitchProperty.getDefinition().canChange(player);
     }
 
     private class SessionImpl implements AxisRotateToolSession {
-        private final Location originalLocation;
+        private final Vector3dc originalPosition;
+        private final float originalPitch;
         private final Vector3dc originalOffset;
         private final Vector3dc direction;
         private final Vector3d offsetChange = new Vector3d();
 
         public SessionImpl() {
-            this.originalLocation = locationProperty.getValue();
-            this.originalOffset = originalLocation.position().sub(getPosition(), new Vector3d());
+            this.originalPosition = new Vector3d(positionProperty.getValue());
+            this.originalPitch = pitchProperty.getValue();
+            this.originalOffset = originalPosition.sub(getPosition(), new Vector3d());
             this.direction = getAxis().getDirection().rotate(getRotation(), new Vector3d());
         }
 
@@ -71,16 +74,18 @@ public class LocationPitchRotateTool implements AxisRotateTool {
                             direction.z(), offsetChange)
                     .sub(originalOffset);
 
-            Vector3d position = new Vector3d(originalLocation.position());
+            Vector3d position = new Vector3d(originalPosition);
             position.add(offsetChange.x(), offsetChange.y(), offsetChange.z());
-            writer.set(locationProperty, originalLocation
-                    .withPosition(position)
-                    .withPitch(originalLocation.pitch() + (float) Math.toDegrees(change)));
+            float pitch = originalPitch + (float) Math.toDegrees(change);
+            writer.batch(batch -> {
+                batch.set(positionProperty, position);
+                batch.set(pitchProperty, pitch);
+            });
         }
 
         @Override
         public double snapChange(double change, Snapper context) {
-            double original = Math.toRadians(originalLocation.pitch());
+            double original = Math.toRadians(originalPitch);
             change += original;
             change = context.snapAngle(change);
             change -= original;
@@ -89,12 +94,12 @@ public class LocationPitchRotateTool implements AxisRotateTool {
 
         @Override
         public void setValue(PropertyWriter writer, double value) throws ValueChangeException {
-            setChange(writer, value - Math.toRadians(originalLocation.pitch()));
+            setChange(writer, value - Math.toRadians(originalPitch));
         }
 
         @Override
         public @Nullable Component getStatus() {
-            return EasFormat.formatDegrees(locationProperty.getValue().pitch());
+            return EasFormat.formatDegrees(pitchProperty.getValue());
         }
 
         @Override

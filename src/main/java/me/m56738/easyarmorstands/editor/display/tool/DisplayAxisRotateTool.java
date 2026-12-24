@@ -15,7 +15,6 @@ import me.m56738.easyarmorstands.api.property.type.PropertyType;
 import me.m56738.easyarmorstands.api.util.RotationProvider;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
-import me.m56738.easyarmorstands.platform.api.util.Location;
 import me.m56738.easyarmorstands.util.Util;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextColor;
@@ -31,7 +30,7 @@ import org.jspecify.annotations.Nullable;
 
 public class DisplayAxisRotateTool implements AxisRotateTool {
     private final ToolContext context;
-    private final Property<Location> locationProperty;
+    private final Property<Vector3dc> positionProperty;
     private final Property<Vector3fc> translationProperty;
     private final Property<Quaternionfc> rotationProperty;
     private final Property<Float> heightProperty;
@@ -40,7 +39,7 @@ public class DisplayAxisRotateTool implements AxisRotateTool {
 
     public DisplayAxisRotateTool(ToolContext context, PropertyContainer properties, PropertyType<Quaternionfc> type, Axis axis, RotationProvider parentRotationProvider) {
         this.context = context;
-        this.locationProperty = properties.get(EntityPropertyTypes.LOCATION);
+        this.positionProperty = properties.get(EntityPropertyTypes.POSITION);
         this.translationProperty = properties.get(DisplayPropertyTypes.TRANSLATION);
         this.heightProperty = properties.get(DisplayPropertyTypes.BOX_HEIGHT);
         this.rotationProperty = properties.get(type);
@@ -71,12 +70,12 @@ public class DisplayAxisRotateTool implements AxisRotateTool {
     @Override
     public boolean canUse(Player player) {
         return rotationProperty.getDefinition().canChange(player) &&
-                locationProperty.getDefinition().canChange(player) &&
+                positionProperty.getDefinition().canChange(player) &&
                 translationProperty.getDefinition().canChange(player);
     }
 
     private class SessionImpl implements AxisRotateToolSession {
-        private final Location originalLocation;
+        private final Vector3dc originalPosition;
         private final Vector3fc originalTranslation;
         private final Quaternionfc originalRotation;
         private final Vector3dc originalOffset;
@@ -93,10 +92,10 @@ public class DisplayAxisRotateTool implements AxisRotateTool {
             Quaterniondc rotation = getRotation();
             Quaterniondc localRotation = parentRotationProvider.getRotation().conjugate(new Quaterniond())
                     .mul(rotation);
-            this.originalLocation = locationProperty.getValue();
+            this.originalPosition = new Vector3d(positionProperty.getValue());
             this.originalTranslation = new Vector3f(translationProperty.getValue());
             this.originalRotation = new Quaternionf(rotationProperty.getValue());
-            this.originalOffset = new Vector3d(originalLocation.position())
+            this.originalOffset = new Vector3d(originalPosition)
                     .add(0, height / 2, 0)
                     .sub(getPosition());
             this.translationOffset = new Vector3d(originalTranslation)
@@ -113,8 +112,7 @@ public class DisplayAxisRotateTool implements AxisRotateTool {
                             direction.z(), offsetChange)
                     .sub(originalOffset);
 
-            Location location = originalLocation
-                    .withPosition(originalLocation.position().add(offsetChange, new Vector3d()));
+            Vector3dc position = originalPosition.add(offsetChange, new Vector3d());
 
             translationOffset.rotateAxis(change,
                             direction.x(),
@@ -130,7 +128,7 @@ public class DisplayAxisRotateTool implements AxisRotateTool {
                             localDirection.z())
                     .mul(originalRotation);
 
-            writer.set(locationProperty, location);
+            writer.set(positionProperty, position);
             writer.set(translationProperty, new Vector3f(currentTranslation));
             writer.set(rotationProperty, new Quaternionf(currentRotation));
             this.change = change;

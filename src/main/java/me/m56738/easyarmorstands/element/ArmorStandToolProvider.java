@@ -10,23 +10,25 @@ import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
 import me.m56738.easyarmorstands.api.util.RotationProvider;
 import me.m56738.easyarmorstands.editor.EntityYawRotationProvider;
 import me.m56738.easyarmorstands.editor.tool.LocationYawRotateTool;
-import me.m56738.easyarmorstands.platform.api.util.Location;
+import org.joml.Vector3dc;
 import org.jspecify.annotations.Nullable;
 
 public class ArmorStandToolProvider extends SimpleEntityToolProvider {
-    private final Property<Location> locationProperty;
+    private final Property<Vector3dc> positionProperty;
+    private final Property<Float> yawProperty;
 
     public ArmorStandToolProvider(EasyArmorStandsCommon eas, PropertyContainer properties) {
         super(eas, properties);
         rotationProvider = new EntityYawRotationProvider(properties);
-        locationProperty = properties.get(EntityPropertyTypes.LOCATION);
+        positionProperty = properties.get(EntityPropertyTypes.POSITION);
+        yawProperty = properties.get(EntityPropertyTypes.YAW);
     }
 
     @Override
     public @Nullable AxisRotateTool rotate(ToolContext context, Axis axis) {
         if (axis == Axis.Y && (context.getRotation() == RotationProvider.identity() || context.getRotation() == getRotation())) {
             // armor stands have no pitch, yaw tool also works in local mode
-            return new LocationYawRotateTool(context, locationProperty);
+            return new LocationYawRotateTool(context, positionProperty, yawProperty);
         }
         return null;
     }

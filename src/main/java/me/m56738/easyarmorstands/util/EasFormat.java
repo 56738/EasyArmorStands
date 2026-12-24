@@ -30,6 +30,10 @@ public final class EasFormat {
         return format3D(position, POSITION_FORMAT);
     }
 
+    public static Component formatCoordinate(double coordinate) {
+        return Component.text(POSITION_FORMAT.format(coordinate));
+    }
+
     public static Component formatLocation(Location location) {
         return formatPosition(location.position());
     }

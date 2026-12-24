@@ -11,16 +11,16 @@ import me.m56738.easyarmorstands.api.util.RotationProvider;
 import me.m56738.easyarmorstands.editor.box.BoxCenterPositionProvider;
 import me.m56738.easyarmorstands.editor.interaction.InteractionBoxEditor;
 import me.m56738.easyarmorstands.editor.tool.LocationMoveTool;
-import me.m56738.easyarmorstands.platform.api.util.Location;
+import org.joml.Vector3dc;
 import org.jspecify.annotations.Nullable;
 
 public class InteractionToolProvider implements ToolProvider {
     private final PositionProvider positionProvider;
-    private final Property<Location> locationProperty;
+    private final Property<Vector3dc> positionProperty;
 
     public InteractionToolProvider(PropertyContainer properties) {
         this.positionProvider = new BoxCenterPositionProvider(new InteractionBoxEditor(properties));
-        this.locationProperty = properties.get(EntityPropertyTypes.LOCATION);
+        this.positionProperty = properties.get(EntityPropertyTypes.POSITION);
     }
 
     @Override
@@ -35,6 +35,6 @@ public class InteractionToolProvider implements ToolProvider {
 
     @Override
     public @Nullable MoveTool move(ToolContext context) {
-        return new LocationMoveTool(context, locationProperty);
+        return new LocationMoveTool(context, positionProperty);
     }
 }
