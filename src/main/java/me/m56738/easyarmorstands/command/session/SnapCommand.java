@@ -5,7 +5,6 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import me.m56738.easyarmorstands.command.CommandDefinition;
-import me.m56738.easyarmorstands.command.selection.SelectionResolver;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.permission.Permissions;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
@@ -17,11 +16,11 @@ import org.jspecify.annotations.Nullable;
 
 public class SnapCommand<S> implements CommandDefinition<S> {
     private final CommandAdapter<S> adapter;
-    private final SelectionResolver<S> selectionResolver;
+    private final SessionCommandHelper<S> helper;
 
-    public SnapCommand(CommandAdapter<S> adapter, SelectionResolver<S> selectionResolver) {
+    public SnapCommand(CommandAdapter<S> adapter, SessionCommandHelper<S> helper) {
         this.adapter = adapter;
-        this.selectionResolver = selectionResolver;
+        this.helper = helper;
     }
 
     @Override
@@ -45,7 +44,7 @@ public class SnapCommand<S> implements CommandDefinition<S> {
 
     private int setAngleIncrement(CommandContext<S> context, @Nullable Double value) throws CommandSyntaxException {
         CommandSource source = adapter.getSource(context);
-        SessionImpl session = selectionResolver.session(source);
+        SessionImpl session = helper.session(source);
         if (value == null) {
             value = SessionSnapper.DEFAULT_ANGLE_INCREMENT;
             if (value == session.getSnapper().getAngleIncrement()) {
@@ -61,7 +60,7 @@ public class SnapCommand<S> implements CommandDefinition<S> {
 
     private int setPositionIncrement(CommandContext<S> context, @Nullable Double value) throws CommandSyntaxException {
         CommandSource source = adapter.getSource(context);
-        SessionImpl session = selectionResolver.session(source);
+        SessionImpl session = helper.session(source);
         if (value == null) {
             value = SessionSnapper.DEFAULT_POSITION_INCREMENT;
             if (value == session.getSnapper().getPositionIncrement()) {

@@ -34,8 +34,8 @@ public class InteractionElement extends SimpleEntityElement<PlatformInteraction>
     }
 
     @Override
-    public InteractionToolProvider getTools(PropertyContainer properties) {
-        return new InteractionToolProvider(properties);
+    public InteractionToolProvider getTools() {
+        return new InteractionToolProvider(getProperties());
     }
 
     @Override

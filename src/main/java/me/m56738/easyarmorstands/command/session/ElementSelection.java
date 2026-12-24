@@ -1,4 +1,4 @@
-package me.m56738.easyarmorstands.command.selection;
+package me.m56738.easyarmorstands.command.session;
 
 import me.m56738.easyarmorstands.api.element.Element;
 

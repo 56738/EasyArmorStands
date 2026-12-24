@@ -5,9 +5,9 @@ import me.m56738.easyarmorstands.api.editor.Snapper;
 import me.m56738.easyarmorstands.api.editor.tool.AxisRotateTool;
 import me.m56738.easyarmorstands.api.editor.tool.AxisRotateToolSession;
 import me.m56738.easyarmorstands.api.editor.tool.ToolContext;
-import me.m56738.easyarmorstands.api.property.PendingChange;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
+import me.m56738.easyarmorstands.api.property.PropertyWriter;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.DisplayPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
@@ -73,9 +73,9 @@ public class DisplayAxisRotateTool implements AxisRotateTool {
 
     @Override
     public boolean canUse(Player player) {
-        return rotationProperty.canChange() &&
-                locationProperty.canChange() &&
-                translationProperty.canChange();
+        return rotationProperty.getDefinition().canChange(player) &&
+                locationProperty.getDefinition().canChange(player) &&
+                translationProperty.getDefinition().canChange(player);
     }
 
     private class SessionImpl extends AbstractToolSession implements AxisRotateToolSession {
@@ -110,9 +110,7 @@ public class DisplayAxisRotateTool implements AxisRotateTool {
         }
 
         @Override
-        public void setChange(double change) throws ValueChangeException {
-            this.change = change;
-
+        public void setChange(PropertyWriter writer, double change) throws ValueChangeException {
             originalOffset.rotateAxis(change,
                             direction.x(),
                             direction.y(),
@@ -136,24 +134,15 @@ public class DisplayAxisRotateTool implements AxisRotateTool {
                             localDirection.z())
                     .mul(originalRotation);
 
-            PendingChange locationChange = locationProperty.prepareChange(location);
-            PendingChange translationChange = translationProperty.prepareChange(currentTranslation);
-            PendingChange rotationChange = rotationProperty.prepareChange(currentRotation);
-            locationChange.execute();
-            translationChange.execute();
-            rotationChange.execute();
+            writer.set(locationProperty, location);
+            writer.set(translationProperty, new Vector3f(currentTranslation));
+            writer.set(rotationProperty, new Quaternionf(currentRotation));
+            this.change = change;
         }
 
         @Override
         public double snapChange(double change, Snapper context) {
             return context.snapAngle(change);
-        }
-
-        @Override
-        public void revert() throws ValueChangeException {
-            locationProperty.setValue(originalLocation);
-            translationProperty.setValue(originalTranslation);
-            rotationProperty.setValue(originalRotation);
         }
 
         @Override

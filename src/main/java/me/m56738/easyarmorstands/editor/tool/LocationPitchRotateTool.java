@@ -7,6 +7,7 @@ import me.m56738.easyarmorstands.api.editor.tool.AxisRotateToolSession;
 import me.m56738.easyarmorstands.api.editor.tool.ToolContext;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
+import me.m56738.easyarmorstands.api.property.PropertyWriter;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
 import me.m56738.easyarmorstands.platform.api.util.Location;
@@ -50,7 +51,7 @@ public class LocationPitchRotateTool implements AxisRotateTool {
 
     @Override
     public boolean canUse(Player player) {
-        return locationProperty.canChange();
+        return locationProperty.getDefinition().canChange(player);
     }
 
     private class SessionImpl implements AxisRotateToolSession {
@@ -66,7 +67,7 @@ public class LocationPitchRotateTool implements AxisRotateTool {
         }
 
         @Override
-        public void setChange(double change) throws ValueChangeException {
+        public void setChange(PropertyWriter writer, double change) throws ValueChangeException {
             originalOffset.rotateAxis(change,
                             direction.x(),
                             direction.y(),
@@ -75,7 +76,7 @@ public class LocationPitchRotateTool implements AxisRotateTool {
 
             Vector3d position = new Vector3d(originalLocation.position());
             position.add(offsetChange.x(), offsetChange.y(), offsetChange.z());
-            locationProperty.setValue(originalLocation
+            writer.set(locationProperty, originalLocation
                     .withPosition(position)
                     .withPitch(originalLocation.pitch() + (float) Math.toDegrees(change)));
         }
@@ -90,18 +91,8 @@ public class LocationPitchRotateTool implements AxisRotateTool {
         }
 
         @Override
-        public void setValue(double value) throws ValueChangeException {
-            setChange(value - Math.toRadians(originalLocation.pitch()));
-        }
-
-        @Override
-        public void revert() throws ValueChangeException {
-            locationProperty.setValue(originalLocation);
-        }
-
-        @Override
-        public void commit(@Nullable Component description) {
-            properties.commit(description);
+        public void setValue(PropertyWriter writer, double value) throws ValueChangeException {
+            setChange(writer, value - Math.toRadians(originalLocation.pitch()));
         }
 
         @Override

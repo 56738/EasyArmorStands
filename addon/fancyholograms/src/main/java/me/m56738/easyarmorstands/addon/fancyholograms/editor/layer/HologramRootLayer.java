@@ -9,6 +9,7 @@ import me.m56738.easyarmorstands.api.editor.handle.ToolHandleSet;
 import me.m56738.easyarmorstands.api.editor.layer.ElementLayer;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
+import me.m56738.easyarmorstands.api.property.Transaction;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.BlockDisplayPropertyTypes;
 import me.m56738.easyarmorstands.paper.api.EasyArmorStandsPaper;
@@ -34,10 +35,10 @@ public class HologramRootLayer implements ElementLayer {
         this.messageFormatter = messageFormatter;
         this.session = session;
         this.element = element;
-        this.properties = eas.getPropertyContainerFactory().create(element, session.getPlayer());
+        this.properties = element.getProperties();
         this.blockDataProperty = properties.getOrNull(BlockDisplayPropertyTypes.BLOCK);
         this.allowMenu = element.canOpenMenu(session.getPlayer());
-        this.tools = session.getToolHandleFactory().tools(element.getTools(properties));
+        this.tools = session.getToolHandleFactory().tools(element.getTools());
     }
 
     @Override
@@ -47,13 +48,13 @@ public class HologramRootLayer implements ElementLayer {
             Block block = context.getBlock();
             if (block != null) {
                 BlockData blockData = eas.getAdapter().fromNative(eas.getAdapter().toNative(block).getBlockData());
-                try {
-                    blockDataProperty.setValue(blockData);
+                try (Transaction transaction = session.beginTransaction()) {
+                    transaction.set(blockDataProperty, blockData);
+                    transaction.commit();
                 } catch (ValueChangeException e) {
                     player.sendMessage(messageFormatter.error(e.getReason()));
                     return true;
                 }
-                properties.commit();
                 player.sendMessage(messageFormatter.success(
                         Component.translatable("easyarmorstands.success.changed-block",
                                 blockDataProperty.getDefinition().getFormatter().format(blockData))));

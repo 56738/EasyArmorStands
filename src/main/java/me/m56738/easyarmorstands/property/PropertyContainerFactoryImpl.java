@@ -7,8 +7,6 @@ import me.m56738.easyarmorstands.api.property.PropertyContainerFactory;
 import me.m56738.easyarmorstands.api.property.PropertyMap;
 import me.m56738.easyarmorstands.api.property.PropertyRegistry;
 import me.m56738.easyarmorstands.multi.property.MultiPropertyContainer;
-import me.m56738.easyarmorstands.platform.PlatformTypes;
-import me.m56738.easyarmorstands.platform.api.entity.Player;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -22,15 +20,10 @@ public class PropertyContainerFactoryImpl implements PropertyContainerFactory {
     }
 
     @Override
-    public PropertyContainer create(Element element, Player player) {
-        return new TrackedPropertyContainer(eas, element, PlatformTypes.internal(player));
-    }
-
-    @Override
-    public PropertyContainer create(Collection<Element> elements, Player player) {
+    public PropertyContainer create(Collection<Element> elements) {
         List<PropertyContainer> containers = new ArrayList<>(elements.size());
         for (Element element : elements) {
-            containers.add(create(element, player));
+            containers.add(element.getProperties());
         }
         if (containers.size() == 1) {
             return containers.getFirst();

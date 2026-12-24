@@ -72,7 +72,7 @@ public abstract class AxisLineToolLayer extends ToolLayer implements ValueLayer<
             if (!hasManualInput) {
                 double offset = EasMath.getOffsetAlongLine(position, direction, cursor.get());
                 double change = toolSession.snapChange(getChange(offset, initialOffset), session.getSnapper());
-                applyChange(() -> toolSession.setChange(change));
+                applyChange(writer -> toolSession.setChange(writer, change));
                 updateShapes(offset, scale);
             } else {
                 updateShapeScales(scale);
@@ -128,7 +128,7 @@ public abstract class AxisLineToolLayer extends ToolLayer implements ValueLayer<
 
     @Override
     public void setValue(Double value) throws ValueChangeException {
-        toolSession.setValue(value);
+        performChange(writer -> toolSession.setValue(writer, value));
         hasManualInput = true;
     }
 }

@@ -4,6 +4,7 @@ import me.m56738.easyarmorstands.api.editor.Snapper;
 import me.m56738.easyarmorstands.api.editor.tool.MoveTool;
 import me.m56738.easyarmorstands.api.editor.tool.MoveToolSession;
 import me.m56738.easyarmorstands.api.editor.tool.ToolContext;
+import me.m56738.easyarmorstands.api.property.PropertyWriter;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
@@ -44,11 +45,11 @@ public class MultiMoveTool implements MoveTool {
     @Override
     public boolean canUse(Player player) {
         for (MoveTool tool : tools) {
-            if (tool.canUse(player)) {
-                return true;
+            if (!tool.canUse(player)) {
+                return false;
             }
         }
-        return false;
+        return true;
     }
 
     private class SessionImpl extends MultiToolSession<MoveToolSession> implements MoveToolSession {
@@ -61,11 +62,13 @@ public class MultiMoveTool implements MoveTool {
         }
 
         @Override
-        public void setChange(Vector3dc change) throws ValueChangeException {
-            this.offset.set(change);
+        public void setChange(PropertyWriter writer, Vector3dc change) throws ValueChangeException {
             for (MoveToolSession session : sessions) {
-                session.setChange(change);
+                if (session.isValid()) {
+                    session.setChange(writer, change);
+                }
             }
+            this.offset.set(change);
         }
 
         @Override
@@ -79,9 +82,8 @@ public class MultiMoveTool implements MoveTool {
         }
 
         @Override
-        public void setPosition(Vector3dc position) throws ValueChangeException {
-            position.sub(originalPosition, offset);
-            setChange(offset);
+        public void setPosition(PropertyWriter writer, Vector3dc position) throws ValueChangeException {
+            setChange(writer, position.sub(originalPosition, new Vector3d()));
         }
 
         @Override

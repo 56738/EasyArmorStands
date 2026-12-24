@@ -3,6 +3,8 @@ package me.m56738.easyarmorstands.property.button;
 import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.menu.click.MenuClickContext;
 import me.m56738.easyarmorstands.api.property.Property;
+import me.m56738.easyarmorstands.api.property.PropertyWriter;
+import me.m56738.easyarmorstands.api.property.Transaction;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.clipboard.Clipboard;
 import me.m56738.easyarmorstands.message.Message;
@@ -21,31 +23,30 @@ public abstract class ToggleHandler<T> implements ButtonHandler {
     @Override
     public void onClick(MenuClickContext context) {
         PlatformPlayer player = PlatformTypes.internal(context.getPlayer());
-        try {
+        try (Transaction transaction = eas.getTransactionFactory().begin(player)) {
             if (context.isShiftClick()) {
                 handlePropertyShiftClick(eas.getClipboard(player));
                 return;
             } else if (context.isLeftClick()) {
-                toggleNextValue();
+                toggleNextValue(transaction);
             } else if (context.isRightClick()) {
-                togglePreviousValue();
+                togglePreviousValue(transaction);
             } else {
                 return;
             }
+            transaction.commit();
         } catch (ValueChangeException e) {
             player.sendMessage(Message.error(e.getReason()));
-            return;
         }
-        eas.historyManager().commit(player, null);
     }
 
     protected void handlePropertyShiftClick(Clipboard clipboard) {
         clipboard.handlePropertyShiftClick(property);
     }
 
-    protected abstract void toggleNextValue() throws ValueChangeException;
+    protected abstract void toggleNextValue(PropertyWriter writer) throws ValueChangeException;
 
-    protected void togglePreviousValue() throws ValueChangeException {
-        toggleNextValue();
+    protected void togglePreviousValue(PropertyWriter writer) throws ValueChangeException {
+        toggleNextValue(writer);
     }
 }

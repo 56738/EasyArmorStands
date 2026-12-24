@@ -5,6 +5,7 @@ import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.layer.Layer;
 import me.m56738.easyarmorstands.api.editor.tool.ToolProvider;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
+import me.m56738.easyarmorstands.api.property.Transaction;
 import me.m56738.easyarmorstands.api.util.BoundingBoxProvider;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
 import net.kyori.adventure.text.Component;
@@ -22,10 +23,10 @@ public interface Element extends BoundingBoxProvider {
     /**
      * The properties of the element.
      * <p>
-     * Changes to these properties will be performed immediately without any permission checks or history tracking.
+     * Use a {@link Transaction} to change them, with permission checks and history tracking.
      *
      * @return the properties of the element
-     * @see EasyArmorStands#getPropertyContainerFactory() Permission checks and history tracking
+     * @see EasyArmorStands#getTransactionFactory()
      */
     PropertyContainer getProperties();
 
@@ -60,10 +61,8 @@ public interface Element extends BoundingBoxProvider {
 
     /**
      * Returns the tools which can be used to edit this element.
-     *
-     * @param properties the properties which the tools should modify
      */
-    ToolProvider getTools(PropertyContainer properties);
+    ToolProvider getTools();
 
     /**
      * Creates the selector which shows the element in the element selection layer of the session.

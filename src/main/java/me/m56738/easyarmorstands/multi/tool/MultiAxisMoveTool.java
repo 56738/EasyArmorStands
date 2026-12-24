@@ -5,6 +5,7 @@ import me.m56738.easyarmorstands.api.editor.Snapper;
 import me.m56738.easyarmorstands.api.editor.tool.AxisMoveTool;
 import me.m56738.easyarmorstands.api.editor.tool.AxisMoveToolSession;
 import me.m56738.easyarmorstands.api.editor.tool.ToolContext;
+import me.m56738.easyarmorstands.api.property.PropertyWriter;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
@@ -52,11 +53,11 @@ public class MultiAxisMoveTool implements AxisMoveTool {
     @Override
     public boolean canUse(Player player) {
         for (AxisMoveTool tool : tools) {
-            if (tool.canUse(player)) {
-                return true;
+            if (!tool.canUse(player)) {
+                return false;
             }
         }
-        return false;
+        return true;
     }
 
     private class SessionImpl extends MultiScalarToolSession<AxisMoveToolSession> implements AxisMoveToolSession {
@@ -67,11 +68,13 @@ public class MultiAxisMoveTool implements AxisMoveTool {
         }
 
         @Override
-        public void setChange(double change) throws ValueChangeException {
-            this.change = change;
+        public void setChange(PropertyWriter writer, double change) throws ValueChangeException {
             for (AxisMoveToolSession session : sessions) {
-                session.setChange(change);
+                if (session.isValid()) {
+                    session.setChange(writer, change);
+                }
             }
+            this.change = change;
         }
 
         @Override

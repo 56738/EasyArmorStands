@@ -8,6 +8,7 @@ import me.m56738.easyarmorstands.api.editor.layer.Layer;
 import me.m56738.easyarmorstands.api.editor.layer.LayerFactory;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.ElementSelector;
+import me.m56738.easyarmorstands.api.property.Transaction;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
 import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
@@ -56,6 +57,11 @@ public interface Session {
     double getScale(Vector3dc position);
 
     Player getPlayer();
+
+    /**
+     * Starts a transaction for changes made by the player of this session.
+     */
+    Transaction beginTransaction();
 
     /**
      * The ray from the player's eyes. Captured at the start of each tick and before each click, so all layers and

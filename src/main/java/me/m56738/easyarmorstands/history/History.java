@@ -1,7 +1,6 @@
 package me.m56738.easyarmorstands.history;
 
 import me.m56738.easyarmorstands.history.action.Action;
-import me.m56738.easyarmorstands.history.action.ActionFactory;
 import me.m56738.easyarmorstands.history.action.CompositeAction;
 import net.kyori.adventure.text.Component;
 import org.jspecify.annotations.Nullable;
@@ -13,18 +12,9 @@ import java.util.UUID;
 public class History {
     private final ArrayDeque<Action> past = new ArrayDeque<>();
     private final ArrayDeque<Action> future = new ArrayDeque<>();
-    private final ChangeTracker tracker;
-
-    public History(ActionFactory actionFactory) {
-        tracker = new ChangeTracker(actionFactory, this);
-    }
 
     public ArrayDeque<Action> getPast() {
         return past;
-    }
-
-    public ChangeTracker getTracker() {
-        return tracker;
     }
 
     public void push(Action action) {

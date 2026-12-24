@@ -9,7 +9,6 @@ import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.clipboard.Clipboard;
 import me.m56738.easyarmorstands.clipboard.ClipboardManager;
 import me.m56738.easyarmorstands.command.CommandDefinition;
-import me.m56738.easyarmorstands.command.selection.SelectionResolver;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.permission.Permissions;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
@@ -20,12 +19,12 @@ import net.kyori.adventure.text.Component;
 
 public class CopyCommand<S> implements CommandDefinition<S> {
     private final CommandAdapter<S> adapter;
-    private final SelectionResolver<S> selectionResolver;
+    private final SessionCommandHelper<S> helper;
     private final Reference<ClipboardManager> clipboardManager;
 
-    public CopyCommand(CommandAdapter<S> adapter, SelectionResolver<S> selectionResolver, Reference<ClipboardManager> clipboardManager) {
+    public CopyCommand(CommandAdapter<S> adapter, SessionCommandHelper<S> helper, Reference<ClipboardManager> clipboardManager) {
         this.adapter = adapter;
-        this.selectionResolver = selectionResolver;
+        this.helper = helper;
         this.clipboardManager = clipboardManager;
     }
 
@@ -44,7 +43,7 @@ public class CopyCommand<S> implements CommandDefinition<S> {
     private int run(CommandContext<S> context) throws CommandSyntaxException {
         CommandSource source = adapter.getSource(context);
         PlatformPlayer player = adapter.requireExecutorPlayer(source);
-        Element element = selectionResolver.element(source);
+        Element element = helper.element(source);
         Clipboard clipboard = adapter.require(clipboardManager).getClipboard(player);
         element.getProperties().forEach(property -> {
             if (clipboard.canCopy(property)) {

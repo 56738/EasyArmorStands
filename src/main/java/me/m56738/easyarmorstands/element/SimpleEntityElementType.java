@@ -5,6 +5,8 @@ import me.m56738.easyarmorstands.api.element.ElementSpawnException;
 import me.m56738.easyarmorstands.api.element.EntityElementType;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
+import me.m56738.easyarmorstands.api.property.PropertyWriter;
+import me.m56738.easyarmorstands.api.property.Transaction;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.PropertyType;
@@ -103,14 +105,17 @@ public abstract class SimpleEntityElementType<E extends PlatformEntity> implemen
             EntityElementKeys.setProvider(entity, SimpleEntityElementType.this.key());
             SimpleEntityElement<E> element = SimpleEntityElementType.this.getElement(entity);
             this.element = element;
-            copyProperties(properties, element.getProperties());
+            try (Transaction transaction = eas.getTransactionFactory().beginUnchecked()) {
+                copyProperties(transaction, element.getProperties(), properties);
+                transaction.commit();
+            }
         }
 
-        private void copyProperties(PropertyContainer source, PropertyContainer target) {
-            source.forEach(p -> copyProperty(p, target));
+        private void copyProperties(PropertyWriter writer, PropertyContainer target, PropertyContainer source) {
+            source.forEach(p -> copyProperty(writer, target, p));
         }
 
-        private <T> void copyProperty(Property<T> sourceProperty, PropertyContainer target) {
+        private <T> void copyProperty(PropertyWriter writer, PropertyContainer target, Property<T> sourceProperty) {
             PropertyType<T> type = sourceProperty.getType();
             if (type == EntityPropertyTypes.LOCATION) {
                 // Ignore the location property, we spawned the entity at that location
@@ -119,7 +124,7 @@ public abstract class SimpleEntityElementType<E extends PlatformEntity> implemen
             Property<T> targetProperty = target.getOrNull(type);
             if (targetProperty != null) {
                 try {
-                    targetProperty.setValue(sourceProperty.getValue());
+                    writer.set(targetProperty, sourceProperty.getValue());
                 } catch (ValueChangeException ignored) {
                     // Keep the default value
                 }

@@ -38,12 +38,12 @@ public class DisplayElement<T extends PlatformDisplay> extends SimpleEntityEleme
     }
 
     @Override
-    public DisplayToolProvider getTools(PropertyContainer properties) {
-        return new DisplayToolProvider(eas, properties, getOffsetProvider(properties));
+    public DisplayToolProvider getTools() {
+        return new DisplayToolProvider(eas, getProperties(), getOffsetProvider(getProperties()));
     }
 
-    public DisplayShearToolProvider getShearTools(PropertyContainer properties) {
-        return new DisplayShearToolProvider(properties);
+    public DisplayShearToolProvider getShearTools() {
+        return new DisplayShearToolProvider(getProperties());
     }
 
     private OffsetProvider getOffsetProvider(PropertyContainer properties) {

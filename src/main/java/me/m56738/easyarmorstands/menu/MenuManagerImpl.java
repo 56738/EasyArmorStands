@@ -23,7 +23,7 @@ public class MenuManagerImpl implements MenuManager {
     public void openElementMenu(Player apiPlayer, Element element) {
         PlatformPlayer player = PlatformTypes.internal(apiPlayer);
         MenuButtonCollector collector = new MenuButtonCollector();
-        PropertyContainer properties = eas.getPropertyContainerFactory().create(element, player);
+        PropertyContainer properties = element.getProperties();
         new ElementMenuPopulator(eas).populateMenu(element, collector, player, properties);
         eas.eventDispatcher().dispatchElementMenuOpen(player, element, collector, properties);
         MenuLayout layout;

@@ -1,5 +1,6 @@
 package me.m56738.easyarmorstands.dialog;
 
+import me.m56738.easyarmorstands.api.property.Transaction;
 import java.util.function.Consumer;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.platform.dialog.Dialog;
@@ -17,20 +18,21 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
+import java.util.function.Supplier;
 
 public class DialogBuilder {
     private final DialogFactory factory;
     private final Locale locale;
-    private final Runnable onSave;
+    private final Supplier<Transaction> transactionFactory;
     private final Consumer<Component> onError;
     private final List<DialogEntry> entries = new ArrayList<>();
     private Component title = Component.empty();
 
-    public DialogBuilder(DialogFactory factory, Locale locale, Runnable onSave, Consumer<Component> onError) {
+    public DialogBuilder(DialogFactory factory, Locale locale, Supplier<Transaction> transactionFactory, Consumer<Component> onError) {
         this.onError = onError;
         this.factory = factory;
         this.locale = locale;
-        this.onSave = onSave;
+        this.transactionFactory = transactionFactory;
     }
 
     public void setTitle(Component title) {
@@ -72,13 +74,15 @@ public class DialogBuilder {
     }
 
     private void save(DialogResponseView response) {
-        for (DialogEntry entry : entries) {
-            try {
-                entry.save(response);
-            } catch (ValueChangeException e) {
-                onError.accept(e.getReason());
+        try (Transaction transaction = transactionFactory.get()) {
+            for (DialogEntry entry : entries) {
+                try {
+                    entry.save(transaction, response);
+                } catch (ValueChangeException e) {
+                    onError.accept(e.getReason());
+                }
             }
+            transaction.commit();
         }
-        onSave.run();
     }
 }

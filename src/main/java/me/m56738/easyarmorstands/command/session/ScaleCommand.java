@@ -12,10 +12,10 @@ import me.m56738.easyarmorstands.api.editor.tool.ToolProvider;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
+import me.m56738.easyarmorstands.api.property.Transaction;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.DisplayPropertyTypes;
 import me.m56738.easyarmorstands.command.CommandDefinition;
-import me.m56738.easyarmorstands.command.selection.SelectionResolver;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.permission.PropertyPermissions;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
@@ -30,11 +30,11 @@ import java.util.Locale;
 
 public class ScaleCommand<S> implements CommandDefinition<S> {
     private final CommandAdapter<S> adapter;
-    private final SelectionResolver<S> selectionResolver;
+    private final SessionCommandHelper<S> helper;
 
-    public ScaleCommand(CommandAdapter<S> adapter, SelectionResolver<S> selectionResolver) {
+    public ScaleCommand(CommandAdapter<S> adapter, SessionCommandHelper<S> helper) {
         this.adapter = adapter;
-        this.selectionResolver = selectionResolver;
+        this.helper = helper;
     }
 
     @Override
@@ -61,33 +61,29 @@ public class ScaleCommand<S> implements CommandDefinition<S> {
     private int run(CommandContext<S> context) throws CommandSyntaxException {
         CommandSource source = adapter.getSource(context);
         double value = adapter.getDouble(context, "value");
-        Element element = selectionResolver.element(source);
-        PropertyContainer properties = selectionResolver.properties(source, element);
-        ToolProvider tools = element.getTools(properties);
+        Element element = helper.element(source);
+        ToolProvider tools = element.getTools();
         ScaleTool scaleTool = tools.scale(ToolContext.of(tools.getPosition(), tools.getRotation()));
         if (scaleTool == null) {
             source.sendMessage(Message.error("easyarmorstands.error.scale-unsupported"));
             return 0;
         }
-        ScaleToolSession toolSession = scaleTool.start();
-        try {
-            toolSession.setValue(value);
+        try (Transaction transaction = helper.transaction(source)) {
+            ScaleToolSession toolSession = scaleTool.start();
+            toolSession.setValue(transaction, value);
+            transaction.setDescription(toolSession.getDescription());
+            transaction.commit();
         } catch (ValueChangeException e) {
-            try {
-                toolSession.revert();
-            } catch (ValueChangeException ignored) {
-            }
             source.sendMessage(Message.error(e.getReason()));
             return 0;
         }
-        toolSession.commit(toolSession.getDescription());
         source.sendMessage(Message.success("easyarmorstands.success.changed-scale", Util.formatScale(value)));
         return Command.SINGLE_SUCCESS;
     }
 
     private int showAxis(CommandContext<S> context, Axis axis) throws CommandSyntaxException {
         CommandSource source = adapter.getSource(context);
-        PropertyContainer properties = selectionResolver.properties(source, selectionResolver.selection(source));
+        PropertyContainer properties = helper.properties(source);
         Property<Vector3fc> property = properties.getOrNull(DisplayPropertyTypes.SCALE);
         if (property == null) {
             source.sendMessage(Message.error("easyarmorstands.error.scale-unsupported"));
@@ -106,7 +102,7 @@ public class ScaleCommand<S> implements CommandDefinition<S> {
     private int setAxis(CommandContext<S> context, Axis axis) throws CommandSyntaxException {
         CommandSource source = adapter.getSource(context);
         float value = adapter.getFloat(context, "value");
-        PropertyContainer properties = selectionResolver.properties(source, selectionResolver.selection(source));
+        PropertyContainer properties = helper.properties(source);
         Property<Vector3fc> property = properties.getOrNull(DisplayPropertyTypes.SCALE);
         if (property == null) {
             source.sendMessage(Message.error("easyarmorstands.error.scale-unsupported"));
@@ -114,13 +110,7 @@ public class ScaleCommand<S> implements CommandDefinition<S> {
         }
         Vector3f scale = new Vector3f(property.getValue());
         axis.setValue(scale, value);
-        try {
-            property.setValue(scale);
-        } catch (ValueChangeException e) {
-            source.sendMessage(Message.error(e.getReason()));
-            return 0;
-        }
-        properties.commit();
+        helper.performChange(source, property, scale);
         source.sendMessage(Message.success("easyarmorstands.success.changed-scale.axis",
                 Component.text(axis.getName()), Util.formatScale(value)));
         return Command.SINGLE_SUCCESS;

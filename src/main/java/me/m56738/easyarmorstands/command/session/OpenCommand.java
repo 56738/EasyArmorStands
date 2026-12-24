@@ -7,7 +7,6 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.EntityElementResolver;
 import me.m56738.easyarmorstands.command.CommandDefinition;
-import me.m56738.easyarmorstands.command.selection.SelectionResolver;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.permission.Permissions;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
@@ -19,12 +18,12 @@ import net.kyori.adventure.text.Component;
 
 public class OpenCommand<S> implements CommandDefinition<S> {
     private final CommandAdapter<S> adapter;
-    private final SelectionResolver<S> selectionResolver;
+    private final SessionCommandHelper<S> helper;
     private final Reference<EntityElementResolver> entityElementResolver;
 
-    public OpenCommand(CommandAdapter<S> adapter, SelectionResolver<S> selectionResolver, Reference<EntityElementResolver> entityElementResolver) {
+    public OpenCommand(CommandAdapter<S> adapter, SessionCommandHelper<S> helper, Reference<EntityElementResolver> entityElementResolver) {
         this.adapter = adapter;
-        this.selectionResolver = selectionResolver;
+        this.helper = helper;
         this.entityElementResolver = entityElementResolver;
     }
 
@@ -45,7 +44,7 @@ public class OpenCommand<S> implements CommandDefinition<S> {
     private int openSelected(CommandContext<S> context) throws CommandSyntaxException {
         CommandSource source = adapter.getSource(context);
         PlatformPlayer player = adapter.requireExecutorPlayer(source);
-        Element element = selectionResolver.element(source);
+        Element element = helper.element(source);
         if (!element.canOpenMenu(player)) {
             source.sendMessage(Message.error("easyarmorstands.error.menu-unsupported"));
             return 0;

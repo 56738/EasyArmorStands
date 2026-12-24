@@ -30,14 +30,14 @@ public class InteractionRootLayer extends PropertyLayer implements ElementLayer 
     private final BoxResizeButtons resizeButtons;
 
     public InteractionRootLayer(EasyArmorStandsCommon eas, Session session, InteractionElement element) {
-        super(eas.getPropertyContainerFactory().create(element, session.getPlayer()));
+        super(element.getProperties());
         this.session = session;
         this.element = element;
         this.locationProperty = properties().get(EntityPropertyTypes.LOCATION);
         this.widthProperty = properties().get(DisplayPropertyTypes.BOX_WIDTH);
         this.heightProperty = properties().get(DisplayPropertyTypes.BOX_HEIGHT);
         this.allowMenu = element.canOpenMenu(session.getPlayer());
-        this.tools = session.getToolHandleFactory().tools(element.getTools(properties()));
+        this.tools = session.getToolHandleFactory().tools(element.getTools());
         this.resizeButtons = new BoxResizeButtons(session, new InteractionBoxEditor(properties()));
     }
 

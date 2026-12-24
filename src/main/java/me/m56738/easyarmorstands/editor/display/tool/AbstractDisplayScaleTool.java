@@ -7,6 +7,7 @@ import me.m56738.easyarmorstands.api.editor.tool.ToolContext;
 import me.m56738.easyarmorstands.api.editor.tool.ToolSession;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
+import me.m56738.easyarmorstands.api.property.PropertyWriter;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.DisplayPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
@@ -53,7 +54,7 @@ public abstract class AbstractDisplayScaleTool<S extends ToolSession> implements
 
     @Override
     public boolean canUse(Player player) {
-        return scaleProperty.canChange();
+        return scaleProperty.getDefinition().canChange(player);
     }
 
     protected PropertyContainer getProperties() {
@@ -102,10 +103,10 @@ public abstract class AbstractDisplayScaleTool<S extends ToolSession> implements
             return scaleProperty.getValue();
         }
 
-        public void setScale(Vector3fc scale) throws ValueChangeException {
+        public void setScale(PropertyWriter writer, Vector3fc scale) throws ValueChangeException {
             currentScale.set(scale);
             eas.getConfiguration().limits.displayEntity.clampScale(currentScale);
-            scaleProperty.setValue(currentScale);
+            writer.set(scaleProperty, new Vector3f(currentScale));
 
             Vector3fc delta = getDelta();
 
@@ -115,7 +116,7 @@ public abstract class AbstractDisplayScaleTool<S extends ToolSession> implements
             originalRotation.transform(offsetChange);
             offsetChange.sub(originalOffset);
 
-            locationProperty.setValue(originalLocation
+            writer.set(locationProperty, originalLocation
                     .withPosition(originalLocation.position().add(offsetChange, new Vector3d())));
 
             if (translationProperty != null) {
@@ -130,7 +131,7 @@ public abstract class AbstractDisplayScaleTool<S extends ToolSession> implements
                         (float) offsetChange.y,
                         (float) offsetChange.z,
                         currentTranslation);
-                translationProperty.setValue(currentTranslation);
+                writer.set(translationProperty, new Vector3f(currentTranslation));
             }
         }
 
@@ -147,15 +148,6 @@ public abstract class AbstractDisplayScaleTool<S extends ToolSession> implements
             } else {
                 return value / original;
             }
-        }
-
-        @Override
-        public void revert() throws ValueChangeException {
-            locationProperty.setValue(originalLocation);
-            if (translationProperty != null) {
-                translationProperty.setValue(originalTranslation);
-            }
-            scaleProperty.setValue(originalScale);
         }
     }
 }

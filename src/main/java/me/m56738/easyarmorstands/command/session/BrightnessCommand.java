@@ -6,11 +6,9 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
-import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.DisplayPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
 import me.m56738.easyarmorstands.command.CommandDefinition;
-import me.m56738.easyarmorstands.command.selection.SelectionResolver;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.permission.PropertyPermissions;
 import me.m56738.easyarmorstands.platform.PlatformTypes;
@@ -26,11 +24,11 @@ import java.util.Optional;
 
 public class BrightnessCommand<S> implements CommandDefinition<S> {
     private final CommandAdapter<S> adapter;
-    private final SelectionResolver<S> selectionResolver;
+    private final SessionCommandHelper<S> helper;
 
-    public BrightnessCommand(CommandAdapter<S> adapter, SelectionResolver<S> selectionResolver) {
+    public BrightnessCommand(CommandAdapter<S> adapter, SessionCommandHelper<S> helper) {
         this.adapter = adapter;
-        this.selectionResolver = selectionResolver;
+        this.helper = helper;
     }
 
     @Override
@@ -57,7 +55,7 @@ public class BrightnessCommand<S> implements CommandDefinition<S> {
     private int setBlockLight(CommandContext<S> context) throws CommandSyntaxException {
         CommandSource source = adapter.getSource(context);
         int blockLight = adapter.getInteger(context, "value");
-        PropertyContainer properties = selectionResolver.properties(source, selectionResolver.selection(source));
+        PropertyContainer properties = helper.properties(source);
         Location location = properties.get(EntityPropertyTypes.LOCATION).getValue();
         Property<Optional<Brightness>> property = properties.getOrNull(DisplayPropertyTypes.BRIGHTNESS);
         if (property == null) {
@@ -68,13 +66,7 @@ public class BrightnessCommand<S> implements CommandDefinition<S> {
                 .map(Brightness::skyLight)
                 .orElseGet(() -> PlatformTypes.internal(location.world()).getBlock(location).skyLight());
         Optional<Brightness> brightness = Optional.of(new Brightness(blockLight, skyLight));
-        try {
-            property.setValue(brightness);
-        } catch (ValueChangeException e) {
-            source.sendMessage(Message.error(e.getReason()));
-            return 0;
-        }
-        properties.commit();
+        helper.performChange(source, property, brightness);
         source.sendMessage(Message.success("easyarmorstands.success.changed-brightness",
                 property.getDefinition().getFormatter().format(brightness)));
         return Command.SINGLE_SUCCESS;
@@ -83,7 +75,7 @@ public class BrightnessCommand<S> implements CommandDefinition<S> {
     private int setSkyLight(CommandContext<S> context) throws CommandSyntaxException {
         CommandSource source = adapter.getSource(context);
         int skyLight = adapter.getInteger(context, "value");
-        PropertyContainer properties = selectionResolver.properties(source, selectionResolver.selection(source));
+        PropertyContainer properties = helper.properties(source);
         Location location = properties.get(EntityPropertyTypes.LOCATION).getValue();
         Property<Optional<Brightness>> property = properties.getOrNull(DisplayPropertyTypes.BRIGHTNESS);
         if (property == null) {
@@ -94,13 +86,7 @@ public class BrightnessCommand<S> implements CommandDefinition<S> {
                 .map(Brightness::blockLight)
                 .orElseGet(() -> PlatformTypes.internal(location.world()).getBlock(location).blockLight());
         Optional<Brightness> brightness = Optional.of(new Brightness(blockLight, skyLight));
-        try {
-            property.setValue(brightness);
-        } catch (ValueChangeException e) {
-            source.sendMessage(Message.error(e.getReason()));
-            return 0;
-        }
-        properties.commit();
+        helper.performChange(source, property, brightness);
         source.sendMessage(Message.success("easyarmorstands.success.changed-brightness",
                 property.getDefinition().getFormatter().format(brightness)));
         return Command.SINGLE_SUCCESS;
@@ -109,7 +95,7 @@ public class BrightnessCommand<S> implements CommandDefinition<S> {
     private int setHere(CommandContext<S> context) throws CommandSyntaxException {
         CommandSource source = adapter.getSource(context);
         PlatformPlayer player = adapter.requireExecutorPlayer(source);
-        PropertyContainer properties = selectionResolver.properties(source, selectionResolver.selection(source));
+        PropertyContainer properties = helper.properties(source);
         Property<Optional<Brightness>> property = properties.getOrNull(DisplayPropertyTypes.BRIGHTNESS);
         if (property == null) {
             source.sendMessage(Message.error("easyarmorstands.error.brightness-unsupported"));
@@ -117,13 +103,7 @@ public class BrightnessCommand<S> implements CommandDefinition<S> {
         }
         PlatformBlock block = player.world().getBlock(player.location());
         Optional<Brightness> brightness = Optional.of(new Brightness(block.blockLight(), block.skyLight()));
-        try {
-            property.setValue(brightness);
-        } catch (ValueChangeException e) {
-            source.sendMessage(Message.error(e.getReason()));
-            return 0;
-        }
-        properties.commit();
+        helper.performChange(source, property, brightness);
         source.sendMessage(Message.success("easyarmorstands.success.changed-brightness",
                 property.getDefinition().getFormatter().format(brightness)));
         return Command.SINGLE_SUCCESS;
@@ -131,20 +111,14 @@ public class BrightnessCommand<S> implements CommandDefinition<S> {
 
     private int reset(CommandContext<S> context) throws CommandSyntaxException {
         CommandSource source = adapter.getSource(context);
-        PropertyContainer properties = selectionResolver.properties(source, selectionResolver.selection(source));
+        PropertyContainer properties = helper.properties(source);
         Property<Optional<Brightness>> property = properties.getOrNull(DisplayPropertyTypes.BRIGHTNESS);
         if (property == null) {
             source.sendMessage(Message.error("easyarmorstands.error.brightness-unsupported"));
             return 0;
         }
         Optional<Brightness> brightness = Optional.empty();
-        try {
-            property.setValue(brightness);
-        } catch (ValueChangeException e) {
-            source.sendMessage(Message.error(e.getReason()));
-            return 0;
-        }
-        properties.commit();
+        helper.performChange(source, property, brightness);
         source.sendMessage(Message.success("easyarmorstands.success.changed-brightness",
                 property.getDefinition().getFormatter().format(brightness)));
         return Command.SINGLE_SUCCESS;

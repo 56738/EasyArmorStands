@@ -2,6 +2,7 @@ package me.m56738.easyarmorstands.dialog;
 
 import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.property.Property;
+import me.m56738.easyarmorstands.api.property.PropertyWriter;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.platform.dialog.DialogInput;
 import me.m56738.easyarmorstands.platform.dialog.DialogInputProvider;
@@ -42,15 +43,15 @@ public class OptionalTextDialogEntry implements DialogEntry {
     }
 
     @Override
-    public void save(DialogResponseView response) throws ValueChangeException {
+    public void save(PropertyWriter writer, DialogResponseView response) throws ValueChangeException {
         String text = response.getText(key);
         if (text != null) {
             if (text.isEmpty()) {
-                property.setValue(Optional.empty());
+                writer.set(property, Optional.empty());
             } else if (text.equals("<empty>")) {
-                property.setValue(Optional.of(Component.empty()));
+                writer.set(property, Optional.of(Component.empty()));
             } else {
-                property.setValue(Optional.of(serializer.deserialize(text)));
+                writer.set(property, Optional.of(serializer.deserialize(text)));
             }
         }
     }

@@ -26,7 +26,7 @@ public class ArmorStandButtons {
     public ArmorStandButtons(EasyArmorStandsCommon eas, Session session, ArmorStandElement element) {
         this.session = session;
         this.element = element;
-        this.properties = eas.getPropertyContainerFactory().create(element, session.getPlayer());
+        this.properties = element.getProperties();
         this.buttons.add(new Entry(createPositionButton(), new ArmorStandPositionButtonHandler(
                 eas,
                 session,

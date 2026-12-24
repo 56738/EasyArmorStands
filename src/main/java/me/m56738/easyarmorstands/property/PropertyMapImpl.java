@@ -1,6 +1,5 @@
 package me.m56738.easyarmorstands.property;
 
-import me.m56738.easyarmorstands.api.property.PendingChange;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.api.property.PropertyMap;
@@ -8,7 +7,6 @@ import me.m56738.easyarmorstands.api.property.type.PropertyType;
 import me.m56738.easyarmorstands.api.property.type.PropertyTypeDefinition;
 import me.m56738.easyarmorstands.api.property.type.PropertyTypeRegistry;
 import net.kyori.adventure.key.Key;
-import net.kyori.adventure.text.Component;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Map;
@@ -73,21 +71,8 @@ class PropertyMapImpl implements PropertyMap {
         return true;
     }
 
-    @Override
-    public void commit(@Nullable Component description) {
-    }
-
-    private static class Entry<T> implements Property<T> {
-        private final PropertyType<T> type;
-        private final PropertyTypeDefinition<T> definition;
-        private T value;
-
-        private Entry(PropertyType<T> type, PropertyTypeDefinition<T> definition, T value) {
-            this.type = type;
-            this.definition = definition;
-            this.value = value;
-        }
-
+    private record Entry<T>(PropertyType<T> type, PropertyTypeDefinition<T> definition,
+                            T value) implements Property<T> {
         @Override
         public PropertyType<T> getType() {
             return type;
@@ -101,21 +86,6 @@ class PropertyMapImpl implements PropertyMap {
         @Override
         public T getValue() {
             return value;
-        }
-
-        @Override
-        public void setValue(T value) {
-            this.value = Objects.requireNonNull(value);
-        }
-
-        @Override
-        public PendingChange prepareChange(T value) {
-            return new PendingChangeImpl<>(this, value);
-        }
-
-        @Override
-        public boolean canChange() {
-            return true;
         }
     }
 }

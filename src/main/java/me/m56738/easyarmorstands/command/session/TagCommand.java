@@ -8,12 +8,8 @@ import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.EntityElementResolver;
 import me.m56738.easyarmorstands.api.property.Property;
-import me.m56738.easyarmorstands.api.property.PropertyContainer;
-import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
 import me.m56738.easyarmorstands.command.CommandDefinition;
-import me.m56738.easyarmorstands.command.selection.ElementSelection;
-import me.m56738.easyarmorstands.command.selection.SelectionResolver;
 import me.m56738.easyarmorstands.element.ElementAccessChecker;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.permission.Permissions;
@@ -27,21 +23,24 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.concurrent.CompletableFuture;
+import java.util.function.Predicate;
 
 public class TagCommand<S> implements CommandDefinition<S> {
     private final CommandAdapter<S> adapter;
-    private final SelectionResolver<S> selectionResolver;
+    private final SessionCommandHelper<S> helper;
     private final Reference<ElementAccessChecker> accessChecker;
     private final Reference<EntityElementResolver> entityElementResolver;
     private final EntitySelectionHandler<S> selectionHandler;
 
-    public TagCommand(CommandAdapter<S> adapter, SelectionResolver<S> selectionResolver, Reference<ElementAccessChecker> accessChecker, Reference<EntityElementResolver> entityElementResolver, EntitySelectionHandler<S> selectionHandler) {
+    public TagCommand(CommandAdapter<S> adapter, SessionCommandHelper<S> helper, Reference<ElementAccessChecker> accessChecker, Reference<EntityElementResolver> entityElementResolver, EntitySelectionHandler<S> selectionHandler) {
         this.adapter = adapter;
-        this.selectionResolver = selectionResolver;
+        this.helper = helper;
         this.accessChecker = accessChecker;
         this.entityElementResolver = entityElementResolver;
         this.selectionHandler = selectionHandler;
@@ -75,78 +74,57 @@ public class TagCommand<S> implements CommandDefinition<S> {
     }
 
     private int add(CommandContext<S> context) throws CommandSyntaxException {
-        CommandSource source = adapter.getSource(context);
         String tag = adapter.getString(context, "value");
-        ElementSelection selection = selectionResolver.selection(source);
-        List<PropertyContainer> changed = new ArrayList<>();
-        ValueChangeException failure = null;
-        for (Element element : selection.elements()) {
-            PropertyContainer properties = selectionResolver.properties(source, element);
-            Property<Set<String>> property = properties.getOrNull(EntityPropertyTypes.TAGS);
-            if (property != null) {
-                Set<String> tags = new TreeSet<>(property.getValue());
-                if (tags.add(tag)) {
-                    try {
-                        property.setValue(tags);
-                        changed.add(properties);
-                    } catch (ValueChangeException e) {
-                        failure = e;
-                    }
-                }
-            }
-        }
-
-        for (PropertyContainer properties : changed) {
-            properties.commit(Message.component("easyarmorstands.history.added-tag", Component.text(tag, NamedTextColor.WHITE)));
-        }
-
-        if (!changed.isEmpty()) {
-            source.sendMessage(Message.success("easyarmorstands.success.added-tag", Component.text(tag, NamedTextColor.WHITE)));
-            return changed.size();
-        } else {
-            source.sendMessage(failure != null ? Message.error(failure.getReason()) : Message.error("easyarmorstands.error.cannot-add-tag"));
-            return 0;
-        }
+        Component tagName = Component.text(tag, NamedTextColor.WHITE);
+        return changeTags(context, tags -> tags.add(tag),
+                Message.component("easyarmorstands.history.added-tag", tagName),
+                Message.success("easyarmorstands.success.added-tag", tagName),
+                Message.error("easyarmorstands.error.cannot-add-tag"));
     }
 
     private int remove(CommandContext<S> context) throws CommandSyntaxException {
-        CommandSource source = adapter.getSource(context);
         String tag = adapter.getString(context, "value");
-        ElementSelection selection = selectionResolver.selection(source);
-        List<PropertyContainer> changed = new ArrayList<>();
-        ValueChangeException failure = null;
-        for (Element element : selection.elements()) {
-            PropertyContainer properties = selectionResolver.properties(source, element);
-            Property<Set<String>> property = properties.getOrNull(EntityPropertyTypes.TAGS);
+        Component tagName = Component.text(tag, NamedTextColor.WHITE);
+        return changeTags(context, tags -> tags.remove(tag),
+                Message.component("easyarmorstands.history.removed-tag", tagName),
+                Message.success("easyarmorstands.success.removed-tag", tagName),
+                Message.error("easyarmorstands.error.cannot-remove-tag"));
+    }
+
+    /**
+     * Changes the tags of all selected elements.
+     *
+     * @param change  Modifies the tags of an element. Returns false if there is nothing to change, which is not a failure.
+     * @param nothing The error message if there was nothing to change in any element.
+     */
+    private int changeTags(CommandContext<S> context, Predicate<Set<String>> change, Component description, Component success, Component nothing) throws CommandSyntaxException {
+        CommandSource source = adapter.getSource(context);
+        Map<Property<Set<String>>, Set<String>> changes = new LinkedHashMap<>();
+        for (Element element : helper.selection(source).elements()) {
+            Property<Set<String>> property = element.getProperties().getOrNull(EntityPropertyTypes.TAGS);
             if (property != null) {
                 Set<String> tags = new TreeSet<>(property.getValue());
-                if (tags.remove(tag)) {
-                    try {
-                        property.setValue(tags);
-                        changed.add(properties);
-                    } catch (ValueChangeException e) {
-                        failure = e;
-                    }
+                if (change.test(tags)) {
+                    changes.put(property, tags);
                 }
             }
         }
-
-        for (PropertyContainer properties : changed) {
-            properties.commit(Message.component("easyarmorstands.history.removed-tag", Component.text(tag, NamedTextColor.WHITE)));
-        }
-
-        if (!changed.isEmpty()) {
-            source.sendMessage(Message.success("easyarmorstands.success.removed-tag", Component.text(tag, NamedTextColor.WHITE)));
-            return changed.size();
-        } else {
-            source.sendMessage(failure != null ? Message.error(failure.getReason()) : Message.error("easyarmorstands.error.cannot-remove-tag"));
+        if (changes.isEmpty()) {
+            source.sendMessage(nothing);
             return 0;
         }
+        helper.performChange(source, description, writer -> {
+            for (Map.Entry<Property<Set<String>>, Set<String>> entry : changes.entrySet()) {
+                writer.set(entry.getKey(), entry.getValue());
+            }
+        });
+        source.sendMessage(success);
+        return changes.size();
     }
 
     private int list(CommandContext<S> context) throws CommandSyntaxException {
         CommandSource source = adapter.getSource(context);
-        Set<String> tags = getSelectionTags(selectionResolver.selection(source));
+        Set<String> tags = getSelectionTags(helper.selection(source));
         if (tags.isEmpty()) {
             source.sendMessage(Message.warning("easyarmorstands.warning.tags-empty"));
             return 0;
@@ -202,7 +180,7 @@ public class TagCommand<S> implements CommandDefinition<S> {
     private CompletableFuture<Suggestions> suggestSelectionTags(CommandSource source, CommandContext<?> context, SuggestionsBuilder builder) {
         ElementSelection selection;
         try {
-            selection = selectionResolver.selection(source);
+            selection = helper.selection(source);
         } catch (CommandSyntaxException e) {
             return builder.buildFuture();
         }

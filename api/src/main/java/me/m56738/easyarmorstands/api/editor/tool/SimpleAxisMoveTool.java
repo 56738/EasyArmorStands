@@ -2,6 +2,7 @@ package me.m56738.easyarmorstands.api.editor.tool;
 
 import me.m56738.easyarmorstands.api.Axis;
 import me.m56738.easyarmorstands.api.editor.Snapper;
+import me.m56738.easyarmorstands.api.property.PropertyWriter;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
 import net.kyori.adventure.text.Component;
@@ -59,24 +60,14 @@ class SimpleAxisMoveTool implements AxisMoveTool {
         }
 
         @Override
-        public void setChange(double change) throws ValueChangeException {
+        public void setChange(PropertyWriter writer, double change) throws ValueChangeException {
+            moveToolSession.setChange(writer, direction.mul(change, new Vector3d()));
             this.change = change;
-            moveToolSession.setChange(direction.mul(change, new Vector3d()));
         }
 
         @Override
         public double snapChange(double change, Snapper context) {
             return context.snapOffset(change);
-        }
-
-        @Override
-        public void revert() throws ValueChangeException {
-            moveToolSession.revert();
-        }
-
-        @Override
-        public void commit(@Nullable Component description) {
-            moveToolSession.commit(description);
         }
 
         @Override

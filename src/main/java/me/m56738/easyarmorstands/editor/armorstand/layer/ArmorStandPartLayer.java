@@ -6,6 +6,7 @@ import me.m56738.easyarmorstands.api.editor.context.LayerContext;
 import me.m56738.easyarmorstands.api.editor.handle.ToolHandleSet;
 import me.m56738.easyarmorstands.api.editor.layer.ResettableLayer;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
+import me.m56738.easyarmorstands.api.property.Transaction;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.ArmorStandPropertyTypes;
 import me.m56738.easyarmorstands.editor.input.ReturnInput;
@@ -22,7 +23,7 @@ public class ArmorStandPartLayer extends ArmorStandLayer implements ResettableLa
         super(session, container, element);
         this.session = session;
         this.part = part;
-        this.tools = session.getToolHandleFactory().tools(new ArmorStandPartToolProvider(container, part, element, element.getTools(container)));
+        this.tools = session.getToolHandleFactory().tools(new ArmorStandPartToolProvider(container, part, element, element.getTools()));
     }
 
     @Override
@@ -34,7 +35,9 @@ public class ArmorStandPartLayer extends ArmorStandLayer implements ResettableLa
 
     @Override
     public void reset() throws ValueChangeException {
-        properties().get(ArmorStandPropertyTypes.POSE.get(part)).setValue(Rotations.ZERO);
-        properties().commit();
+        try (Transaction transaction = session.beginTransaction()) {
+            transaction.set(properties().get(ArmorStandPropertyTypes.POSE.get(part)), Rotations.ZERO);
+            transaction.commit();
+        }
     }
 }

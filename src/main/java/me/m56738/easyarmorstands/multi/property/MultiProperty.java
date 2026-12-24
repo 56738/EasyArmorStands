@@ -1,12 +1,11 @@
 package me.m56738.easyarmorstands.multi.property;
 
-import me.m56738.easyarmorstands.api.property.PendingChange;
 import me.m56738.easyarmorstands.api.property.Property;
-import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.PropertyType;
 
 import me.m56738.easyarmorstands.api.property.type.PropertyTypeDefinition;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -22,6 +21,10 @@ public class MultiProperty<T> implements Property<T> {
 
     public void addProperty(Property<T> property) {
         properties.add(property);
+    }
+
+    public List<Property<T>> getProperties() {
+        return Collections.unmodifiableList(properties);
     }
 
     boolean isEmpty() {
@@ -55,55 +58,5 @@ public class MultiProperty<T> implements Property<T> {
             }
         }
         return Objects.requireNonNull(best);
-    }
-
-    /**
-     * Succeeds if the value of at least one element was changed.
-     */
-    @Override
-    public void setValue(T value) throws ValueChangeException {
-        ValueChangeException failure = null;
-        boolean changed = false;
-        for (Property<T> property : properties) {
-            try {
-                property.setValue(value);
-                changed = true;
-            } catch (ValueChangeException e) {
-                failure = e;
-            }
-        }
-        if (!changed && failure != null) {
-            throw failure;
-        }
-    }
-
-    /**
-     * Prepares the change for every element which allows it.
-     */
-    @Override
-    public PendingChange prepareChange(T value) throws ValueChangeException {
-        ValueChangeException failure = null;
-        List<PendingChange> changes = new ArrayList<>(properties.size());
-        for (Property<T> property : properties) {
-            try {
-                changes.add(property.prepareChange(value));
-            } catch (ValueChangeException e) {
-                failure = e;
-            }
-        }
-        if (changes.isEmpty() && failure != null) {
-            throw failure;
-        }
-        return new MultiPendingChange(changes);
-    }
-
-    @Override
-    public boolean canChange() {
-        for (Property<T> property : properties) {
-            if (property.canChange()) {
-                return true;
-            }
-        }
-        return false;
     }
 }

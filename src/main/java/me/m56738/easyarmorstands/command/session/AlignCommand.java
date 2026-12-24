@@ -7,10 +7,8 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
-import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
 import me.m56738.easyarmorstands.command.CommandDefinition;
-import me.m56738.easyarmorstands.command.selection.SelectionResolver;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.permission.Permissions;
 import me.m56738.easyarmorstands.platform.api.util.Location;
@@ -27,11 +25,11 @@ import java.util.Locale;
 
 public class AlignCommand<S> implements CommandDefinition<S> {
     private final CommandAdapter<S> adapter;
-    private final SelectionResolver<S> selectionResolver;
+    private final SessionCommandHelper<S> helper;
 
-    public AlignCommand(CommandAdapter<S> adapter, SelectionResolver<S> selectionResolver) {
+    public AlignCommand(CommandAdapter<S> adapter, SessionCommandHelper<S> helper) {
         this.adapter = adapter;
-        this.selectionResolver = selectionResolver;
+        this.helper = helper;
     }
 
     @Override
@@ -57,8 +55,8 @@ public class AlignCommand<S> implements CommandDefinition<S> {
 
     private int run(CommandContext<S> context, AlignAxis axis, @Nullable Double value, @Nullable Double offset) throws CommandSyntaxException {
         CommandSource source = adapter.getSource(context);
-        Element element = selectionResolver.element(source);
-        PropertyContainer properties = selectionResolver.properties(source, element);
+        Element element = helper.element(source);
+        PropertyContainer properties = element.getProperties();
 
         Property<Location> property = properties.get(EntityPropertyTypes.LOCATION);
         Vector3d offsetVector = new Vector3d();
@@ -72,13 +70,7 @@ public class AlignCommand<S> implements CommandDefinition<S> {
         Location location = property.getValue();
         Vector3dc position = axis.snap(location.position(), value, offsetVector, new Vector3d());
         location = location.withPosition(position);
-        try {
-            property.setValue(location);
-        } catch (ValueChangeException e) {
-            source.sendMessage(Message.error(e.getReason()));
-            return 0;
-        }
-        properties.commit();
+        helper.performChange(source, property, location);
         source.sendMessage(Message.success("easyarmorstands.success.moved", Util.formatPosition(position)));
         return Command.SINGLE_SUCCESS;
     }

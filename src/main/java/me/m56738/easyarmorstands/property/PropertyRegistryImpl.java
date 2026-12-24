@@ -7,7 +7,6 @@ import me.m56738.easyarmorstands.api.property.ValueAccessor;
 import me.m56738.easyarmorstands.api.property.type.PropertyType;
 import me.m56738.easyarmorstands.api.property.type.PropertyTypeRegistry;
 import net.kyori.adventure.key.Key;
-import net.kyori.adventure.text.Component;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Map;
@@ -17,7 +16,7 @@ import java.util.function.Consumer;
 public class PropertyRegistryImpl implements PropertyRegistry {
     private final Element element;
     private final PropertyTypeRegistry propertyTypeRegistry;
-    private final Map<Key, Property<?>> properties = new TreeMap<>();
+    private final Map<Key, ElementProperty<?>> properties = new TreeMap<>();
 
     public PropertyRegistryImpl(Element element, PropertyTypeRegistry propertyTypeRegistry) {
         this.element = element;
@@ -26,7 +25,7 @@ public class PropertyRegistryImpl implements PropertyRegistry {
 
     @Override
     public <T> void register(PropertyType<T> type, ValueAccessor<T> accessor) {
-        properties.put(type.key(), new AccessorProperty<>(type, propertyTypeRegistry.getDefinition(type), accessor));
+        properties.put(type.key(), new ElementProperty<>(element, type, propertyTypeRegistry.getDefinition(type), accessor));
     }
 
     @Override
@@ -43,9 +42,5 @@ public class PropertyRegistryImpl implements PropertyRegistry {
     @Override
     public boolean isValid() {
         return element.isValid();
-    }
-
-    @Override
-    public void commit(@Nullable Component description) {
     }
 }

@@ -3,7 +3,7 @@ package me.m56738.easyarmorstands.editor.input.tool;
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.context.ClickContext;
 import me.m56738.easyarmorstands.api.editor.input.Input;
-import me.m56738.easyarmorstands.api.editor.tool.ToolSession;
+import me.m56738.easyarmorstands.api.property.Transaction;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.platform.PlatformTypes;
@@ -15,11 +15,11 @@ public class AbortInput implements Input {
     private static final Component NAME = Component.translatable("easyarmorstands.input.tool.abort");
     private static final Style STYLE = Style.style(NamedTextColor.GRAY);
     private final Session session;
-    private final ToolSession toolSession;
+    private final Transaction transaction;
 
-    public AbortInput(Session session, ToolSession toolSession) {
+    public AbortInput(Session session, Transaction transaction) {
         this.session = session;
-        this.toolSession = toolSession;
+        this.transaction = transaction;
     }
 
     @Override
@@ -40,7 +40,7 @@ public class AbortInput implements Input {
     @Override
     public void execute(ClickContext context) {
         try {
-            toolSession.revert();
+            transaction.revert();
         } catch (ValueChangeException e) {
             PlatformTypes.internal(session.getPlayer()).sendMessage(Message.error(e.getReason()));
         }

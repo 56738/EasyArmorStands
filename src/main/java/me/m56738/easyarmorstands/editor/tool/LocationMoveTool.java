@@ -6,6 +6,7 @@ import me.m56738.easyarmorstands.api.editor.tool.MoveToolSession;
 import me.m56738.easyarmorstands.api.editor.tool.ToolContext;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
+import me.m56738.easyarmorstands.api.property.PropertyWriter;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
 import me.m56738.easyarmorstands.platform.api.util.Location;
@@ -44,7 +45,7 @@ public class LocationMoveTool implements MoveTool {
 
     @Override
     public boolean canUse(Player player) {
-        return locationProperty.canChange();
+        return locationProperty.getDefinition().canChange(player);
     }
 
     private class SessionImpl implements MoveToolSession {
@@ -56,11 +57,11 @@ public class LocationMoveTool implements MoveTool {
         }
 
         @Override
-        public void setChange(Vector3dc change) throws ValueChangeException {
-            this.offset.set(change);
+        public void setChange(PropertyWriter writer, Vector3dc change) throws ValueChangeException {
             Vector3d position = new Vector3d(originalLocation.position());
             position.add(change.x(), change.y(), change.z());
-            locationProperty.setValue(originalLocation.withPosition(position));
+            writer.set(locationProperty, originalLocation.withPosition(position));
+            this.offset.set(change);
         }
 
         @Override
@@ -76,18 +77,8 @@ public class LocationMoveTool implements MoveTool {
         }
 
         @Override
-        public void setPosition(Vector3dc position) throws ValueChangeException {
-            setChange(position.sub(originalLocation.position(), offset));
-        }
-
-        @Override
-        public void revert() throws ValueChangeException {
-            locationProperty.setValue(originalLocation);
-        }
-
-        @Override
-        public void commit(@Nullable Component description) {
-            properties.commit(description);
+        public void setPosition(PropertyWriter writer, Vector3dc position) throws ValueChangeException {
+            setChange(writer, position.sub(originalLocation.position(), new Vector3d()));
         }
 
         @Override

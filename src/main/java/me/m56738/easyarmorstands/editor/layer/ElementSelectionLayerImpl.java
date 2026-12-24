@@ -14,7 +14,6 @@ import me.m56738.easyarmorstands.api.element.ElementDiscoveryEntry;
 import me.m56738.easyarmorstands.api.element.ElementDiscoverySource;
 import me.m56738.easyarmorstands.api.element.ElementSelectException;
 import me.m56738.easyarmorstands.api.element.ElementSelector;
-import me.m56738.easyarmorstands.api.property.PropertyContainerFactory;
 import me.m56738.easyarmorstands.api.shape.ShapeColor;
 import me.m56738.easyarmorstands.api.util.BoundingBox;
 import me.m56738.easyarmorstands.config.EditorConfig;
@@ -51,7 +50,6 @@ import java.util.Set;
 public class ElementSelectionLayerImpl implements ElementSelectionLayer {
     private final Session session;
     private final ElementAccessChecker accessChecker;
-    private final PropertyContainerFactory propertyContainerFactory;
     private final Map<ElementDiscoveryEntry, Entry> entries = new HashMap<>();
     private final Component name;
     private final Set<ElementDiscoverySource> sources = new LinkedHashSet<>();
@@ -73,7 +71,6 @@ public class ElementSelectionLayerImpl implements ElementSelectionLayer {
     public ElementSelectionLayerImpl(EasyArmorStandsCommon eas, Session session) {
         this.session = session;
         this.accessChecker = eas.elementAccessChecker();
-        this.propertyContainerFactory = eas.getPropertyContainerFactory();
         this.name = Message.component("easyarmorstands.node.select-entity");
         this.openSpawnMenuInput = new OpenSpawnMenuInput(eas, session);
         this.allowMultiSelect = PlatformTypes.internal(session.getPlayer()).hasPermission(Permissions.EDIT_MULTIPLE);
@@ -349,7 +346,7 @@ public class ElementSelectionLayerImpl implements ElementSelectionLayer {
         }
 
         session.returnToLayer(this);
-        session.pushLayer(new MultiElementLayer(session, propertyContainerFactory, editable));
+        session.pushLayer(new MultiElementLayer(session, editable));
     }
 
     private static class Entry {

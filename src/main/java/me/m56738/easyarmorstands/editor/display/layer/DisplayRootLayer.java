@@ -9,6 +9,7 @@ import me.m56738.easyarmorstands.api.editor.layer.ElementLayer;
 import me.m56738.easyarmorstands.api.editor.layer.ResettableLayer;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.property.Property;
+import me.m56738.easyarmorstands.api.property.Transaction;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.BlockDisplayPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.DisplayPropertyTypes;
@@ -35,13 +36,13 @@ public class DisplayRootLayer extends DisplayLayer implements ElementLayer, Rese
     private final ToolHandleSet tools;
 
     public DisplayRootLayer(EasyArmorStandsCommon eas, Session session, DisplayElement<?> element) {
-        super(eas.getPropertyContainerFactory().create(element, session.getPlayer()));
+        super(element.getProperties());
         this.session = session;
         this.element = element;
         this.locationProperty = properties().get(EntityPropertyTypes.LOCATION);
         this.blockDataProperty = properties().getOrNull(BlockDisplayPropertyTypes.BLOCK);
         this.allowMenu = element.canOpenMenu(session.getPlayer());
-        this.tools = session.getToolHandleFactory().tools(element.getTools(properties()));
+        this.tools = session.getToolHandleFactory().tools(element.getTools());
     }
 
     @Override
@@ -51,13 +52,13 @@ public class DisplayRootLayer extends DisplayLayer implements ElementLayer, Rese
             Block block = context.getBlock();
             if (block != null) {
                 BlockData blockData = PlatformTypes.internal(block).getBlockData();
-                try {
-                    blockDataProperty.setValue(blockData);
+                try (Transaction transaction = session.beginTransaction()) {
+                    transaction.set(blockDataProperty, blockData);
+                    transaction.commit();
                 } catch (ValueChangeException e) {
                     player.sendMessage(Message.error(e.getReason()));
                     return true;
                 }
-                properties().commit();
                 player.sendMessage(Message.success("easyarmorstands.success.changed-block",
                         blockDataProperty.getDefinition().getFormatter().format(blockData)));
                 return true;
@@ -83,15 +84,16 @@ public class DisplayRootLayer extends DisplayLayer implements ElementLayer, Rese
 
     @Override
     public void reset() throws ValueChangeException {
-        properties().get(DisplayPropertyTypes.TRANSLATION).setValue(new Vector3f());
-        properties().get(DisplayPropertyTypes.LEFT_ROTATION).setValue(new Quaternionf());
-        properties().get(DisplayPropertyTypes.SCALE).setValue(new Vector3f(1));
-        properties().get(DisplayPropertyTypes.RIGHT_ROTATION).setValue(new Quaternionf());
+        try (Transaction transaction = session.beginTransaction()) {
+            transaction.set(properties().get(DisplayPropertyTypes.TRANSLATION), new Vector3f());
+            transaction.set(properties().get(DisplayPropertyTypes.LEFT_ROTATION), new Quaternionf());
+            transaction.set(properties().get(DisplayPropertyTypes.SCALE), new Vector3f(1));
+            transaction.set(properties().get(DisplayPropertyTypes.RIGHT_ROTATION), new Quaternionf());
 
-        locationProperty.setValue(locationProperty.getValue()
-                .withYaw(0)
-                .withPitch(0));
-
-        properties().commit();
+            transaction.set(locationProperty, locationProperty.getValue()
+                    .withYaw(0)
+                    .withPitch(0));
+            transaction.commit();
+        }
     }
 }

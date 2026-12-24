@@ -7,6 +7,7 @@ import me.m56738.easyarmorstands.api.editor.tool.AxisScaleTool;
 import me.m56738.easyarmorstands.api.editor.tool.AxisScaleToolSession;
 import me.m56738.easyarmorstands.api.editor.tool.ToolContext;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
+import me.m56738.easyarmorstands.api.property.PropertyWriter;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.util.Util;
@@ -42,9 +43,9 @@ public class DisplayAxisScaleTool extends AbstractDisplayScaleTool<AxisScaleTool
         }
 
         @Override
-        public void setChange(double change) throws ValueChangeException {
+        public void setChange(PropertyWriter writer, double change) throws ValueChangeException {
             float original = axis.getValue(getOriginalScale());
-            setValue(original * change);
+            setValue(writer, original * change);
         }
 
         @Override
@@ -60,10 +61,10 @@ public class DisplayAxisScaleTool extends AbstractDisplayScaleTool<AxisScaleTool
         }
 
         @Override
-        public void setValue(double value) throws ValueChangeException {
+        public void setValue(PropertyWriter writer, double value) throws ValueChangeException {
             currentScale.set(getOriginalScale());
             axis.setValue(currentScale, (float) value);
-            setScale(currentScale);
+            setScale(writer, currentScale);
         }
 
         @Override

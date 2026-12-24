@@ -6,6 +6,7 @@ import me.m56738.easyarmorstands.api.editor.tool.ScaleToolSession;
 import me.m56738.easyarmorstands.api.editor.tool.ToolContext;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
+import me.m56738.easyarmorstands.api.property.PropertyWriter;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
 import me.m56738.easyarmorstands.platform.api.util.Location;
@@ -51,7 +52,7 @@ public class ScalarScaleTool implements ScaleTool {
 
     @Override
     public boolean canUse(Player player) {
-        return scaleProperty.canChange();
+        return scaleProperty.getDefinition().canChange(player);
     }
 
     private class SessionImpl implements ScaleToolSession {
@@ -73,18 +74,18 @@ public class ScalarScaleTool implements ScaleTool {
             return Math.clamp(0.0625, 16.0, scale);
         }
 
-        private void updatePosition() throws ValueChangeException {
+        private void apply(PropertyWriter writer, double scale) throws ValueChangeException {
             double delta = getEffectiveScale(scale) / originalEffectiveScale - 1;
             Vector3d position = new Vector3d(originalLocation.position());
             position.add(offset.x() * delta, offset.y() * delta, offset.z() * delta);
-            positionProperty.setValue(originalLocation.withPosition(position));
+            writer.set(scaleProperty, scale);
+            writer.set(positionProperty, originalLocation.withPosition(position));
+            this.scale = scale;
         }
 
         @Override
-        public void setChange(double change) throws ValueChangeException {
-            scale = Math.clamp(minScale, maxScale, originalEffectiveScale * change);
-            scaleProperty.setValue(scale);
-            updatePosition();
+        public void setChange(PropertyWriter writer, double change) throws ValueChangeException {
+            apply(writer, Math.clamp(minScale, maxScale, originalEffectiveScale * change));
         }
 
         @Override
@@ -96,21 +97,8 @@ public class ScalarScaleTool implements ScaleTool {
         }
 
         @Override
-        public void setValue(double value) throws ValueChangeException {
-            scale = Math.clamp(minScale, maxScale, value);
-            scaleProperty.setValue(scale);
-            updatePosition();
-        }
-
-        @Override
-        public void revert() throws ValueChangeException {
-            positionProperty.setValue(originalLocation);
-            scaleProperty.setValue(originalScale);
-        }
-
-        @Override
-        public void commit(@Nullable Component description) {
-            properties.commit(description);
+        public void setValue(PropertyWriter writer, double value) throws ValueChangeException {
+            apply(writer, Math.clamp(minScale, maxScale, value));
         }
 
         @Override

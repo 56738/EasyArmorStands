@@ -17,6 +17,7 @@ import me.m56738.easyarmorstands.api.editor.layer.Layer;
 import me.m56738.easyarmorstands.api.editor.layer.LayerFactory;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.ElementSelector;
+import me.m56738.easyarmorstands.api.property.Transaction;
 import me.m56738.easyarmorstands.config.EasConfig;
 import me.m56738.easyarmorstands.config.InputHintsConfig;
 import me.m56738.easyarmorstands.editor.layer.ButtonElementSelector;
@@ -434,6 +435,11 @@ public final class SessionImpl implements Session {
 
     public void setPlayer(PlatformPlayer player) {
         this.player = player;
+    }
+
+    @Override
+    public Transaction beginTransaction() {
+        return eas.getTransactionFactory().begin(player);
     }
 
     @Override

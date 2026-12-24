@@ -6,7 +6,6 @@ import me.m56738.easyarmorstands.api.editor.handle.ToolHandleSet;
 import me.m56738.easyarmorstands.api.editor.layer.Layer;
 import me.m56738.easyarmorstands.api.editor.tool.ToolProvider;
 import me.m56738.easyarmorstands.api.element.Element;
-import me.m56738.easyarmorstands.api.property.PropertyContainerFactory;
 import me.m56738.easyarmorstands.api.shape.ShapeColor;
 import me.m56738.easyarmorstands.api.util.BoundingBox;
 import me.m56738.easyarmorstands.editor.input.ReturnInput;
@@ -25,10 +24,10 @@ public class MultiElementLayer implements Layer {
     private final Map<Element, ToolProvider> tools = new LinkedHashMap<>();
     private final ToolHandleSet toolHandles;
 
-    public MultiElementLayer(Session session, PropertyContainerFactory propertyContainerFactory, Collection<? extends Element> elements) {
+    public MultiElementLayer(Session session, Collection<? extends Element> elements) {
         this.session = session;
         for (Element element : elements) {
-            tools.computeIfAbsent(element, e -> e.getTools(propertyContainerFactory.create(e, session.getPlayer())));
+            tools.computeIfAbsent(element, Element::getTools);
         }
         this.toolHandles = session.getToolHandleFactory().tools(
                 new MultiElementToolProvider(tools.values(), this::getAveragePosition));

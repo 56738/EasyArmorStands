@@ -1,7 +1,6 @@
 package me.m56738.easyarmorstands.api.property;
 
 import me.m56738.easyarmorstands.api.property.type.PropertyType;
-import net.kyori.adventure.text.Component;
 import org.jspecify.annotations.Nullable;
 
 import java.util.function.Consumer;
@@ -20,10 +19,4 @@ public interface PropertyContainer {
     }
 
     boolean isValid();
-
-    void commit(@Nullable Component description);
-
-    default void commit() {
-        commit(null);
-    }
 }

@@ -19,8 +19,8 @@ import me.m56738.easyarmorstands.api.property.type.DisplayPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.ItemDisplayPropertyTypes;
 import me.m56738.easyarmorstands.command.CommandDefinition;
-import me.m56738.easyarmorstands.command.selection.ElementSelection;
-import me.m56738.easyarmorstands.command.selection.SelectionResolver;
+import me.m56738.easyarmorstands.command.session.ElementSelection;
+import me.m56738.easyarmorstands.command.session.SessionCommandHelper;
 import me.m56738.easyarmorstands.element.ArmorStandElement;
 import me.m56738.easyarmorstands.element.ElementAccessChecker;
 import me.m56738.easyarmorstands.history.HistoryManager;
@@ -60,16 +60,16 @@ import java.util.List;
 
 public class ConvertCommand implements CommandDefinition<CommandSourceStack> {
     private final CommandAdapter<CommandSourceStack> adapter;
-    private final SelectionResolver<CommandSourceStack> selectionResolver;
+    private final SessionCommandHelper<CommandSourceStack> helper;
     private final Reference<ElementAccessChecker> accessChecker;
     private final Reference<HistoryManager> historyManager;
     private final Reference<ActionFactory> actionFactory;
     private final Reference<ElementTypeRegistry> elementTypeRegistry;
     private final Reference<PropertyContainerFactory> propertyContainerFactory;
 
-    public ConvertCommand(CommandAdapter<CommandSourceStack> adapter, SelectionResolver<CommandSourceStack> selectionResolver, Reference<ElementAccessChecker> accessChecker, Reference<HistoryManager> historyManager, Reference<ActionFactory> actionFactory, Reference<ElementTypeRegistry> elementTypeRegistry, Reference<PropertyContainerFactory> propertyContainerFactory) {
+    public ConvertCommand(CommandAdapter<CommandSourceStack> adapter, SessionCommandHelper<CommandSourceStack> helper, Reference<ElementAccessChecker> accessChecker, Reference<HistoryManager> historyManager, Reference<ActionFactory> actionFactory, Reference<ElementTypeRegistry> elementTypeRegistry, Reference<PropertyContainerFactory> propertyContainerFactory) {
         this.adapter = adapter;
-        this.selectionResolver = selectionResolver;
+        this.helper = helper;
         this.accessChecker = accessChecker;
         this.historyManager = historyManager;
         this.actionFactory = actionFactory;
@@ -92,8 +92,8 @@ public class ConvertCommand implements CommandDefinition<CommandSourceStack> {
     private int run(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         CommandSource source = adapter.getSource(context);
         PlatformPlayer player = adapter.requireExecutorPlayer(source);
-        Session session = selectionResolver.session(source);
-        ElementSelection selection = selectionResolver.selection(source);
+        Session session = helper.session(source);
+        ElementSelection selection = helper.selection(source);
         ElementAccessChecker accessChecker = adapter.require(this.accessChecker);
         ActionFactory actionFactory = adapter.require(this.actionFactory);
         PropertyContainerFactory propertyContainerFactory = adapter.require(this.propertyContainerFactory);

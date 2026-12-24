@@ -3,8 +3,6 @@ package me.m56738.easyarmorstands.multi.property;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.api.property.type.PropertyType;
-import me.m56738.easyarmorstands.message.Message;
-import net.kyori.adventure.text.Component;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -58,17 +56,5 @@ public class MultiPropertyContainer implements PropertyContainer {
             }
         }
         return false;
-    }
-
-    @Override
-    public void commit(@Nullable Component description) {
-        for (PropertyContainer container : containers) {
-            container.commit(description);
-        }
-    }
-
-    @Override
-    public void commit() {
-        commit(Message.component("easyarmorstands.history.edit-multiple", Component.text(containers.size())));
     }
 }

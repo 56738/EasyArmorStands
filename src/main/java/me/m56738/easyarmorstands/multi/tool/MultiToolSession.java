@@ -2,9 +2,6 @@ package me.m56738.easyarmorstands.multi.tool;
 
 import me.m56738.easyarmorstands.api.editor.tool.Tool;
 import me.m56738.easyarmorstands.api.editor.tool.ToolSession;
-import me.m56738.easyarmorstands.api.property.ValueChangeException;
-import net.kyori.adventure.text.Component;
-import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -16,20 +13,6 @@ public abstract class MultiToolSession<S extends ToolSession> implements ToolSes
         sessions = new ArrayList<>(tools.size());
         for (Tool<S> tool : tools) {
             sessions.add(tool.start());
-        }
-    }
-
-    @Override
-    public void revert() throws ValueChangeException {
-        for (S session : sessions) {
-            session.revert();
-        }
-    }
-
-    @Override
-    public void commit(@Nullable Component description) {
-        for (S session : sessions) {
-            session.commit(description);
         }
     }
 

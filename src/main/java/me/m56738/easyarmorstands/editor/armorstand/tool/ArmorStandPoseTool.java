@@ -8,6 +8,7 @@ import me.m56738.easyarmorstands.api.editor.tool.AxisRotateToolSession;
 import me.m56738.easyarmorstands.api.editor.tool.ToolContext;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
+import me.m56738.easyarmorstands.api.property.PropertyWriter;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.ArmorStandPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
@@ -61,7 +62,7 @@ public class ArmorStandPoseTool implements AxisRotateTool {
 
     @Override
     public boolean canUse(Player player) {
-        return poseProperty.canChange();
+        return poseProperty.getDefinition().canChange(player);
     }
 
     private class SessionImpl extends AbstractToolSession implements AxisRotateToolSession {
@@ -83,20 +84,15 @@ public class ArmorStandPoseTool implements AxisRotateTool {
         }
 
         @Override
-        public void setChange(double change) throws ValueChangeException {
-            this.change = change;
+        public void setChange(PropertyWriter writer, double change) throws ValueChangeException {
             currentRotation.setAngleAxis(change, direction).mul(originalRotation);
-            poseProperty.setValue(Util.toEuler(currentRotation));
+            writer.set(poseProperty, Util.toEuler(currentRotation));
+            this.change = change;
         }
 
         @Override
         public double snapChange(double change, Snapper context) {
             return context.snapAngle(change);
-        }
-
-        @Override
-        public void revert() throws ValueChangeException {
-            poseProperty.setValue(originalAngle);
         }
 
         @Override

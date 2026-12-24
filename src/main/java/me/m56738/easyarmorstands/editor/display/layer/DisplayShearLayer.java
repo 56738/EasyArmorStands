@@ -6,6 +6,7 @@ import me.m56738.easyarmorstands.api.editor.handle.ToolHandleSet;
 import me.m56738.easyarmorstands.api.editor.layer.ResettableLayer;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
+import me.m56738.easyarmorstands.api.property.Transaction;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.DisplayPropertyTypes;
 import me.m56738.easyarmorstands.editor.input.ReturnInput;
@@ -27,7 +28,7 @@ public class DisplayShearLayer extends DisplayLayer implements ResettableLayer {
         this.session = session;
         this.name = name.color(NamedTextColor.GOLD);
         this.rightRotationProperty = properties.get(DisplayPropertyTypes.RIGHT_ROTATION);
-        DisplayShearToolProvider tools = element.getShearTools(properties);
+        DisplayShearToolProvider tools = element.getShearTools();
         this.tools = session.getToolHandleFactory().tools(tools);
     }
 
@@ -41,6 +42,9 @@ public class DisplayShearLayer extends DisplayLayer implements ResettableLayer {
 
     @Override
     public void reset() throws ValueChangeException {
-        rightRotationProperty.setValue(new Quaternionf());
+        try (Transaction transaction = session.beginTransaction()) {
+            transaction.set(rightRotationProperty, new Quaternionf());
+            transaction.commit();
+        }
     }
 }

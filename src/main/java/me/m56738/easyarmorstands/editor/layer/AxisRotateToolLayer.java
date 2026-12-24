@@ -125,7 +125,7 @@ public class AxisRotateToolLayer extends ToolLayer implements ValueLayer<Double>
                     .add(position);
 
             double finalAngle = angle;
-            applyChange(() -> toolSession.setChange(finalAngle));
+            applyChange(writer -> toolSession.setChange(writer, finalAngle));
         }
     }
 
@@ -146,7 +146,7 @@ public class AxisRotateToolLayer extends ToolLayer implements ValueLayer<Double>
 
     @Override
     public void setValue(Double value) throws ValueChangeException {
-        toolSession.setValue(Math.toRadians(value));
+        performChange(writer -> toolSession.setValue(writer, Math.toRadians(value)));
         hasManualInput = true;
     }
 }

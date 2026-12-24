@@ -12,7 +12,6 @@ import me.m56738.easyarmorstands.event.EventCancelledException;
 import me.m56738.easyarmorstands.event.EventDispatcher;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
-import me.m56738.easyarmorstands.property.ImmutablePropertyContainer;
 import net.kyori.adventure.text.Component;
 
 import java.util.Objects;
@@ -33,7 +32,7 @@ public class ElementAccessChecker {
             throw new ElementSpawnException(Message.component("easyarmorstands.error.cannot-spawn"));
         }
         try {
-            eventDispatcher.dispatchSpawnElement(player, type, ImmutablePropertyContainer.of(properties));
+            eventDispatcher.dispatchSpawnElement(player, type, properties);
         } catch (EventCancelledException e) {
             throw new ElementSpawnException(getReason(e, "easyarmorstands.error.cannot-spawn"));
         }

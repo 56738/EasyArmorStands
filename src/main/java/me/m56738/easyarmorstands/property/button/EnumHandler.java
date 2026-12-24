@@ -2,6 +2,7 @@ package me.m56738.easyarmorstands.property.button;
 
 import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.property.Property;
+import me.m56738.easyarmorstands.api.property.PropertyWriter;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 
 import java.util.Collection;
@@ -29,16 +30,16 @@ public class EnumHandler<T> extends ToggleHandler<T> {
     }
 
     @Override
-    protected void toggleNextValue() throws ValueChangeException {
-        toggleValue(1);
+    protected void toggleNextValue(PropertyWriter writer) throws ValueChangeException {
+        toggleValue(writer, 1);
     }
 
     @Override
-    protected void togglePreviousValue() throws ValueChangeException {
-        toggleValue(-1);
+    protected void togglePreviousValue(PropertyWriter writer) throws ValueChangeException {
+        toggleValue(writer, -1);
     }
 
-    protected void toggleValue(int offset) throws ValueChangeException {
+    protected void toggleValue(PropertyWriter writer, int offset) throws ValueChangeException {
         int index = values.indexOf(property.getValue());
         index += offset;
         if (index == values.size()) {
@@ -46,6 +47,6 @@ public class EnumHandler<T> extends ToggleHandler<T> {
         } else if (index == -1) {
             index += values.size();
         }
-        property.setValue(values.get(index));
+        writer.set(property, values.get(index));
     }
 }

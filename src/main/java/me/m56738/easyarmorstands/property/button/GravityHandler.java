@@ -2,6 +2,7 @@ package me.m56738.easyarmorstands.property.button;
 
 import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.property.Property;
+import me.m56738.easyarmorstands.api.property.PropertyWriter;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.clipboard.Clipboard;
 import net.kyori.adventure.text.Component;
@@ -23,17 +24,17 @@ public class GravityHandler extends BooleanHandler {
     }
 
     @Override
-    protected void toggleNextValue() throws ValueChangeException {
+    protected void toggleNextValue(PropertyWriter writer) throws ValueChangeException {
         if (isMisconfigured()) {
-            canTickProperty.setValue(true);
+            writer.set(canTickProperty, true);
             return;
         }
-        super.toggleNextValue();
+        super.toggleNextValue(writer);
     }
 
     @Override
-    protected void togglePreviousValue() throws ValueChangeException {
-        super.toggleNextValue();
+    protected void togglePreviousValue(PropertyWriter writer) throws ValueChangeException {
+        super.toggleNextValue(writer);
     }
 
     @Override

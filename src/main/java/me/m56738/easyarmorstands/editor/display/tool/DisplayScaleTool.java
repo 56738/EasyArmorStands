@@ -6,6 +6,7 @@ import me.m56738.easyarmorstands.api.editor.tool.ScaleTool;
 import me.m56738.easyarmorstands.api.editor.tool.ScaleToolSession;
 import me.m56738.easyarmorstands.api.editor.tool.ToolContext;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
+import me.m56738.easyarmorstands.api.property.PropertyWriter;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.util.Util;
 import net.kyori.adventure.text.Component;
@@ -35,8 +36,8 @@ public class DisplayScaleTool extends AbstractDisplayScaleTool<ScaleToolSession>
         }
 
         @Override
-        public void setChange(double change) throws ValueChangeException {
-            setScale(getOriginalScale().mul((float) change, currentScale));
+        public void setChange(PropertyWriter writer, double change) throws ValueChangeException {
+            setScale(writer, getOriginalScale().mul((float) change, currentScale));
         }
 
         @Override
@@ -51,9 +52,9 @@ public class DisplayScaleTool extends AbstractDisplayScaleTool<ScaleToolSession>
         }
 
         @Override
-        public void setValue(double value) throws ValueChangeException {
+        public void setValue(PropertyWriter writer, double value) throws ValueChangeException {
             currentScale.set(value);
-            setScale(currentScale);
+            setScale(writer, currentScale);
         }
 
         @Override

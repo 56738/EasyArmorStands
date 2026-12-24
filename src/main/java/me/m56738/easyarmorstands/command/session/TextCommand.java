@@ -8,10 +8,8 @@ import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
-import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.TextDisplayPropertyTypes;
 import me.m56738.easyarmorstands.command.CommandDefinition;
-import me.m56738.easyarmorstands.command.selection.SelectionResolver;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.permission.PropertyPermissions;
 import me.m56738.easyarmorstands.platform.api.color.ARGBColor;
@@ -24,11 +22,11 @@ import java.util.Optional;
 
 public class TextCommand<S> implements CommandDefinition<S> {
     private final CommandAdapter<S> adapter;
-    private final SelectionResolver<S> selectionResolver;
+    private final SessionCommandHelper<S> helper;
 
-    public TextCommand(CommandAdapter<S> adapter, SelectionResolver<S> selectionResolver) {
+    public TextCommand(CommandAdapter<S> adapter, SessionCommandHelper<S> helper) {
         this.adapter = adapter;
-        this.selectionResolver = selectionResolver;
+        this.helper = helper;
     }
 
     @Override
@@ -66,7 +64,7 @@ public class TextCommand<S> implements CommandDefinition<S> {
 
     private int show(CommandContext<S> context) throws CommandSyntaxException {
         CommandSource source = adapter.getSource(context);
-        Element element = selectionResolver.element(source);
+        Element element = helper.element(source);
         Property<Component> property = element.getProperties().getOrNull(TextDisplayPropertyTypes.TEXT);
         if (property == null) {
             source.sendMessage(Message.error("easyarmorstands.error.text-unsupported"));
@@ -79,19 +77,13 @@ public class TextCommand<S> implements CommandDefinition<S> {
     private int set(CommandContext<S> context) throws CommandSyntaxException {
         CommandSource source = adapter.getSource(context);
         Component value = EasyArmorStandsCommon.miniMessage().deserialize(adapter.getString(context, "value"));
-        PropertyContainer properties = selectionResolver.properties(source, selectionResolver.selection(source));
+        PropertyContainer properties = helper.properties(source);
         Property<Component> property = properties.getOrNull(TextDisplayPropertyTypes.TEXT);
         if (property == null) {
             source.sendMessage(Message.error("easyarmorstands.error.text-unsupported"));
             return 0;
         }
-        try {
-            property.setValue(value);
-        } catch (ValueChangeException e) {
-            source.sendMessage(Message.error(e.getReason()));
-            return 0;
-        }
-        properties.commit();
+        helper.performChange(source, property, value);
         source.sendMessage(Message.success("easyarmorstands.success.changed-text",
                 property.getDefinition().getFormatter().format(value)));
         return Command.SINGLE_SUCCESS;
@@ -100,19 +92,13 @@ public class TextCommand<S> implements CommandDefinition<S> {
     private int setWidth(CommandContext<S> context) throws CommandSyntaxException {
         CommandSource source = adapter.getSource(context);
         int value = adapter.getInteger(context, "value");
-        PropertyContainer properties = selectionResolver.properties(source, selectionResolver.selection(source));
+        PropertyContainer properties = helper.properties(source);
         Property<Integer> property = properties.getOrNull(TextDisplayPropertyTypes.LINE_WIDTH);
         if (property == null) {
             source.sendMessage(Message.error("easyarmorstands.error.text-line-width-unsupported"));
             return 0;
         }
-        try {
-            property.setValue(value);
-        } catch (ValueChangeException e) {
-            source.sendMessage(Message.error(e.getReason()));
-            return 0;
-        }
-        properties.commit();
+        helper.performChange(source, property, value);
         source.sendMessage(Message.success("easyarmorstands.success.changed-text-line-width",
                 property.getDefinition().getFormatter().format(value)));
         return Command.SINGLE_SUCCESS;
@@ -120,20 +106,14 @@ public class TextCommand<S> implements CommandDefinition<S> {
 
     private int resetBackground(CommandContext<S> context) throws CommandSyntaxException {
         CommandSource source = adapter.getSource(context);
-        PropertyContainer properties = selectionResolver.properties(source, selectionResolver.selection(source));
+        PropertyContainer properties = helper.properties(source);
         Property<Optional<ARGBColor>> property = properties.getOrNull(TextDisplayPropertyTypes.BACKGROUND);
         if (property == null) {
             source.sendMessage(Message.error("easyarmorstands.error.text-background-unsupported"));
             return 0;
         }
         Optional<ARGBColor> value = Optional.empty();
-        try {
-            property.setValue(value);
-        } catch (ValueChangeException e) {
-            source.sendMessage(Message.error(e.getReason()));
-            return 0;
-        }
-        properties.commit();
+        helper.performChange(source, property, value);
         source.sendMessage(Message.success("easyarmorstands.success.changed-text-background",
                 property.getDefinition().getFormatter().format(value)));
         return Command.SINGLE_SUCCESS;
@@ -141,20 +121,14 @@ public class TextCommand<S> implements CommandDefinition<S> {
 
     private int hideBackground(CommandContext<S> context) throws CommandSyntaxException {
         CommandSource source = adapter.getSource(context);
-        PropertyContainer properties = selectionResolver.properties(source, selectionResolver.selection(source));
+        PropertyContainer properties = helper.properties(source);
         Property<Optional<ARGBColor>> property = properties.getOrNull(TextDisplayPropertyTypes.BACKGROUND);
         if (property == null) {
             source.sendMessage(Message.error("easyarmorstands.error.text-background-unsupported"));
             return 0;
         }
         Optional<ARGBColor> value = Optional.of(ARGBColor.of(0));
-        try {
-            property.setValue(value);
-        } catch (ValueChangeException e) {
-            source.sendMessage(Message.error(e.getReason()));
-            return 0;
-        }
-        properties.commit();
+        helper.performChange(source, property, value);
         source.sendMessage(Message.success("easyarmorstands.success.changed-text-background",
                 property.getDefinition().getFormatter().format(value)));
         return Command.SINGLE_SUCCESS;
@@ -162,20 +136,14 @@ public class TextCommand<S> implements CommandDefinition<S> {
 
     private int setBackgroundColor(CommandContext<S> context, TextColor color) throws CommandSyntaxException {
         CommandSource source = adapter.getSource(context);
-        PropertyContainer properties = selectionResolver.properties(source, selectionResolver.selection(source));
+        PropertyContainer properties = helper.properties(source);
         Property<Optional<ARGBColor>> property = properties.getOrNull(TextDisplayPropertyTypes.BACKGROUND);
         if (property == null) {
             source.sendMessage(Message.error("easyarmorstands.error.text-background-unsupported"));
             return 0;
         }
         Optional<ARGBColor> value = Optional.of(ARGBColor.of(0xFF000000 | color.value()));
-        try {
-            property.setValue(value);
-        } catch (ValueChangeException e) {
-            source.sendMessage(Message.error(e.getReason()));
-            return 0;
-        }
-        properties.commit();
+        helper.performChange(source, property, value);
         source.sendMessage(Message.success("easyarmorstands.success.changed-text-background",
                 property.getDefinition().getFormatter().format(value)));
         return Command.SINGLE_SUCCESS;
@@ -184,7 +152,7 @@ public class TextCommand<S> implements CommandDefinition<S> {
     private int setBackgroundAlpha(CommandContext<S> context) throws CommandSyntaxException {
         CommandSource source = adapter.getSource(context);
         int alpha = adapter.getInteger(context, "value");
-        PropertyContainer properties = selectionResolver.properties(source, selectionResolver.selection(source));
+        PropertyContainer properties = helper.properties(source);
         Property<Optional<ARGBColor>> property = properties.getOrNull(TextDisplayPropertyTypes.BACKGROUND);
         if (property == null) {
             source.sendMessage(Message.error("easyarmorstands.error.text-background-unsupported"));
@@ -196,13 +164,7 @@ public class TextCommand<S> implements CommandDefinition<S> {
             return 0;
         }
         Optional<ARGBColor> value = oldValue.map(v -> v.withAlpha(alpha));
-        try {
-            property.setValue(value);
-        } catch (ValueChangeException e) {
-            source.sendMessage(Message.error(e.getReason()));
-            return 0;
-        }
-        properties.commit();
+        helper.performChange(source, property, value);
         source.sendMessage(Message.success("easyarmorstands.success.changed-text-background-alpha",
                 Component.text(alpha)));
         return Command.SINGLE_SUCCESS;

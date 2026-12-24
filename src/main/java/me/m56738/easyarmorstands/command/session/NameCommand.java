@@ -7,10 +7,8 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
-import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
 import me.m56738.easyarmorstands.command.CommandDefinition;
-import me.m56738.easyarmorstands.command.selection.SelectionResolver;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.permission.PropertyPermissions;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
@@ -22,11 +20,11 @@ import java.util.Optional;
 
 public class NameCommand<S> implements CommandDefinition<S> {
     private final CommandAdapter<S> adapter;
-    private final SelectionResolver<S> selectionResolver;
+    private final SessionCommandHelper<S> helper;
 
-    public NameCommand(CommandAdapter<S> adapter, SelectionResolver<S> selectionResolver) {
+    public NameCommand(CommandAdapter<S> adapter, SessionCommandHelper<S> helper) {
         this.adapter = adapter;
-        this.selectionResolver = selectionResolver;
+        this.helper = helper;
     }
 
     @Override
@@ -52,7 +50,7 @@ public class NameCommand<S> implements CommandDefinition<S> {
 
     private int show(CommandContext<S> context) throws CommandSyntaxException {
         CommandSource source = adapter.getSource(context);
-        PropertyContainer properties = selectionResolver.properties(source, selectionResolver.selection(source));
+        PropertyContainer properties = helper.properties(source);
         Property<Optional<Component>> property = properties.getOrNull(EntityPropertyTypes.CUSTOM_NAME);
         if (property == null) {
             source.sendMessage(Message.error("easyarmorstands.error.name-unsupported"));
@@ -66,7 +64,7 @@ public class NameCommand<S> implements CommandDefinition<S> {
     private int set(CommandContext<S> context) throws CommandSyntaxException {
         CommandSource source = adapter.getSource(context);
         Component name = EasyArmorStandsCommon.miniMessage().deserialize(adapter.getString(context, "value"));
-        PropertyContainer properties = selectionResolver.properties(source, selectionResolver.selection(source));
+        PropertyContainer properties = helper.properties(source);
         Property<Optional<Component>> nameProperty = properties.getOrNull(EntityPropertyTypes.CUSTOM_NAME);
         if (nameProperty == null) {
             source.sendMessage(Message.error("easyarmorstands.error.name-unsupported"));
@@ -74,39 +72,31 @@ public class NameCommand<S> implements CommandDefinition<S> {
         }
         Property<Boolean> nameVisibleProperty = properties.getOrNull(EntityPropertyTypes.CUSTOM_NAME_VISIBLE);
         boolean hadName = nameProperty.getValue().isPresent();
-        try {
-            nameProperty.setValue(Optional.of(name));
+        helper.performChange(source, writer -> {
+            writer.set(nameProperty, Optional.of(name));
             if (!hadName && nameVisibleProperty != null) {
-                nameVisibleProperty.setValue(true);
+                writer.set(nameVisibleProperty, true);
             }
-        } catch (ValueChangeException e) {
-            source.sendMessage(Message.error(e.getReason()));
-            return 0;
-        }
-        properties.commit();
+        });
         source.sendMessage(Message.success("easyarmorstands.success.changed-name", name.colorIfAbsent(NamedTextColor.WHITE)));
         return Command.SINGLE_SUCCESS;
     }
 
     private int clear(CommandContext<S> context) throws CommandSyntaxException {
         CommandSource source = adapter.getSource(context);
-        PropertyContainer properties = selectionResolver.properties(source, selectionResolver.selection(source));
+        PropertyContainer properties = helper.properties(source);
         Property<Optional<Component>> nameProperty = properties.getOrNull(EntityPropertyTypes.CUSTOM_NAME);
         if (nameProperty == null) {
             source.sendMessage(Message.error("easyarmorstands.error.name-unsupported"));
             return 0;
         }
         Property<Boolean> nameVisibleProperty = properties.getOrNull(EntityPropertyTypes.CUSTOM_NAME_VISIBLE);
-        try {
-            nameProperty.setValue(Optional.empty());
+        helper.performChange(source, writer -> {
+            writer.set(nameProperty, Optional.empty());
             if (nameVisibleProperty != null) {
-                nameVisibleProperty.setValue(false);
+                writer.set(nameVisibleProperty, false);
             }
-        } catch (ValueChangeException e) {
-            source.sendMessage(Message.error(e.getReason()));
-            return 0;
-        }
-        properties.commit();
+        });
         source.sendMessage(Message.success("easyarmorstands.success.removed-name"));
         return Command.SINGLE_SUCCESS;
     }
@@ -114,19 +104,13 @@ public class NameCommand<S> implements CommandDefinition<S> {
     private int setVisible(CommandContext<S> context) throws CommandSyntaxException {
         CommandSource source = adapter.getSource(context);
         boolean visible = adapter.getBoolean(context, "value");
-        PropertyContainer properties = selectionResolver.properties(source, selectionResolver.selection(source));
+        PropertyContainer properties = helper.properties(source);
         Property<Boolean> property = properties.getOrNull(EntityPropertyTypes.CUSTOM_NAME_VISIBLE);
         if (property == null) {
             source.sendMessage(Message.error("easyarmorstands.error.name-unsupported"));
             return 0;
         }
-        try {
-            property.setValue(visible);
-        } catch (ValueChangeException e) {
-            source.sendMessage(Message.error(e.getReason()));
-            return 0;
-        }
-        properties.commit();
+        helper.performChange(source, property, visible);
         source.sendMessage(Message.success("easyarmorstands.success.changed-name-visibility", property.getDefinition().getFormatter().format(visible)));
         return Command.SINGLE_SUCCESS;
     }

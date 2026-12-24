@@ -4,6 +4,7 @@ import me.m56738.easyarmorstands.api.editor.Snapper;
 import me.m56738.easyarmorstands.api.editor.tool.MoveTool;
 import me.m56738.easyarmorstands.api.editor.tool.MoveToolSession;
 import me.m56738.easyarmorstands.api.editor.tool.ToolContext;
+import me.m56738.easyarmorstands.api.property.PropertyWriter;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.editor.box.BoundingBoxEditor;
 import me.m56738.easyarmorstands.editor.box.BoundingBoxEditorSession;
@@ -42,7 +43,7 @@ public class BoxMoveTool implements MoveTool {
 
     @Override
     public boolean canUse(Player player) {
-        return editor.canMove();
+        return editor.canMove(player);
     }
 
     private static class SessionImpl implements MoveToolSession {
@@ -56,9 +57,9 @@ public class BoxMoveTool implements MoveTool {
         }
 
         @Override
-        public void setChange(Vector3dc change) throws ValueChangeException {
+        public void setChange(PropertyWriter writer, Vector3dc change) throws ValueChangeException {
+            session.setCenter(writer, center.add(change, new Vector3d()));
             this.offset.set(change);
-            session.setCenter(center.add(change, new Vector3d(offset)));
         }
 
         @Override
@@ -74,18 +75,8 @@ public class BoxMoveTool implements MoveTool {
         }
 
         @Override
-        public void setPosition(Vector3dc position) throws ValueChangeException {
-            setChange(position.sub(center, offset));
-        }
-
-        @Override
-        public void revert() throws ValueChangeException {
-            session.revert();
-        }
-
-        @Override
-        public void commit(@Nullable Component description) {
-            session.commit(description);
+        public void setPosition(PropertyWriter writer, Vector3dc position) throws ValueChangeException {
+            setChange(writer, position.sub(center, new Vector3d()));
         }
 
         @Override

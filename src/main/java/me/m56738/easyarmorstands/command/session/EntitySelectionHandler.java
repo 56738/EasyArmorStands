@@ -7,7 +7,6 @@ import me.m56738.easyarmorstands.api.editor.layer.ElementSelectionLayer;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.ElementSelectException;
 import me.m56738.easyarmorstands.api.element.EntityElementResolver;
-import me.m56738.easyarmorstands.command.selection.SelectionResolver;
 import me.m56738.easyarmorstands.config.EasConfig;
 import me.m56738.easyarmorstands.element.ElementAccessChecker;
 import me.m56738.easyarmorstands.message.Message;
@@ -24,14 +23,14 @@ import java.util.List;
 
 public class EntitySelectionHandler<S> {
     private final CommandAdapter<S> adapter;
-    private final SelectionResolver<S> selectionResolver;
+    private final SessionCommandHelper<S> helper;
     private final Reference<ElementAccessChecker> accessChecker;
     private final Reference<EntityElementResolver> entityElementResolver;
     private final Reference<EasConfig> config;
 
-    public EntitySelectionHandler(CommandAdapter<S> adapter, SelectionResolver<S> selectionResolver, Reference<ElementAccessChecker> accessChecker, Reference<EntityElementResolver> entityElementResolver, Reference<EasConfig> config) {
+    public EntitySelectionHandler(CommandAdapter<S> adapter, SessionCommandHelper<S> helper, Reference<ElementAccessChecker> accessChecker, Reference<EntityElementResolver> entityElementResolver, Reference<EasConfig> config) {
         this.adapter = adapter;
-        this.selectionResolver = selectionResolver;
+        this.helper = helper;
         this.accessChecker = accessChecker;
         this.entityElementResolver = entityElementResolver;
         this.config = config;
@@ -40,7 +39,7 @@ public class EntitySelectionHandler<S> {
     public int select(CommandContext<S> context, Iterable<PlatformEntity> entities) throws CommandSyntaxException {
         CommandSource source = adapter.getSource(context);
         PlatformPlayer player = adapter.requireExecutorPlayer(source);
-        Session session = selectionResolver.session(source);
+        Session session = helper.session(source);
         ElementAccessChecker accessChecker = adapter.require(this.accessChecker);
         EntityElementResolver entityElementResolver = adapter.require(this.entityElementResolver);
         int limit = adapter.require(config).editor.selection.multiple.limit;

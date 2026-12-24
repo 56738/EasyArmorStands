@@ -5,6 +5,7 @@
 * Rewrote the commands.
     * `/eas help` was removed.
 * Renamed the `easyarmorstands.group` permission to `easyarmorstands.edit.multiple`.
+* Editing multiple entities at once either changes all of them or none, if one of them can't be changed.
 
 # API changes
 
@@ -21,6 +22,9 @@
     * `PropertyType` only identifies a property. Its name, formatter and permission are registered separately as a
       `PropertyTypeDefinition` in the `PropertyTypeRegistry`.
     * Elements provide their properties by registering a `ValueAccessor` for each property type.
+    * Properties are changed using a `Transaction`, which can be started using `EasyArmorStands.getTransactionFactory()`
+      or `Session.beginTransaction()`. It checks permissions, and is added to the history as a single entry when it is
+      committed. Closing it reverts all changes which weren't committed.
     * Changing a property throws a `ValueChangeException` which explains why the change failed.
     * The built-in value formatters are available from `EasyArmorStands.getValueFormatters()`.
 * Reworked the editor API:
@@ -32,6 +36,8 @@
       instead of being created and shown manually.
     * `Node` was removed. Layers add buttons directly, and the handles of tools are created using
       `Session.getToolHandleFactory()`.
+    * Tool sessions receive a `PropertyWriter` for each change and no longer commit or revert changes themselves.
+      If a change fails, everything it already changed is reverted.
     * Selectable elements implement `createSelector`, which decides how the element is shown in the selection layer.
       `Session.createElementSelector` creates the default selector consisting of a single button.
 * Cancellable events accept a reason which is shown to the player, e.g. `setCancelled(Component)` on Paper,

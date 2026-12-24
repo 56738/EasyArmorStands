@@ -7,7 +7,6 @@ import me.m56738.easyarmorstands.api.editor.button.Button;
 import me.m56738.easyarmorstands.api.editor.layer.Layer;
 import me.m56738.easyarmorstands.api.editor.tool.ToolProvider;
 import me.m56738.easyarmorstands.api.element.ElementSelector;
-import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.api.property.PropertyRegistry;
 import me.m56738.easyarmorstands.api.util.BoundingBox;
 import me.m56738.easyarmorstands.editor.EntityPositionProvider;
@@ -49,8 +48,8 @@ public class ArmorStandElement extends SimpleEntityElement<PlatformArmorStand> {
     }
 
     @Override
-    public ToolProvider getTools(PropertyContainer properties) {
-        return new ArmorStandToolProvider(eas, properties);
+    public ToolProvider getTools() {
+        return new ArmorStandToolProvider(eas, getProperties());
     }
 
     @Override

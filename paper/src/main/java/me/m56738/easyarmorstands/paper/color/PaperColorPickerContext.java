@@ -1,6 +1,7 @@
 package me.m56738.easyarmorstands.paper.color;
 
-import java.util.function.Consumer;
+import me.m56738.easyarmorstands.api.property.Transaction;
+import java.util.function.Supplier;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.menu.color.ColorPickerContext;
@@ -10,7 +11,6 @@ import me.m56738.easyarmorstands.platform.api.color.RGBColor;
 import me.m56738.easyarmorstands.platform.api.inventory.ItemStack;
 import me.m56738.easyarmorstands.platform.paper.inventory.PaperItemStack;
 import me.m56738.easyarmorstands.util.Util;
-import net.kyori.adventure.text.Component;
 import org.bukkit.Color;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.LeatherArmorMeta;
@@ -19,10 +19,10 @@ import org.jspecify.annotations.Nullable;
 public class PaperColorPickerContext implements ColorPickerContext {
     private final Platform platform;
     private final Property<ItemStack> property;
-    private final Consumer<Component> commit;
+    private final Supplier<Transaction> transactionFactory;
 
-    public PaperColorPickerContext(Platform platform, Property<ItemStack> property, Consumer<Component> commit) {
-        this.commit = commit;
+    public PaperColorPickerContext(Platform platform, Property<ItemStack> property, Supplier<Transaction> transactionFactory) {
+        this.transactionFactory = transactionFactory;
         this.platform = platform;
         this.property = property;
     }
@@ -75,8 +75,11 @@ public class PaperColorPickerContext implements ColorPickerContext {
         }
         if (setColor(meta, Color.fromRGB(color.value()))) {
             item.setItemMeta(meta);
-            property.setValue(PaperItemStack.fromNative(item));
-            commit.accept(Message.component("easyarmorstands.history.changed-color", Util.formatColor(color)));
+            try (Transaction transaction = transactionFactory.get()) {
+                transaction.set(property, PaperItemStack.fromNative(item));
+                transaction.setDescription(Message.component("easyarmorstands.history.changed-color", Util.formatColor(color)));
+                transaction.commit();
+            }
         }
     }
 }

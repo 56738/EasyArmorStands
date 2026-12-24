@@ -9,7 +9,6 @@ import me.m56738.easyarmorstands.api.editor.layer.Layer;
 import me.m56738.easyarmorstands.api.editor.layer.ResettableLayer;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.command.CommandDefinition;
-import me.m56738.easyarmorstands.command.selection.SelectionResolver;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.permission.Permissions;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
@@ -18,11 +17,11 @@ import net.kyori.adventure.text.Component;
 
 public class ResetCommand<S> implements CommandDefinition<S> {
     private final CommandAdapter<S> adapter;
-    private final SelectionResolver<S> selectionResolver;
+    private final SessionCommandHelper<S> helper;
 
-    public ResetCommand(CommandAdapter<S> adapter, SelectionResolver<S> selectionResolver) {
+    public ResetCommand(CommandAdapter<S> adapter, SessionCommandHelper<S> helper) {
         this.adapter = adapter;
-        this.selectionResolver = selectionResolver;
+        this.helper = helper;
     }
 
     @Override
@@ -39,7 +38,7 @@ public class ResetCommand<S> implements CommandDefinition<S> {
 
     private int run(CommandContext<S> context) throws CommandSyntaxException {
         CommandSource source = adapter.getSource(context);
-        Session session = selectionResolver.session(source);
+        Session session = helper.session(source);
         Layer layer = session.getLayer();
         if (!(layer instanceof ResettableLayer resettableLayer)) {
             source.sendMessage(Message.error("easyarmorstands.error.reset-unsupported"));

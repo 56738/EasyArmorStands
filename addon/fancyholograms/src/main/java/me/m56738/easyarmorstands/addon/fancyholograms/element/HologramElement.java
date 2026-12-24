@@ -12,7 +12,6 @@ import me.m56738.easyarmorstands.api.editor.tool.ToolProvider;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.ElementSelector;
 import me.m56738.easyarmorstands.api.element.ReferenceFactory;
-import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.api.property.PropertyRegistry;
 import me.m56738.easyarmorstands.api.util.BoundingBox;
 import me.m56738.easyarmorstands.paper.api.EasyArmorStandsPaper;
@@ -55,7 +54,7 @@ public class HologramElement implements Element {
 
     @Override
     public ElementSelector createSelector(Session session) {
-        ToolProvider tools = getTools(properties);
+        ToolProvider tools = getTools();
         return session.createElementSelector(this, session.getButtonFactory().point(tools.getPosition(), tools.getRotation()));
     }
 
@@ -65,7 +64,7 @@ public class HologramElement implements Element {
     }
 
     @Override
-    public ToolProvider getTools(PropertyContainer properties) {
+    public ToolProvider getTools() {
         return new HologramToolProvider(eas.getToolFactory(), properties, hologram.getData() instanceof BlockHologramData);
     }
 

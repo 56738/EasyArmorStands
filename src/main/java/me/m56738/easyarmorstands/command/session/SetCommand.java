@@ -10,7 +10,6 @@ import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 import me.m56738.easyarmorstands.api.editor.layer.Layer;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.command.CommandDefinition;
-import me.m56738.easyarmorstands.command.selection.SelectionResolver;
 import me.m56738.easyarmorstands.editor.layer.ValueLayer;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.permission.Permissions;
@@ -22,11 +21,11 @@ import java.util.concurrent.CompletableFuture;
 
 public class SetCommand<S> implements CommandDefinition<S> {
     private final CommandAdapter<S> adapter;
-    private final SelectionResolver<S> selectionResolver;
+    private final SessionCommandHelper<S> helper;
 
-    public SetCommand(CommandAdapter<S> adapter, SelectionResolver<S> selectionResolver) {
+    public SetCommand(CommandAdapter<S> adapter, SessionCommandHelper<S> helper) {
         this.adapter = adapter;
-        this.selectionResolver = selectionResolver;
+        this.helper = helper;
     }
 
     @Override
@@ -78,7 +77,7 @@ public class SetCommand<S> implements CommandDefinition<S> {
     }
 
     private ValueLayer<?> valueLayer(CommandSource source) throws CommandSyntaxException {
-        Layer layer = selectionResolver.session(source).getLayer();
+        Layer layer = helper.session(source).getLayer();
         if (!(layer instanceof ValueLayer<?> valueLayer) || !valueLayer.canSetValue()) {
             throw adapter.createException(Message.component("easyarmorstands.error.set-unsupported"));
         }

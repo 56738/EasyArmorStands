@@ -7,7 +7,6 @@ import me.m56738.easyarmorstands.api.editor.layer.Layer;
 import me.m56738.easyarmorstands.api.editor.tool.ToolProvider;
 import me.m56738.easyarmorstands.api.element.ConfigurableEntityElement;
 import me.m56738.easyarmorstands.api.element.ElementSelector;
-import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.api.property.PropertyRegistry;
 import me.m56738.easyarmorstands.api.util.BoundingBox;
 import me.m56738.easyarmorstands.api.util.RotationProvider;
@@ -59,7 +58,7 @@ public class SimpleEntityElement<E extends PlatformEntity> implements Configurab
     }
 
     @Override
-    public ToolProvider getTools(PropertyContainer properties) {
+    public ToolProvider getTools() {
         return new SimpleEntityToolProvider(eas, properties);
     }
 

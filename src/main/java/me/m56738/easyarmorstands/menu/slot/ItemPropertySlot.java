@@ -3,6 +3,7 @@ package me.m56738.easyarmorstands.menu.slot;
 import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.menu.button.MenuIcon;
 import me.m56738.easyarmorstands.api.property.Property;
+import me.m56738.easyarmorstands.api.property.Transaction;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.menu.click.MenuClick;
 import me.m56738.easyarmorstands.message.Message;
@@ -51,7 +52,7 @@ public class ItemPropertySlot implements MenuSlot {
             return;
         }
 
-        if (!property.canChange()) {
+        if (!property.getDefinition().canChange(click.player())) {
             return;
         }
 
@@ -63,14 +64,14 @@ public class ItemPropertySlot implements MenuSlot {
             // Event is still cancelled, swap the items ourselves to prevent duplication
             ItemStack itemInCursor = click.cursor();
             ItemStack itemInProperty = property.getValue();
-            try {
-                property.setValue(itemInCursor);
+            try (Transaction transaction = eas.getTransactionFactory().begin(click.player())) {
+                transaction.set(property, itemInCursor);
+                click.player().setItemOnCursor(itemInProperty);
+                transaction.commit();
             } catch (ValueChangeException e) {
                 PlatformTypes.internal(click.player()).sendMessage(Message.error(e.getReason()));
                 return;
             }
-            click.player().setItemOnCursor(itemInProperty);
-            eas.historyManager().commit(PlatformTypes.internal(click.player()), null);
             click.menu().updateItem(click.index());
         });
     }

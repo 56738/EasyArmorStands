@@ -7,6 +7,7 @@ import me.m56738.easyarmorstands.api.editor.context.LayerContext;
 import me.m56738.easyarmorstands.api.editor.layer.ElementLayer;
 import me.m56738.easyarmorstands.api.editor.layer.ResettableLayer;
 import me.m56738.easyarmorstands.api.property.Property;
+import me.m56738.easyarmorstands.api.property.Transaction;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.ArmorStandPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
@@ -26,7 +27,7 @@ public class ArmorStandRootLayer extends ArmorStandLayer implements ElementLayer
     private final ArmorStandButtons buttons;
 
     public ArmorStandRootLayer(EasyArmorStandsCommon eas, Session session, PlatformArmorStand entity, ArmorStandElement element) {
-        super(session, eas.getPropertyContainerFactory().create(element, session.getPlayer()), element);
+        super(session, element.getProperties(), element);
         this.session = session;
         this.entity = entity;
         this.name = Message.component("easyarmorstands.node.select-bone");
@@ -49,12 +50,14 @@ public class ArmorStandRootLayer extends ArmorStandLayer implements ElementLayer
     @Override
     public void reset() throws ValueChangeException {
         Property<Location> locationProperty = properties().get(EntityPropertyTypes.LOCATION);
-        locationProperty.setValue(locationProperty.getValue()
-                .withYaw(0)
-                .withPitch(0));
-        for (ArmorStandPart part : ArmorStandPart.values()) {
-            properties().get(ArmorStandPropertyTypes.POSE.get(part)).setValue(Rotations.ZERO);
+        try (Transaction transaction = session.beginTransaction()) {
+            transaction.set(locationProperty, locationProperty.getValue()
+                    .withYaw(0)
+                    .withPitch(0));
+            for (ArmorStandPart part : ArmorStandPart.values()) {
+                transaction.set(properties().get(ArmorStandPropertyTypes.POSE.get(part)), Rotations.ZERO);
+            }
+            transaction.commit();
         }
-        properties().commit();
     }
 }
