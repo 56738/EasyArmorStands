@@ -22,14 +22,12 @@ import me.m56738.easyarmorstands.platform.api.block.Block;
 import me.m56738.easyarmorstands.platform.api.block.BlockData;
 import me.m56738.easyarmorstands.platform.api.util.Location;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
-import me.m56738.easyarmorstands.property.type.PropertyTypeRegistryImpl;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 import org.jspecify.annotations.Nullable;
 
 public class DisplayRootLayer extends DisplayLayer implements ElementLayer, ResettableLayer {
     private final Session session;
-    private final PropertyTypeRegistryImpl propertyTypeRegistry;
     private final DisplayElement<?> element;
     private final Property<Location> locationProperty;
     private final @Nullable Property<BlockData> blockDataProperty;
@@ -39,7 +37,6 @@ public class DisplayRootLayer extends DisplayLayer implements ElementLayer, Rese
     public DisplayRootLayer(EasyArmorStandsCommon eas, Session session, DisplayElement<?> element) {
         super(eas.getPropertyContainerFactory().create(element, session.getPlayer()));
         this.session = session;
-        this.propertyTypeRegistry = eas.getPropertyTypeRegistry();
         this.element = element;
         this.locationProperty = properties().get(EntityPropertyTypes.LOCATION);
         this.blockDataProperty = properties().getOrNull(BlockDisplayPropertyTypes.BLOCK);
@@ -62,7 +59,7 @@ public class DisplayRootLayer extends DisplayLayer implements ElementLayer, Rese
                 }
                 properties().commit();
                 player.sendMessage(Message.success("easyarmorstands.success.changed-block",
-                        propertyTypeRegistry.format(blockDataProperty.getType(), blockData)));
+                        blockDataProperty.getDefinition().getFormatter().format(blockData)));
                 return true;
             }
         }

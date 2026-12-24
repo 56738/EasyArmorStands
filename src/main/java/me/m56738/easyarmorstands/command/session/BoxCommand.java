@@ -19,19 +19,15 @@ import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.permission.PropertyPermissions;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
 import me.m56738.easyarmorstands.platform.command.CommandSource;
-import me.m56738.easyarmorstands.platform.reference.Reference;
-import me.m56738.easyarmorstands.property.type.PropertyTypeRegistryImpl;
 import net.kyori.adventure.text.Component;
 
 public class BoxCommand<S> implements CommandDefinition<S> {
     private final CommandAdapter<S> adapter;
     private final SelectionResolver<S> selectionResolver;
-    private final Reference<PropertyTypeRegistryImpl> propertyTypeRegistry;
 
-    public BoxCommand(CommandAdapter<S> adapter, SelectionResolver<S> selectionResolver, Reference<PropertyTypeRegistryImpl> propertyTypeRegistry) {
+    public BoxCommand(CommandAdapter<S> adapter, SelectionResolver<S> selectionResolver) {
         this.adapter = adapter;
         this.selectionResolver = selectionResolver;
-        this.propertyTypeRegistry = propertyTypeRegistry;
     }
 
     @Override
@@ -91,7 +87,7 @@ public class BoxCommand<S> implements CommandDefinition<S> {
         }
         properties.commit();
         source.sendMessage(Message.success("easyarmorstands.success.changed-box-width",
-                adapter.require(propertyTypeRegistry).format(widthProperty.getType(), value)));
+                widthProperty.getDefinition().getFormatter().format(value)));
         return Command.SINGLE_SUCCESS;
     }
 
@@ -116,7 +112,7 @@ public class BoxCommand<S> implements CommandDefinition<S> {
         }
         properties.commit();
         source.sendMessage(Message.success("easyarmorstands.success.changed-box-height",
-                adapter.require(propertyTypeRegistry).format(heightProperty.getType(), value)));
+                heightProperty.getDefinition().getFormatter().format(value)));
         return Command.SINGLE_SUCCESS;
     }
 

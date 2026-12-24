@@ -12,20 +12,20 @@ import me.m56738.easyarmorstands.platform.PlatformTypes;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
 import me.m56738.easyarmorstands.platform.api.util.Location;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
-import me.m56738.easyarmorstands.property.PropertyMapImpl;
 import me.m56738.easyarmorstands.util.EasMath;
 import org.jspecify.annotations.Nullable;
 import org.joml.Vector3d;
 
 public class ElementSpawnRequestImpl implements ElementSpawnRequest {
     private final EasyArmorStandsCommon eas;
-    private final PropertyMap properties = new PropertyMapImpl();
+    private final PropertyMap properties;
     private final ElementType type;
     private @Nullable PlatformPlayer player;
 
     public ElementSpawnRequestImpl(EasyArmorStandsCommon eas, ElementType type) {
         this.eas = eas;
         this.type = type;
+        this.properties = eas.getPropertyContainerFactory().createMap();
     }
 
     @Override
@@ -50,7 +50,7 @@ public class ElementSpawnRequestImpl implements ElementSpawnRequest {
 
     @Override
     public Element spawn() throws ElementSpawnException {
-        PropertyMap properties = new PropertyMapImpl();
+        PropertyMap properties = eas.getPropertyContainerFactory().createMap();
         if (player != null) {
             Location originLocation;
             if (type.isSpawnedAtEyeHeight()) {

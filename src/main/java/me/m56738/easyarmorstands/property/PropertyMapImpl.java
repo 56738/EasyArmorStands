@@ -5,6 +5,8 @@ import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.api.property.PropertyMap;
 import me.m56738.easyarmorstands.api.property.type.PropertyType;
+import me.m56738.easyarmorstands.api.property.type.PropertyTypeDefinition;
+import me.m56738.easyarmorstands.api.property.type.PropertyTypeRegistry;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
 import org.jspecify.annotations.Nullable;
@@ -14,19 +16,21 @@ import java.util.Objects;
 import java.util.TreeMap;
 import java.util.function.Consumer;
 
-public class PropertyMapImpl implements PropertyMap {
+class PropertyMapImpl implements PropertyMap {
+    private final PropertyTypeRegistry propertyTypeRegistry;
     private final Map<Key, Entry<?>> properties = new TreeMap<>();
 
-    public PropertyMapImpl() {
-    }
-
-    public PropertyMapImpl(PropertyContainer container) {
-        putAll(container);
+    PropertyMapImpl(PropertyTypeRegistry propertyTypeRegistry) {
+        this.propertyTypeRegistry = propertyTypeRegistry;
     }
 
     @Override
     public <T> void put(PropertyType<T> type, T value) {
-        properties.put(type.key(), new Entry<>(type, Objects.requireNonNull(value)));
+        put(type, propertyTypeRegistry.getDefinition(type), value);
+    }
+
+    private <T> void put(PropertyType<T> type, PropertyTypeDefinition<T> definition, T value) {
+        properties.put(type.key(), new Entry<>(type, definition, Objects.requireNonNull(value)));
     }
 
     @Override
@@ -35,7 +39,7 @@ public class PropertyMapImpl implements PropertyMap {
     }
 
     private <T> void putProperty(Property<T> property) {
-        put(property.getType(), property.getValue());
+        put(property.getType(), property.getDefinition(), property.getValue());
     }
 
     @Override
@@ -75,16 +79,23 @@ public class PropertyMapImpl implements PropertyMap {
 
     private static class Entry<T> implements Property<T> {
         private final PropertyType<T> type;
+        private final PropertyTypeDefinition<T> definition;
         private T value;
 
-        private Entry(PropertyType<T> type, T value) {
+        private Entry(PropertyType<T> type, PropertyTypeDefinition<T> definition, T value) {
             this.type = type;
+            this.definition = definition;
             this.value = value;
         }
 
         @Override
         public PropertyType<T> getType() {
             return type;
+        }
+
+        @Override
+        public PropertyTypeDefinition<T> getDefinition() {
+            return definition;
         }
 
         @Override

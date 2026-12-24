@@ -14,19 +14,15 @@ import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.permission.PropertyPermissions;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
 import me.m56738.easyarmorstands.platform.command.CommandSource;
-import me.m56738.easyarmorstands.platform.reference.Reference;
-import me.m56738.easyarmorstands.property.type.PropertyTypeRegistryImpl;
 import net.kyori.adventure.text.Component;
 
 public class CanTickCommand<S> implements CommandDefinition<S> {
     private final CommandAdapter<S> adapter;
     private final SelectionResolver<S> selectionResolver;
-    private final Reference<PropertyTypeRegistryImpl> propertyTypeRegistry;
 
-    public CanTickCommand(CommandAdapter<S> adapter, SelectionResolver<S> selectionResolver, Reference<PropertyTypeRegistryImpl> propertyTypeRegistry) {
+    public CanTickCommand(CommandAdapter<S> adapter, SelectionResolver<S> selectionResolver) {
         this.adapter = adapter;
         this.selectionResolver = selectionResolver;
-        this.propertyTypeRegistry = propertyTypeRegistry;
     }
 
     @Override
@@ -59,7 +55,7 @@ public class CanTickCommand<S> implements CommandDefinition<S> {
         }
         properties.commit();
         source.sendMessage(Message.success("easyarmorstands.success.changed-can-tick",
-                adapter.require(propertyTypeRegistry).format(property.getType(), canTick)));
+                property.getDefinition().getFormatter().format(canTick)));
         return Command.SINGLE_SUCCESS;
     }
 }

@@ -2,7 +2,6 @@ package me.m56738.easyarmorstands.history;
 
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.property.Property;
-import me.m56738.easyarmorstands.api.property.type.PropertyType;
 import me.m56738.easyarmorstands.history.action.Action;
 import me.m56738.easyarmorstands.history.action.ActionFactory;
 import net.kyori.adventure.text.Component;
@@ -33,7 +32,7 @@ public class ChangeTracker {
             Object oldValue = originalValues.get(key);
             Object value = entry.getValue();
             if (!Objects.equals(oldValue, value)) {
-                actions.add(actionFactory.changeProperty(key.element(), key.propertyType(), oldValue, value));
+                actions.add(actionFactory.changeProperty(key.element(), key.propertyType(), key.propertyDefinition(), oldValue, value));
             }
         }
         history.push(actions, description);
@@ -42,8 +41,7 @@ public class ChangeTracker {
     }
 
     public <T> void recordChange(Element element, Property<T> property, T oldValue, T value) {
-        PropertyType<T> type = property.getType();
-        ChangeKey<T> key = new ChangeKey<>(element, type);
+        ChangeKey<T> key = new ChangeKey<>(element, property.getType(), property.getDefinition());
         originalValues.putIfAbsent(key, oldValue);
         pendingValues.put(key, value);
     }

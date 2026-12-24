@@ -12,14 +12,12 @@ import me.m56738.easyarmorstands.platform.api.entity.Player;
 
 class PermissionCheckedPropertyWrapper<T> implements Property<T> {
     private final Property<T> property;
-    private final PropertyTypeDefinition<T> definition;
     private final Element element;
     private final Player player;
     private final ElementAccessChecker accessChecker;
 
-    PermissionCheckedPropertyWrapper(Property<T> property, PropertyTypeDefinition<T> definition, Element element, Player player, ElementAccessChecker accessChecker) {
+    PermissionCheckedPropertyWrapper(Property<T> property, Element element, Player player, ElementAccessChecker accessChecker) {
         this.property = property;
-        this.definition = definition;
         this.element = element;
         this.player = player;
         this.accessChecker = accessChecker;
@@ -31,12 +29,17 @@ class PermissionCheckedPropertyWrapper<T> implements Property<T> {
     }
 
     @Override
+    public PropertyTypeDefinition<T> getDefinition() {
+        return property.getDefinition();
+    }
+
+    @Override
     public T getValue() {
         return property.getValue();
     }
 
     private void checkAllowed(T value) throws ValueChangeException {
-        accessChecker.checkChangeProperty(PlatformTypes.internal(player), element, property, definition, value);
+        accessChecker.checkChangeProperty(PlatformTypes.internal(player), element, property, value);
     }
 
     @Override
@@ -53,6 +56,6 @@ class PermissionCheckedPropertyWrapper<T> implements Property<T> {
 
     @Override
     public boolean canChange() {
-        return definition.canChange(player);
+        return property.getDefinition().canChange(player);
     }
 }

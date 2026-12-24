@@ -4,7 +4,6 @@ import me.m56738.easyarmorstands.api.property.type.PropertyType;
 import me.m56738.easyarmorstands.api.property.type.PropertyTypeDefinition;
 import me.m56738.easyarmorstands.api.property.type.PropertyTypeRegistry;
 import net.kyori.adventure.key.Key;
-import net.kyori.adventure.text.Component;
 import org.jspecify.annotations.Nullable;
 
 import java.util.HashMap;
@@ -37,17 +36,5 @@ public class PropertyTypeRegistryImpl implements PropertyTypeRegistry {
     @SuppressWarnings("unchecked")
     public <T> @Nullable PropertyTypeDefinition<T> getDefinitionOrNull(PropertyType<T> type) {
         return (PropertyTypeDefinition<T>) definitions.get(type);
-    }
-
-    public Component name(PropertyType<?> type) {
-        return getDefinition(type).getName();
-    }
-
-    public <T> Component format(PropertyType<T> type, T value) {
-        return getDefinition(type).getFormatter().format(value);
-    }
-
-    public <T> String formatAsString(PropertyType<T> type, T value) {
-        return getDefinition(type).getFormatter().formatAsString(value);
     }
 }

@@ -9,7 +9,8 @@ import me.m56738.easyarmorstands.api.element.EntityElement;
 import me.m56738.easyarmorstands.api.element.EntityElementReference;
 import me.m56738.easyarmorstands.api.element.EntityElementType;
 import me.m56738.easyarmorstands.api.element.ReferenceFactory;
-import me.m56738.easyarmorstands.api.property.PropertyContainer;
+import me.m56738.easyarmorstands.api.property.PropertyContainerFactory;
+import me.m56738.easyarmorstands.api.property.PropertyMap;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
 import me.m56738.easyarmorstands.element.ElementAccessChecker;
 import me.m56738.easyarmorstands.history.EntityReplacementListener;
@@ -19,7 +20,6 @@ import me.m56738.easyarmorstands.platform.PlatformTypes;
 import me.m56738.easyarmorstands.platform.api.entity.Entity;
 import me.m56738.easyarmorstands.platform.entity.PlatformEntitySnapshot;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
-import me.m56738.easyarmorstands.property.PropertyMapImpl;
 import org.jspecify.annotations.Nullable;
 
 import java.util.UUID;
@@ -28,15 +28,16 @@ abstract class ElementPresenceAction implements Action {
     private final ReferenceFactory referenceFactory;
     private final HistoryManager historyManager;
     private final ElementAccessChecker accessChecker;
-    private final PropertyContainer properties;
+    private final PropertyMap properties;
     private final @Nullable PlatformEntitySnapshot snapshot;
     private ElementReference reference;
 
-    ElementPresenceAction(ReferenceFactory referenceFactory, HistoryManager historyManager, ElementAccessChecker accessChecker, Element element) {
+    ElementPresenceAction(ReferenceFactory referenceFactory, HistoryManager historyManager, ElementAccessChecker accessChecker, PropertyContainerFactory propertyContainerFactory, Element element) {
         this.referenceFactory = referenceFactory;
         this.historyManager = historyManager;
         this.accessChecker = accessChecker;
-        this.properties = new PropertyMapImpl(element.getProperties());
+        this.properties = propertyContainerFactory.createMap();
+        this.properties.putAll(element.getProperties());
         this.snapshot = getSnapshot(element);
         this.reference = element.getReference(referenceFactory);
     }

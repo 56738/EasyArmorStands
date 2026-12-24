@@ -1,6 +1,7 @@
 package me.m56738.easyarmorstands.api.property;
 
 import me.m56738.easyarmorstands.api.property.type.PropertyType;
+import me.m56738.easyarmorstands.api.property.type.PropertyTypeDefinition;
 import org.jetbrains.annotations.ApiStatus;
 
 @ApiStatus.NonExtendable
@@ -11,6 +12,11 @@ public interface Property<T> {
      * @return The type.
      */
     PropertyType<T> getType();
+
+    /**
+     * Returns the definition which was registered for the type of this property.
+     */
+    PropertyTypeDefinition<T> getDefinition();
 
     /**
      * Returns the current value of this property.

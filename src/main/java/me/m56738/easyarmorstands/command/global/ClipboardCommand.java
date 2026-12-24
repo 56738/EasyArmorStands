@@ -5,7 +5,7 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import me.m56738.easyarmorstands.api.property.Property;
-import me.m56738.easyarmorstands.api.property.type.PropertyType;
+import me.m56738.easyarmorstands.api.property.type.PropertyTypeDefinition;
 import me.m56738.easyarmorstands.clipboard.Clipboard;
 import me.m56738.easyarmorstands.clipboard.ClipboardManager;
 import me.m56738.easyarmorstands.command.CommandDefinition;
@@ -15,19 +15,16 @@ import me.m56738.easyarmorstands.platform.command.CommandAdapter;
 import me.m56738.easyarmorstands.platform.command.CommandSource;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 import me.m56738.easyarmorstands.platform.reference.Reference;
-import me.m56738.easyarmorstands.property.type.PropertyTypeRegistryImpl;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 
 public class ClipboardCommand<S> implements CommandDefinition<S> {
     private final CommandAdapter<S> adapter;
     private final Reference<ClipboardManager> clipboardManager;
-    private final Reference<PropertyTypeRegistryImpl> propertyTypeRegistry;
 
-    public ClipboardCommand(CommandAdapter<S> adapter, Reference<ClipboardManager> clipboardManager, Reference<PropertyTypeRegistryImpl> propertyTypeRegistry) {
+    public ClipboardCommand(CommandAdapter<S> adapter, Reference<ClipboardManager> clipboardManager) {
         this.adapter = adapter;
         this.clipboardManager = clipboardManager;
-        this.propertyTypeRegistry = propertyTypeRegistry;
     }
 
     @Override
@@ -51,12 +48,11 @@ public class ClipboardCommand<S> implements CommandDefinition<S> {
             source.sendMessage(Message.warning("easyarmorstands.warning.clipboard-empty"));
             return 0;
         }
-        PropertyTypeRegistryImpl formatter = adapter.require(propertyTypeRegistry);
         source.sendMessage(Message.title("easyarmorstands.title.clipboard"));
         clipboard.getProperties().forEach(property -> source.sendMessage(Component.text()
                 .content("* ")
                 .color(NamedTextColor.GRAY)
-                .append(describeProperty(property, formatter))));
+                .append(describeProperty(property))));
         source.sendMessage(Message.hint("easyarmorstands.hint.paste-clipboard", Message.command("/eas paste")));
         source.sendMessage(Message.hint("easyarmorstands.hint.clear-clipboard", Message.command("/eas clipboard clear")));
         return Command.SINGLE_SUCCESS;
@@ -79,12 +75,12 @@ public class ClipboardCommand<S> implements CommandDefinition<S> {
         return adapter.require(clipboardManager).getClipboard(player);
     }
 
-    private <T> Component describeProperty(Property<T> property, PropertyTypeRegistryImpl formatter) {
-        PropertyType<T> type = property.getType();
+    private <T> Component describeProperty(Property<T> property) {
+        PropertyTypeDefinition<T> definition = property.getDefinition();
         return Component.text()
-                .append(formatter.name(type))
+                .append(definition.getName())
                 .append(Component.text(": "))
-                .append(formatter.format(type, property.getValue()))
+                .append(definition.getFormatter().format(property.getValue()))
                 .build();
     }
 }

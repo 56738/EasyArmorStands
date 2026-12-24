@@ -2,7 +2,6 @@ package me.m56738.easyarmorstands.property;
 
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
-import me.m56738.easyarmorstands.api.property.type.PropertyType;
 
 public class ImmutablePropertyContainer extends PropertyWrapperContainer {
     private ImmutablePropertyContainer(PropertyContainer container) {
@@ -18,7 +17,6 @@ public class ImmutablePropertyContainer extends PropertyWrapperContainer {
 
     @Override
     protected <T> Property<T> wrap(Property<T> property) {
-        PropertyType<T> type = property.getType();
-        return new ImmutableProperty<>(type, property.getValue());
+        return new ImmutableProperty<>(property.getType(), property.getDefinition(), property.getValue());
     }
 }

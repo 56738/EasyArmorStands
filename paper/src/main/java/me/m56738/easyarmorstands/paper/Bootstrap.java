@@ -32,7 +32,8 @@ public class Bootstrap implements PluginBootstrap {
                             holder.map(EasyArmorStandsCommon::elementAccessChecker),
                             holder.map(EasyArmorStandsCommon::historyManager),
                             holder.map(EasyArmorStandsCommon::actionFactory),
-                            holder.map(EasyArmorStandsCommon::getElementTypeRegistry))));
+                            holder.map(EasyArmorStandsCommon::getElementTypeRegistry),
+                            holder.map(EasyArmorStandsCommon::getPropertyContainerFactory))));
         });
 
         result = new BootstrapResult(holder, translationManager);

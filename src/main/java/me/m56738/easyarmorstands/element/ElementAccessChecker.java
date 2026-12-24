@@ -8,7 +8,6 @@ import me.m56738.easyarmorstands.api.element.ElementType;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
-import me.m56738.easyarmorstands.api.property.type.PropertyTypeDefinition;
 import me.m56738.easyarmorstands.event.EventCancelledException;
 import me.m56738.easyarmorstands.event.EventDispatcher;
 import me.m56738.easyarmorstands.message.Message;
@@ -78,8 +77,8 @@ public class ElementAccessChecker {
         return eventDispatcher.dispatchDiscoverElement(player, element);
     }
 
-    public <T> void checkChangeProperty(PlatformPlayer player, Element element, Property<T> property, PropertyTypeDefinition<T> definition, T value) throws ValueChangeException {
-        if (!element.isValid() || !definition.canChange(player)) {
+    public <T> void checkChangeProperty(PlatformPlayer player, Element element, Property<T> property, T value) throws ValueChangeException {
+        if (!element.isValid() || !property.getDefinition().canChange(player)) {
             throw new ValueChangeException(Message.component("easyarmorstands.error.cannot-change"));
         }
         try {

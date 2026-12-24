@@ -5,6 +5,7 @@ import me.m56738.easyarmorstands.api.property.PendingChange;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.PropertyType;
+import me.m56738.easyarmorstands.api.property.type.PropertyTypeDefinition;
 import me.m56738.easyarmorstands.history.ChangeTracker;
 
 import java.util.Objects;
@@ -23,6 +24,11 @@ class TrackedPropertyWrapper<T> implements Property<T> {
     @Override
     public PropertyType<T> getType() {
         return property.getType();
+    }
+
+    @Override
+    public PropertyTypeDefinition<T> getDefinition() {
+        return property.getDefinition();
     }
 
     @Override

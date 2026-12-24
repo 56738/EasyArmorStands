@@ -5,6 +5,7 @@ import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.PropertyType;
 
+import me.m56738.easyarmorstands.api.property.type.PropertyTypeDefinition;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -30,6 +31,11 @@ public class MultiProperty<T> implements Property<T> {
     @Override
     public PropertyType<T> getType() {
         return type;
+    }
+
+    @Override
+    public PropertyTypeDefinition<T> getDefinition() {
+        return properties.getFirst().getDefinition();
     }
 
     @Override

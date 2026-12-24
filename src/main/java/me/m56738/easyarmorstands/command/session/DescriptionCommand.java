@@ -15,8 +15,6 @@ import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.permission.PropertyPermissions;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
 import me.m56738.easyarmorstands.platform.command.CommandSource;
-import me.m56738.easyarmorstands.platform.reference.Reference;
-import me.m56738.easyarmorstands.property.type.PropertyTypeRegistryImpl;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 
@@ -25,12 +23,10 @@ import java.util.Optional;
 public class DescriptionCommand<S> implements CommandDefinition<S> {
     private final CommandAdapter<S> adapter;
     private final SelectionResolver<S> selectionResolver;
-    private final Reference<PropertyTypeRegistryImpl> propertyTypeRegistry;
 
-    public DescriptionCommand(CommandAdapter<S> adapter, SelectionResolver<S> selectionResolver, Reference<PropertyTypeRegistryImpl> propertyTypeRegistry) {
+    public DescriptionCommand(CommandAdapter<S> adapter, SelectionResolver<S> selectionResolver) {
         this.adapter = adapter;
         this.selectionResolver = selectionResolver;
-        this.propertyTypeRegistry = propertyTypeRegistry;
     }
 
     @Override
@@ -59,7 +55,7 @@ public class DescriptionCommand<S> implements CommandDefinition<S> {
             return 0;
         }
         Component text = property.getValue().orElse(null);
-        source.sendMessage(Message.editableText(adapter.require(propertyTypeRegistry).name(MannequinPropertyTypes.DESCRIPTION), text, "/eas description set"));
+        source.sendMessage(Message.editableText(property.getDefinition().getName(), text, "/eas description set"));
         return Command.SINGLE_SUCCESS;
     }
 

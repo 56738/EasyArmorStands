@@ -15,8 +15,6 @@ import me.m56738.easyarmorstands.permission.Permissions;
 import me.m56738.easyarmorstands.platform.api.util.Location;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
 import me.m56738.easyarmorstands.platform.command.CommandSource;
-import me.m56738.easyarmorstands.platform.reference.Reference;
-import me.m56738.easyarmorstands.property.type.PropertyTypeRegistryImpl;
 import me.m56738.easyarmorstands.util.Util;
 import net.kyori.adventure.text.Component;
 import org.joml.Vector3dc;
@@ -24,12 +22,10 @@ import org.joml.Vector3dc;
 public class PositionCommand<S> implements CommandDefinition<S> {
     private final CommandAdapter<S> adapter;
     private final SelectionResolver<S> selectionResolver;
-    private final Reference<PropertyTypeRegistryImpl> propertyTypeRegistry;
 
-    public PositionCommand(CommandAdapter<S> adapter, SelectionResolver<S> selectionResolver, Reference<PropertyTypeRegistryImpl> propertyTypeRegistry) {
+    public PositionCommand(CommandAdapter<S> adapter, SelectionResolver<S> selectionResolver) {
         this.adapter = adapter;
         this.selectionResolver = selectionResolver;
-        this.propertyTypeRegistry = propertyTypeRegistry;
     }
 
     @Override
@@ -58,7 +54,7 @@ public class PositionCommand<S> implements CommandDefinition<S> {
         Vector3dc position = location.position();
         source.sendMessage(Message.editableValue(
                 Message.component("easyarmorstands.command.value.position"),
-                adapter.require(propertyTypeRegistry).format(property.getType(), location),
+                property.getDefinition().getFormatter().format(location),
                 "/eas position " + position.x() + " " + position.y() + " " + position.z()));
         return Command.SINGLE_SUCCESS;
     }

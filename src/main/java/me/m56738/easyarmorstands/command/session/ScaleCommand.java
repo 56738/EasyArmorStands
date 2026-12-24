@@ -20,8 +20,6 @@ import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.permission.PropertyPermissions;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
 import me.m56738.easyarmorstands.platform.command.CommandSource;
-import me.m56738.easyarmorstands.platform.reference.Reference;
-import me.m56738.easyarmorstands.property.type.PropertyTypeRegistryImpl;
 import me.m56738.easyarmorstands.util.Util;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextColor;
@@ -33,12 +31,10 @@ import java.util.Locale;
 public class ScaleCommand<S> implements CommandDefinition<S> {
     private final CommandAdapter<S> adapter;
     private final SelectionResolver<S> selectionResolver;
-    private final Reference<PropertyTypeRegistryImpl> propertyTypeRegistry;
 
-    public ScaleCommand(CommandAdapter<S> adapter, SelectionResolver<S> selectionResolver, Reference<PropertyTypeRegistryImpl> propertyTypeRegistry) {
+    public ScaleCommand(CommandAdapter<S> adapter, SelectionResolver<S> selectionResolver) {
         this.adapter = adapter;
         this.selectionResolver = selectionResolver;
-        this.propertyTypeRegistry = propertyTypeRegistry;
     }
 
     @Override
@@ -99,7 +95,7 @@ public class ScaleCommand<S> implements CommandDefinition<S> {
         }
         float value = axis.getValue(property.getValue());
         source.sendMessage(Message.editableValue(
-                adapter.require(propertyTypeRegistry).name(property.getType())
+                property.getDefinition().getName()
                         .append(Component.space())
                         .append(Component.text(axis.getName(), TextColor.color(axis.getColor()))),
                 Util.formatScale(value),

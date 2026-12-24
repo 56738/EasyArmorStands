@@ -35,8 +35,8 @@ public class ComponentHandler implements ButtonHandler {
             context.closeMenu();
             eas.platform().getScheduler().runTask(() -> {
                 DialogBuilder builder = eas.createDialogBuilder(player);
-                builder.setTitle(eas.getPropertyTypeRegistry().name(property.getType()));
-                builder.addEntry(new TextDialogEntry("text", eas.getPropertyTypeRegistry().name(property.getType()), property));
+                builder.setTitle(property.getDefinition().getName());
+                builder.addEntry(new TextDialogEntry("text", property.getDefinition().getName(), property));
                 player.showDialog(builder.build());
             });
         }

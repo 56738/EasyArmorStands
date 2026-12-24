@@ -56,7 +56,7 @@ public class HologramRootLayer implements ElementLayer {
                 properties.commit();
                 player.sendMessage(messageFormatter.success(
                         Component.translatable("easyarmorstands.success.changed-block",
-                                eas.getPropertyTypeRegistry().getDefinition(blockDataProperty.getType()).getFormatter().format(blockData))));
+                                blockDataProperty.getDefinition().getFormatter().format(blockData))));
                 return true;
             }
         }

@@ -8,7 +8,7 @@ import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.BlockDisplayPropertyTypes;
-import me.m56738.easyarmorstands.api.property.type.PropertyType;
+import me.m56738.easyarmorstands.api.property.type.PropertyTypeDefinition;
 import me.m56738.easyarmorstands.command.CommandDefinition;
 import me.m56738.easyarmorstands.command.selection.SelectionResolver;
 import me.m56738.easyarmorstands.message.Message;
@@ -16,19 +16,15 @@ import me.m56738.easyarmorstands.permission.PropertyPermissions;
 import me.m56738.easyarmorstands.platform.api.block.BlockData;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
 import me.m56738.easyarmorstands.platform.command.CommandSource;
-import me.m56738.easyarmorstands.platform.reference.Reference;
-import me.m56738.easyarmorstands.property.type.PropertyTypeRegistryImpl;
 import net.kyori.adventure.text.Component;
 
 public class BlockCommand<S> implements CommandDefinition<S> {
     private final CommandAdapter<S> adapter;
     private final SelectionResolver<S> selectionResolver;
-    private final Reference<PropertyTypeRegistryImpl> propertyTypeRegistry;
 
-    public BlockCommand(CommandAdapter<S> adapter, SelectionResolver<S> selectionResolver, Reference<PropertyTypeRegistryImpl> propertyTypeRegistry) {
+    public BlockCommand(CommandAdapter<S> adapter, SelectionResolver<S> selectionResolver) {
         this.adapter = adapter;
         this.selectionResolver = selectionResolver;
-        this.propertyTypeRegistry = propertyTypeRegistry;
     }
 
     @Override
@@ -53,13 +49,12 @@ public class BlockCommand<S> implements CommandDefinition<S> {
             source.sendMessage(Message.error("easyarmorstands.error.property-not-supported"));
             return 0;
         }
-        PropertyTypeRegistryImpl registry = adapter.require(propertyTypeRegistry);
-        PropertyType<BlockData> type = property.getType();
+        PropertyTypeDefinition<BlockData> definition = property.getDefinition();
         BlockData value = property.getValue();
         source.sendMessage(Message.editableValue(
-                registry.name(type),
-                registry.format(type, value),
-                "/eas block " + registry.formatAsString(type, value)));
+                definition.getName(),
+                definition.getFormatter().format(value),
+                "/eas block " + definition.getFormatter().formatAsString(value)));
         return Command.SINGLE_SUCCESS;
     }
 
@@ -79,10 +74,10 @@ public class BlockCommand<S> implements CommandDefinition<S> {
             return 0;
         }
         properties.commit();
-        PropertyTypeRegistryImpl registry = adapter.require(propertyTypeRegistry);
+        PropertyTypeDefinition<BlockData> definition = property.getDefinition();
         source.sendMessage(Message.success("easyarmorstands.success.changed-property",
-                registry.name(property.getType()),
-                registry.format(property.getType(), value)));
+                definition.getName(),
+                definition.getFormatter().format(value)));
         return Command.SINGLE_SUCCESS;
     }
 }

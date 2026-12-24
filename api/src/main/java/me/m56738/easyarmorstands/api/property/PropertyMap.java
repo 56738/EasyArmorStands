@@ -8,6 +8,9 @@ import org.jetbrains.annotations.ApiStatus;
  */
 @ApiStatus.NonExtendable
 public interface PropertyMap extends PropertyContainer {
+    /**
+     * @throws UnknownPropertyTypeException If no definition was registered for the type.
+     */
     <T> void put(PropertyType<T> type, T value);
 
     void putAll(PropertyContainer container);

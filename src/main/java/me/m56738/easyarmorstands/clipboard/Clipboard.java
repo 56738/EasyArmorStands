@@ -8,7 +8,6 @@ import me.m56738.easyarmorstands.api.property.type.PropertyType;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.permission.Permissions;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
-import me.m56738.easyarmorstands.property.PropertyMapImpl;
 import me.m56738.easyarmorstands.property.TrackedPropertyContainer;
 import me.m56738.easyarmorstands.util.PropertyCopier;
 
@@ -17,11 +16,12 @@ import java.util.List;
 
 public class Clipboard {
     private final EasyArmorStandsCommon eas;
-    private final PropertyMap properties = new PropertyMapImpl();
+    private final PropertyMap properties;
     private PlatformPlayer player;
 
     Clipboard(EasyArmorStandsCommon eas, PlatformPlayer player) {
         this.eas = eas;
+        this.properties = eas.getPropertyContainerFactory().createMap();
         this.player = player;
     }
 
@@ -52,25 +52,23 @@ public class Clipboard {
     }
 
     public <T> void handlePropertyShiftClick(Property<T> property) {
-        PropertyType<T> type = property.getType();
-        if (player.hasPermission(Permissions.CLIPBOARD) && canCopy(type)) {
-            properties.put(type, property.getValue());
-            player.sendMessage(Message.success("easyarmorstands.success.property-copied", eas.getPropertyTypeRegistry().name(type)));
+        if (player.hasPermission(Permissions.CLIPBOARD) && canCopy(property)) {
+            properties.put(property.getType(), property.getValue());
+            player.sendMessage(Message.success("easyarmorstands.success.property-copied", property.getDefinition().getName()));
         }
     }
 
-    public boolean canCopy(PropertyType<?> type) {
-        return Permissions.canCopy(player, eas.getPropertyTypeRegistry().getDefinition(type));
+    public boolean canCopy(Property<?> property) {
+        return Permissions.canCopy(player, property.getDefinition());
     }
 
     private void removeDisallowed() {
-        List<PropertyType<?>> types = new ArrayList<>();
-        properties.forEach(property -> types.add(property.getType()));
-
-        for (PropertyType<?> type : types) {
-            if (!canCopy(type)) {
-                properties.remove(type);
+        List<PropertyType<?>> disallowed = new ArrayList<>();
+        properties.forEach(property -> {
+            if (!canCopy(property)) {
+                disallowed.add(property.getType());
             }
-        }
+        });
+        disallowed.forEach(properties::remove);
     }
 }
