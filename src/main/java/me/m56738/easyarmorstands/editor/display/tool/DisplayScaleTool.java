@@ -29,7 +29,6 @@ public class DisplayScaleTool extends AbstractDisplayScaleTool<ScaleToolSession>
         private final float originalAverage;
 
         public SessionImpl() {
-            super(getProperties());
             Vector3fc originalScale = getOriginalScale();
             this.currentScale = new Vector3f(originalScale);
             this.originalAverage = (originalScale.x() + originalScale.y() + originalScale.z()) / 3;

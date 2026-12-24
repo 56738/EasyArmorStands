@@ -54,12 +54,11 @@ public class BoxCommand<S> implements CommandDefinition<S> {
         CommandSource source = adapter.getSource(context);
         Session session = helper.session(source);
         Element element = helper.element(source);
-        if (!(element instanceof DisplayElement<?>)) {
+        if (!(element instanceof DisplayElement<?> displayElement)) {
             source.sendMessage(Message.error("easyarmorstands.error.box-unsupported"));
             return 0;
         }
-        PropertyContainer properties = element.getProperties();
-        session.pushLayer(new DisplayBoxLayer(session, properties));
+        session.pushLayer(new DisplayBoxLayer(session, displayElement));
         return Command.SINGLE_SUCCESS;
     }
 

@@ -80,11 +80,6 @@ public class BoxMoveTool implements MoveTool {
         }
 
         @Override
-        public boolean isValid() {
-            return session.isValid();
-        }
-
-        @Override
         public @Nullable Component getStatus() {
             return Util.formatOffset(offset);
         }

@@ -47,14 +47,4 @@ public class MultiPropertyContainer implements PropertyContainer {
         }
         return property;
     }
-
-    @Override
-    public boolean isValid() {
-        for (PropertyContainer container : containers) {
-            if (container.isValid()) {
-                return true;
-            }
-        }
-        return false;
-    }
 }

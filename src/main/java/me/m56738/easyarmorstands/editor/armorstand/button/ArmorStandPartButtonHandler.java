@@ -6,7 +6,6 @@ import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.button.ButtonHandler;
 import me.m56738.easyarmorstands.api.editor.button.ButtonHandlerContext;
 import me.m56738.easyarmorstands.api.editor.layer.Layer;
-import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.editor.armorstand.layer.ArmorStandPartLayer;
 import me.m56738.easyarmorstands.editor.input.selection.SelectElementInput;
 import me.m56738.easyarmorstands.element.ArmorStandElement;
@@ -17,15 +16,13 @@ public class ArmorStandPartButtonHandler implements ButtonHandler {
     private final EasyArmorStandsCommon eas;
     private final Session session;
     private final ArmorStandElement element;
-    private final PropertyContainer container;
     private final ArmorStandPart part;
     private final ArmorStandPartInfo partInfo;
 
-    public ArmorStandPartButtonHandler(EasyArmorStandsCommon eas, Session session, ArmorStandElement element, PropertyContainer container, ArmorStandPart part) {
+    public ArmorStandPartButtonHandler(EasyArmorStandsCommon eas, Session session, ArmorStandElement element, ArmorStandPart part) {
         this.eas = eas;
         this.session = session;
         this.element = element;
-        this.container = container;
         this.part = part;
         this.partInfo = ArmorStandPartInfo.of(part);
     }
@@ -41,6 +38,6 @@ public class ArmorStandPartButtonHandler implements ButtonHandler {
     }
 
     private Layer createLayer() {
-        return new ArmorStandPartLayer(session, container, part, element);
+        return new ArmorStandPartLayer(session, part, element);
     }
 }

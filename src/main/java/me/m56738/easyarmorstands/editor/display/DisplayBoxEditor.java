@@ -7,7 +7,6 @@ import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.DisplayPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
 import me.m56738.easyarmorstands.api.util.BoundingBox;
-import me.m56738.easyarmorstands.editor.box.AbstractBoundingBoxEditorSession;
 import me.m56738.easyarmorstands.editor.box.BoundingBoxEditor;
 import me.m56738.easyarmorstands.editor.box.BoundingBoxEditorSession;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
@@ -20,14 +19,12 @@ import org.joml.Vector3f;
 import org.joml.Vector3fc;
 
 public class DisplayBoxEditor implements BoundingBoxEditor {
-    private final PropertyContainer properties;
     private final Property<Location> locationProperty;
     private final Property<Vector3fc> translationProperty;
     private final Property<Float> widthProperty;
     private final Property<Float> heightProperty;
 
     public DisplayBoxEditor(PropertyContainer properties) {
-        this.properties = properties;
         this.locationProperty = properties.get(EntityPropertyTypes.LOCATION);
         this.translationProperty = properties.get(DisplayPropertyTypes.TRANSLATION);
         this.widthProperty = properties.get(DisplayPropertyTypes.BOX_WIDTH);
@@ -57,14 +54,13 @@ public class DisplayBoxEditor implements BoundingBoxEditor {
         return new SessionImpl();
     }
 
-    private class SessionImpl extends AbstractBoundingBoxEditorSession {
+    private class SessionImpl implements BoundingBoxEditorSession {
         private final Location originalLocation;
         private final Vector3fc originalTranslation;
         private final float originalWidth;
         private final float originalHeight;
 
         private SessionImpl() {
-            super(properties);
             this.originalLocation = locationProperty.getValue();
             this.originalTranslation = new Vector3f(translationProperty.getValue());
             this.originalWidth = widthProperty.getValue();

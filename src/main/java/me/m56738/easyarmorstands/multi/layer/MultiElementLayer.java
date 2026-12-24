@@ -30,7 +30,7 @@ public class MultiElementLayer implements Layer {
             tools.computeIfAbsent(element, Element::getTools);
         }
         this.toolHandles = session.getToolHandleFactory().tools(
-                new MultiElementToolProvider(tools.values(), this::getAveragePosition));
+                new MultiElementToolProvider(tools, this::getAveragePosition));
     }
 
     private Vector3dc getAveragePosition() {
@@ -70,7 +70,7 @@ public class MultiElementLayer implements Layer {
 
     @Override
     public boolean isValid() {
-        return !tools.isEmpty();
+        return tools.keySet().stream().anyMatch(Element::isValid);
     }
 
     public List<Element> getElements() {

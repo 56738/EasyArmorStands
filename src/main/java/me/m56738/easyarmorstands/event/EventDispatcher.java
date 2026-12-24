@@ -6,7 +6,6 @@ import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.ElementType;
 import me.m56738.easyarmorstands.api.menu.MenuBuilder;
 import me.m56738.easyarmorstands.api.property.Property;
-import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.api.property.PropertyMap;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 
@@ -31,5 +30,5 @@ public interface EventDispatcher {
 
     void dispatchSpawnMenuOpen(PlatformPlayer player, MenuBuilder builder);
 
-    void dispatchElementMenuOpen(PlatformPlayer player, Element element, MenuBuilder builder, PropertyContainer properties);
+    void dispatchElementMenuOpen(PlatformPlayer player, Element element, MenuBuilder builder);
 }

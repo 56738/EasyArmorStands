@@ -6,7 +6,6 @@ import me.m56738.easyarmorstands.api.editor.tool.AxisRotateTool;
 import me.m56738.easyarmorstands.api.editor.tool.AxisRotateToolSession;
 import me.m56738.easyarmorstands.api.editor.tool.ToolContext;
 import me.m56738.easyarmorstands.api.property.Property;
-import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.api.property.PropertyWriter;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
@@ -20,12 +19,10 @@ import org.joml.Vector3dc;
 
 public class LocationYawRotateTool implements AxisRotateTool {
     private final ToolContext context;
-    private final PropertyContainer properties;
     private final Property<Location> locationProperty;
 
-    public LocationYawRotateTool(ToolContext context, PropertyContainer properties, Property<Location> locationProperty) {
+    public LocationYawRotateTool(ToolContext context, Property<Location> locationProperty) {
         this.context = context;
-        this.properties = properties;
         this.locationProperty = locationProperty;
     }
 
@@ -88,11 +85,6 @@ public class LocationYawRotateTool implements AxisRotateTool {
         @Override
         public void setValue(PropertyWriter writer, double value) throws ValueChangeException {
             setChange(writer, Math.toRadians(originalLocation.yaw()) - value);
-        }
-
-        @Override
-        public boolean isValid() {
-            return properties.isValid();
         }
 
         @Override

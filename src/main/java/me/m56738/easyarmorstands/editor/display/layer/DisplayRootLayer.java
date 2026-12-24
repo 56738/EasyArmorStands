@@ -5,9 +5,7 @@ import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.context.ClickContext;
 import me.m56738.easyarmorstands.api.editor.context.LayerContext;
 import me.m56738.easyarmorstands.api.editor.handle.ToolHandleSet;
-import me.m56738.easyarmorstands.api.editor.layer.ElementLayer;
 import me.m56738.easyarmorstands.api.editor.layer.ResettableLayer;
-import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.api.property.Transaction;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
@@ -27,18 +25,16 @@ import org.joml.Quaternionf;
 import org.joml.Vector3f;
 import org.jspecify.annotations.Nullable;
 
-public class DisplayRootLayer extends DisplayLayer implements ElementLayer, ResettableLayer {
+public class DisplayRootLayer extends DisplayLayer implements ResettableLayer {
     private final Session session;
-    private final DisplayElement<?> element;
     private final Property<Location> locationProperty;
     private final @Nullable Property<BlockData> blockDataProperty;
     private final boolean allowMenu;
     private final ToolHandleSet tools;
 
     public DisplayRootLayer(EasyArmorStandsCommon eas, Session session, DisplayElement<?> element) {
-        super(element.getProperties());
+        super(element);
         this.session = session;
-        this.element = element;
         this.locationProperty = properties().get(EntityPropertyTypes.LOCATION);
         this.blockDataProperty = properties().getOrNull(BlockDisplayPropertyTypes.BLOCK);
         this.allowMenu = element.canOpenMenu(session.getPlayer());
@@ -70,16 +66,11 @@ public class DisplayRootLayer extends DisplayLayer implements ElementLayer, Rese
     @Override
     public void update(LayerContext context) {
         if (allowMenu) {
-            context.input(new OpenElementMenuInput(session, element));
+            context.input(new OpenElementMenuInput(session, getElement()));
         }
         super.update(context);
         tools.update(context);
         context.input(new ReturnInput(session));
-    }
-
-    @Override
-    public Element getElement() {
-        return element;
     }
 
     @Override

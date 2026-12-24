@@ -5,7 +5,6 @@ import me.m56738.easyarmorstands.api.editor.context.LayerContext;
 import me.m56738.easyarmorstands.api.editor.handle.ToolHandleSet;
 import me.m56738.easyarmorstands.api.editor.layer.ResettableLayer;
 import me.m56738.easyarmorstands.api.property.Property;
-import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.api.property.Transaction;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
@@ -20,11 +19,11 @@ public class ArmorStandPositionLayer extends ArmorStandLayer implements Resettab
     private final Session session;
     private final ToolHandleSet tools;
 
-    public ArmorStandPositionLayer(Session session, PropertyContainer properties, OffsetProvider offsetProvider, ArmorStandElement element) {
-        super(session, properties, element);
+    public ArmorStandPositionLayer(Session session, OffsetProvider offsetProvider, ArmorStandElement element) {
+        super(session, element);
         this.session = session;
         this.tools = session.getToolHandleFactory().tools(new DelegateToolProvider(element.getTools(),
-                new EntityPositionProvider(properties, offsetProvider),
+                new EntityPositionProvider(properties(), offsetProvider),
                 null));
     }
 

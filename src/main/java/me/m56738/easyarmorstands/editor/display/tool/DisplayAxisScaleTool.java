@@ -38,7 +38,6 @@ public class DisplayAxisScaleTool extends AbstractDisplayScaleTool<AxisScaleTool
         private final Vector3f currentScale;
 
         public SessionImpl() {
-            super(getProperties());
             this.currentScale = new Vector3f(getOriginalScale());
         }
 

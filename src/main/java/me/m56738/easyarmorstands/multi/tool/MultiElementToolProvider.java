@@ -6,19 +6,19 @@ import me.m56738.easyarmorstands.api.editor.tool.AxisRotateTool;
 import me.m56738.easyarmorstands.api.editor.tool.MoveTool;
 import me.m56738.easyarmorstands.api.editor.tool.ToolContext;
 import me.m56738.easyarmorstands.api.editor.tool.ToolProvider;
+import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.util.PositionProvider;
 import me.m56738.easyarmorstands.api.util.RotationProvider;
 import org.jspecify.annotations.Nullable;
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.List;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 public class MultiElementToolProvider implements ToolProvider {
-    private final Collection<ToolProvider> members;
+    private final Map<Element, ToolProvider> members;
     private final PositionProvider positionProvider;
 
-    public MultiElementToolProvider(Collection<ToolProvider> members, PositionProvider positionProvider) {
+    public MultiElementToolProvider(Map<Element, ToolProvider> members, PositionProvider positionProvider) {
         this.members = members;
         this.positionProvider = positionProvider;
     }
@@ -35,39 +35,39 @@ public class MultiElementToolProvider implements ToolProvider {
 
     @Override
     public @Nullable MoveTool move(ToolContext context) {
-        List<MoveTool> tools = new ArrayList<>();
-        for (ToolProvider member : members) {
-            MoveTool tool = member.move(context);
+        Map<Element, MoveTool> tools = new LinkedHashMap<>();
+        for (Map.Entry<Element, ToolProvider> member : members.entrySet()) {
+            MoveTool tool = member.getValue().move(context);
             if (tool == null) {
                 return ToolProvider.super.move(context);
             }
-            tools.add(tool);
+            tools.put(member.getKey(), tool);
         }
         return new MultiMoveTool(context, tools);
     }
 
     @Override
     public @Nullable AxisMoveTool move(ToolContext context, Axis axis) {
-        List<AxisMoveTool> tools = new ArrayList<>();
-        for (ToolProvider member : members) {
-            AxisMoveTool tool = member.move(context, axis);
+        Map<Element, AxisMoveTool> tools = new LinkedHashMap<>();
+        for (Map.Entry<Element, ToolProvider> member : members.entrySet()) {
+            AxisMoveTool tool = member.getValue().move(context, axis);
             if (tool == null) {
                 return ToolProvider.super.move(context, axis);
             }
-            tools.add(tool);
+            tools.put(member.getKey(), tool);
         }
         return new MultiAxisMoveTool(context, axis, tools);
     }
 
     @Override
     public @Nullable AxisRotateTool rotate(ToolContext context, Axis axis) {
-        List<AxisRotateTool> tools = new ArrayList<>();
-        for (ToolProvider member : members) {
-            AxisRotateTool tool = member.rotate(context, axis);
+        Map<Element, AxisRotateTool> tools = new LinkedHashMap<>();
+        for (Map.Entry<Element, ToolProvider> member : members.entrySet()) {
+            AxisRotateTool tool = member.getValue().rotate(context, axis);
             if (tool == null) {
                 return ToolProvider.super.rotate(context, axis);
             }
-            tools.add(tool);
+            tools.put(member.getKey(), tool);
         }
         return new MultiAxisRotateTool(context, axis, tools);
     }

@@ -26,7 +26,7 @@ public class ArmorStandToolProvider extends SimpleEntityToolProvider {
     public @Nullable AxisRotateTool rotate(ToolContext context, Axis axis) {
         if (axis == Axis.Y && (context.getRotation() == RotationProvider.identity() || context.getRotation() == getRotation())) {
             // armor stands have no pitch, yaw tool also works in local mode
-            return new LocationYawRotateTool(context, properties, locationProperty);
+            return new LocationYawRotateTool(context, locationProperty);
         }
         return null;
     }

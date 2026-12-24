@@ -13,7 +13,6 @@ import me.m56738.easyarmorstands.api.property.type.DisplayPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.PropertyType;
 import me.m56738.easyarmorstands.api.util.RotationProvider;
-import me.m56738.easyarmorstands.editor.tool.AbstractToolSession;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
 import me.m56738.easyarmorstands.platform.api.util.Location;
@@ -32,7 +31,6 @@ import org.jspecify.annotations.Nullable;
 
 public class DisplayAxisRotateTool implements AxisRotateTool {
     private final ToolContext context;
-    private final PropertyContainer properties;
     private final Property<Location> locationProperty;
     private final Property<Vector3fc> translationProperty;
     private final Property<Quaternionfc> rotationProperty;
@@ -42,7 +40,6 @@ public class DisplayAxisRotateTool implements AxisRotateTool {
 
     public DisplayAxisRotateTool(ToolContext context, PropertyContainer properties, PropertyType<Quaternionfc> type, Axis axis, RotationProvider parentRotationProvider) {
         this.context = context;
-        this.properties = properties;
         this.locationProperty = properties.get(EntityPropertyTypes.LOCATION);
         this.translationProperty = properties.get(DisplayPropertyTypes.TRANSLATION);
         this.heightProperty = properties.get(DisplayPropertyTypes.BOX_HEIGHT);
@@ -78,7 +75,7 @@ public class DisplayAxisRotateTool implements AxisRotateTool {
                 translationProperty.getDefinition().canChange(player);
     }
 
-    private class SessionImpl extends AbstractToolSession implements AxisRotateToolSession {
+    private class SessionImpl implements AxisRotateToolSession {
         private final Location originalLocation;
         private final Vector3fc originalTranslation;
         private final Quaternionfc originalRotation;
@@ -92,7 +89,6 @@ public class DisplayAxisRotateTool implements AxisRotateTool {
         private double change;
 
         public SessionImpl() {
-            super(properties);
             float height = heightProperty.getValue();
             Quaterniondc rotation = getRotation();
             Quaterniondc localRotation = parentRotationProvider.getRotation().conjugate(new Quaterniond())

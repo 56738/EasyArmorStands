@@ -5,7 +5,6 @@ import me.m56738.easyarmorstands.api.editor.tool.MoveTool;
 import me.m56738.easyarmorstands.api.editor.tool.MoveToolSession;
 import me.m56738.easyarmorstands.api.editor.tool.ToolContext;
 import me.m56738.easyarmorstands.api.property.Property;
-import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.api.property.PropertyWriter;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
@@ -19,12 +18,10 @@ import org.joml.Vector3dc;
 
 public class LocationMoveTool implements MoveTool {
     private final ToolContext context;
-    private final PropertyContainer properties;
     private final Property<Location> locationProperty;
 
-    public LocationMoveTool(ToolContext context, PropertyContainer properties, Property<Location> locationProperty) {
+    public LocationMoveTool(ToolContext context, Property<Location> locationProperty) {
         this.context = context;
-        this.properties = properties;
         this.locationProperty = locationProperty;
     }
 
@@ -79,11 +76,6 @@ public class LocationMoveTool implements MoveTool {
         @Override
         public void setPosition(PropertyWriter writer, Vector3dc position) throws ValueChangeException {
             setChange(writer, position.sub(originalLocation.position(), new Vector3d()));
-        }
-
-        @Override
-        public boolean isValid() {
-            return properties.isValid();
         }
 
         @Override

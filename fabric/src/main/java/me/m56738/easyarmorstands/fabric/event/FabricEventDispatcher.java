@@ -6,7 +6,6 @@ import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.ElementType;
 import me.m56738.easyarmorstands.api.menu.MenuBuilder;
 import me.m56738.easyarmorstands.api.property.Property;
-import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.api.property.PropertyMap;
 import me.m56738.easyarmorstands.event.EventCancelledException;
 import me.m56738.easyarmorstands.event.EventDispatcher;
@@ -81,7 +80,7 @@ public class FabricEventDispatcher implements EventDispatcher {
     }
 
     @Override
-    public void dispatchElementMenuOpen(PlatformPlayer player, Element element, MenuBuilder builder, PropertyContainer properties) {
-        EasyArmorStandsEvents.ELEMENT_MENU_OPEN.invoker().onElementMenuOpen(toNative(player), element, builder, properties);
+    public void dispatchElementMenuOpen(PlatformPlayer player, Element element, MenuBuilder builder) {
+        EasyArmorStandsEvents.ELEMENT_MENU_OPEN.invoker().onElementMenuOpen(toNative(player), element, builder);
     }
 }

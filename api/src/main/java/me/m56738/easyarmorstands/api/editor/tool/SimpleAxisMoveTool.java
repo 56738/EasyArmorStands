@@ -71,11 +71,6 @@ class SimpleAxisMoveTool implements AxisMoveTool {
         }
 
         @Override
-        public boolean isValid() {
-            return moveToolSession.isValid();
-        }
-
-        @Override
         public @Nullable Component getStatus() {
             return Component.text(OFFSET_FORMAT.format(change));
         }

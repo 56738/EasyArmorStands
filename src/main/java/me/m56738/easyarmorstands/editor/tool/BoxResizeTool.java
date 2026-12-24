@@ -131,11 +131,6 @@ public class BoxResizeTool implements AxisMoveTool {
         }
 
         @Override
-        public boolean isValid() {
-            return session.isValid();
-        }
-
-        @Override
         public @Nullable Component getStatus() {
             float value;
             if (axis == Axis.Y) {

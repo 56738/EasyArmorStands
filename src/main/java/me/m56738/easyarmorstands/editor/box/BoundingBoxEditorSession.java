@@ -17,6 +17,4 @@ public interface BoundingBoxEditorSession {
     float getHeight();
 
     void setHeight(PropertyWriter writer, float height) throws ValueChangeException;
-
-    boolean isValid();
 }

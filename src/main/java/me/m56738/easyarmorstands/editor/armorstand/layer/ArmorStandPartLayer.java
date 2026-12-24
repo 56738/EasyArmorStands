@@ -5,7 +5,6 @@ import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.editor.context.LayerContext;
 import me.m56738.easyarmorstands.api.editor.handle.ToolHandleSet;
 import me.m56738.easyarmorstands.api.editor.layer.ResettableLayer;
-import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.api.property.Transaction;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.ArmorStandPropertyTypes;
@@ -19,11 +18,11 @@ public class ArmorStandPartLayer extends ArmorStandLayer implements ResettableLa
     private final ArmorStandPart part;
     private final ToolHandleSet tools;
 
-    public ArmorStandPartLayer(Session session, PropertyContainer container, ArmorStandPart part, ArmorStandElement element) {
-        super(session, container, element);
+    public ArmorStandPartLayer(Session session, ArmorStandPart part, ArmorStandElement element) {
+        super(session, element);
         this.session = session;
         this.part = part;
-        this.tools = session.getToolHandleFactory().tools(new ArmorStandPartToolProvider(container, part, element, element.getTools()));
+        this.tools = session.getToolHandleFactory().tools(new ArmorStandPartToolProvider(properties(), part, element, element.getTools()));
     }
 
     @Override

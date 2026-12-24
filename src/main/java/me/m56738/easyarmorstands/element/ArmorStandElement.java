@@ -44,7 +44,7 @@ public class ArmorStandElement extends SimpleEntityElement<PlatformArmorStand> {
 
     @Override
     public Layer createLayer(Session session) {
-        return new ArmorStandRootLayer(eas, session, entity, this);
+        return new ArmorStandRootLayer(eas, session, this);
     }
 
     @Override

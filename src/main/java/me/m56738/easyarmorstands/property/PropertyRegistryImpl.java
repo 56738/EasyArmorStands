@@ -38,9 +38,4 @@ public class PropertyRegistryImpl implements PropertyRegistry {
     public <T> @Nullable Property<T> getOrNull(PropertyType<T> type) {
         return (Property<T>) properties.get(type.key());
     }
-
-    @Override
-    public boolean isValid() {
-        return element.isValid();
-    }
 }

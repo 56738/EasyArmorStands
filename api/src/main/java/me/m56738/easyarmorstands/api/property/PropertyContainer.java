@@ -17,6 +17,4 @@ public interface PropertyContainer {
         }
         return property;
     }
-
-    boolean isValid();
 }

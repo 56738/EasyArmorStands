@@ -64,7 +64,8 @@ public class ElementMenuPopulator {
         this.eas = eas;
     }
 
-    public void populateMenu(Element element, MenuBuilder builder, PlatformPlayer player, PropertyContainer container) {
+    public void populateMenu(Element element, MenuBuilder builder, PlatformPlayer player) {
+        PropertyContainer container = element.getProperties();
         MenuPopulator populator = new MenuPopulator(eas, builder, container, player);
         populator.addButton(ArmorStandPropertyTypes.ARMS, ItemTypeKeys.STICK);
         populator.addButton(ArmorStandPropertyTypes.BASE_PLATE, ItemTypeKeys.STONE_SLAB);
@@ -144,10 +145,10 @@ public class ElementMenuPopulator {
             }
         }
 
-        if (element instanceof DisplayElement<?>) {
+        if (element instanceof DisplayElement<?> displayElement) {
             Session session = eas.getSessionManager().getSession(player);
             if (session != null) {
-                builder.addButton(new DisplayBoxButton(eas, session, new DisplayBoxLayer(session, container)));
+                builder.addButton(new DisplayBoxButton(eas, session, new DisplayBoxLayer(session, displayElement)));
             }
         }
 

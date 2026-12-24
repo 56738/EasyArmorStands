@@ -18,16 +18,16 @@ public interface ToolFactory {
      */
     ToolProvider entity(PropertyContainer properties);
 
-    MoveTool move(ToolContext context, PropertyContainer properties, Property<Location> locationProperty);
+    MoveTool move(ToolContext context, Property<Location> locationProperty);
 
-    AxisRotateTool yawRotate(ToolContext context, PropertyContainer properties, Property<Location> locationProperty);
+    AxisRotateTool yawRotate(ToolContext context, Property<Location> locationProperty);
 
-    AxisRotateTool pitchRotate(ToolContext context, PropertyContainer properties, Property<Location> locationProperty);
+    AxisRotateTool pitchRotate(ToolContext context, Property<Location> locationProperty);
 
     /**
      * Scales {@code scaleProperty} uniformly, clamped to {@code minScale} and {@code maxScale}.
      */
-    ScaleTool scale(ToolContext context, PropertyContainer properties, Property<Location> locationProperty,
+    ScaleTool scale(ToolContext context, Property<Location> locationProperty,
                     Property<Double> scaleProperty, double minScale, double maxScale);
 
     /**

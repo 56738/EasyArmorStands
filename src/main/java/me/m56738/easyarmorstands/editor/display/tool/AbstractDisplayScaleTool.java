@@ -11,7 +11,6 @@ import me.m56738.easyarmorstands.api.property.PropertyWriter;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.DisplayPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
-import me.m56738.easyarmorstands.editor.tool.AbstractToolSession;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
 import me.m56738.easyarmorstands.platform.api.util.Location;
 import org.joml.Quaterniondc;
@@ -26,7 +25,6 @@ import org.jspecify.annotations.Nullable;
 public abstract class AbstractDisplayScaleTool<S extends ToolSession> implements PositionedTool<S>, OrientedTool<S> {
     private final EasyArmorStandsCommon eas;
     private final ToolContext context;
-    private final PropertyContainer properties;
     private final Property<Location> locationProperty;
     private final @Nullable Property<Vector3fc> translationProperty;
     private final Property<Vector3fc> scaleProperty;
@@ -35,7 +33,6 @@ public abstract class AbstractDisplayScaleTool<S extends ToolSession> implements
     public AbstractDisplayScaleTool(EasyArmorStandsCommon eas, ToolContext context, PropertyContainer properties) {
         this.eas = eas;
         this.context = context;
-        this.properties = properties;
         this.locationProperty = properties.get(EntityPropertyTypes.LOCATION);
         this.translationProperty = properties.getOrNull(DisplayPropertyTypes.TRANSLATION);
         this.scaleProperty = properties.get(DisplayPropertyTypes.SCALE);
@@ -57,11 +54,7 @@ public abstract class AbstractDisplayScaleTool<S extends ToolSession> implements
         return scaleProperty.getDefinition().canChange(player);
     }
 
-    protected PropertyContainer getProperties() {
-        return properties;
-    }
-
-    public abstract class AbstractDisplayScaleToolSession extends AbstractToolSession implements ToolSession {
+    public abstract class AbstractDisplayScaleToolSession implements ToolSession {
         private final Location originalLocation;
         private final Vector3fc originalTranslation;
         private final Vector3f currentTranslation;
@@ -73,8 +66,7 @@ public abstract class AbstractDisplayScaleTool<S extends ToolSession> implements
         private final Vector3d offsetChange;
         private final Vector3f currentDelta;
 
-        public AbstractDisplayScaleToolSession(PropertyContainer properties) {
-            super(properties);
+        public AbstractDisplayScaleToolSession() {
             float height = heightProperty != null ? heightProperty.getValue() : 0;
             this.originalLocation = locationProperty.getValue();
             this.originalTranslation = translationProperty != null ? new Vector3f(translationProperty.getValue()) : new Vector3f();

@@ -230,14 +230,25 @@ public final class SessionImpl implements Session {
         return Collections.emptyList();
     }
 
+    private void removeInvalidLayers() {
+        Layer lowestInvalidLayer = null;
+        for (Layer layer : layerStack) {
+            if (!layer.isValid()) {
+                lowestInvalidLayer = layer;
+            }
+        }
+        if (lowestInvalidLayer != null) {
+            returnToLayer(lowestInvalidLayer);
+            popLayer();
+        }
+    }
+
     boolean update() {
         if (clickTicks > 0) {
             clickTicks--;
         }
 
-        while (!layerStack.isEmpty() && !layerStack.peek().isValid()) {
-            popLayer();
-        }
+        removeInvalidLayers();
 
         eyeRay = createEyeRay();
 

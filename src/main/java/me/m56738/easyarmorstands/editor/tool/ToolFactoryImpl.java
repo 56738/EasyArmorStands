@@ -23,24 +23,24 @@ public record ToolFactoryImpl(EasyArmorStandsCommon eas) implements ToolFactory 
     }
 
     @Override
-    public MoveTool move(ToolContext context, PropertyContainer properties, Property<Location> locationProperty) {
-        return new LocationMoveTool(context, properties, locationProperty);
+    public MoveTool move(ToolContext context, Property<Location> locationProperty) {
+        return new LocationMoveTool(context, locationProperty);
     }
 
     @Override
-    public AxisRotateTool yawRotate(ToolContext context, PropertyContainer properties, Property<Location> locationProperty) {
-        return new LocationYawRotateTool(context, properties, locationProperty);
+    public AxisRotateTool yawRotate(ToolContext context, Property<Location> locationProperty) {
+        return new LocationYawRotateTool(context, locationProperty);
     }
 
     @Override
-    public AxisRotateTool pitchRotate(ToolContext context, PropertyContainer properties, Property<Location> locationProperty) {
-        return new LocationPitchRotateTool(context, properties, locationProperty);
+    public AxisRotateTool pitchRotate(ToolContext context, Property<Location> locationProperty) {
+        return new LocationPitchRotateTool(context, locationProperty);
     }
 
     @Override
-    public ScaleTool scale(ToolContext context, PropertyContainer properties, Property<Location> locationProperty,
+    public ScaleTool scale(ToolContext context, Property<Location> locationProperty,
                            Property<Double> scaleProperty, double minScale, double maxScale) {
-        return new ScalarScaleTool(context, properties, locationProperty, scaleProperty, minScale, maxScale);
+        return new ScalarScaleTool(context, locationProperty, scaleProperty, minScale, maxScale);
     }
 
     @Override

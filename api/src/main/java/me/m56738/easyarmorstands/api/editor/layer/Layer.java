@@ -40,7 +40,7 @@ public interface Layer {
     }
 
     /**
-     * Invalid layers are removed from the stack.
+     * Invalid layers are removed from the stack, together with all layers above them.
      */
     boolean isValid();
 }

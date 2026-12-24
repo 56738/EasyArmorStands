@@ -8,7 +8,6 @@ import me.m56738.easyarmorstands.api.editor.context.LayerContext;
 import me.m56738.easyarmorstands.api.editor.handle.ToolHandleSet;
 import me.m56738.easyarmorstands.api.editor.layer.ElementLayer;
 import me.m56738.easyarmorstands.api.property.Property;
-import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.api.property.Transaction;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.BlockDisplayPropertyTypes;
@@ -25,7 +24,6 @@ public class HologramRootLayer implements ElementLayer {
     private final MessageFormatter messageFormatter;
     private final Session session;
     private final HologramElement element;
-    private final PropertyContainer properties;
     private final @Nullable Property<BlockData> blockDataProperty;
     private final boolean allowMenu;
     private final ToolHandleSet tools;
@@ -35,8 +33,7 @@ public class HologramRootLayer implements ElementLayer {
         this.messageFormatter = messageFormatter;
         this.session = session;
         this.element = element;
-        this.properties = element.getProperties();
-        this.blockDataProperty = properties.getOrNull(BlockDisplayPropertyTypes.BLOCK);
+        this.blockDataProperty = element.getProperties().getOrNull(BlockDisplayPropertyTypes.BLOCK);
         this.allowMenu = element.canOpenMenu(session.getPlayer());
         this.tools = session.getToolHandleFactory().tools(element.getTools());
     }
@@ -75,7 +72,7 @@ public class HologramRootLayer implements ElementLayer {
 
     @Override
     public boolean isValid() {
-        return properties.isValid();
+        return element.isValid();
     }
 
     @Override

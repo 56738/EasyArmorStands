@@ -31,12 +31,11 @@ public class ArmorStandButtons {
                 eas,
                 session,
                 Message.component("easyarmorstands.node.position"),
-                properties,
                 new ArmorStandOffsetProvider(element, properties),
                 element)));
         for (ArmorStandPart part : ArmorStandPart.values()) {
             this.buttons.add(new Entry(createPartButton(part),
-                    new ArmorStandPartButtonHandler(eas, session, element, properties, part)));
+                    new ArmorStandPartButtonHandler(eas, session, element, part)));
         }
     }
 

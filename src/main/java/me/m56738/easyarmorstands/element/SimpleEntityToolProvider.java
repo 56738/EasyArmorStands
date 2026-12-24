@@ -51,16 +51,16 @@ public class SimpleEntityToolProvider implements ToolProvider {
 
     @Override
     public @Nullable MoveTool move(ToolContext context) {
-        return new LocationMoveTool(context, properties, locationProperty);
+        return new LocationMoveTool(context, locationProperty);
     }
 
     @Override
     public @Nullable AxisRotateTool rotate(ToolContext context, Axis axis) {
         if (axis == Axis.Y && context.getRotation() == RotationProvider.identity()) {
-            return new LocationYawRotateTool(context, properties, locationProperty);
+            return new LocationYawRotateTool(context, locationProperty);
         }
         if (axis == Axis.X && context.getRotation() == getRotation()) {
-            return new LocationPitchRotateTool(context, properties, locationProperty);
+            return new LocationPitchRotateTool(context, locationProperty);
         }
         return null;
     }
@@ -69,7 +69,7 @@ public class SimpleEntityToolProvider implements ToolProvider {
     public @Nullable ScaleTool scale(ToolContext context) {
         if (scaleProperty != null) {
             LimitScaleConfig limits = eas.getConfiguration().limits.entity;
-            return new ScalarScaleTool(context, properties, locationProperty, scaleProperty, limits.minScale, limits.maxScale);
+            return new ScalarScaleTool(context, locationProperty, scaleProperty, limits.minScale, limits.maxScale);
         }
         return ToolProvider.super.scale(context);
     }

@@ -12,7 +12,6 @@ import me.m56738.easyarmorstands.api.property.PropertyWriter;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.ArmorStandPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
-import me.m56738.easyarmorstands.editor.tool.AbstractToolSession;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
 import me.m56738.easyarmorstands.platform.api.util.Location;
 import me.m56738.easyarmorstands.platform.api.util.Rotations;
@@ -27,14 +26,12 @@ import org.joml.Vector3dc;
 
 public class ArmorStandPoseTool implements AxisRotateTool {
     private final ToolContext context;
-    private final PropertyContainer properties;
     private final Property<Location> locationProperty;
     private final Property<Rotations> poseProperty;
     private final Axis axis;
 
     public ArmorStandPoseTool(ToolContext context, PropertyContainer properties, ArmorStandPart part, Axis axis) {
         this.context = context;
-        this.properties = properties;
         this.locationProperty = properties.get(EntityPropertyTypes.LOCATION);
         this.poseProperty = properties.get(ArmorStandPropertyTypes.POSE.get(part));
         this.axis = axis;
@@ -65,7 +62,7 @@ public class ArmorStandPoseTool implements AxisRotateTool {
         return poseProperty.getDefinition().canChange(player);
     }
 
-    private class SessionImpl extends AbstractToolSession implements AxisRotateToolSession {
+    private class SessionImpl implements AxisRotateToolSession {
         private final Vector3dc direction;
         private final Rotations originalAngle;
         private final Quaterniondc originalRotation;
@@ -73,7 +70,6 @@ public class ArmorStandPoseTool implements AxisRotateTool {
         private double change;
 
         public SessionImpl() {
-            super(properties);
             originalAngle = poseProperty.getValue();
             originalRotation = Util.fromEuler(originalAngle, new Quaterniond());
             Location location = locationProperty.getValue();

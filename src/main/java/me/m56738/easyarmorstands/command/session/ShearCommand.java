@@ -6,7 +6,6 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import me.m56738.easyarmorstands.api.editor.Session;
 import me.m56738.easyarmorstands.api.element.Element;
-import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.api.property.type.DisplayPropertyTypes;
 import me.m56738.easyarmorstands.command.CommandDefinition;
 import me.m56738.easyarmorstands.editor.display.layer.DisplayShearLayer;
@@ -46,8 +45,8 @@ public class ShearCommand<S> implements CommandDefinition<S> {
             source.sendMessage(Message.error("easyarmorstands.error.shearing-unsupported"));
             return 0;
         }
-        PropertyContainer properties = element.getProperties();
-        session.pushLayer(new DisplayShearLayer(session, properties, displayElement, properties.get(DisplayPropertyTypes.RIGHT_ROTATION).getDefinition().getName()));
+        Component name = element.getProperties().get(DisplayPropertyTypes.RIGHT_ROTATION).getDefinition().getName();
+        session.pushLayer(new DisplayShearLayer(session, displayElement, name));
         return Command.SINGLE_SUCCESS;
     }
 }

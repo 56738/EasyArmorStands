@@ -4,6 +4,7 @@ import me.m56738.easyarmorstands.api.editor.Snapper;
 import me.m56738.easyarmorstands.api.editor.tool.MoveTool;
 import me.m56738.easyarmorstands.api.editor.tool.MoveToolSession;
 import me.m56738.easyarmorstands.api.editor.tool.ToolContext;
+import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.property.PropertyWriter;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.message.Message;
@@ -15,16 +16,16 @@ import org.joml.Quaterniondc;
 import org.joml.Vector3d;
 import org.joml.Vector3dc;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 public class MultiMoveTool implements MoveTool {
     private final ToolContext context;
-    private final List<MoveTool> tools;
+    private final Map<Element, MoveTool> tools;
 
-    public MultiMoveTool(ToolContext context, List<MoveTool> tools) {
+    public MultiMoveTool(ToolContext context, Map<Element, MoveTool> tools) {
         this.context = context;
-        this.tools = new ArrayList<>(tools);
+        this.tools = new LinkedHashMap<>(tools);
     }
 
     @Override
@@ -44,7 +45,7 @@ public class MultiMoveTool implements MoveTool {
 
     @Override
     public boolean canUse(Player player) {
-        for (MoveTool tool : tools) {
+        for (MoveTool tool : tools.values()) {
             if (!tool.canUse(player)) {
                 return false;
             }
@@ -63,10 +64,8 @@ public class MultiMoveTool implements MoveTool {
 
         @Override
         public void setChange(PropertyWriter writer, Vector3dc change) throws ValueChangeException {
-            for (MoveToolSession session : sessions) {
-                if (session.isValid()) {
-                    session.setChange(writer, change);
-                }
+            for (MoveToolSession session : getValidSessions()) {
+                session.setChange(writer, change);
             }
             this.offset.set(change);
         }

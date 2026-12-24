@@ -3,7 +3,6 @@ package me.m56738.easyarmorstands.menu;
 import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.menu.MenuManager;
-import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.element.ElementMenuPopulator;
 import me.m56738.easyarmorstands.menu.layout.MenuLayout;
 import me.m56738.easyarmorstands.menu.layout.MenuLayoutRule;
@@ -23,9 +22,8 @@ public class MenuManagerImpl implements MenuManager {
     public void openElementMenu(Player apiPlayer, Element element) {
         PlatformPlayer player = PlatformTypes.internal(apiPlayer);
         MenuButtonCollector collector = new MenuButtonCollector();
-        PropertyContainer properties = element.getProperties();
-        new ElementMenuPopulator(eas).populateMenu(element, collector, player, properties);
-        eas.eventDispatcher().dispatchElementMenuOpen(player, element, collector, properties);
+        new ElementMenuPopulator(eas).populateMenu(element, collector, player);
+        eas.eventDispatcher().dispatchElementMenuOpen(player, element, collector);
         MenuLayout layout;
         if (collector.getButtons().stream()
                 .anyMatch(MenuLayoutRule.equipmentSlot(EquipmentSlot.HEAD)::matches)) {

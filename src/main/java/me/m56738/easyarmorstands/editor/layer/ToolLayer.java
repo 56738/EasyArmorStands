@@ -108,7 +108,8 @@ public abstract class ToolLayer implements Layer {
 
     @Override
     public boolean isValid() {
-        return toolSession.isValid();
+        // Closed together with the layer it was opened from
+        return true;
     }
 
     public Component getName() {

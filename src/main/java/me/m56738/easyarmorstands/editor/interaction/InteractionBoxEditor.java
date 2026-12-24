@@ -7,7 +7,6 @@ import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.api.property.type.DisplayPropertyTypes;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
 import me.m56738.easyarmorstands.api.util.BoundingBox;
-import me.m56738.easyarmorstands.editor.box.AbstractBoundingBoxEditorSession;
 import me.m56738.easyarmorstands.editor.box.BoundingBoxEditor;
 import me.m56738.easyarmorstands.editor.box.BoundingBoxEditorSession;
 import me.m56738.easyarmorstands.platform.api.entity.Player;
@@ -16,13 +15,11 @@ import org.joml.Vector3d;
 import org.joml.Vector3dc;
 
 public class InteractionBoxEditor implements BoundingBoxEditor {
-    private final PropertyContainer properties;
     private final Property<Location> locationProperty;
     private final Property<Float> widthProperty;
     private final Property<Float> heightProperty;
 
     public InteractionBoxEditor(PropertyContainer properties) {
-        this.properties = properties;
         this.locationProperty = properties.get(EntityPropertyTypes.LOCATION);
         this.widthProperty = properties.get(DisplayPropertyTypes.BOX_WIDTH);
         this.heightProperty = properties.get(DisplayPropertyTypes.BOX_HEIGHT);
@@ -51,13 +48,12 @@ public class InteractionBoxEditor implements BoundingBoxEditor {
         return new SessionImpl();
     }
 
-    private class SessionImpl extends AbstractBoundingBoxEditorSession {
+    private class SessionImpl implements BoundingBoxEditorSession {
         private final Location originalLocation;
         private final float originalWidth;
         private final float originalHeight;
 
         private SessionImpl() {
-            super(properties);
             this.originalLocation = locationProperty.getValue();
             this.originalWidth = widthProperty.getValue();
             this.originalHeight = heightProperty.getValue();

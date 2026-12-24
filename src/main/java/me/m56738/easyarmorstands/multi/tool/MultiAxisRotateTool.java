@@ -5,6 +5,7 @@ import me.m56738.easyarmorstands.api.editor.Snapper;
 import me.m56738.easyarmorstands.api.editor.tool.AxisRotateTool;
 import me.m56738.easyarmorstands.api.editor.tool.AxisRotateToolSession;
 import me.m56738.easyarmorstands.api.editor.tool.ToolContext;
+import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.property.PropertyWriter;
 import me.m56738.easyarmorstands.api.property.ValueChangeException;
 import me.m56738.easyarmorstands.message.Message;
@@ -16,17 +17,18 @@ import org.jspecify.annotations.Nullable;
 import org.joml.Quaterniondc;
 import org.joml.Vector3dc;
 
-import java.util.List;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 public class MultiAxisRotateTool implements AxisRotateTool {
     private final ToolContext context;
     private final Axis axis;
-    private final List<AxisRotateTool> tools;
+    private final Map<Element, AxisRotateTool> tools;
 
-    public MultiAxisRotateTool(ToolContext context, Axis axis, List<AxisRotateTool> tools) {
+    public MultiAxisRotateTool(ToolContext context, Axis axis, Map<Element, AxisRotateTool> tools) {
         this.context = context;
         this.axis = axis;
-        this.tools = tools;
+        this.tools = new LinkedHashMap<>(tools);
     }
 
     @Override
@@ -51,7 +53,7 @@ public class MultiAxisRotateTool implements AxisRotateTool {
 
     @Override
     public boolean canUse(Player player) {
-        for (AxisRotateTool tool : tools) {
+        for (AxisRotateTool tool : tools.values()) {
             if (!tool.canUse(player)) {
                 return false;
             }
@@ -68,10 +70,8 @@ public class MultiAxisRotateTool implements AxisRotateTool {
 
         @Override
         public void setChange(PropertyWriter writer, double change) throws ValueChangeException {
-            for (AxisRotateToolSession session : sessions) {
-                if (session.isValid()) {
-                    session.setChange(writer, change);
-                }
+            for (AxisRotateToolSession session : getValidSessions()) {
+                session.setChange(writer, change);
             }
             this.change = change;
         }

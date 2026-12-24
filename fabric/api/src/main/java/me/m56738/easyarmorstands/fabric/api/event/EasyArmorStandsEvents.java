@@ -6,7 +6,6 @@ import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.ElementType;
 import me.m56738.easyarmorstands.api.menu.MenuBuilder;
 import me.m56738.easyarmorstands.api.property.Property;
-import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.api.property.PropertyMap;
 import net.fabricmc.fabric.api.event.Event;
 import net.fabricmc.fabric.api.event.EventFactory;
@@ -111,9 +110,9 @@ public final class EasyArmorStandsEvents {
             });
 
     public static final Event<ElementMenuOpen> ELEMENT_MENU_OPEN = EventFactory.createArrayBacked(ElementMenuOpen.class, callbacks ->
-            (player, element, menuBuilder, properties) -> {
+            (player, element, menuBuilder) -> {
                 for (ElementMenuOpen callback : callbacks) {
-                    callback.onElementMenuOpen(player, element, menuBuilder, properties);
+                    callback.onElementMenuOpen(player, element, menuBuilder);
                 }
             });
 
@@ -161,6 +160,6 @@ public final class EasyArmorStandsEvents {
     }
 
     public interface ElementMenuOpen {
-        void onElementMenuOpen(ServerPlayer player, Element element, MenuBuilder menuBuilder, PropertyContainer properties);
+        void onElementMenuOpen(ServerPlayer player, Element element, MenuBuilder menuBuilder);
     }
 }
