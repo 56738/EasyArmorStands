@@ -4,6 +4,7 @@ import me.m56738.easyarmorstands.api.shape.BoundingBoxShape;
 import me.m56738.easyarmorstands.api.shape.CircleShape;
 import me.m56738.easyarmorstands.api.shape.LineShape;
 import me.m56738.easyarmorstands.api.shape.PointShape;
+import me.m56738.gizmo.api.GizmoInterpolation;
 
 import java.util.HashMap;
 import java.util.HashSet;
@@ -25,24 +26,24 @@ public class ShapeManager {
         this.provider = provider;
     }
 
-    public LineShape line(Object key) {
-        return draw(key, provider::createLine);
+    public LineShape line(Object key, GizmoInterpolation interpolation) {
+        return draw(key, interpolation, provider::createLine);
     }
 
-    public PointShape point(Object key) {
-        return draw(key, provider::createPoint);
+    public PointShape point(Object key, GizmoInterpolation interpolation) {
+        return draw(key, interpolation, provider::createPoint);
     }
 
-    public CircleShape circle(Object key) {
-        return draw(key, provider::createCircle);
+    public CircleShape circle(Object key, GizmoInterpolation interpolation) {
+        return draw(key, interpolation, provider::createCircle);
     }
 
-    public BoundingBoxShape box(Object key) {
-        return draw(key, provider::createBox);
+    public BoundingBoxShape box(Object key, GizmoInterpolation interpolation) {
+        return draw(key, interpolation, provider::createBox);
     }
 
     @SuppressWarnings("unchecked")
-    private <T extends EditorShape> T draw(Object key, Supplier<T> factory) {
+    private <T extends EditorShape> T draw(Object key, GizmoInterpolation interpolation, Supplier<T> factory) {
         drawn.add(key);
         Entry<T> entry = (Entry<T>) entries.get(key);
         if (entry == null) {
@@ -51,6 +52,7 @@ public class ShapeManager {
         } else {
             entry.shape.reset();
         }
+        entry.shape.setInterpolation(interpolation);
         return entry.shape;
     }
 

@@ -5,7 +5,9 @@ import me.m56738.easyarmorstands.api.editor.button.ButtonHandler;
 import me.m56738.easyarmorstands.api.editor.context.LayerContext;
 import me.m56738.easyarmorstands.api.editor.context.ScopeKey;
 import me.m56738.easyarmorstands.api.editor.input.Input;
+import me.m56738.easyarmorstands.shape.InterpolationResolver;
 import me.m56738.easyarmorstands.shape.ShapeManager;
+import me.m56738.gizmo.api.GizmoInterpolation;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.ComponentLike;
 import org.jspecify.annotations.Nullable;
@@ -21,10 +23,11 @@ public class LayerContextImpl extends DrawContextImpl implements LayerContext {
     private Component subtitle = Component.empty();
 
     /**
-     * @param scope The scope of the layer, or null if there is no layer.
+     * @param scope         The scope of the layer, or null if there is no layer.
+     * @param interpolation The interpolation of shapes which are not in the scope of an {@link ElementScopeKey element}.
      */
-    public LayerContextImpl(ShapeManager shapes, @Nullable ScopeKey scope, boolean active) {
-        super(shapes, scope);
+    public LayerContextImpl(ShapeManager shapes, InterpolationResolver interpolationResolver, @Nullable ScopeKey scope, GizmoInterpolation interpolation, boolean active) {
+        super(shapes, interpolationResolver, scope, interpolation);
         this.active = active;
     }
 
@@ -36,7 +39,7 @@ public class LayerContextImpl extends DrawContextImpl implements LayerContext {
     @Override
     public void button(Button button, ButtonHandler handler) {
         if (active) {
-            entries.add(new ButtonEntry(button, handler, nextKey(Kind.BUTTON)));
+            entries.add(new ButtonEntry(button, handler, nextKey(Kind.BUTTON), interpolation()));
         }
     }
 
@@ -76,7 +79,7 @@ public class LayerContextImpl extends DrawContextImpl implements LayerContext {
     }
 
     public ButtonDrawContextImpl createButtonDrawContext(ButtonEntry entry, boolean focused) {
-        return new ButtonDrawContextImpl(shapes(), entry.scope(), focused, entry.handler().isSelected());
+        return new ButtonDrawContextImpl(shapes(), interpolationResolver(), entry.scope(), entry.interpolation(), focused, entry.handler().isSelected());
     }
 
     public Component getActionBar() {
@@ -95,9 +98,10 @@ public class LayerContextImpl extends DrawContextImpl implements LayerContext {
     }
 
     /**
-     * @param scope The implicit scope in which the button draws its shapes.
+     * @param scope         The implicit scope in which the button draws its shapes.
+     * @param interpolation The interpolation of the button's shapes.
      */
-    public record ButtonEntry(Button button, ButtonHandler handler, Object scope) implements Entry {
+    public record ButtonEntry(Button button, ButtonHandler handler, Object scope, GizmoInterpolation interpolation) implements Entry {
     }
 
     public record InputEntry(Input input) implements Entry {

@@ -10,7 +10,7 @@ dependencies {
 
     api(project(":"))
 
-    api(libs.gizmo.modded.common)
+    api(libs.gizmo.modded)
 }
 
 neoForge {

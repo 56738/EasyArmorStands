@@ -29,8 +29,11 @@ import me.m56738.easyarmorstands.session.context.ClickContextImpl;
 import me.m56738.easyarmorstands.session.context.LayerContextImpl;
 import me.m56738.easyarmorstands.session.context.LayerContextImpl.ButtonEntry;
 import me.m56738.easyarmorstands.session.context.LayerContextImpl.InputEntry;
+import me.m56738.easyarmorstands.shape.InterpolationResolver;
 import me.m56738.easyarmorstands.shape.ShapeManager;
+import me.m56738.easyarmorstands.shape.ShapeProviderFactory;
 import me.m56738.easyarmorstands.util.Util;
+import me.m56738.gizmo.api.GizmoInterpolation;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.TextComponent;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -65,6 +68,7 @@ public final class SessionImpl implements Session {
     private final EasyArmorStandsCommon eas;
     private final SessionSnapper snapper;
     private final ShapeManager shapes;
+    private final InterpolationResolver interpolationResolver;
     private final ButtonFactory buttonFactory = new ButtonFactoryImpl(this);
     private final ToolHandleFactory toolHandleFactory;
     private final LayerFactory layerFactory;
@@ -88,7 +92,9 @@ public final class SessionImpl implements Session {
         this.eas = eas;
         this.player = player;
         this.snapper = new SessionSnapper(player);
-        this.shapes = new ShapeManager(eas.shapeProviderFactory().get().createShapeProvider(player));
+        ShapeProviderFactory shapeProviderFactory = eas.shapeProviderFactory().get();
+        this.shapes = new ShapeManager(shapeProviderFactory.createShapeProvider(player));
+        this.interpolationResolver = new InterpolationResolver(shapeProviderFactory);
         this.toolHandleFactory = new ToolHandleFactoryImpl(eas.getTransactionFactory(), this);
         this.layerFactory = new LayerFactoryImpl(eas, this);
         this.inputFactory = new InputFactoryImpl(eas, this);
@@ -219,7 +225,11 @@ public final class SessionImpl implements Session {
 
     @Override
     public List<Element> getElements() {
-        for (Layer layer : layerStack) {
+        return getElements(layerStack);
+    }
+
+    private static List<Element> getElements(List<Layer> layers) {
+        for (Layer layer : layers) {
             if (layer instanceof ElementLayer elementLayer) {
                 return Collections.singletonList(elementLayer.getElement());
             } else if (layer instanceof MultiElementLayer multiElementLayer) {
@@ -242,6 +252,13 @@ public final class SessionImpl implements Session {
         }
     }
 
+    /**
+     * Layers which don't have an element themselves, such as tools, follow the elements of the layer below them.
+     */
+    private GizmoInterpolation getInterpolation(List<Layer> layers, int index) {
+        return interpolationResolver.resolve(getElements(layers.subList(index, layers.size())));
+    }
+
     boolean update() {
         if (clickTicks > 0) {
             clickTicks--;
@@ -252,12 +269,12 @@ public final class SessionImpl implements Session {
         eyeRay = createEyeRay();
 
         Layer currentLayer = layerStack.peek();
-        for (Layer layer : new ArrayList<>(layerStack)) {
-            if (layer != currentLayer) {
-                layer.update(new LayerContextImpl(shapes, layerScopes.get(layer), false));
-            }
+        List<Layer> layers = new ArrayList<>(layerStack);
+        for (int i = 1; i < layers.size(); i++) {
+            Layer layer = layers.get(i);
+            layer.update(new LayerContextImpl(shapes, interpolationResolver, layerScopes.get(layer), getInterpolation(layers, i), false));
         }
-        LayerContextImpl context = new LayerContextImpl(shapes, currentLayer != null ? layerScopes.get(currentLayer) : null, true);
+        LayerContextImpl context = new LayerContextImpl(shapes, interpolationResolver, currentLayer != null ? layerScopes.get(currentLayer) : null, getInterpolation(layers, 0), true);
         if (currentLayer != null) {
             currentLayer.update(context);
         }

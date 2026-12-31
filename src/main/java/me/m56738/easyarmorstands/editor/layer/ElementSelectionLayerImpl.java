@@ -31,6 +31,7 @@ import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.message.MessageStyle;
 import me.m56738.easyarmorstands.permission.Permissions;
 import me.m56738.easyarmorstands.platform.PlatformTypes;
+import me.m56738.easyarmorstands.session.context.ElementScopeKey;
 import net.kyori.adventure.text.Component;
 import org.jetbrains.annotations.Unmodifiable;
 import org.joml.Vector3d;
@@ -302,7 +303,7 @@ public class ElementSelectionLayerImpl implements ElementSelectionLayer {
     private Entry addEntry(ElementDiscoveryEntry entry) {
         Element element = entry.getElement();
         if (element == null || !accessChecker.canDiscover(PlatformTypes.internal(session.getPlayer()), element)) {
-            return new Entry(entry);
+            return new Entry(entry, ScopeKey.unique("element selection entry"));
         }
         buttonCount++;
         return new ElementEntry(entry, element);
@@ -351,10 +352,11 @@ public class ElementSelectionLayerImpl implements ElementSelectionLayer {
 
     private static class Entry {
         protected final ElementDiscoveryEntry discoveryEntry;
-        private final ScopeKey key = ScopeKey.unique("element selection entry");
+        private final ScopeKey key;
 
-        private Entry(ElementDiscoveryEntry discoveryEntry) {
+        private Entry(ElementDiscoveryEntry discoveryEntry, ScopeKey key) {
             this.discoveryEntry = discoveryEntry;
+            this.key = key;
         }
 
         public void update(LayerContext context, boolean multiSelectMode) {
@@ -367,7 +369,7 @@ public class ElementSelectionLayerImpl implements ElementSelectionLayer {
         private final ButtonHandler multiSelectHandler;
 
         private ElementEntry(ElementDiscoveryEntry discoveryEntry, Element element) {
-            super(discoveryEntry);
+            super(discoveryEntry, new ElementScopeKey(element));
             this.element = element;
             this.selector = element.createSelector(session);
             this.multiSelectHandler = new MultiSelectButtonHandler(discoveryEntry, element);

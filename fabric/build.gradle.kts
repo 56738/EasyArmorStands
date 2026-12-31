@@ -60,6 +60,7 @@ loom {
 tasks {
     test {
         useJUnitPlatform()
+        workingDir = temporaryDir // Minecraft creates a logs directory
     }
 
     processResources {

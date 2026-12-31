@@ -4,6 +4,7 @@ import me.m56738.easyarmorstands.api.Axis;
 import me.m56738.easyarmorstands.api.shape.BoundingBoxShape;
 import me.m56738.easyarmorstands.api.shape.ShapeColor;
 import me.m56738.easyarmorstands.api.util.BoundingBox;
+import me.m56738.gizmo.api.GizmoInterpolation;
 import org.joml.Vector3d;
 import org.joml.Vector3dc;
 
@@ -41,6 +42,13 @@ public class LineBoundingBoxShape implements BoundingBoxShape, EditorShape {
         box = DEFAULT_BOX;
         lineWidth = defaultLineWidth;
         color = ShapeColor.WHITE;
+    }
+
+    @Override
+    public void setInterpolation(GizmoInterpolation interpolation) {
+        for (Line line : lines) {
+            line.shape.setInterpolation(interpolation);
+        }
     }
 
     @Override

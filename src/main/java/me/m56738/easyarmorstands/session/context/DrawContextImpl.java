@@ -6,7 +6,9 @@ import me.m56738.easyarmorstands.api.shape.BoundingBoxShape;
 import me.m56738.easyarmorstands.api.shape.CircleShape;
 import me.m56738.easyarmorstands.api.shape.LineShape;
 import me.m56738.easyarmorstands.api.shape.PointShape;
+import me.m56738.easyarmorstands.shape.InterpolationResolver;
 import me.m56738.easyarmorstands.shape.ShapeManager;
+import me.m56738.gizmo.api.GizmoInterpolation;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -18,19 +20,32 @@ import org.jspecify.annotations.Nullable;
  */
 public abstract class DrawContextImpl implements DrawContext {
     private final ShapeManager shapes;
+    private final InterpolationResolver interpolationResolver;
     private @Nullable Object scope;
+    private GizmoInterpolation interpolation;
     private int[] counters = new int[Kind.values().length];
 
     /**
-     * @param scope Identifies the scope, or null for the root scope.
+     * @param scope         Identifies the scope, or null for the root scope.
+     * @param interpolation The interpolation of shapes which are not in the scope of an {@link ElementScopeKey element}.
      */
-    protected DrawContextImpl(ShapeManager shapes, @Nullable Object scope) {
+    protected DrawContextImpl(ShapeManager shapes, InterpolationResolver interpolationResolver, @Nullable Object scope, GizmoInterpolation interpolation) {
         this.shapes = shapes;
+        this.interpolationResolver = interpolationResolver;
         this.scope = scope;
+        this.interpolation = interpolation;
     }
 
     protected ShapeManager shapes() {
         return shapes;
+    }
+
+    protected InterpolationResolver interpolationResolver() {
+        return interpolationResolver;
+    }
+
+    protected GizmoInterpolation interpolation() {
+        return interpolation;
     }
 
     protected Object nextKey(Kind kind) {
@@ -39,35 +54,40 @@ public abstract class DrawContextImpl implements DrawContext {
 
     @Override
     public LineShape line() {
-        return shapes.line(nextKey(Kind.LINE));
+        return shapes.line(nextKey(Kind.LINE), interpolation);
     }
 
     @Override
     public PointShape point() {
-        return shapes.point(nextKey(Kind.POINT));
+        return shapes.point(nextKey(Kind.POINT), interpolation);
     }
 
     @Override
     public CircleShape circle() {
-        return shapes.circle(nextKey(Kind.CIRCLE));
+        return shapes.circle(nextKey(Kind.CIRCLE), interpolation);
     }
 
     @Override
     public BoundingBoxShape box() {
-        return shapes.box(nextKey(Kind.BOX));
+        return shapes.box(nextKey(Kind.BOX), interpolation);
     }
 
     @Override
     public void scope(ScopeKey key, Runnable action) {
         Object previousScope = scope;
         int[] previousCounters = counters;
+        GizmoInterpolation previousInterpolation = interpolation;
         scope = new Scope(previousScope, key);
         counters = new int[Kind.values().length];
+        if (key instanceof ElementScopeKey elementKey) {
+            interpolation = interpolationResolver.resolve(elementKey.getElement());
+        }
         try {
             action.run();
         } finally {
             scope = previousScope;
             counters = previousCounters;
+            interpolation = previousInterpolation;
         }
     }
 

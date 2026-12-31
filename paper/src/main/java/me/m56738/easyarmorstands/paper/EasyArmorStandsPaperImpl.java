@@ -36,7 +36,7 @@ import me.m56738.easyarmorstands.platform.reference.Reference;
 import me.m56738.easyarmorstands.protocol.EditorHudSender;
 import me.m56738.easyarmorstands.session.SessionToolProvider;
 import me.m56738.easyarmorstands.shape.ShapeProviderFactory;
-import me.m56738.gizmo.bukkit.api.BukkitGizmos;
+import me.m56738.gizmo.paper.api.PaperGizmos;
 import net.kyori.adventure.text.logger.slf4j.ComponentLogger;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.plugin.Plugin;
@@ -51,7 +51,7 @@ public class EasyArmorStandsPaperImpl extends EasyArmorStandsCommon implements E
     private final PaperEventDispatcher eventDispatcher;
     private final PaperEditorHudSender editorHudSender;
     private final PaperPlatformAdapter adapter = new PaperPlatformAdapterImpl();
-    private final Holder<BukkitGizmos> gizmos = new Holder<>();
+    private final Holder<PaperGizmos> gizmos = new Holder<>();
     private final Holder<ShapeProviderFactory> shapeProviderFactory = new Holder<>();
     private final Holder<UpdateManager> updateManager = new Holder<>();
     private final PaperConfigLoader configLoader;
@@ -126,7 +126,7 @@ public class EasyArmorStandsPaperImpl extends EasyArmorStandsCommon implements E
 
     public void onEnable() {
         editorHudSender.register();
-        gizmos.set(BukkitGizmos.create(plugin));
+        gizmos.set(PaperGizmos.create(plugin));
         shapeProviderFactory.set(new PaperGizmoShapeProviderFactory(gizmos.get()));
         addonManager.enable();
         try {

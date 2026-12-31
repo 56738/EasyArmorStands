@@ -6,6 +6,7 @@ import me.m56738.easyarmorstands.platform.modded.entity.ModdedEntity;
 import me.m56738.easyarmorstands.platform.modded.entity.ModdedPlayer;
 import me.m56738.easyarmorstands.shape.GizmoShapeProvider;
 import me.m56738.easyarmorstands.shape.ShapeProviderFactory;
+import me.m56738.gizmo.api.GizmoInterpolation;
 import me.m56738.gizmo.modded.api.ModdedServerGizmos;
 
 public class ModdedShapeProviderFactory implements ShapeProviderFactory {
@@ -23,5 +24,10 @@ public class ModdedShapeProviderFactory implements ShapeProviderFactory {
     @Override
     public boolean isShape(PlatformEntity entity) {
         return gizmos.isGizmo(ModdedEntity.toNative(entity));
+    }
+
+    @Override
+    public GizmoInterpolation getInterpolation(PlatformEntity entity) {
+        return ModdedServerGizmos.getInterpolation(ModdedEntity.toNative(entity));
     }
 }

@@ -6,12 +6,13 @@ import me.m56738.easyarmorstands.platform.paper.entity.PaperEntity;
 import me.m56738.easyarmorstands.platform.paper.entity.PaperPlayer;
 import me.m56738.easyarmorstands.shape.GizmoShapeProvider;
 import me.m56738.easyarmorstands.shape.ShapeProviderFactory;
-import me.m56738.gizmo.bukkit.api.BukkitGizmos;
+import me.m56738.gizmo.api.GizmoInterpolation;
+import me.m56738.gizmo.paper.api.PaperGizmos;
 
 public class PaperGizmoShapeProviderFactory implements ShapeProviderFactory {
-    private final BukkitGizmos gizmos;
+    private final PaperGizmos gizmos;
 
-    public PaperGizmoShapeProviderFactory(BukkitGizmos gizmos) {
+    public PaperGizmoShapeProviderFactory(PaperGizmos gizmos) {
         this.gizmos = gizmos;
     }
 
@@ -23,5 +24,10 @@ public class PaperGizmoShapeProviderFactory implements ShapeProviderFactory {
     @Override
     public boolean isShape(PlatformEntity entity) {
         return PaperEntity.toNative(entity).hasMetadata("gizmo");
+    }
+
+    @Override
+    public GizmoInterpolation getInterpolation(PlatformEntity entity) {
+        return PaperGizmos.getInterpolation(PaperEntity.toNative(entity));
     }
 }

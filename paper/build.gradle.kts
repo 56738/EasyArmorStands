@@ -20,7 +20,7 @@ dependencies {
     api(project(":"))
 
     api(libs.bstats)
-    api(libs.gizmo.bukkit)
+    api(libs.gizmo.paper)
 
     runtimeOnly(project(":easyarmorstands-bentobox"))
     runtimeOnly(project(":easyarmorstands-fancyholograms"))

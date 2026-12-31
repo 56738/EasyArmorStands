@@ -94,7 +94,7 @@ neoForgeModsToml {
         authors = "56738"
         description = "Armor stand and display entity editor"
         dependencies {
-            required("gizmo", "[${libs.versions.gizmo.modded.get()},)") {
+            required("gizmo", "[${libs.versions.gizmo.get()},)") {
                 ordering = DependencyOrdering.AFTER
             }
             required("neoforge", "[${libs.versions.neoforge.get()},)")
