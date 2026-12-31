@@ -20,6 +20,7 @@ fun module(name: String) {
 }
 
 module("api")
+module("generator")
 
 fun addon(name: String) {
     includeAt("easyarmorstands-$name", "addon/$name")

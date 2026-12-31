@@ -168,6 +168,11 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
 
     public static <S> void registerCommands(CommandRegistrar<S> registrar, CommandAdapter<S> adapter, Holder<EasyArmorStandsCommon> holder,
                                             BiConsumer<CommandBuilder<S>, SessionCommandHelper<S>> platformCommands) {
+        registrar.register(createCommands(registrar, adapter, holder, platformCommands).build());
+    }
+
+    public static <S> CommandBuilder<S> createCommands(CommandRegistrar<S> registrar, CommandAdapter<S> adapter, Holder<EasyArmorStandsCommon> holder,
+                                                       BiConsumer<CommandBuilder<S>, SessionCommandHelper<S>> platformCommands) {
         LiteralArgumentBuilder<S> root = adapter.literal("eas");
         CommandBuilder<S> builder = new CommandBuilder<>(root);
         SessionCommandHelper<S> helper = new SessionCommandHelper<>(adapter,
@@ -229,8 +234,7 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
             builder.register(new ExecuteCommand<>(adapter, helper, vanillaExecuteCommand));
         }
         platformCommands.accept(builder, helper);
-
-        registrar.register(builder.build());
+        return builder;
     }
 
     public abstract String getVersion();

@@ -140,8 +140,6 @@ public final class PaperConfigMigrator {
         if (!root.contains(from)) {
             return;
         }
-        List<String> comments = root.getComments(from);
-        List<String> inlineComments = root.getInlineComments(from);
         if (root.isConfigurationSection(from)) {
             ConfigurationSection source = root.getConfigurationSection(from);
             if (source != null) {
@@ -154,18 +152,10 @@ public final class PaperConfigMigrator {
             root.set(from, null);
             root.set(to, value);
         }
-        if (!comments.isEmpty()) {
-            root.setComments(to, comments);
-        }
-        if (!inlineComments.isEmpty()) {
-            root.setInlineComments(to, inlineComments);
-        }
     }
 
     private static void copySection(ConfigurationSection source, ConfigurationSection target) {
         for (String key : source.getKeys(false)) {
-            List<String> comments = source.getComments(key);
-            List<String> inlineComments = source.getInlineComments(key);
             if (source.isConfigurationSection(key)) {
                 ConfigurationSection childSource = source.getConfigurationSection(key);
                 if (childSource != null) {
@@ -173,12 +163,6 @@ public final class PaperConfigMigrator {
                 }
             } else {
                 target.set(key, source.get(key));
-            }
-            if (!comments.isEmpty()) {
-                target.setComments(key, comments);
-            }
-            if (!inlineComments.isEmpty()) {
-                target.setInlineComments(key, inlineComments);
             }
         }
     }

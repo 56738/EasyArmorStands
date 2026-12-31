@@ -20,6 +20,8 @@ import net.kyori.adventure.text.format.TextColor;
 
 import java.util.Optional;
 
+import static me.m56738.easyarmorstands.command.DescribedCommand.described;
+
 public class TextCommand<S> implements CommandDefinition<S> {
     private final CommandAdapter<S> adapter;
     private final SessionCommandHelper<S> helper;
@@ -36,25 +38,25 @@ public class TextCommand<S> implements CommandDefinition<S> {
                 .executes(this::show)
                 .then(adapter.literal("set")
                         .then(adapter.greedyStringArgument("value")
-                                .executes(this::set)))
+                                .executes(described("easyarmorstands.command.description.text.set", this::set))))
                 .then(adapter.literal("width")
                         .requires(adapter.permission(PropertyPermissions.DISPLAY_TEXT_LINE_WIDTH))
                         .then(adapter.integerArgument("value")
-                                .executes(this::setWidth)))
+                                .executes(described("easyarmorstands.command.description.text.width", this::setWidth))))
                 .then(adapter.literal("background")
                         .requires(adapter.permission(PropertyPermissions.DISPLAY_TEXT_BACKGROUND))
                         .then(adapter.literal("reset")
-                                .executes(this::resetBackground))
+                                .executes(described("easyarmorstands.command.description.text.background.reset", this::resetBackground)))
                         .then(adapter.literal("none")
-                                .executes(this::hideBackground))
+                                .executes(described("easyarmorstands.command.description.text.background.none", this::hideBackground)))
                         .then(adapter.literal("color")
                                 .then(adapter.namedColorArgument("name")
-                                        .executes(context -> setBackgroundColor(context, adapter.getNamedColor(context, "name"))))
+                                        .executes(described("easyarmorstands.command.description.text.background.color", context -> setBackgroundColor(context, adapter.getNamedColor(context, "name")))))
                                 .then(adapter.hexColorArgument("hex")
-                                        .executes(context -> setBackgroundColor(context, adapter.getHexColor(context, "hex")))))
+                                        .executes(described("easyarmorstands.command.description.text.background.color", context -> setBackgroundColor(context, adapter.getHexColor(context, "hex"))))))
                         .then(adapter.literal("alpha")
                                 .then(adapter.integerArgument("value", 0, 255)
-                                        .executes(this::setBackgroundAlpha))));
+                                        .executes(described("easyarmorstands.command.description.text.background.alpha", this::setBackgroundAlpha)))));
     }
 
     @Override

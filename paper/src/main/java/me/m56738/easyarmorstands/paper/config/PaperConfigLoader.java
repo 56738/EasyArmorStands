@@ -1,10 +1,14 @@
 package me.m56738.easyarmorstands.paper.config;
 
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import me.m56738.easyarmorstands.addon.paper.api.PaperAddonFactory;
 import me.m56738.easyarmorstands.config.ItemConfig;
 import me.m56738.easyarmorstands.config.schema.ConfigNode;
 import me.m56738.easyarmorstands.config.schema.ConfigSection;
 import me.m56738.easyarmorstands.config.schema.EasConfigSchema;
+import me.m56738.easyarmorstands.permission.Permissions;
 import me.m56738.easyarmorstands.registry.ItemTypeKeys;
 import net.kyori.adventure.key.InvalidKeyException;
 import net.kyori.adventure.key.Key;
@@ -12,20 +16,30 @@ import net.kyori.adventure.text.logger.slf4j.ComponentLogger;
 import org.bukkit.configuration.Configuration;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.InvalidConfigurationException;
+import org.bukkit.configuration.MemoryConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.jspecify.annotations.Nullable;
 
 import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.Reader;
+import java.io.UncheckedIOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Objects;
 import java.util.ServiceLoader;
 
 public class PaperConfigLoader {
+    public static final String INTEGRATIONS = "integration";
+
     private static final String FILE_NAME = "config.yml";
+    private static final String MESSAGES_PATH = "assets/easyarmorstands/lang/en_us.json";
 
     private final Path dataFolder;
     private final ClassLoader classLoader;
@@ -67,7 +81,7 @@ public class PaperConfigLoader {
         paperConfig.allowNonPersistent = yaml.getBoolean("allow-non-persistent", paperConfig.allowNonPersistent);
         readSection(yaml, EasConfigSchema.ROOT, paperConfig.common);
 
-        ConfigurationSection integrations = yaml.getConfigurationSection("integration");
+        ConfigurationSection integrations = yaml.getConfigurationSection(INTEGRATIONS);
         if (integrations != null) {
             paperConfig.integrations = integrations;
         }
@@ -151,34 +165,61 @@ public class PaperConfigLoader {
     private void addDefaults(YamlConfiguration yaml) {
         yaml.options().setHeader(List.of(
                 "EasyArmorStands configuration",
-                "https://github.com/56738/EasyArmorStands/wiki/Configuration"
+                "https://github.com/56738/EasyArmorStands/blob/main/docs/configuration.md"
         ));
 
+        Configuration defaults = createDefaults();
+        yaml.setDefaults(defaults);
+        pruneUnknownKeys(yaml, defaults);
+        yaml.options().copyDefaults(true);
+
+        for (String path : defaults.getKeys(true)) {
+            // Comments can only be set on existing values
+            if (!yaml.contains(path, true)) {
+                if (defaults.isConfigurationSection(path)) {
+                    yaml.createSection(path);
+                } else {
+                    yaml.set(path, defaults.get(path));
+                }
+            }
+            yaml.setComments(path, defaults.getComments(path));
+            yaml.setInlineComments(path, List.of());
+        }
+    }
+
+    /**
+     * Creates the default configuration. The comments are also used to generate the documentation.
+     */
+    public Configuration createDefaults() {
+        Configuration config = new MemoryConfiguration();
         PaperConfig defaults = new PaperConfig();
 
-        yaml.addDefault("allow-non-persistent", defaults.allowNonPersistent);
-        addSectionDefaults(yaml, "", EasConfigSchema.ROOT, defaults.common);
+        config.set("allow-non-persistent", defaults.allowNonPersistent);
+        config.setComments("allow-non-persistent", List.of("Allow selecting entities which aren't saved to disk."));
+
+        addSectionDefaults(config, "", EasConfigSchema.ROOT, defaults.common);
+        addDescriptions(config, "", EasConfigSchema.ROOT, loadMessages());
+        config.setComments("limits.display-entity", List.of("Limits for the scale of display entities."));
+        config.setComments("message.format", List.of("MiniMessage formats for the different types of messages."));
 
         List<PaperAddonFactory> factories = new ArrayList<>();
         for (PaperAddonFactory factory : ServiceLoader.load(PaperAddonFactory.class, classLoader)) {
             factories.add(factory);
         }
         factories.sort(Comparator.comparing(PaperAddonFactory::name));
+        ConfigurationSection integrations = config.createSection(INTEGRATIONS);
         for (PaperAddonFactory factory : factories) {
-            String prefix = "integration." + factory.name();
-            yaml.addDefault(prefix + ".enabled", true);
-            Configuration defaultsRoot = yaml.getDefaults();
-            if (defaultsRoot != null) {
-                ConfigurationSection section = defaultsRoot.getConfigurationSection(prefix);
-                if (section != null) {
-                    factory.configureDefaults(section);
-                }
-            }
+            ConfigurationSection integration = integrations.createSection(factory.name());
+            integration.set("enabled", true);
+            integration.setComments("enabled", List.of("Enable the integration if the plugin is installed."));
+            factory.configureDefaults(integration);
         }
 
-        yaml.addDefault("update-check.enabled", defaults.updateCheckEnabled);
-        pruneUnknownKeys(yaml, yaml.getDefaults());
-        yaml.options().copyDefaults(true);
+        config.set("update-check.enabled", defaults.updateCheckEnabled);
+        config.setComments("update-check.enabled", List.of(
+                "Periodically check for updates and notify players with the `" + Permissions.UPDATE_NOTIFY + "` permission.",
+                "Updates are not installed automatically."));
+        return config;
     }
 
     private static void pruneUnknownKeys(ConfigurationSection yaml, @Nullable ConfigurationSection defaults) {
@@ -197,26 +238,49 @@ public class PaperConfigLoader {
         }
     }
 
-    private <T> void addSectionDefaults(YamlConfiguration yaml, String prefix, ConfigSection<T> section, T value) {
+    private <T> void addSectionDefaults(ConfigurationSection config, String prefix, ConfigSection<T> section, T value) {
         for (ConfigNode<T> node : section.children()) {
             String path = prefix.isEmpty() ? node.key() : prefix + "." + node.key();
             switch (node) {
-                case ConfigNode.BooleanValue<T> opt -> yaml.addDefault(path, opt.getter().test(value));
-                case ConfigNode.IntValue<T> opt -> yaml.addDefault(path, opt.getter().applyAsInt(value));
-                case ConfigNode.DoubleValue<T> opt -> yaml.addDefault(path, opt.getter().applyAsDouble(value));
-                case ConfigNode.StringValue<T> opt -> yaml.addDefault(path, opt.getter().apply(value));
-                case ConfigNode.ItemKey<T> opt -> yaml.addDefault(path, opt.getter().apply(value).asMinimalString());
+                case ConfigNode.BooleanValue<T> opt -> config.set(path, opt.getter().test(value));
+                case ConfigNode.IntValue<T> opt -> config.set(path, opt.getter().applyAsInt(value));
+                case ConfigNode.DoubleValue<T> opt -> config.set(path, opt.getter().applyAsDouble(value));
+                case ConfigNode.StringValue<T> opt -> config.set(path, opt.getter().apply(value));
+                case ConfigNode.ItemKey<T> opt -> config.set(path, opt.getter().apply(value).asMinimalString());
                 case ConfigNode.OptionalKey<T> opt -> {
                     Key key = opt.getter().apply(value);
-                    yaml.addDefault(path, key != null ? key.asMinimalString() : "");
+                    config.set(path, key != null ? key.asMinimalString() : "");
                 }
-                case ConfigNode.Section<T, ?> opt -> addSubsectionDefaults(yaml, path, opt, value);
+                case ConfigNode.Section<T, ?> opt -> addSubsectionDefaults(config, path, opt, value);
             }
         }
     }
 
-    private <T, S> void addSubsectionDefaults(YamlConfiguration yaml, String path, ConfigNode.Section<T, S> opt, T value) {
-        addSectionDefaults(yaml, path, opt.section(), opt.getter().apply(value));
+    private static void addDescriptions(ConfigurationSection config, String prefix, ConfigSection<?> section, JsonObject messages) {
+        for (ConfigNode<?> node : section.children()) {
+            String path = prefix + node.key();
+            if (node instanceof ConfigNode.Section<?, ?> subsection) {
+                addDescriptions(config, path + ".", subsection.section(), messages);
+                continue;
+            }
+            JsonElement description = messages.get("easyarmorstands.configuration." + node.resolveTranslationKey(path) + ".tooltip");
+            if (description != null) {
+                config.setComments(path, List.of(description.getAsString()));
+            }
+        }
+    }
+
+    private JsonObject loadMessages() {
+        try (InputStream stream = Objects.requireNonNull(classLoader.getResourceAsStream(MESSAGES_PATH), MESSAGES_PATH);
+             Reader reader = new InputStreamReader(stream, StandardCharsets.UTF_8)) {
+            return JsonParser.parseReader(reader).getAsJsonObject();
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+    }
+
+    private <T, S> void addSubsectionDefaults(ConfigurationSection config, String path, ConfigNode.Section<T, S> opt, T value) {
+        addSectionDefaults(config, path, opt.section(), opt.getter().apply(value));
     }
 
     private void save(YamlConfiguration yaml, File file) {

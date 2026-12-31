@@ -14,6 +14,8 @@ import me.m56738.easyarmorstands.session.SessionSnapper;
 import net.kyori.adventure.text.Component;
 import org.jspecify.annotations.Nullable;
 
+import static me.m56738.easyarmorstands.command.DescribedCommand.described;
+
 public class SnapCommand<S> implements CommandDefinition<S> {
     private final CommandAdapter<S> adapter;
     private final SessionCommandHelper<S> helper;
@@ -28,18 +30,13 @@ public class SnapCommand<S> implements CommandDefinition<S> {
         return adapter.literal("snap")
                 .requires(adapter.permission(Permissions.SNAP))
                 .then(adapter.literal("angle")
-                        .executes(context -> setAngleIncrement(context, null))
+                        .executes(described("easyarmorstands.command.description.snap.angle", context -> setAngleIncrement(context, null)))
                         .then(adapter.doubleArgument("value", 0, 90)
                                 .executes(context -> setAngleIncrement(context, adapter.getDouble(context, "value")))))
                 .then(adapter.literal("move")
-                        .executes(context -> setPositionIncrement(context, null))
+                        .executes(described("easyarmorstands.command.description.snap.move", context -> setPositionIncrement(context, null)))
                         .then(adapter.doubleArgument("value", 0, 10)
                                 .executes(context -> setPositionIncrement(context, adapter.getDouble(context, "value")))));
-    }
-
-    @Override
-    public Component description() {
-        return Component.translatable("easyarmorstands.command.description.snap.move");
     }
 
     private int setAngleIncrement(CommandContext<S> context, @Nullable Double value) throws CommandSyntaxException {

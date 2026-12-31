@@ -16,6 +16,11 @@ public class FancyHologramsAddonFactory implements PaperAddonFactory {
     }
 
     @Override
+    public Class<?> permissions() {
+        return FancyHologramsPermissions.class;
+    }
+
+    @Override
     public Addon create(PaperAddonContext context) {
         return new FancyHologramsAddon(context);
     }

@@ -17,9 +17,10 @@ import me.m56738.easyarmorstands.platform.block.PlatformBlock;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
 import me.m56738.easyarmorstands.platform.command.CommandSource;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
-import net.kyori.adventure.text.Component;
 
 import java.util.Optional;
+
+import static me.m56738.easyarmorstands.command.DescribedCommand.described;
 
 public class BrightnessCommand<S> implements CommandDefinition<S> {
     private final CommandAdapter<S> adapter;
@@ -36,19 +37,14 @@ public class BrightnessCommand<S> implements CommandDefinition<S> {
                 .requires(adapter.permission(PropertyPermissions.DISPLAY_BRIGHTNESS))
                 .then(adapter.literal("block")
                         .then(adapter.integerArgument("value", 0, 15)
-                                .executes(this::setBlockLight)))
+                                .executes(described("easyarmorstands.command.description.brightness.block", this::setBlockLight))))
                 .then(adapter.literal("sky")
                         .then(adapter.integerArgument("value", 0, 15)
-                                .executes(this::setSkyLight)))
+                                .executes(described("easyarmorstands.command.description.brightness.sky", this::setSkyLight))))
                 .then(adapter.literal("here")
-                        .executes(this::setHere))
+                        .executes(described("easyarmorstands.command.description.brightness.here", this::setHere)))
                 .then(adapter.literal("reset")
-                        .executes(this::reset));
-    }
-
-    @Override
-    public Component description() {
-        return Component.translatable("easyarmorstands.command.description.brightness.here");
+                        .executes(described("easyarmorstands.command.description.brightness.reset", this::reset)));
     }
 
     private int setBlockLight(CommandContext<S> context) throws CommandSyntaxException {

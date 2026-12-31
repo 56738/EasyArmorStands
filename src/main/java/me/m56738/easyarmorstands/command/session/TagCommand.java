@@ -31,6 +31,8 @@ import java.util.TreeSet;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Predicate;
 
+import static me.m56738.easyarmorstands.command.DescribedCommand.described;
+
 public class TagCommand<S> implements CommandDefinition<S> {
     private final CommandAdapter<S> adapter;
     private final SessionCommandHelper<S> helper;
@@ -52,25 +54,20 @@ public class TagCommand<S> implements CommandDefinition<S> {
                 .then(adapter.literal("add")
                         .requires(adapter.permission(PropertyPermissions.TAGS))
                         .then(adapter.wordArgument("value")
-                                .executes(this::add)))
+                                .executes(described("easyarmorstands.command.description.tag.add", this::add))))
                 .then(adapter.literal("remove")
                         .requires(adapter.permission(PropertyPermissions.TAGS))
                         .then(adapter.wordArgument("value")
                                 .suggests(adapter.suggestions(this::suggestSelectionTags))
-                                .executes(this::remove)))
+                                .executes(described("easyarmorstands.command.description.tag.remove", this::remove))))
                 .then(adapter.literal("list")
                         .requires(adapter.permission(PropertyPermissions.TAGS))
-                        .executes(this::list))
+                        .executes(described("easyarmorstands.command.description.tag.list", this::list)))
                 .then(adapter.literal("select")
                         .requires(adapter.permission(Permissions.SELECT_TAG))
                         .then(adapter.wordArgument("value")
                                 .suggests(adapter.suggestions(this::suggestDiscoverableTags))
-                                .executes(this::select)));
-    }
-
-    @Override
-    public Component description() {
-        return Component.translatable("easyarmorstands.command.description.tag.list");
+                                .executes(described("easyarmorstands.command.description.tag.select", this::select))));
     }
 
     private int add(CommandContext<S> context) throws CommandSyntaxException {

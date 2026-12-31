@@ -141,9 +141,11 @@ This list contains some important commands for features which cannot be accessed
 * `/eas snap move`: Toggle position snapping (or specify an increment)
 * `/eas reset`: Reset the selected property
 
+See the [full list of commands](https://github.com/56738/EasyArmorStands/blob/main/docs/commands.md).
+
 # Permissions
 
-On Paper, grant one of these permission packs depending on whether your server is in survival or creative mode.
+Grant one of these permission packs depending on whether your server is in survival or creative mode.
 
 | Permission                 | Description                                                  |
 |----------------------------|--------------------------------------------------------------|
@@ -153,10 +155,10 @@ On Paper, grant one of these permission packs depending on whether your server i
 For example, to allow players to use EasyArmorStands on a creative server, simply give them
 the `easyarmorstands.creative` permission.
 
-On Fabric and NeoForge, operators (permission level 2) have all permissions by default.
-Use a permissions mod to grant individual permissions to other players. The permission packs are not available.
+Operators have all permissions by default. On Fabric and NeoForge, this requires permission level 2, and a permissions mod
+is needed to grant permissions to other players.
 
-The full list of permissions is located [in the wiki](https://github.com/56738/EasyArmorStands/wiki/Permissions).
+See the [full list of permissions](https://github.com/56738/EasyArmorStands/blob/main/docs/permissions.md).
 
 ## PlotSquared integration
 
@@ -239,7 +241,7 @@ On NeoForge, the configuration can also be edited in-game using the mod list.
 On Fabric, this requires [Mod Menu](https://modrinth.com/mod/modmenu) and
 [Cloth Config](https://modrinth.com/mod/cloth-config).
 
-The most important options are documented [in the wiki](https://github.com/56738/EasyArmorStands/wiki/Configuration).
+See the [list of all options](https://github.com/56738/EasyArmorStands/blob/main/docs/configuration.md).
 
 Use `/eas reload` to reload the configuration file.
 

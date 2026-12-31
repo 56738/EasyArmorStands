@@ -4,6 +4,7 @@ import me.m56738.easyarmorstands.addon.api.Addon;
 import me.m56738.easyarmorstands.addon.paper.api.PaperAddonFactory;
 import me.m56738.easyarmorstands.paper.EasyArmorStandsPaperImpl;
 import me.m56738.easyarmorstands.paper.permission.PaperPermissionRegistrar;
+import me.m56738.easyarmorstands.permission.Permissions;
 import net.kyori.adventure.text.logger.slf4j.ComponentLogger;
 import org.bukkit.plugin.Plugin;
 
@@ -33,7 +34,7 @@ public class AddonManager {
 
     private void load(PaperAddonFactory factory) {
         String name = factory.name();
-        PaperAddonContextImpl context = new PaperAddonContextImpl(plugin, eas, permissionRegistrar, name);
+        PaperAddonContextImpl context = new PaperAddonContextImpl(plugin, eas, name);
         try {
             if (!context.config().getBoolean("enabled")) {
                 return;
@@ -56,6 +57,10 @@ public class AddonManager {
         } catch (Throwable e) {
             logger.error("Failed to initialize addon: {}", name, e);
             return;
+        }
+        Class<?> permissions = factory.permissions();
+        if (permissions != null) {
+            Permissions.registerFields(permissions, permissionRegistrar);
         }
         addons.add(new LoadedAddon(name, addon));
     }

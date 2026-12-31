@@ -16,6 +16,11 @@ public class BentoBoxAddonFactory implements PaperAddonFactory {
     }
 
     @Override
+    public Class<?> permissions() {
+        return BentoBoxPermissions.class;
+    }
+
+    @Override
     public Addon create(PaperAddonContext context) {
         return new BentoBoxAddon(context);
     }

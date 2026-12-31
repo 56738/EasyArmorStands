@@ -16,6 +16,11 @@ public class GriefDefenderAddonFactory implements PaperAddonFactory {
     }
 
     @Override
+    public Class<?> permissions() {
+        return GriefDefenderPermissions.class;
+    }
+
+    @Override
     public Addon create(PaperAddonContext context) {
         return new GriefDefenderAddon(context);
     }

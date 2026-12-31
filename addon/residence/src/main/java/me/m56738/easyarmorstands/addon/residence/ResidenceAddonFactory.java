@@ -16,6 +16,11 @@ public class ResidenceAddonFactory implements PaperAddonFactory {
     }
 
     @Override
+    public Class<?> permissions() {
+        return ResidencePermissions.class;
+    }
+
+    @Override
     public Addon create(PaperAddonContext context) {
         return new ResidenceAddon(context);
     }

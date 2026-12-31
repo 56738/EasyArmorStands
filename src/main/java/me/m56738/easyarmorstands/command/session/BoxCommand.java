@@ -18,6 +18,8 @@ import me.m56738.easyarmorstands.platform.command.CommandAdapter;
 import me.m56738.easyarmorstands.platform.command.CommandSource;
 import net.kyori.adventure.text.Component;
 
+import static me.m56738.easyarmorstands.command.DescribedCommand.described;
+
 public class BoxCommand<S> implements CommandDefinition<S> {
     private final CommandAdapter<S> adapter;
     private final SessionCommandHelper<S> helper;
@@ -35,14 +37,14 @@ public class BoxCommand<S> implements CommandDefinition<S> {
                 .then(adapter.literal("width")
                         .requires(adapter.permission(PropertyPermissions.DISPLAY_SIZE))
                         .then(adapter.floatArgument("width")
-                                .executes(this::setWidth)))
+                                .executes(described("easyarmorstands.command.description.box.width", this::setWidth))))
                 .then(adapter.literal("height")
                         .requires(adapter.permission(PropertyPermissions.DISPLAY_SIZE))
                         .then(adapter.floatArgument("height")
-                                .executes(this::setHeight)))
+                                .executes(described("easyarmorstands.command.description.box.height", this::setHeight))))
                 .then(adapter.literal("remove")
                         .requires(adapter.permission(PropertyPermissions.DISPLAY_SIZE))
-                        .executes(this::remove));
+                        .executes(described("easyarmorstands.command.description.box.remove", this::remove)));
     }
 
     @Override

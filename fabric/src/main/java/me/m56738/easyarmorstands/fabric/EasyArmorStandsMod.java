@@ -7,6 +7,7 @@ import me.m56738.easyarmorstands.fabric.config.FabricConfigManager;
 import me.m56738.easyarmorstands.message.TranslationManager;
 import me.m56738.easyarmorstands.modded.EasyArmorStandsModdedImpl;
 import me.m56738.easyarmorstands.modded.protocol.EditorHudPayload;
+import me.m56738.easyarmorstands.permission.Permissions;
 import me.m56738.easyarmorstands.platform.fabric.FabricPlatform;
 import me.m56738.easyarmorstands.platform.modded.command.ModdedCommandAdapter;
 import me.m56738.easyarmorstands.platform.modded.command.ModdedCommandRegistrar;
@@ -37,6 +38,7 @@ public class EasyArmorStandsMod implements ModInitializer {
 
         ServerLifecycleEvents.SERVER_STARTING.register(server -> {
             platform.initialize(server);
+            Permissions.registerAll(platform, (name, _, children) -> platform.getPermissionManager().register(name, children));
 
             TranslationManager translationManager = new TranslationManager();
             translationManager.load(null, EasyArmorStandsModdedImpl.LOGGER);

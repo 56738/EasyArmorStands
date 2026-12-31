@@ -17,6 +17,11 @@ public class WorldGuardAddonFactory implements PaperAddonFactory {
     }
 
     @Override
+    public Class<?> permissions() {
+        return WorldGuardPermissions.class;
+    }
+
+    @Override
     public Addon create(PaperAddonContext context) {
         return new WorldGuardAddon(context);
     }

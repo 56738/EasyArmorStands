@@ -16,6 +16,11 @@ public class HuskClaimsAddonFactory implements PaperAddonFactory {
     }
 
     @Override
+    public Class<?> permissions() {
+        return HuskClaimsPermissions.class;
+    }
+
+    @Override
     public Addon create(PaperAddonContext context) {
         return new HuskClaimsAddon(context);
     }

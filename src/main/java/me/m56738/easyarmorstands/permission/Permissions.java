@@ -12,9 +12,9 @@ import org.intellij.lang.annotations.MagicConstant;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
-import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Locale;
-import java.util.Map;
+import java.util.Set;
 
 public class Permissions {
     @Description("Allow aligning entities to the block grid")
@@ -104,23 +104,31 @@ public class Permissions {
     }
 
     public static void registerAll(Platform platform, PermissionRegistrar registrar) {
-        registerFields(Permissions.class, registrar);
-        registerFields(PropertyPermissions.class, registrar);
+        registerStatic(registrar);
+        PermissionPacks.register(registrar);
 
         for (PlatformEntityType entityType : platform.getEntityTypes()) {
             register(entityType, SPAWN, "spawning", registrar);
             register(entityType, DESTROY, "destroying", registrar);
             register(entityType, EDIT, "editing", registrar);
         }
+    }
+
+    /**
+     * Registers all permissions which don't depend on the entity types of the platform, except for the packs.
+     */
+    public static void registerStatic(PermissionRegistrar registrar) {
+        registerFields(Permissions.class, registrar);
+        registerFields(PropertyPermissions.class, registrar);
 
         for (EquipmentSlot slot : EquipmentSlot.values()) {
-            registrar.registerPermission(PropertyPermissions.equipment(slot), "Allow editing the " + describe(slot) + " equipment of entities", Map.of());
+            registrar.registerPermission(PropertyPermissions.equipment(slot), "Allow editing the " + describe(slot) + " equipment of entities", Set.of());
         }
         for (ArmorStandPart part : ArmorStandPart.values()) {
-            registrar.registerPermission(PropertyPermissions.armorStandPose(part), "Allow editing the " + describe(part) + " pose of armor stands", Map.of());
+            registrar.registerPermission(PropertyPermissions.armorStandPose(part), "Allow editing the " + describe(part) + " pose of armor stands", Set.of());
         }
         for (SkinPart part : SkinPart.values()) {
-            registrar.registerPermission(PropertyPermissions.mannequinPartVisible(part), "Allow editing the " + describe(part) + " visibility of mannequins", Map.of());
+            registrar.registerPermission(PropertyPermissions.mannequinPartVisible(part), "Allow editing the " + describe(part) + " visibility of mannequins", Set.of());
         }
     }
 
@@ -140,12 +148,10 @@ public class Permissions {
             String verb,
             PermissionRegistrar registrar) {
         String name = entityType(owner, type);
-        Map<String, Boolean> children = new HashMap<>(1);
-        children.put(owner, true);
         registrar.registerPermission(
                 name,
                 "Allow " + verb + " entities of type " + type,
-                children);
+                Set.of(owner));
     }
 
     public static void registerFields(Class<?> type, PermissionRegistrar registrar) {
@@ -168,10 +174,10 @@ public class Permissions {
         String description = descriptionAnnotation != null ? descriptionAnnotation.value() : null;
 
         Children childrenAnnotation = field.getDeclaredAnnotation(Children.class);
-        Map<String, Boolean> children = new HashMap<>();
+        Set<String> children = new HashSet<>();
         if (childrenAnnotation != null) {
             for (Child child : childrenAnnotation.value()) {
-                children.put(child.value(), true);
+                children.add(child.value());
             }
         }
 

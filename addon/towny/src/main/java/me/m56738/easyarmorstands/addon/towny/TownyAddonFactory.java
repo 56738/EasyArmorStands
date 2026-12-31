@@ -16,6 +16,11 @@ public class TownyAddonFactory implements PaperAddonFactory {
     }
 
     @Override
+    public Class<?> permissions() {
+        return TownyPermissions.class;
+    }
+
+    @Override
     public Addon create(PaperAddonContext context) {
         return new TownyAddon(context);
     }

@@ -13,7 +13,7 @@
 * `/eas convert` requires permission to destroy the armor stand.
 * Undoing a spawn also undoes the properties which were automatically applied from the clipboard.
 * `/eas undo` and `/eas redo` show why a change couldn't be undone or redone.
-* Reworked configuration to use platform-native formats (Paper YAML with preserved comments, NeoForge `ModConfigSpec` TOML with built-in config screen, Fabric JSON with optional Cloth Config screen).
+* Reworked configuration to use platform-native formats (YAML on Paper, TOML on NeoForge, JSON on Fabric).
     * Moved settings from the `editor` section to the root.
     * Removed `custom-model-data` in favor of `item-model`.
     * Removed `editor.allow-entities`, `editor.button`, `editor.scale`, `limits.entity` (living entity scale limits now use the `scale` attribute range), and input hint format/key customization (`input-hints` is now a boolean).

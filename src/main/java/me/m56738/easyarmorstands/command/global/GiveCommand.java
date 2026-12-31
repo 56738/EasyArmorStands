@@ -21,6 +21,8 @@ import net.kyori.adventure.text.Component;
 
 import java.util.HashMap;
 
+import static me.m56738.easyarmorstands.command.DescribedCommand.described;
+
 public class GiveCommand<S> implements CommandDefinition<S> {
     private final CommandAdapter<S> adapter;
     private final Reference<SessionManagerImpl> sessionManager;
@@ -39,7 +41,7 @@ public class GiveCommand<S> implements CommandDefinition<S> {
                 .executes(this::legacyGiveSelf)
                 .then(adapter.playersArgument("player")
                         .requires(adapter.permission(Permissions.GIVE_OTHER))
-                        .executes(this::giveOther));
+                        .executes(described("easyarmorstands.command.description.give.other", this::giveOther)));
     }
 
     @Override

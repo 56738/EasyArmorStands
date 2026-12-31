@@ -8,7 +8,6 @@ import me.m56738.easyarmorstands.modded.EasyArmorStandsModdedImpl;
 import me.m56738.easyarmorstands.modded.protocol.EditorHudPayload;
 import me.m56738.easyarmorstands.neoforge.api.EasyArmorStandsNeoForgeHolder;
 import me.m56738.easyarmorstands.neoforge.config.NeoForgeConfig;
-import me.m56738.easyarmorstands.neoforge.permission.NeoForgePermissionRegistrar;
 import me.m56738.easyarmorstands.permission.Permissions;
 import me.m56738.easyarmorstands.platform.modded.command.ModdedCommandAdapter;
 import me.m56738.easyarmorstands.platform.modded.command.ModdedCommandRegistrar;
@@ -94,7 +93,7 @@ public class EasyArmorStandsMod {
     }
 
     private void onPermissionGatherNodes(PermissionGatherEvent.Nodes nodes) {
-        Permissions.registerAll(platform, new NeoForgePermissionRegistrar(platform.getPermissionManager()));
+        Permissions.registerAll(platform, (name, _, children) -> platform.getPermissionManager().register(name, children));
         nodes.addNodes(platform.getPermissionManager().getAllNodes());
     }
 

@@ -13,7 +13,6 @@ dependencies {
     minecraft(libs.minecraft)
 
     include(libs.adventure.platform.fabric)
-    include(libs.fabric.permissions.api)
     include(libs.gizmo.fabric)
     include(project(":"))
     include(project(":easyarmorstands-addon-api"))

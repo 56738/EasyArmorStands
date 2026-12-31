@@ -25,7 +25,6 @@ public class FancyHologramsAddon implements Addon {
     public FancyHologramsAddon(PaperAddonContext context) {
         this.plugin = context.plugin();
         this.eas = context.eas();
-        context.registerPermissions(FancyHologramsPermissions.class);
     }
 
     @Override

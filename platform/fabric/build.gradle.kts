@@ -9,7 +9,6 @@ dependencies {
     api(project(":easyarmorstands-platform-modded"))
     api(libs.fabric.api)
     api(libs.fabric.loader)
-    api(libs.fabric.permissions.api)
     api(libs.adventure.platform.fabric)
     minecraft(libs.minecraft)
 }
@@ -24,7 +23,6 @@ fabricModJson {
     mixin("easyarmorstands-platform-fabric.mixins.json")
     depends("adventure-platform-fabric", "*")
     depends("fabric-api", "*")
-    depends("fabric-permissions-api-v0", "*")
     depends("fabricloader", ">=" + libs.versions.fabric.loader.get())
     depends("java", ">=" + java.toolchain.languageVersion.get().asInt())
     depends("minecraft", "~" + libs.versions.minecraft.get())

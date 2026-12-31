@@ -7,6 +7,7 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 
 public class PaperPermissionRegistrar implements PermissionRegistrar {
     private final Server server;
@@ -17,8 +18,12 @@ public class PaperPermissionRegistrar implements PermissionRegistrar {
     }
 
     @Override
-    public void registerPermission(String name, @Nullable String description, Map<String, Boolean> children) {
-        Permission permission = new Permission(name, description, children);
+    public void registerPermission(String name, @Nullable String description, Set<String> children) {
+        Map<String, Boolean> childValues = new HashMap<>();
+        for (String child : children) {
+            childValues.put(child, true);
+        }
+        Permission permission = new Permission(name, description, childValues);
         try {
             server.getPluginManager().addPermission(permission);
         } catch (IllegalArgumentException e) {

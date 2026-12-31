@@ -17,6 +17,8 @@ import net.kyori.adventure.text.Component;
 
 import java.util.Optional;
 
+import static me.m56738.easyarmorstands.command.DescribedCommand.described;
+
 public class DescriptionCommand<S> implements CommandDefinition<S> {
     private final CommandAdapter<S> adapter;
     private final SessionCommandHelper<S> helper;
@@ -33,9 +35,9 @@ public class DescriptionCommand<S> implements CommandDefinition<S> {
                 .executes(this::show)
                 .then(adapter.literal("set")
                         .then(adapter.greedyStringArgument("value")
-                                .executes(this::set)))
+                                .executes(described("easyarmorstands.command.description.description.set", this::set))))
                 .then(adapter.literal("clear")
-                        .executes(this::clear));
+                        .executes(described("easyarmorstands.command.description.description.clear", this::clear)));
     }
 
     @Override

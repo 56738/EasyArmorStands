@@ -16,6 +16,11 @@ public class PlotSquaredAddonFactory implements PaperAddonFactory {
     }
 
     @Override
+    public Class<?> permissions() {
+        return PlotSquaredPermissions.class;
+    }
+
+    @Override
     public Addon create(PaperAddonContext context) {
         return new PlotSquaredAddon(context);
     }

@@ -17,6 +17,11 @@ public class TrainCartsAddonFactory implements PaperAddonFactory {
     }
 
     @Override
+    public Class<?> permissions() {
+        return TrainCartsPermissions.class;
+    }
+
+    @Override
     public Addon create(PaperAddonContext context) {
         return new TrainCartsAddon(context);
     }

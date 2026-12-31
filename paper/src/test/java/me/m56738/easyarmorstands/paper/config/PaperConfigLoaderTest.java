@@ -49,14 +49,13 @@ class PaperConfigLoaderTest {
     }
 
     @Test
-    void parsesLegacyInfinityAndPreservesUserComments() throws Exception {
+    void parsesLegacyInfinity() throws Exception {
         String legacyYaml = """
                 # Custom user header
                 _version:
                   config: 5
                   game: 1.21.3
                 editor:
-                  # User comment on allow-players
                   allow-players: true
                   input-hints:
                     enabled: false
@@ -81,7 +80,6 @@ class PaperConfigLoaderTest {
         assertEquals(16.0, config.common.limits.displayEntity.max);
 
         String saved = Files.readString(tempDir.resolve("config.yml"), StandardCharsets.UTF_8);
-        assertTrue(saved.contains("User comment on allow-players"));
         assertTrue(saved.contains("centered-pivot: true"));
 
         YamlConfiguration savedYaml = YamlConfiguration.loadConfiguration(tempDir.resolve("config.yml").toFile());
@@ -98,6 +96,37 @@ class PaperConfigLoaderTest {
         assertTrue(reloaded.common.allowPlayers);
         assertFalse(reloaded.common.inputHints);
         assertEquals(Key.key("stick"), reloaded.common.tool.type);
+    }
+
+    @Test
+    void replacesCommentsWithDescriptions() throws Exception {
+        Path file = tempDir.resolve("config.yml");
+        Files.writeString(file, """
+                # Old header
+
+                # Old comment
+                allow-non-persistent: true # Old inline comment
+                # Old section comment
+                selection:
+                  # Old nested comment
+                  range: 12.0
+                """, StandardCharsets.UTF_8);
+
+        createLoader().load();
+
+        String saved = Files.readString(file, StandardCharsets.UTF_8);
+        assertFalse(saved.contains("Old"));
+        YamlConfiguration yaml = YamlConfiguration.loadConfiguration(file.toFile());
+        assertTrue(yaml.getBoolean("allow-non-persistent"));
+        assertEquals(12.0, yaml.getDouble("selection.range"));
+        for (String path : yaml.getKeys(true)) {
+            if (!yaml.isConfigurationSection(path) && !path.startsWith("message.format.")) {
+                assertFalse(yaml.getComments(path).isEmpty(), path);
+            }
+        }
+
+        createLoader().load();
+        assertEquals(saved, Files.readString(file, StandardCharsets.UTF_8));
     }
 
     @Test
