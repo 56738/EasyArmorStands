@@ -21,7 +21,7 @@ public class PaperSessionToolProvider implements SessionToolProvider {
 
     @Override
     public ItemStack createTool(Locale locale) {
-        org.bukkit.inventory.ItemStack item = PaperItemStack.toNative(eas.getConfiguration().editor.tool.render(locale));
+        org.bukkit.inventory.ItemStack item = PaperItemStack.toNative(eas.getConfiguration().tool.createToolItemStack(eas.platform()));
         item.editPersistentDataContainer(pdc ->
                 pdc.set(TOOL_KEY, PersistentDataType.BYTE, (byte) 1));
         return PaperItemStack.fromNative(item);

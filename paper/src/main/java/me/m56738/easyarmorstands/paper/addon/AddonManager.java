@@ -35,7 +35,7 @@ public class AddonManager {
         String name = factory.name();
         PaperAddonContextImpl context = new PaperAddonContextImpl(plugin, eas, permissionRegistrar, name);
         try {
-            if (!context.config().node("enabled").getBoolean()) {
+            if (!context.config().getBoolean("enabled")) {
                 return;
             }
         } catch (Throwable e) {

@@ -42,7 +42,7 @@ public class EntitySelectionHandler<S> {
         Session session = helper.session(source);
         ElementAccessChecker accessChecker = adapter.require(this.accessChecker);
         EntityElementResolver entityElementResolver = adapter.require(this.entityElementResolver);
-        int limit = adapter.require(config).editor.selection.multiple.limit;
+        int limit = adapter.require(config).selection.multiple.limit;
         List<Element> elements = new ArrayList<>();
         Component error = null;
         for (PlatformEntity entity : entities) {

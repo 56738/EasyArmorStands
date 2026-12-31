@@ -14,12 +14,10 @@ dependencies {
 
     include(libs.adventure.platform.fabric)
     include(libs.fabric.permissions.api)
-    include(libs.geantyref)
     include(libs.gizmo.fabric)
     include(project(":"))
     include(project(":easyarmorstands-addon-api"))
     include(project(":easyarmorstands-api"))
-    include(project(":easyarmorstands-dependencies", configuration = "shadow"))
     include(project(":easyarmorstands-fabric-api"))
     include(project(":easyarmorstands-modded"))
     include(project(":easyarmorstands-modded-api"))
@@ -28,6 +26,11 @@ dependencies {
     include(project(":easyarmorstands-platform-fabric"))
     include(project(":easyarmorstands-platform-modded"))
     include(project(":easyarmorstands-platform-modded-api"))
+    include(project(":easyarmorstands-cloth-config"))
+
+    testImplementation(platform(libs.junit.bom))
+    testImplementation(libs.junit.jupiter)
+    testRuntimeOnly(libs.junit.platform.launcher)
 }
 
 loom {
@@ -54,6 +57,10 @@ loom {
 }
 
 tasks {
+    test {
+        useJUnitPlatform()
+    }
+
     processResources {
         from("../src/main/resources/assets/easyarmorstands/icon.png")
     }

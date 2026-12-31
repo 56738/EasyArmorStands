@@ -36,7 +36,7 @@ public class ArmorStandElement extends SimpleEntityElement<PlatformArmorStand> {
 
     @Override
     public ElementSelector createSelector(Session session) {
-        if (eas.getConfiguration().editor.flattenArmorStands) {
+        if (eas.getConfiguration().flattenArmorStands) {
             return new ArmorStandSelector(new ArmorStandButtons(eas, session, this), createButton(session));
         }
         return super.createSelector(session);

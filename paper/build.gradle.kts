@@ -34,9 +34,19 @@ dependencies {
     runtimeOnly(project(":easyarmorstands-towny"))
     runtimeOnly(project(":easyarmorstands-traincarts"))
     runtimeOnly(project(":easyarmorstands-worldguard"))
+
+    testImplementation(libs.paper.api)
+    testImplementation(platform(libs.junit.bom))
+    testImplementation(libs.junit.jupiter)
+    testImplementation(libs.mockito.core)
+    testRuntimeOnly(libs.junit.platform.launcher)
 }
 
 tasks {
+    test {
+        useJUnitPlatform()
+        jvmArgs("-XX:+EnableDynamicAgentLoading")
+    }
     runServer {
         minecraftVersion(libs.versions.minecraft.get())
     }
@@ -47,7 +57,6 @@ tasks {
 
     shadowJar {
         val prefix = "me.m56738.easyarmorstands.lib"
-        relocate("io.leangen.geantyref", "$prefix.geantyref")
         relocate("me.m56738.gizmo", "$prefix.gizmo")
         relocate("org.bstats", "$prefix.bstats")
         exclude("pack.mcmeta")

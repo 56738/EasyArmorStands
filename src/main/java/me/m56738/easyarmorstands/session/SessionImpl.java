@@ -17,8 +17,6 @@ import me.m56738.easyarmorstands.api.editor.layer.Layer;
 import me.m56738.easyarmorstands.api.editor.layer.LayerFactory;
 import me.m56738.easyarmorstands.api.element.Element;
 import me.m56738.easyarmorstands.api.element.ElementSelector;
-import me.m56738.easyarmorstands.config.EasConfig;
-import me.m56738.easyarmorstands.config.InputHintsConfig;
 import me.m56738.easyarmorstands.editor.layer.ButtonElementSelector;
 import me.m56738.easyarmorstands.multi.layer.MultiElementLayer;
 import me.m56738.easyarmorstands.platform.PlatformTypes;
@@ -35,8 +33,6 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.TextComponent;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.Style;
-import net.kyori.adventure.text.minimessage.tag.Tag;
-import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import net.kyori.adventure.title.Title;
 import net.kyori.adventure.title.TitlePart;
 import org.jetbrains.annotations.UnmodifiableView;
@@ -114,17 +110,16 @@ public final class SessionImpl implements Session {
         return null;
     }
 
+    private static final double SCALE_MIN_DISTANCE = 5.0;
+    private static final double SCALE_MAX_DISTANCE = 64.0;
+    private static final double BUTTON_RANGE = 64.0;
+    private static final double LOOK_THRESHOLD = 0.1;
+
     @Override
     public double getScale(Vector3dc position) {
-        EasConfig config = eas.getConfiguration();
         Vector3dc eyePosition = player.eyeLocation().position();
-        double minDistance = config.editor.scale.minDistance;
-        double maxDistance = config.editor.scale.maxDistance;
-        if (maxDistance <= minDistance) {
-            return 1;
-        }
-        double distance = Math.clamp(minDistance, maxDistance, eyePosition.distance(position));
-        return distance / minDistance;
+        double distance = Math.clamp(SCALE_MIN_DISTANCE, SCALE_MAX_DISTANCE, eyePosition.distance(position));
+        return distance / SCALE_MIN_DISTANCE;
     }
 
     @Override
@@ -375,8 +370,7 @@ public final class SessionImpl implements Session {
     }
 
     private Component createActionBar(Component value, Set<Input> availableInputs) {
-        InputHintsConfig config = eas.getConfiguration().editor.inputHints;
-        if (!config.enabled) {
+        if (!eas.getConfiguration().inputHints) {
             return value;
         }
 
@@ -392,34 +386,36 @@ public final class SessionImpl implements Session {
             ClickContext.Type clickType = input.getClickType();
             if (seen.add(clickType)) {
                 availableInputs.add(input);
-                builder.append(createInput(config, getKey(config, clickType), input.getName(), input.getStyle()));
+                builder.append(createInput(getKey(clickType), input.getName(), input.getStyle()));
             }
         }
 
         if (inputCategory == InputCategory.PRIMARY && hasSecondaryInputs) {
-            builder.append(createInput(config, config.sneakKey, Component.translatable("easyarmorstands.input.more"), Style.style(NamedTextColor.GRAY)));
+            builder.append(createInput(Component.translatable("key.sneak"), Component.translatable("easyarmorstands.input.more"), Style.style(NamedTextColor.GRAY)));
         }
 
         return builder.build();
     }
 
-    private Component createInput(InputHintsConfig config, Component key, Component input, Style style) {
-        TagResolver resolver = TagResolver.builder()
-                .tag("key", Tag.selfClosingInserting(key))
-                .tag("input", Tag.selfClosingInserting(input))
-                .build();
-        return EasyArmorStandsCommon.miniMessage().deserialize(config.format, resolver).applyFallbackStyle(style);
+    private Component createInput(Component key, Component input, Style style) {
+        return Component.text()
+                .append(Component.text("  ["))
+                .append(key)
+                .append(Component.text("] "))
+                .append(input)
+                .build()
+                .applyFallbackStyle(style);
     }
 
-    private Component getKey(InputHintsConfig config, ClickContext.Type type) {
+    private Component getKey(ClickContext.Type type) {
         if (type == ClickContext.Type.LEFT_CLICK) {
-            return config.leftClickKey;
+            return Component.keybind("key.attack");
         } else if (type == ClickContext.Type.RIGHT_CLICK) {
-            return config.rightClickKey;
+            return Component.keybind("key.use");
         } else if (type == ClickContext.Type.SWAP_HANDS) {
-            return config.swapHandsKey;
+            return Component.keybind("key.swapOffhand");
         } else if (type == ClickContext.Type.DROP) {
-            return config.dropKey;
+            return Component.keybind("key.drop");
         }
         return Component.empty();
     }
@@ -433,11 +429,11 @@ public final class SessionImpl implements Session {
     }
 
     public double getRange() {
-        return eas.getConfiguration().editor.button.range;
+        return BUTTON_RANGE;
     }
 
     public double getLookThreshold() {
-        return eas.getConfiguration().editor.button.threshold;
+        return LOOK_THRESHOLD;
     }
 
     public boolean isValid() {

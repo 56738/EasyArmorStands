@@ -47,7 +47,7 @@ public class DisplayElement<T extends PlatformDisplay> extends SimpleEntityEleme
     }
 
     private OffsetProvider getOffsetProvider(PropertyContainer properties) {
-        if (entity instanceof PlatformBlockDisplay && eas.getConfiguration().editor.centeredPivot) {
+        if (entity instanceof PlatformBlockDisplay && eas.getConfiguration().centeredPivot) {
             return new BlockDisplayOffsetProvider(properties);
         } else {
             return new DisplayOffsetProvider(properties);

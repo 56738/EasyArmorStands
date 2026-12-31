@@ -18,7 +18,7 @@ public class DefaultEntityElementProvider<E extends PlatformEntity> extends Simp
 
     @Override
     public @Nullable Element getElement(Entity entity) {
-        if (entity instanceof PlatformPlayer && !eas.isIgnored(PlatformTypes.internal(entity)) && !eas.getConfiguration().editor.allowPlayers) {
+        if (entity instanceof PlatformPlayer && !eas.isIgnored(PlatformTypes.internal(entity)) && !eas.getConfiguration().allowPlayers) {
             return null;
         }
         return super.getElement(entity);

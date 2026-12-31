@@ -1,7 +1,9 @@
 package me.m56738.easyarmorstands.fabric;
 
+import me.m56738.easyarmorstands.config.EasConfig;
 import me.m56738.easyarmorstands.event.EventDispatcher;
 import me.m56738.easyarmorstands.fabric.api.EasyArmorStandsFabric;
+import me.m56738.easyarmorstands.fabric.config.FabricConfigManager;
 import me.m56738.easyarmorstands.fabric.event.FabricEventDispatcher;
 import me.m56738.easyarmorstands.message.TranslationManager;
 import me.m56738.easyarmorstands.modded.EasyArmorStandsModdedImpl;
@@ -29,6 +31,11 @@ public class EasyArmorStandsFabricImpl extends EasyArmorStandsModdedImpl impleme
                 .map(ModMetadata::getVersion)
                 .map(Version::getFriendlyString)
                 .orElse("Unknown");
+    }
+
+    @Override
+    protected EasConfig loadConfiguration() {
+        return FabricConfigManager.getInstance().load();
     }
 
     @Override

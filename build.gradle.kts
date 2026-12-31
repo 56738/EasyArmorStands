@@ -8,9 +8,7 @@ plugins {
 dependencies {
     api(project(":easyarmorstands-addon-api"))
     api(project(":easyarmorstands-api"))
-    api(project(":easyarmorstands-dependencies", configuration = "shadow"))
     api(project(":easyarmorstands-platform"))
-    api(libs.geantyref)
     api(libs.gizmo.common)
 
     // Provided by the platform at runtime

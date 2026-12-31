@@ -25,10 +25,7 @@ public class SimpleEntityElementProvider<E extends Entity> implements EntityElem
 
     @Override
     public boolean canDetect(Entity entity) {
-        if (!eas.getConfiguration().editor.allowEntities) {
-            return false;
-        }
-        if (!PlatformTypes.internal(entity).isPersistent() && !eas.getConfiguration().editor.allowNonPersistent) {
+        if (!eas.canDetect(PlatformTypes.internal(entity))) {
             return false;
         }
         return type.getEntityType().equals(PlatformTypes.internal(entity).type());

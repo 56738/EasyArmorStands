@@ -6,6 +6,7 @@ import me.m56738.easyarmorstands.api.EasyArmorStands;
 import me.m56738.easyarmorstands.message.TranslationManager;
 import me.m56738.easyarmorstands.modded.EasyArmorStandsModdedImpl;
 import me.m56738.easyarmorstands.neoforge.api.EasyArmorStandsNeoForgeHolder;
+import me.m56738.easyarmorstands.neoforge.config.NeoForgeConfig;
 import me.m56738.easyarmorstands.neoforge.permission.NeoForgePermissionRegistrar;
 import me.m56738.easyarmorstands.permission.Permissions;
 import me.m56738.easyarmorstands.platform.modded.command.ModdedCommandAdapter;
@@ -18,6 +19,8 @@ import net.minecraft.server.MinecraftServer;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
+import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.server.ServerAboutToStartEvent;
@@ -37,6 +40,9 @@ public class EasyArmorStandsMod {
     public EasyArmorStandsMod(IEventBus modBus, ModContainer modContainer) {
         this.modContainer = modContainer;
 
+        modContainer.registerConfig(ModConfig.Type.LOCAL, NeoForgeConfig.SPEC, "easyarmorstands.toml");
+        modBus.addListener(ModConfigEvent.Reloading.class, this::onConfigReloading);
+
         this.platform = new NeoForgePlatform(LOGGER, modBus);
         NeoForge.EVENT_BUS.addListener(RegisterCommandsEvent.class, this::onRegisterCommands);
         NeoForge.EVENT_BUS.addListener(ServerAboutToStartEvent.class, this::onServerAboutToStart);
@@ -44,6 +50,16 @@ public class EasyArmorStandsMod {
         NeoForge.EVENT_BUS.addListener(ServerStartingEvent.class, this::onServerStarting);
         NeoForge.EVENT_BUS.addListener(ServerStoppingEvent.class, this::onServerStopping);
         NeoForge.EVENT_BUS.addListener(ServerTickEvent.Post.class, this::onServerTickPost);
+    }
+
+    private void onConfigReloading(ModConfigEvent.Reloading event) {
+        if (event.getConfig().getSpec() != NeoForgeConfig.SPEC) {
+            return;
+        }
+        if (holder.isValid()) {
+            EasyArmorStandsCommon eas = holder.get();
+            platform.getServer().execute(eas::reload);
+        }
     }
 
     private void onRegisterCommands(RegisterCommandsEvent event) {

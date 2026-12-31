@@ -1,7 +1,9 @@
 package me.m56738.easyarmorstands.fabric;
 
 import me.m56738.easyarmorstands.EasyArmorStandsCommon;
+import me.m56738.easyarmorstands.config.EasConfigStore;
 import me.m56738.easyarmorstands.fabric.api.EasyArmorStandsFabricHolder;
+import me.m56738.easyarmorstands.fabric.config.FabricConfigManager;
 import me.m56738.easyarmorstands.message.TranslationManager;
 import me.m56738.easyarmorstands.modded.EasyArmorStandsModdedImpl;
 import me.m56738.easyarmorstands.platform.fabric.FabricPlatform;
@@ -19,6 +21,7 @@ public class EasyArmorStandsMod implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        EasConfigStore.Holder.set(FabricConfigManager.getInstance());
         FabricPlatform platform = new FabricPlatform(EasyArmorStandsModdedImpl.LOGGER);
 
         CommandRegistrationCallback.EVENT.register((dispatcher, buildContext, _) ->
@@ -38,10 +41,12 @@ public class EasyArmorStandsMod implements ModInitializer {
             EasyArmorStandsFabricImpl eas = new EasyArmorStandsFabricImpl(translationManager, platform);
             holder.set(eas);
             EasyArmorStandsFabricHolder.setInstance(eas);
+            FabricConfigManager.getInstance().setReloadListener(() -> server.execute(eas::reload));
             eas.onLoad();
         });
 
         ServerLifecycleEvents.SERVER_STOPPED.register(_ -> {
+            FabricConfigManager.getInstance().setReloadListener(null);
             EasyArmorStandsFabricImpl instance = (EasyArmorStandsFabricImpl) EasyArmorStandsFabricHolder.getInstance();
             if (instance != null) {
                 instance.onDisable();

@@ -29,6 +29,7 @@ fabricModJson {
     depends("java", ">=" + java.toolchain.languageVersion.get().asInt())
     depends("minecraft", "~" + libs.versions.minecraft.get())
     modMenu {
+        library()
         parent("easyarmorstands")
     }
 }

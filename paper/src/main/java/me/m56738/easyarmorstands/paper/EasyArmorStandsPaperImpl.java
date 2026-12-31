@@ -3,12 +3,16 @@ package me.m56738.easyarmorstands.paper;
 import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.property.Property;
 import me.m56738.easyarmorstands.color.ColorPicker;
+import me.m56738.easyarmorstands.config.EasConfig;
+import me.m56738.easyarmorstands.config.ItemConfig;
 import me.m56738.easyarmorstands.menu.Menu;
 import me.m56738.easyarmorstands.message.TranslationManager;
 import me.m56738.easyarmorstands.paper.addon.AddonManager;
 import me.m56738.easyarmorstands.paper.api.EasyArmorStandsPaper;
 import me.m56738.easyarmorstands.paper.api.region.RegionPrivilegeCheckerRegistry;
 import me.m56738.easyarmorstands.paper.color.PaperColorPickerContext;
+import me.m56738.easyarmorstands.paper.config.PaperConfig;
+import me.m56738.easyarmorstands.paper.config.PaperConfigLoader;
 import me.m56738.easyarmorstands.paper.element.PaperEntitySpawnEggProvider;
 import me.m56738.easyarmorstands.paper.event.PaperEventDispatcher;
 import me.m56738.easyarmorstands.paper.permission.PaperPermissionRegistrar;
@@ -32,6 +36,7 @@ import me.m56738.easyarmorstands.session.SessionToolProvider;
 import me.m56738.easyarmorstands.shape.ShapeProviderFactory;
 import me.m56738.gizmo.bukkit.api.BukkitGizmos;
 import net.kyori.adventure.text.logger.slf4j.ComponentLogger;
+import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.plugin.Plugin;
 
 import java.nio.file.Path;
@@ -46,6 +51,8 @@ public class EasyArmorStandsPaperImpl extends EasyArmorStandsCommon implements E
     private final Holder<BukkitGizmos> gizmos = new Holder<>();
     private final Holder<ShapeProviderFactory> shapeProviderFactory = new Holder<>();
     private final Holder<UpdateManager> updateManager = new Holder<>();
+    private final PaperConfigLoader configLoader;
+    private PaperConfig paperConfig = new PaperConfig();
 
     public EasyArmorStandsPaperImpl(Plugin plugin, TranslationManager translationManager, PaperPlatform platform, PaperPermissionRegistrar permissionRegistrar) {
         super(translationManager, platform);
@@ -54,6 +61,7 @@ public class EasyArmorStandsPaperImpl extends EasyArmorStandsCommon implements E
         this.regionPrivilegeCheckerRegistry = new RegionPrivilegeCheckerRegistryImpl();
         this.addonManager = new AddonManager(plugin, this, permissionRegistrar, getLogger());
         this.eventDispatcher = new PaperEventDispatcher();
+        this.configLoader = new PaperConfigLoader(getConfigFolder(), getClassLoader(), getLogger());
     }
 
     @Override
@@ -135,9 +143,28 @@ public class EasyArmorStandsPaperImpl extends EasyArmorStandsCommon implements E
     }
 
     @Override
+    protected EasConfig loadConfiguration() {
+        paperConfig = configLoader.load();
+        return paperConfig.common;
+    }
+
+    public PaperConfig getPaperConfiguration() {
+        return paperConfig;
+    }
+
+    public ItemStack parseItemStack(ConfigurationSection section) {
+        return configLoader.parseItem(section, new ItemConfig()).createItemStack(platform());
+    }
+
+    @Override
     public void reload() {
         super.reload();
         addonManager.reload();
+        try {
+            loadUpdateChecker();
+        } catch (Exception e) {
+            getLogger().warn("Failed to update update checker", e);
+        }
     }
 
     @Override
@@ -160,8 +187,13 @@ public class EasyArmorStandsPaperImpl extends EasyArmorStandsCommon implements E
         return PaperEntity.toNative(entity).hasMetadata("NPC");
     }
 
+    @Override
+    public boolean canDetect(PlatformEntity entity) {
+        return paperConfig.allowNonPersistent || entity.isPersistent();
+    }
+
     private void loadUpdateChecker() {
-        if (getConfiguration().updateCheck.enabled) {
+        if (paperConfig.updateCheckEnabled) {
             if (!updateManager.isValid()) {
                 updateManager.set(new UpdateManager(plugin, Permissions.UPDATE_NOTIFY));
             }

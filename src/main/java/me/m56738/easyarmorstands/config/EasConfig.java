@@ -1,11 +1,12 @@
 package me.m56738.easyarmorstands.config;
 
-import me.m56738.easyarmorstands.lib.configurate.objectmapping.ConfigSerializable;
-
-@ConfigSerializable
 public class EasConfig {
-    public UpdateCheckConfig updateCheck = new UpdateCheckConfig();
-    public EditorConfig editor = new EditorConfig();
-    public MessageConfig message = new MessageConfig();
+    public boolean allowPlayers = false;
+    public boolean flattenArmorStands = true;
+    public boolean centeredPivot = true;
+    public boolean inputHints = true;
+    public SelectionConfig selection = new SelectionConfig();
+    public ItemConfig tool = ItemConfig.defaultTool();
     public LimitConfig limits = new LimitConfig();
+    public MessageConfig message = new MessageConfig();
 }

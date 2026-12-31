@@ -8,11 +8,10 @@ import me.angeschossen.lands.api.flags.type.RoleFlag;
 import me.angeschossen.lands.api.role.Role;
 import me.m56738.easyarmorstands.addon.api.Addon;
 import me.m56738.easyarmorstands.addon.paper.api.PaperAddonContext;
-import me.m56738.easyarmorstands.lib.configurate.ConfigurationNode;
-import me.m56738.easyarmorstands.lib.configurate.serialize.SerializationException;
 import me.m56738.easyarmorstands.paper.api.EasyArmorStandsPaper;
 import me.m56738.easyarmorstands.paper.api.region.RegionPrivilegeChecker;
 import me.m56738.easyarmorstands.platform.api.inventory.ItemStack;
+import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.plugin.Plugin;
 import org.jspecify.annotations.Nullable;
 
@@ -46,18 +45,19 @@ public class LandsAddon implements Addon {
     }
 
     private void configureFlag(RoleFlag flag) {
-        ConfigurationNode config = context.config().node("flag");
-        try {
-            ItemStack icon = config.node("icon").get(ItemStack.class);
-            if (icon != null) {
-                flag.setIcon(eas.getAdapter().toNative(icon));
+        ConfigurationSection config = context.config().getConfigurationSection("flag");
+        if (config != null) {
+            ConfigurationSection iconSection = config.getConfigurationSection("icon");
+            if (iconSection != null) {
+                ItemStack icon = context.parseItemStack(iconSection);
+                if (icon != null) {
+                    flag.setIcon(eas.getAdapter().toNative(icon));
+                }
             }
-        } catch (SerializationException e) {
-            plugin.getSLF4JLogger().error("Failed to load Lands flag icon", e);
+            flag.setDisplayName(config.getString("display-name", ""));
+            flag.setDescription(config.getString("description", ""));
+            flag.setDisplay(config.getBoolean("display"));
         }
-        flag.setDisplayName(config.node("display-name").getString(""));
-        flag.setDescription(config.node("description").getString(""));
-        flag.setDisplay(config.node("display").getBoolean());
         flag.setUpdatePredicate(LandsAddon::hasSimilarFlag);
     }
 

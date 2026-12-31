@@ -95,7 +95,7 @@ public abstract class AbstractDisplayScaleTool<S extends ToolSession> implements
 
         public void setScale(ChangeWriter writer, Vector3fc scale) {
             currentScale.set(scale);
-            eas.getConfiguration().limits.displayEntity.clampScale(currentScale);
+            eas.getConfiguration().limits.displayEntity.clamp(currentScale);
             writer.set(scaleProperty, new Vector3f(currentScale));
 
             Vector3fc delta = getDelta();

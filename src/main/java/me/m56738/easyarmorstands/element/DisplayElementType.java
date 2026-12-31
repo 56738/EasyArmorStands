@@ -29,7 +29,7 @@ public class DisplayElementType<E extends PlatformDisplay> extends SimpleEntityE
         }
         properties.put(DisplayPropertyTypes.INTERPOLATION_DURATION, 3);
         properties.put(DisplayPropertyTypes.TELEPORT_DURATION, 3);
-        if (EntityTypeKeys.BLOCK_DISPLAY.equals(getEntityType().key()) && eas.getConfiguration().editor.centeredPivot) {
+        if (EntityTypeKeys.BLOCK_DISPLAY.equals(getEntityType().key()) && eas.getConfiguration().centeredPivot) {
             properties.put(DisplayPropertyTypes.TRANSLATION, new Vector3f(-0.5f));
         }
     }

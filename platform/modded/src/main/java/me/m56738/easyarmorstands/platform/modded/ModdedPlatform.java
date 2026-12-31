@@ -36,6 +36,8 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.attributes.RangedAttribute;
 import net.minecraft.world.entity.decoration.Mannequin;
 import org.jspecify.annotations.Nullable;
 
@@ -167,6 +169,22 @@ public abstract class ModdedPlatform implements Platform {
     @Override
     public Collection<Pose> getValidMannequinPoses() {
         return new MappedCollection<>(Mannequin.VALID_POSES, p -> ModdedPose.fromNative(this, p));
+    }
+
+    @Override
+    public double getMinEntityScale() {
+        if (Attributes.SCALE.value() instanceof RangedAttribute ranged) {
+            return ranged.getMinValue();
+        }
+        return Platform.super.getMinEntityScale();
+    }
+
+    @Override
+    public double getMaxEntityScale() {
+        if (Attributes.SCALE.value() instanceof RangedAttribute ranged) {
+            return ranged.getMaxValue();
+        }
+        return Platform.super.getMaxEntityScale();
     }
 
     @Override

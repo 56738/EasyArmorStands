@@ -46,4 +46,12 @@ public interface Platform {
     DialogFactory getDialogFactory();
 
     InventoryFactory getInventoryFactory();
+
+    default double getMinEntityScale() {
+        return 0.0625;
+    }
+
+    default double getMaxEntityScale() {
+        return 16.0;
+    }
 }

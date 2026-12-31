@@ -1,9 +1,11 @@
 package me.m56738.easyarmorstands.neoforge;
 
+import me.m56738.easyarmorstands.config.EasConfig;
 import me.m56738.easyarmorstands.event.EventDispatcher;
 import me.m56738.easyarmorstands.message.TranslationManager;
 import me.m56738.easyarmorstands.modded.EasyArmorStandsModdedImpl;
 import me.m56738.easyarmorstands.neoforge.api.EasyArmorStandsNeoForge;
+import me.m56738.easyarmorstands.neoforge.config.NeoForgeConfig;
 import me.m56738.easyarmorstands.neoforge.event.NeoForgeEventDispatcher;
 import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
 import me.m56738.easyarmorstands.platform.modded.ModdedPlatform;
@@ -25,6 +27,11 @@ public class EasyArmorStandsNeoForgeImpl extends EasyArmorStandsModdedImpl imple
     @Override
     public String getVersion() {
         return modContainer.getModInfo().getVersion().toString();
+    }
+
+    @Override
+    protected EasConfig loadConfiguration() {
+        return NeoForgeConfig.toEasConfig();
     }
 
     @Override

@@ -20,7 +20,6 @@ fun module(name: String) {
 }
 
 module("api")
-module("dependencies")
 
 fun addon(name: String) {
     includeAt("easyarmorstands-$name", "addon/$name")
@@ -29,6 +28,7 @@ fun addon(name: String) {
 includeAt("easyarmorstands-addon-api", "addon/api")
 includeAt("easyarmorstands-paper-addon-api", "addon/paper-api")
 addon("bentobox")
+addon("cloth-config")
 addon("fancyholograms")
 addon("griefdefender")
 addon("griefprevention")

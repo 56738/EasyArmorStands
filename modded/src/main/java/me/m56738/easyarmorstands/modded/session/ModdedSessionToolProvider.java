@@ -21,7 +21,7 @@ public class ModdedSessionToolProvider implements SessionToolProvider {
 
     @Override
     public ItemStack createTool(Locale locale) {
-        net.minecraft.world.item.ItemStack item = ModdedItemStack.toNative(eas.getConfiguration().editor.tool.render(locale));
+        net.minecraft.world.item.ItemStack item = ModdedItemStack.toNative(eas.getConfiguration().tool.createToolItemStack(eas.platform()));
         CustomData data = item.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY);
         CompoundTag tag = data.copyTag();
         tag.putBoolean(KEY, true);

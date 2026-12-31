@@ -12,7 +12,6 @@ import me.m56738.easyarmorstands.api.property.PropertyContainer;
 import me.m56738.easyarmorstands.api.property.type.EntityPropertyTypes;
 import me.m56738.easyarmorstands.api.util.PositionProvider;
 import me.m56738.easyarmorstands.api.util.RotationProvider;
-import me.m56738.easyarmorstands.config.LimitScaleConfig;
 import me.m56738.easyarmorstands.editor.EntityPositionProvider;
 import me.m56738.easyarmorstands.editor.EntityRotationProvider;
 import me.m56738.easyarmorstands.editor.tool.LocationMoveTool;
@@ -72,8 +71,8 @@ public class SimpleEntityToolProvider implements ToolProvider {
     @Override
     public @Nullable ScaleTool scale(ToolContext context) {
         if (scaleProperty != null) {
-            LimitScaleConfig limits = eas.getConfiguration().limits.entity;
-            return new ScalarScaleTool(context, positionProperty, scaleProperty, limits.minScale, limits.maxScale);
+            return new ScalarScaleTool(context, positionProperty, scaleProperty,
+                    eas.platform().getMinEntityScale(), eas.platform().getMaxEntityScale());
         }
         return ToolProvider.super.scale(context);
     }

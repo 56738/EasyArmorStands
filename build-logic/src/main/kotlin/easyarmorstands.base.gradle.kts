@@ -43,6 +43,16 @@ repositories {
             includeGroup("world.bentobox")
         }
     }
+    maven("https://maven.terraformersmc.com/releases/") {
+        mavenContent {
+            includeGroup("com.terraformersmc")
+        }
+    }
+    maven("https://maven.shedaniel.me/") {
+        mavenContent {
+            includeGroupByRegex("me\\.shedaniel(\\..+)?")
+        }
+    }
     maven("https://jitpack.io") {
         mavenContent {
             includeGroup("com.github.angeschossen")

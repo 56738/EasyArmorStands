@@ -17,12 +17,10 @@ dependencies {
     accessTransformers(project(":easyarmorstands-platform-modded"))
 
     jarJar(libs.adventure.platform.neoforge)
-    jarJar(libs.geantyref)
     jarJar(libs.gizmo.neoforge)
     jarJar(project(":"))
     jarJar(project(":easyarmorstands-addon-api"))
     jarJar(project(":easyarmorstands-api"))
-    jarJar(project(":easyarmorstands-dependencies", configuration = "shadow"))
     jarJar(project(":easyarmorstands-modded"))
     jarJar(project(":easyarmorstands-modded-api"))
     jarJar(project(":easyarmorstands-neoforge-api"))
@@ -40,6 +38,7 @@ neoForge {
         register("client") {
             client()
             ideName = "NeoForge Client"
+            devLogin = true
         }
 
         register("server") {
@@ -58,6 +57,9 @@ neoForge {
 tasks {
     processResources {
         from("../src/main/resources/assets/easyarmorstands/icon.png")
+        from("../src/main/resources/assets/easyarmorstands/lang") {
+            into("assets/easyarmorstands/lang")
+        }
         from("../platform/modded/src/main/resources/META-INF/accesstransformer.cfg") {
             into("META-INF")
         }

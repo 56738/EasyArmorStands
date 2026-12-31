@@ -66,7 +66,7 @@ public class ScalarScaleTool implements ScaleTool {
         }
 
         private double getEffectiveScale(double scale) {
-            return Math.clamp(0.0625, 16.0, scale);
+            return Math.clamp(minScale, maxScale, scale);
         }
 
         private void apply(ChangeWriter writer, double scale) {

@@ -52,9 +52,6 @@ import me.m56738.easyarmorstands.command.session.TextCommand;
 import me.m56738.easyarmorstands.command.session.ViewRangeCommand;
 import me.m56738.easyarmorstands.command.session.YawCommand;
 import me.m56738.easyarmorstands.config.EasConfig;
-import me.m56738.easyarmorstands.config.serializer.EasSerializers;
-import me.m56738.easyarmorstands.config.version.Transformations;
-import me.m56738.easyarmorstands.config.version.game.GameVersionTransformation;
 import me.m56738.easyarmorstands.dialog.DialogBuilder;
 import me.m56738.easyarmorstands.editor.layer.ElementSelectionLayerImpl;
 import me.m56738.easyarmorstands.editor.tool.ToolFactoryImpl;
@@ -76,15 +73,6 @@ import me.m56738.easyarmorstands.event.EventDispatcher;
 import me.m56738.easyarmorstands.formatter.ValueFormattersImpl;
 import me.m56738.easyarmorstands.history.HistoryManager;
 import me.m56738.easyarmorstands.history.TransactionFactoryImpl;
-import me.m56738.easyarmorstands.lib.configurate.BasicConfigurationNode;
-import me.m56738.easyarmorstands.lib.configurate.CommentedConfigurationNode;
-import me.m56738.easyarmorstands.lib.configurate.ConfigurateException;
-import me.m56738.easyarmorstands.lib.configurate.ConfigurationNode;
-import me.m56738.easyarmorstands.lib.configurate.loader.HeaderMode;
-import me.m56738.easyarmorstands.lib.configurate.serialize.TypeSerializerCollection;
-import me.m56738.easyarmorstands.lib.configurate.util.MapFactories;
-import me.m56738.easyarmorstands.lib.configurate.yaml.NodeStyle;
-import me.m56738.easyarmorstands.lib.configurate.yaml.YamlConfigurationLoader;
 import me.m56738.easyarmorstands.menu.Menu;
 import me.m56738.easyarmorstands.menu.MenuButtonCollector;
 import me.m56738.easyarmorstands.menu.MenuManagerImpl;
@@ -123,14 +111,7 @@ import net.kyori.adventure.text.logger.slf4j.ComponentLogger;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.jspecify.annotations.Nullable;
 
-import java.io.BufferedReader;
-import java.io.FileNotFoundException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
-import java.util.Objects;
-import java.util.concurrent.Callable;
 import java.util.function.BiConsumer;
 
 public abstract class EasyArmorStandsCommon implements EasyArmorStands {
@@ -138,12 +119,10 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
             .emitVirtuals(true)
             .build();
 
-    private final TypeSerializerCollection serializers;
     private final TranslationManager translationManager;
     private final Platform platform;
     private final ToolFactory toolFactory = new ToolFactoryImpl(this);
     private EasConfig config = new EasConfig();
-    private ConfigurationNode configNode = BasicConfigurationNode.root();
     private final Holder<MessageManager> messageManager = new Holder<>();
     private final Holder<ReferenceFactory> referenceFactory = new Holder<>();
     private final Holder<ElementTypeRegistryImpl> elementTypeRegistry = new Holder<>();
@@ -164,7 +143,6 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
             Platform platform) {
         this.platform = platform;
         this.translationManager = translationManager;
-        this.serializers = EasSerializers.serializers(platform);
 
         SessionListener sessionListener = new SessionListener(this);
         platform.getEventBus().subscribe(EventType.MENU_CLOSE, sessionListener);
@@ -330,16 +308,6 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
         entityElementResolver.set(new EntityElementResolverImpl(shapeProviderFactory(), entityElementProviderRegistry.get()));
     }
 
-    private Callable<BufferedReader> getDefaultConfigSource(String name) {
-        return () -> {
-            InputStream resource = getClassLoader().getResourceAsStream(name);
-            if (resource == null) {
-                throw new FileNotFoundException(name);
-            }
-            return new BufferedReader(new InputStreamReader(resource, StandardCharsets.UTF_8));
-        };
-    }
-
     public void onDisable() {
         sessionManager.get().stopAllSessions();
     }
@@ -355,95 +323,15 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
         }
     }
 
+    protected abstract EasConfig loadConfiguration();
+
     private void loadConfig() {
-        loadConfig("config.yml", new ConfigProcessor() {
-            @Override
-            public void process(CommentedConfigurationNode node) throws ConfigurateException {
-                GameVersionTransformation.config(platform).apply(node);
-                Transformations.config().apply(node);
-            }
-
-            @Override
-            public void apply(CommentedConfigurationNode node) throws ConfigurateException {
-                config = Objects.requireNonNull(node.get(EasConfig.class));
-                configNode = node;
-            }
-        });
-    }
-
-    private void loadConfig(String name, ConfigProcessor configProcessor) {
         try {
-            loadMergedConfig(name, configProcessor, true);
-            return;
-        } catch (ConfigurateException e) {
-            getLogger().error("Failed to load {}: {}", name, e.getMessage());
+            config = loadConfiguration();
         } catch (Exception e) {
-            getLogger().error("Failed to load {}", name, e);
+            getLogger().error("Failed to load configuration", e);
+            config = new EasConfig();
         }
-
-        try {
-            loadDefaultConfig(name, configProcessor);
-        } catch (ConfigurateException e) {
-            getLogger().error("Failed to load default {}", name, e);
-        }
-    }
-
-    private CommentedConfigurationNode loadMergedConfig(String name, ConfigProcessor configProcessor, boolean create) throws ConfigurateException {
-        CommentedConfigurationNode defaultNode = loadDefaultConfig(name, new ConfigProcessor() {
-            @Override
-            public void process(CommentedConfigurationNode node) throws ConfigurateException {
-                configProcessor.process(node);
-            }
-
-            @Override
-            public void apply(CommentedConfigurationNode node) {
-            }
-        });
-
-        YamlConfigurationLoader loader = YamlConfigurationLoader.builder()
-                .nodeStyle(NodeStyle.BLOCK)
-                .indent(2)
-                .headerMode(HeaderMode.PRESET)
-                .defaultOptions(o -> o
-                        .serializers(b -> b.registerAll(serializers))
-                        .mapFactory(MapFactories.sortedNatural())
-                        .header(defaultNode.options().header())
-                        .shouldCopyDefaults(false))
-                .path(getConfigFolder().resolve(name))
-                .build();
-
-        CommentedConfigurationNode node = loader.load();
-        boolean exists = !node.empty();
-
-        if (exists) {
-            configProcessor.process(node);
-        }
-
-        node.mergeFrom(defaultNode);
-
-        configProcessor.apply(node);
-
-        if (exists || create) {
-            loader.save(node);
-        }
-
-        return node;
-    }
-
-    private CommentedConfigurationNode loadDefaultConfig(String name, ConfigProcessor configProcessor) throws ConfigurateException {
-        YamlConfigurationLoader defaultLoader = YamlConfigurationLoader.builder()
-                .defaultOptions(o -> o.serializers(b -> b.registerAll(serializers)))
-                .source(getDefaultConfigSource(name))
-                .build();
-
-        CommentedConfigurationNode node = defaultLoader.load();
-
-        if (!node.empty()) {
-            configProcessor.process(node);
-        }
-        configProcessor.apply(node);
-
-        return node;
     }
 
     public Clipboard getClipboard(PlatformPlayer player) {
@@ -452,10 +340,6 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
 
     public HistoryManager historyManager() {
         return historyManager.get();
-    }
-
-    public ConfigurationNode getConfigurationNode() {
-        return configNode;
     }
 
     public EasConfig getConfiguration() {
@@ -543,6 +427,10 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
 
     public abstract boolean isIgnored(PlatformEntity entity);
 
+    public boolean canDetect(PlatformEntity entity) {
+        return true;
+    }
+
     public void update() {
         if (sessionManager.isValid()) {
             sessionManager.get().update();
@@ -563,11 +451,5 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
             return true;
         }
         return false;
-    }
-
-    private interface ConfigProcessor {
-        void process(CommentedConfigurationNode node) throws ConfigurateException;
-
-        void apply(CommentedConfigurationNode node) throws ConfigurateException;
     }
 }

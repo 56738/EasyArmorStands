@@ -16,7 +16,7 @@ import me.m56738.easyarmorstands.api.element.ElementSelectException;
 import me.m56738.easyarmorstands.api.element.ElementSelector;
 import me.m56738.easyarmorstands.api.shape.ShapeColor;
 import me.m56738.easyarmorstands.api.util.BoundingBox;
-import me.m56738.easyarmorstands.config.EditorConfig;
+import me.m56738.easyarmorstands.config.EasConfig;
 import me.m56738.easyarmorstands.editor.input.OpenSpawnMenuInput;
 import me.m56738.easyarmorstands.editor.input.selection.AddToMultiSelectInput;
 import me.m56738.easyarmorstands.editor.input.selection.ClearMultiSelectInput;
@@ -76,10 +76,10 @@ public class ElementSelectionLayerImpl implements ElementSelectionLayer {
         this.allowMultiSelect = PlatformTypes.internal(session.getPlayer()).hasPermission(Permissions.EDIT_MULTIPLE);
         this.allowSpawn = PlatformTypes.internal(session.getPlayer()).hasPermission(Permissions.SPAWN);
 
-        EditorConfig config = eas.getConfiguration().editor;
+        EasConfig config = eas.getConfiguration();
         this.range = config.selection.range;
         this.boxSizeLimit = config.selection.multiple.range;
-        this.buttonLimit = config.discovery.limit;
+        this.buttonLimit = config.selection.discoveryLimit;
         this.multiSelectLimit = config.selection.multiple.limit;
     }
 
