@@ -110,7 +110,8 @@ public final class EditorHud {
 
     private static void drawCenteredLine(GuiGraphicsExtractor graphics, Font font, Component line, int y) {
         int width = font.width(line);
-        graphics.textWithBackdrop(font, line, (graphics.guiWidth() - width) / 2, y, width, TEXT_COLOR);
+        int x = graphics.guiWidth() / 2 - width / 2;
+        graphics.textWithBackdrop(font, line, x, y, width, TEXT_COLOR);
     }
 
     private static List<Component> layoutHintRows(Font font, List<EditorHudPayload.Entry> hints, int guiWidth) {
