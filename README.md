@@ -6,7 +6,15 @@ Armor stand and display entity editor.
 
 # Installation
 
-Download the `.jar` file and place it in your `plugins` folder.
+EasyArmorStands is available for Paper, Fabric and NeoForge. Download the `.jar` file for your platform.
+
+* **Paper**: Place it in the `plugins` folder.
+* **Fabric**: Place it in the `mods` folder. [Fabric API](https://modrinth.com/mod/fabric-api) is required.
+* **NeoForge**: Place it in the `mods` folder.
+
+The mod/plugin only has to be installed on the server.
+Installing the mod on the client as well adds some improvements, but is not required.
+For single-player worlds, it must be installed on the client.
 
 # Usage
 
@@ -58,7 +66,7 @@ Use `/eas name` to edit the custom name of an armor stand.
 This is often used for holograms.
 Format the name using [MiniMessage](https://docs.papermc.io/adventure/minimessage/format/).
 
-**Hint:** If you are on 1.19.4+, you should use text displays for holograms, see below.
+**Hint:** Text displays are better suited for holograms, see below.
 
 ## Display entities
 
@@ -70,8 +78,8 @@ Use `/eas text` to edit the text of a text display.
 Format the text using [MiniMessage](https://docs.papermc.io/adventure/minimessage/format/).
 This command also has some subcommands such as `/eas text background`, which can be used to change the background color.
 
-**Hint:** Set the billboard mode to `center` in the menu and reset the rotation
-(`/eas reset`) to create a hologram which always looks at the player.
+**Hint:** Set the billboard mode to `center` in the menu and reset the rotation (`/eas reset`) to create a hologram
+which always looks at the player.
 
 Place a block in a block display by holding Shift and left-clicking it, or use `/eas block`.
 This command also supports block states like `minecraft:birch_stairs[facing=east]`.
@@ -125,18 +133,17 @@ Permission: `easyarmorstands.traincarts.model`
 ## Commands
 
 This list contains some important commands for features which cannot be accessed using the menu.
-Use `/eas help` to see the full list of commands and their full usage.
 
-* `/eas give`: Give yourself the editor tool
+* `/eas`: Give yourself the editor tool
 * `/eas align`: Move the selected entity to the middle of its block
 * `/eas clone`: Duplicate the selected entity
 * `/eas snap angle`: Toggle angle snapping (or specify an increment)
 * `/eas snap move`: Toggle position snapping (or specify an increment)
-* `/eas reset <property>`: Reset a property
+* `/eas reset`: Reset the selected property
 
 # Permissions
 
-There are two permission packs which contain permissions which are recommended for survival or creative mode servers.
+On Paper, grant one of these permission packs depending on whether your server is in survival or creative mode.
 
 | Permission                 | Description                                                  |
 |----------------------------|--------------------------------------------------------------|
@@ -145,6 +152,9 @@ There are two permission packs which contain permissions which are recommended f
 
 For example, to allow players to use EasyArmorStands on a creative server, simply give them
 the `easyarmorstands.creative` permission.
+
+On Fabric and NeoForge, operators (permission level 2) have all permissions by default.
+Use a permissions mod to grant individual permissions to other players. The permission packs are not available.
 
 The full list of permissions is located [in the wiki](https://github.com/56738/EasyArmorStands/wiki/Permissions).
 
@@ -218,7 +228,16 @@ Players with the `easyarmorstands.bentobox.bypass` permission bypass this restri
 
 # Configuration
 
-The configuration file is automatically generated in the plugin folder.
+The configuration file is generated automatically:
+
+* **Paper**: `plugins/EasyArmorStands/config.yml`
+* **Fabric**: `config/easyarmorstands.json`
+* **NeoForge**: `config/easyarmorstands.toml`
+
+On NeoForge, the configuration can also be edited in-game using the mod list.
+
+On Fabric, this requires [Mod Menu](https://modrinth.com/mod/modmenu) and
+[Cloth Config](https://modrinth.com/mod/cloth-config).
 
 The most important options are documented [in the wiki](https://github.com/56738/EasyArmorStands/wiki/Configuration).
 
@@ -226,7 +245,7 @@ Use `/eas reload` to reload the configuration file.
 
 ## Localization
 
-[![Translation status](https://hosted.weblate.org/widget/easyarmorstands/v2/svg-badge.svg)](https://hosted.weblate.org/engage/easyarmorstands/)
+[![Translation status](https://hosted.weblate.org/widget/easyarmorstands/svg-badge.svg)](https://hosted.weblate.org/engage/easyarmorstands/)
 
 Please submit translations on [Weblate](https://hosted.weblate.org/engage/easyarmorstands/).
 If you would like to start translating to a new language, please ask on Discord.
@@ -234,8 +253,9 @@ If you would like to start translating to a new language, please ask on Discord.
 ### Use your own translations
 
 * Copy the
-  [default messages](https://raw.githubusercontent.com/56738/EasyArmorStands/main/easyarmorstands-assets/src/main/resources/assets/easyarmorstands/lang/en_us.json)
-  into `plugins/EasyArmorStands/lang/XX_YY.json`.
+  [default messages](https://raw.githubusercontent.com/56738/EasyArmorStands/main/src/main/resources/assets/easyarmorstands/lang/en_us.json)
+  into `plugins/EasyArmorStands/lang/XX_YY.json` (Paper) or `config/easyarmorstands/lang/XX_YY.json` (Fabric and
+  NeoForge).
 * Replace `XX_YY` with the in-game locale code listed in https://minecraft.wiki/w/Language#Languages.
   This makes the file only apply to players with that language.
 
