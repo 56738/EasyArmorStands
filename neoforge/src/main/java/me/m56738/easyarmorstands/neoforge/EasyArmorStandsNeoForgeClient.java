@@ -2,22 +2,41 @@ package me.m56738.easyarmorstands.neoforge;
 
 import com.electronwill.nightconfig.core.UnmodifiableConfig;
 import me.m56738.easyarmorstands.config.schema.EasConfigSchema;
+import me.m56738.easyarmorstands.modded.client.EditorHud;
+import me.m56738.easyarmorstands.modded.protocol.EditorHudPayload;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.components.MultiLineTextWidget;
 import net.minecraft.client.gui.components.StringWidget;
 import net.minecraft.client.gui.layouts.LinearLayout;
 import net.minecraft.network.chat.Component;
 import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen.ConfigurationSectionScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
+import net.neoforged.neoforge.client.gui.VanillaHudLayers;
+import net.neoforged.neoforge.client.network.event.RegisterClientPayloadHandlersEvent;
+import net.neoforged.neoforge.common.NeoForge;
 import org.jspecify.annotations.Nullable;
 
 @Mod(value = EasyArmorStandsMod.MOD_ID, dist = Dist.CLIENT)
 public class EasyArmorStandsNeoForgeClient {
-    public EasyArmorStandsNeoForgeClient(ModContainer modContainer) {
+    private final EditorHud editorHud = new EditorHud();
+
+    public EasyArmorStandsNeoForgeClient(IEventBus modBus, ModContainer modContainer) {
+        modBus.addListener(RegisterClientPayloadHandlersEvent.class, event ->
+                event.register(EditorHudPayload.TYPE, (payload, _) -> editorHud.setState(payload)));
+        modBus.addListener(RegisterHudLayersEvent.class, event -> {
+            event.wrapLayer(VanillaHudLayers.OVERLAY_MESSAGE, original -> graphics ->
+                    editorHud.renderOverlayMessage(graphics, original::render));
+            event.registerAbove(VanillaHudLayers.OVERLAY_MESSAGE, EditorHud.LAYER_ID, editorHud::extractRenderState);
+        });
+        NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.LoggingOut.class, _ -> editorHud.clear());
+
         modContainer.registerExtensionPoint(IConfigScreenFactory.class,
                 (container, parent) -> new ConfigurationScreen(container, parent,
                         (screen, type, modConfig, title) -> new ConfigurationSectionScreen(screen, type, modConfig, title) {

@@ -108,6 +108,10 @@ public abstract class ModdedPlatform implements Platform {
         return adventure;
     }
 
+    public net.minecraft.network.chat.Component toNative(net.kyori.adventure.text.Component component) {
+        return getAdventure().asNative(component);
+    }
+
     public ComponentLogger getLogger() {
         return logger;
     }

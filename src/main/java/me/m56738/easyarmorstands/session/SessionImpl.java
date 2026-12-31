@@ -22,6 +22,8 @@ import me.m56738.easyarmorstands.multi.layer.MultiElementLayer;
 import me.m56738.easyarmorstands.platform.PlatformTypes;
 import me.m56738.easyarmorstands.platform.api.util.Location;
 import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
+import me.m56738.easyarmorstands.protocol.EditorHudState;
+import me.m56738.easyarmorstands.protocol.InputHint;
 import me.m56738.easyarmorstands.session.context.ButtonHitContextImpl;
 import me.m56738.easyarmorstands.session.context.ClickContextImpl;
 import me.m56738.easyarmorstands.session.context.LayerContextImpl;
@@ -74,6 +76,8 @@ public final class SessionImpl implements Session {
     private Component currentTitle = Component.empty();
     private Component currentSubtitle = Component.empty();
     private Component currentActionBar = Component.empty();
+    private EditorHudState currentClientHud = EditorHudState.EMPTY;
+    private boolean sentVanillaOverlay;
     private int overlayTicks;
     private boolean toolRequired;
     private InputCategory inputCategory = InputCategory.PRIMARY;
@@ -309,21 +313,17 @@ public final class SessionImpl implements Session {
             }
         }
 
-        hasSecondaryInputs = false;
-        for (Input input : inputs) {
-            if (input.getCategory() == InputCategory.SECONDARY) {
-                hasSecondaryInputs = true;
-                break;
-            }
-        }
+        List<Input> primaryInputs = collectDeduplicatedInputs(InputCategory.PRIMARY);
+        List<Input> secondaryInputs = collectDeduplicatedInputs(InputCategory.SECONDARY);
+        hasSecondaryInputs = !secondaryInputs.isEmpty();
 
         inputCategory = InputCategory.PRIMARY;
         if (player.isSneaking() && hasSecondaryInputs) {
             inputCategory = InputCategory.SECONDARY;
         }
 
-        Set<Input> availableInputs = new HashSet<>();
-        Component pendingActionBar = createActionBar(context.getActionBar(), availableInputs);
+        List<Input> activeInputs = inputCategory == InputCategory.SECONDARY ? secondaryInputs : primaryInputs;
+        Set<Input> availableInputs = new HashSet<>(activeInputs);
 
         // Only highlight the focused button if one of its inputs can be used
         if (focusedButton != null && focusedInputs.stream().noneMatch(availableInputs::contains)) {
@@ -337,10 +337,18 @@ public final class SessionImpl implements Session {
         }
 
         Component pendingSubtitle = focusedButton != null ? focusedButton.handler().getName() : context.getSubtitle();
+        List<InputHint> activeHints = createInputHints(activeInputs);
 
         shapes.apply();
 
-        updateOverlay(context.getTitle(), pendingSubtitle, pendingActionBar);
+        if (eas.editorHudSender().canSend(player)) {
+            clearVanillaOverlayIfNeeded();
+            updateClientHud(new EditorHudState(context.getActionBar(), pendingSubtitle, activeHints));
+        } else {
+            currentClientHud = EditorHudState.EMPTY;
+            Component pendingActionBar = createActionBar(context.getActionBar(), activeHints);
+            updateOverlay(context.getTitle(), pendingSubtitle, pendingActionBar);
+        }
 
         return player.isValid();
     }
@@ -348,6 +356,7 @@ public final class SessionImpl implements Session {
     private void updateOverlay(Component pendingTitle, Component pendingSubtitle, Component pendingActionBar) {
         // Resend everything once per second
         // Send changes immediately
+        sentVanillaOverlay = true;
 
         boolean resendOverlay = overlayTicks <= 0;
         if (resendOverlay) {
@@ -369,42 +378,78 @@ public final class SessionImpl implements Session {
         }
     }
 
-    private Component createActionBar(Component value, Set<Input> availableInputs) {
+    private void clearVanillaOverlayIfNeeded() {
+        if (!sentVanillaOverlay) {
+            return;
+        }
+        player.clearTitle();
+        player.sendActionBar(Component.empty());
+        currentTitle = Component.empty();
+        currentSubtitle = Component.empty();
+        currentActionBar = Component.empty();
+        overlayTicks = 0;
+        sentVanillaOverlay = false;
+    }
+
+    private List<Input> collectDeduplicatedInputs(InputCategory category) {
+        List<Input> result = new ArrayList<>();
+        EnumSet<ClickContext.Type> seen = EnumSet.noneOf(ClickContext.Type.class);
+        for (Input input : inputs) {
+            if (input.getCategory() == category && seen.add(input.getClickType())) {
+                result.add(input);
+            }
+        }
+        return result;
+    }
+
+    private List<InputHint> createInputHints(List<Input> activeInputs) {
         if (!eas.getConfiguration().inputHints) {
+            return List.of();
+        }
+        List<InputHint> hints = new ArrayList<>(activeInputs.size() + 1);
+        for (Input input : activeInputs) {
+            hints.add(new InputHint(
+                    getKey(input.getClickType()),
+                    input.getName().applyFallbackStyle(input.getStyle())));
+        }
+        if (inputCategory == InputCategory.PRIMARY && hasSecondaryInputs) {
+            hints.add(new InputHint(
+                    Component.translatable("key.sneak"),
+                    Component.translatable("easyarmorstands.input.more").applyFallbackStyle(Style.style(NamedTextColor.GRAY))));
+        }
+        return List.copyOf(hints);
+    }
+
+    private void updateClientHud(EditorHudState pendingClientHud) {
+        if (!Objects.equals(currentClientHud, pendingClientHud)) {
+            currentClientHud = pendingClientHud;
+            eas.editorHudSender().send(player, currentClientHud);
+        }
+    }
+
+    private Component createActionBar(Component value, List<InputHint> hints) {
+        if (hints.isEmpty()) {
             return value;
         }
 
         TextComponent.Builder builder = Component.text();
         builder.append(value);
 
-        EnumSet<ClickContext.Type> seen = EnumSet.noneOf(ClickContext.Type.class);
-        for (Input input : inputs) {
-            if (input.getCategory() != inputCategory) {
-                continue;
-            }
-
-            ClickContext.Type clickType = input.getClickType();
-            if (seen.add(clickType)) {
-                availableInputs.add(input);
-                builder.append(createInput(getKey(clickType), input.getName(), input.getStyle()));
-            }
-        }
-
-        if (inputCategory == InputCategory.PRIMARY && hasSecondaryInputs) {
-            builder.append(createInput(Component.translatable("key.sneak"), Component.translatable("easyarmorstands.input.more"), Style.style(NamedTextColor.GRAY)));
+        for (InputHint hint : hints) {
+            builder.append(createInput(hint.key(), hint.label()));
         }
 
         return builder.build();
     }
 
-    private Component createInput(Component key, Component input, Style style) {
+    private Component createInput(Component key, Component label) {
         return Component.text()
                 .append(Component.text("  ["))
                 .append(key)
                 .append(Component.text("] "))
-                .append(input)
+                .append(label)
                 .build()
-                .applyFallbackStyle(style);
+                .applyFallbackStyle(label.style());
     }
 
     private Component getKey(ClickContext.Type type) {
@@ -422,8 +467,11 @@ public final class SessionImpl implements Session {
 
     void stop() {
         closeLayers();
-        player.clearTitle();
-        player.sendActionBar(Component.empty());
+        clearVanillaOverlayIfNeeded();
+        if (!currentClientHud.isEmpty() && eas.editorHudSender().canSend(player)) {
+            eas.editorHudSender().send(player, EditorHudState.EMPTY);
+        }
+        currentClientHud = EditorHudState.EMPTY;
         shapes.clear();
         valid = false;
     }

@@ -16,6 +16,7 @@ import me.m56738.easyarmorstands.paper.config.PaperConfigLoader;
 import me.m56738.easyarmorstands.paper.element.PaperEntitySpawnEggProvider;
 import me.m56738.easyarmorstands.paper.event.PaperEventDispatcher;
 import me.m56738.easyarmorstands.paper.permission.PaperPermissionRegistrar;
+import me.m56738.easyarmorstands.paper.protocol.PaperEditorHudSender;
 import me.m56738.easyarmorstands.paper.region.RegionPrivilegeCheckerRegistryImpl;
 import me.m56738.easyarmorstands.paper.session.PaperSessionToolProvider;
 import me.m56738.easyarmorstands.paper.shape.PaperGizmoShapeProviderFactory;
@@ -32,6 +33,7 @@ import me.m56738.easyarmorstands.platform.paper.entity.PaperEntity;
 import me.m56738.easyarmorstands.platform.paper.inventory.PaperItemStack;
 import me.m56738.easyarmorstands.platform.reference.Holder;
 import me.m56738.easyarmorstands.platform.reference.Reference;
+import me.m56738.easyarmorstands.protocol.EditorHudSender;
 import me.m56738.easyarmorstands.session.SessionToolProvider;
 import me.m56738.easyarmorstands.shape.ShapeProviderFactory;
 import me.m56738.gizmo.bukkit.api.BukkitGizmos;
@@ -47,6 +49,7 @@ public class EasyArmorStandsPaperImpl extends EasyArmorStandsCommon implements E
     private final RegionPrivilegeCheckerRegistryImpl regionPrivilegeCheckerRegistry;
     private final AddonManager addonManager;
     private final PaperEventDispatcher eventDispatcher;
+    private final PaperEditorHudSender editorHudSender;
     private final PaperPlatformAdapter adapter = new PaperPlatformAdapterImpl();
     private final Holder<BukkitGizmos> gizmos = new Holder<>();
     private final Holder<ShapeProviderFactory> shapeProviderFactory = new Holder<>();
@@ -61,6 +64,7 @@ public class EasyArmorStandsPaperImpl extends EasyArmorStandsCommon implements E
         this.regionPrivilegeCheckerRegistry = new RegionPrivilegeCheckerRegistryImpl();
         this.addonManager = new AddonManager(plugin, this, permissionRegistrar, getLogger());
         this.eventDispatcher = new PaperEventDispatcher();
+        this.editorHudSender = new PaperEditorHudSender(plugin);
         this.configLoader = new PaperConfigLoader(getConfigFolder(), getClassLoader(), getLogger());
     }
 
@@ -90,6 +94,11 @@ public class EasyArmorStandsPaperImpl extends EasyArmorStandsCommon implements E
     }
 
     @Override
+    public EditorHudSender editorHudSender() {
+        return editorHudSender;
+    }
+
+    @Override
     public Reference<ShapeProviderFactory> shapeProviderFactory() {
         return shapeProviderFactory;
     }
@@ -116,6 +125,7 @@ public class EasyArmorStandsPaperImpl extends EasyArmorStandsCommon implements E
     }
 
     public void onEnable() {
+        editorHudSender.register();
         gizmos.set(BukkitGizmos.create(plugin));
         shapeProviderFactory.set(new PaperGizmoShapeProviderFactory(gizmos.get()));
         addonManager.enable();
@@ -129,6 +139,7 @@ public class EasyArmorStandsPaperImpl extends EasyArmorStandsCommon implements E
     @Override
     public void onDisable() {
         super.onDisable();
+        editorHudSender.unregister();
         addonManager.disable();
         regionPrivilegeCheckerRegistry.unregisterAll();
         if (gizmos.isValid()) {

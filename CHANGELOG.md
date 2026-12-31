@@ -1,6 +1,7 @@
 # Improvements
 
 * Added support for Fabric and NeoForge.
+* Display editor status, cursor, and input hints directly on the client HUD instead of using the action bar and subtitle when EasyArmorStands is installed on the client.
 * Updated to 26.4.1.
 * Rewrote the commands.
     * `/eas help` was removed.

@@ -5,6 +5,7 @@ import me.m56738.easyarmorstands.EasyArmorStandsCommon;
 import me.m56738.easyarmorstands.api.EasyArmorStands;
 import me.m56738.easyarmorstands.message.TranslationManager;
 import me.m56738.easyarmorstands.modded.EasyArmorStandsModdedImpl;
+import me.m56738.easyarmorstands.modded.protocol.EditorHudPayload;
 import me.m56738.easyarmorstands.neoforge.api.EasyArmorStandsNeoForgeHolder;
 import me.m56738.easyarmorstands.neoforge.config.NeoForgeConfig;
 import me.m56738.easyarmorstands.neoforge.permission.NeoForgePermissionRegistrar;
@@ -27,6 +28,7 @@ import net.neoforged.neoforge.event.server.ServerAboutToStartEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.server.permission.events.PermissionGatherEvent;
 
 @Mod(EasyArmorStandsMod.MOD_ID)
@@ -42,6 +44,7 @@ public class EasyArmorStandsMod {
 
         modContainer.registerConfig(ModConfig.Type.LOCAL, NeoForgeConfig.SPEC, "easyarmorstands.toml");
         modBus.addListener(ModConfigEvent.Reloading.class, this::onConfigReloading);
+        modBus.addListener(RegisterPayloadHandlersEvent.class, this::onRegisterPayloadHandlers);
 
         this.platform = new NeoForgePlatform(LOGGER, modBus);
         NeoForge.EVENT_BUS.addListener(RegisterCommandsEvent.class, this::onRegisterCommands);
@@ -50,6 +53,12 @@ public class EasyArmorStandsMod {
         NeoForge.EVENT_BUS.addListener(ServerStartingEvent.class, this::onServerStarting);
         NeoForge.EVENT_BUS.addListener(ServerStoppingEvent.class, this::onServerStopping);
         NeoForge.EVENT_BUS.addListener(ServerTickEvent.Post.class, this::onServerTickPost);
+    }
+
+    private void onRegisterPayloadHandlers(RegisterPayloadHandlersEvent event) {
+        event.registrar("1")
+                .optional()
+                .playToClient(EditorHudPayload.TYPE, EditorHudPayload.STREAM_CODEC);
     }
 
     private void onConfigReloading(ModConfigEvent.Reloading event) {

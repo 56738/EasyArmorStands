@@ -39,6 +39,7 @@ loom {
     mods {
         register("easyarmorstands") {
             sourceSet(sourceSets.main.get())
+            sourceSet(sourceSets.named("client").get())
         }
     }
 
@@ -90,6 +91,7 @@ fabricModJson {
     author("56738")
     icon("icon.png")
     mainEntrypoint("me.m56738.easyarmorstands.fabric.EasyArmorStandsMod")
+    clientEntrypoint("me.m56738.easyarmorstands.fabric.client.EasyArmorStandsFabricClient")
     mixin("easyarmorstands-fabric.mixins.json")
     license("GPL-3.0-or-later")
     contact {

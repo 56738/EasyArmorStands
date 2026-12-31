@@ -98,6 +98,7 @@ import me.m56738.easyarmorstands.platform.reference.Reference;
 import me.m56738.easyarmorstands.property.PropertyContainerFactoryImpl;
 import me.m56738.easyarmorstands.property.type.DefaultPropertyTypes;
 import me.m56738.easyarmorstands.property.type.PropertyTypeRegistryImpl;
+import me.m56738.easyarmorstands.protocol.EditorHudSender;
 import me.m56738.easyarmorstands.registry.EntityTypeKeys;
 import me.m56738.easyarmorstands.registry.ItemTypeKeys;
 import me.m56738.easyarmorstands.session.SessionImpl;
@@ -239,6 +240,8 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
     public abstract ClassLoader getClassLoader();
 
     public abstract EventDispatcher eventDispatcher();
+
+    public abstract EditorHudSender editorHudSender();
 
     public ClipboardManager clipboardManager() {
         return clipboardManager.get();

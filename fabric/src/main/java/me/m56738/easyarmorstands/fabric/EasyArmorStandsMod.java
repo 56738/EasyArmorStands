@@ -6,6 +6,7 @@ import me.m56738.easyarmorstands.fabric.api.EasyArmorStandsFabricHolder;
 import me.m56738.easyarmorstands.fabric.config.FabricConfigManager;
 import me.m56738.easyarmorstands.message.TranslationManager;
 import me.m56738.easyarmorstands.modded.EasyArmorStandsModdedImpl;
+import me.m56738.easyarmorstands.modded.protocol.EditorHudPayload;
 import me.m56738.easyarmorstands.platform.fabric.FabricPlatform;
 import me.m56738.easyarmorstands.platform.modded.command.ModdedCommandAdapter;
 import me.m56738.easyarmorstands.platform.modded.command.ModdedCommandRegistrar;
@@ -14,6 +15,7 @@ import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.minecraft.core.component.DataComponentGetter;
 
 public class EasyArmorStandsMod implements ModInitializer {
@@ -22,6 +24,7 @@ public class EasyArmorStandsMod implements ModInitializer {
     @Override
     public void onInitialize() {
         EasConfigStore.Holder.set(FabricConfigManager.getInstance());
+        PayloadTypeRegistry.clientboundPlay().register(EditorHudPayload.TYPE, EditorHudPayload.STREAM_CODEC);
         FabricPlatform platform = new FabricPlatform(EasyArmorStandsModdedImpl.LOGGER);
 
         CommandRegistrationCallback.EVENT.register((dispatcher, buildContext, _) ->

@@ -6,6 +6,7 @@ plugins {
 dependencies {
     api(project(":easyarmorstands-modded-api"))
     api(project(":easyarmorstands-platform-modded"))
+    compileOnly(libs.adventure.platform.mod.shared)
 
     api(project(":"))
 

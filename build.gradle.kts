@@ -15,6 +15,7 @@ dependencies {
     testImplementation(libs.adventure.api)
     testImplementation(libs.adventure.text.logger.slf4j)
     testImplementation(libs.adventure.text.minimessage)
+    testImplementation(libs.adventure.text.serializer.gson)
     testImplementation(libs.adventure.text.serializer.plain)
     testImplementation(libs.brigadier)
     testImplementation(libs.gson)
