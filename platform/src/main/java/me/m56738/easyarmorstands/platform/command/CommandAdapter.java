@@ -29,6 +29,11 @@ public interface CommandAdapter<S> {
         return mapSource(context.getSource());
     }
 
+    /**
+     * Returns a source which executes commands as and at the entity, with the permissions of the original source.
+     */
+    S withEntity(S source, PlatformEntity entity);
+
     ComponentSerializer<Component, Component, Message> messageSerializer();
 
     default LiteralArgumentBuilder<S> literal(String name) {

@@ -62,6 +62,7 @@
   "easyarmorstands.command.description.debug": "Отображает информация для отладки",
   "easyarmorstands.command.description.description": "Показать описание выбранной сущности",
   "easyarmorstands.command.description.destroy": "Уничтожает выбранную сущность",
+  "easyarmorstands.command.description.execute": "Выполнить команду от имени выбранной сущности",
   "easyarmorstands.command.description.give": "Выдает инструмент для редактирования",
   "easyarmorstands.command.description.glow.color": "Выбрать цвет свечения выбранного визуализатора",
   "easyarmorstands.command.description.history": "Посмотреть твою историю",

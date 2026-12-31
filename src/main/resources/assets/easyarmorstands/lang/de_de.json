@@ -62,6 +62,7 @@
   "easyarmorstands.command.description.debug": "Debugging-Informationen anzeigen",
   "easyarmorstands.command.description.description": "Beschreibung des ausgewählten Objekts anzeigen",
   "easyarmorstands.command.description.destroy": "Ausgewähltes Objekt zerstören",
+  "easyarmorstands.command.description.execute": "Befehl als ausgewähltes Objekt ausführen",
   "easyarmorstands.command.description.give": "Werkzeug zum Inventar hinzufügen",
   "easyarmorstands.command.description.glow.color": "Leuchtfarbe des ausgewählten Darstellers setzen",
   "easyarmorstands.command.description.history": "Verlauf anzeigen",

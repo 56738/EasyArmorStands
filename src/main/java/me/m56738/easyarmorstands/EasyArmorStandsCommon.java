@@ -33,6 +33,7 @@ import me.m56738.easyarmorstands.command.session.CopyCommand;
 import me.m56738.easyarmorstands.command.session.DescriptionCommand;
 import me.m56738.easyarmorstands.command.session.DestroyCommand;
 import me.m56738.easyarmorstands.command.session.EntitySelectionHandler;
+import me.m56738.easyarmorstands.command.session.ExecuteCommand;
 import me.m56738.easyarmorstands.command.session.GlowCommand;
 import me.m56738.easyarmorstands.command.session.InfoCommand;
 import me.m56738.easyarmorstands.command.session.NameCommand;
@@ -85,6 +86,7 @@ import me.m56738.easyarmorstands.platform.api.block.Block;
 import me.m56738.easyarmorstands.platform.api.inventory.ItemStack;
 import me.m56738.easyarmorstands.platform.command.CommandAdapter;
 import me.m56738.easyarmorstands.platform.command.CommandRegistrar;
+import me.m56738.easyarmorstands.platform.command.VanillaCommand;
 import me.m56738.easyarmorstands.platform.entity.PlatformBlockDisplay;
 import me.m56738.easyarmorstands.platform.entity.PlatformEntity;
 import me.m56738.easyarmorstands.platform.entity.PlatformEntityType;
@@ -222,6 +224,10 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
         builder.register(new GlowCommand<>(adapter, helper));
         builder.register(new ShearCommand<>(adapter, helper));
         builder.register(new ViewRangeCommand<>(adapter, helper));
+        VanillaCommand<S> vanillaExecuteCommand = registrar.findVanillaCommand("execute");
+        if (vanillaExecuteCommand != null) {
+            builder.register(new ExecuteCommand<>(adapter, helper, vanillaExecuteCommand));
+        }
         platformCommands.accept(builder, helper);
 
         registrar.register(builder.build());

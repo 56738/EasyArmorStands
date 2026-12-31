@@ -5,6 +5,8 @@
 * Updated to 26.4.1.
 * Rewrote the commands.
     * `/eas help` was removed.
+    * Added `/eas execute`, which runs the vanilla `execute` command as and at the selected entities.
+      For example, `/eas execute run data get entity @s`.
 * Renamed the `easyarmorstands.group` permission to `easyarmorstands.edit.multiple`.
 * Editing, cloning, converting or destroying multiple entities at once either affects all of them or none, if one of them
   can't be changed. The same applies to undoing and redoing changes, pasting the clipboard and saving a dialog.

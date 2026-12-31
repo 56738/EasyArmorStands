@@ -32,7 +32,9 @@ import net.minecraft.commands.arguments.TeamColorArgument;
 import net.minecraft.commands.arguments.blocks.BlockStateArgument;
 import net.minecraft.commands.arguments.coordinates.Vec3Argument;
 import net.minecraft.commands.suggestions.SuggestionProviders;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3d;
 import org.joml.Vector3dc;
@@ -45,6 +47,15 @@ public record ModdedCommandAdapter(ModdedPlatform platform,
     @Override
     public CommandSource mapSource(CommandSourceStack source) {
         return new ModdedCommandSource(platform, source);
+    }
+
+    @Override
+    public CommandSourceStack withEntity(CommandSourceStack source, PlatformEntity entity) {
+        Entity nativeEntity = ModdedEntity.toNative(entity);
+        return source.withEntity(nativeEntity)
+                .withLevel((ServerLevel) nativeEntity.level())
+                .withPosition(nativeEntity.position())
+                .withRotation(nativeEntity.getRotationVector());
     }
 
     @Override

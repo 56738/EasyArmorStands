@@ -31,6 +31,7 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextColor;
 import net.kyori.adventure.text.serializer.ComponentSerializer;
 import org.bukkit.block.BlockState;
+import org.bukkit.entity.Entity;
 import org.joml.Vector3d;
 import org.joml.Vector3dc;
 
@@ -40,6 +41,12 @@ public record PaperCommandAdapter() implements CommandAdapter<CommandSourceStack
     @Override
     public CommandSource mapSource(CommandSourceStack source) {
         return new PaperCommandSource(source);
+    }
+
+    @Override
+    public CommandSourceStack withEntity(CommandSourceStack source, PlatformEntity entity) {
+        Entity nativeEntity = PaperEntity.toNative(entity);
+        return source.withExecutor(nativeEntity).withLocation(nativeEntity.getLocation());
     }
 
     @Override
