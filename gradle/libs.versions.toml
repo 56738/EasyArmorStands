@@ -10,6 +10,7 @@ fabric-loader = "0.20.1"
 fabric-loom = "1.20.2"
 fancyholograms = "2.10.0"
 gizmo = "2.0.0"
+gradle-release = "4.0.0"
 griefdefender = "2.1.1-SNAPSHOT"
 griefprevention = "16.18.8"
 gson = "2.14.0"
@@ -59,6 +60,7 @@ gizmo-fabric = { module = "me.m56738.gizmo:gizmo-fabric", version.ref = "gizmo" 
 gizmo-modded = { module = "me.m56738.gizmo:gizmo-modded", version.ref = "gizmo" }
 gizmo-neoforge = { module = "me.m56738.gizmo:gizmo-neoforge", version.ref = "gizmo" }
 gizmo-paper = { module = "me.m56738.gizmo:gizmo-paper", version.ref = "gizmo" }
+gradle-release = { module = "net.researchgate:gradle-release", version.ref = "gradle-release" }
 griefdefender-api = { module = "com.griefdefender:api", version.ref = "griefdefender" }
 griefprevention = { module = "com.github.GriefPrevention:GriefPrevention", version.ref = "griefprevention" }
 gson = { module = "com.google.code.gson:gson", version.ref = "gson" }

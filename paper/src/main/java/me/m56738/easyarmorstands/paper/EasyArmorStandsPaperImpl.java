@@ -65,7 +65,7 @@ public class EasyArmorStandsPaperImpl extends EasyArmorStandsCommon implements E
         this.addonManager = new AddonManager(plugin, this, permissionRegistrar, getLogger());
         this.eventDispatcher = new PaperEventDispatcher();
         this.editorHudSender = new PaperEditorHudSender(plugin);
-        this.configLoader = new PaperConfigLoader(getConfigFolder(), getClassLoader(), getLogger());
+        this.configLoader = new PaperConfigLoader(getConfigFolder(), getClassLoader(), getLogger(), getVersion());
     }
 
     @Override

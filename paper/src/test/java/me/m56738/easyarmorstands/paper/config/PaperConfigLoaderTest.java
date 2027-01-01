@@ -20,10 +20,15 @@ class PaperConfigLoaderTest {
     Path tempDir;
 
     private PaperConfigLoader createLoader() {
+        return createLoader("1.2.3");
+    }
+
+    private PaperConfigLoader createLoader(String version) {
         return new PaperConfigLoader(
                 tempDir,
                 PaperConfigLoader.class.getClassLoader(),
-                ComponentLogger.logger("PaperConfigLoaderTest"));
+                ComponentLogger.logger("PaperConfigLoaderTest"),
+                version);
     }
 
     @Test
@@ -127,6 +132,17 @@ class PaperConfigLoaderTest {
 
         createLoader().load();
         assertEquals(saved, Files.readString(file, StandardCharsets.UTF_8));
+    }
+
+    @Test
+    void linksToDocsOfVersion() throws Exception {
+        Path file = tempDir.resolve("config.yml");
+
+        createLoader("1.2.3-SNAPSHOT").load();
+        assertTrue(Files.readString(file, StandardCharsets.UTF_8).contains("/blob/main/docs/configuration.md"));
+
+        createLoader("1.2.3").load();
+        assertTrue(Files.readString(file, StandardCharsets.UTF_8).contains("/blob/v1.2.3/docs/configuration.md"));
     }
 
     @Test

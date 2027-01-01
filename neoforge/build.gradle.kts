@@ -98,7 +98,9 @@ neoForgeModsToml {
                 ordering = DependencyOrdering.AFTER
             }
             required("neoforge", "[${libs.versions.neoforge.get()},)")
-            required("minecraft", "[${libs.versions.minecraft.get()},)")
+            val minecraft = libs.versions.minecraft.get()
+            val (major, minor) = minecraft.split(".").map { it.toInt() }
+            required("minecraft", "[$minecraft,$major.${minor + 1})")
         }
     }
     mixin("easyarmorstands-neoforge.mixins.json")

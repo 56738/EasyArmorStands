@@ -44,11 +44,13 @@ public class PaperConfigLoader {
     private final Path dataFolder;
     private final ClassLoader classLoader;
     private final ComponentLogger logger;
+    private final String version;
 
-    public PaperConfigLoader(Path dataFolder, ClassLoader classLoader, ComponentLogger logger) {
+    public PaperConfigLoader(Path dataFolder, ClassLoader classLoader, ComponentLogger logger, String version) {
         this.dataFolder = dataFolder;
         this.classLoader = classLoader;
         this.logger = logger;
+        this.version = version;
     }
 
     public PaperConfig load() {
@@ -162,10 +164,15 @@ public class PaperConfigLoader {
         }
     }
 
+    private String getGitRef() {
+        // Snapshots are not tagged
+        return version.endsWith("-SNAPSHOT") ? "main" : "v" + version;
+    }
+
     private void addDefaults(YamlConfiguration yaml) {
         yaml.options().setHeader(List.of(
                 "EasyArmorStands configuration",
-                "https://github.com/56738/EasyArmorStands/blob/main/docs/configuration.md"
+                "https://github.com/56738/EasyArmorStands/blob/" + getGitRef() + "/docs/configuration.md"
         ));
 
         Configuration defaults = createDefaults();

@@ -43,24 +43,3 @@ jobs:
           name: Paper
           path: paper/build/EasyArmorStands-Paper-*.jar
           archive: 'false'
-      - name: Update description
-        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
-        run: ./gradlew :easyarmorstands-paper:modrinthSyncBody :easyarmorstands-paper:syncAllPagesToHangar
-        env:
-          HANGAR_API_TOKEN: ${{ secrets.HANGAR_API_TOKEN }}
-          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
-      - name: Create release
-        if: ${{ github.event_name == 'push' && github.ref_type == 'tag' }}
-        uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3.1.1
-        with:
-          body_path: CHANGELOG.md
-          files: |
-            fabric/build/EasyArmorStands-Fabric-*.jar
-            neoforge/build/EasyArmorStands-NeoForge-*.jar
-            paper/build/EasyArmorStands-Paper-*.jar
-      - name: Publish release
-        if: ${{ github.event_name == 'push' && github.ref_type == 'tag' }}
-        run: ./gradlew modrinth publishAllPublicationsToHangar
-        env:
-          HANGAR_API_TOKEN: ${{ secrets.HANGAR_API_TOKEN }}
-          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}

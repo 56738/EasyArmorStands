@@ -64,7 +64,7 @@ public final class PaperDocs {
      */
     public MarkdownTable generateOptions(Set<String> commonOptions) {
         Configuration config = new PaperConfigLoader(
-                Path.of(""), PaperDocs.class.getClassLoader(), ComponentLogger.logger(PaperDocs.class)).createDefaults();
+                Path.of(""), PaperDocs.class.getClassLoader(), ComponentLogger.logger(PaperDocs.class), "").createDefaults();
         MarkdownTable table = new MarkdownTable("Option", "Description", "Default");
         Set<String> options = new HashSet<>();
         for (String path : config.getKeys(true)) {
