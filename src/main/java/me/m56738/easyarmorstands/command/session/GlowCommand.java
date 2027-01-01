@@ -16,7 +16,7 @@ import net.kyori.adventure.text.format.TextColor;
 
 import java.util.Optional;
 
-import static me.m56738.easyarmorstands.command.DescribedCommand.described;
+import static me.m56738.easyarmorstands.command.Subcommand.subcommand;
 
 public class GlowCommand<S> implements CommandDefinition<S> {
     private final CommandAdapter<S> adapter;
@@ -33,11 +33,11 @@ public class GlowCommand<S> implements CommandDefinition<S> {
                 .requires(adapter.permission(PropertyPermissions.DISPLAY_GLOW_COLOR))
                 .then(adapter.literal("color")
                         .then(adapter.namedColorArgument("name")
-                                .executes(described("easyarmorstands.command.description.glow.color", context -> setColor(context, adapter.getNamedColor(context, "name")))))
+                                .executes(subcommand("easyarmorstands.command.description.glow.color", context -> setColor(context, adapter.getNamedColor(context, "name")))))
                         .then(adapter.hexColorArgument("hex")
-                                .executes(described("easyarmorstands.command.description.glow.color", context -> setColor(context, adapter.getHexColor(context, "hex"))))))
+                                .executes(subcommand("easyarmorstands.command.description.glow.color", context -> setColor(context, adapter.getHexColor(context, "hex"))))))
                 .then(adapter.literal("reset")
-                        .executes(described("easyarmorstands.command.description.glow.reset", this::reset)));
+                        .executes(subcommand("easyarmorstands.command.description.glow.reset", this::reset)));
     }
 
     private int setColor(CommandContext<S> context, TextColor color) throws CommandSyntaxException {

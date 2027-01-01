@@ -17,6 +17,7 @@ import net.kyori.adventure.text.format.TextColor;
 import net.kyori.adventure.text.serializer.ComponentSerializer;
 import org.joml.Vector3dc;
 
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.function.Predicate;
 
@@ -40,7 +41,7 @@ public interface CommandAdapter<S> {
         return LiteralArgumentBuilder.literal(name);
     }
 
-    SuggestionProvider<S> suggestions(CommandSuggestionProvider provider);
+    SuggestionProvider<S> suggestions(CommandSuggestionProvider<S> provider);
 
     RequiredArgumentBuilder<S, ?> booleanArgument(String name);
 
@@ -113,7 +114,25 @@ public interface CommandAdapter<S> {
     }
 
     default Predicate<S> permission(String permission) {
-        return s -> mapSource(s).hasPermission(permission);
+        return anyPermission(permission);
+    }
+
+    /**
+     * Requires at least one of the permissions.
+     */
+    default Predicate<S> anyPermission(String... permissions) {
+        return s -> {
+            CommandSource source = mapSource(s);
+            return Arrays.stream(permissions).anyMatch(source::hasPermission);
+        };
+    }
+
+    /**
+     * Requires at least one of the permissions, but lets click events run the command without asking the player for
+     * confirmation. Only suitable for commands which are harmless if a player is tricked into running them.
+     */
+    default Predicate<S> anyPermissionUnrestricted(String... permissions) {
+        return anyPermission(permissions);
     }
 
     default <T> T require(Reference<T> reference) throws CommandSyntaxException {

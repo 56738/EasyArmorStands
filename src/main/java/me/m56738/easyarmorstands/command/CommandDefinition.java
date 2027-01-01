@@ -8,7 +8,7 @@ public interface CommandDefinition<S> {
     LiteralArgumentBuilder<S> create();
 
     /**
-     * The description of the command, including all subcommands which aren't a {@link DescribedCommand}.
+     * The description of the command, including all subcommands which aren't a {@link Subcommand}.
      * Null if all subcommands have their own description.
      */
     default @Nullable Component description() {

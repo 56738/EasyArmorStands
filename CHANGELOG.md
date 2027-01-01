@@ -4,7 +4,6 @@
 * Display editor status, cursor, and input hints directly on the client HUD instead of using the action bar and subtitle when EasyArmorStands is installed on the client.
 * Updated to 26.4.1.
 * Rewrote the commands.
-    * `/eas help` was removed.
     * Added `/eas execute`, which runs the vanilla `execute` command as and at the selected entities.
       For example, `/eas execute run data get entity @s`.
 * Renamed the `easyarmorstands.group` permission to `easyarmorstands.edit.multiple`.

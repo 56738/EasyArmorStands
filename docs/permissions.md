@@ -66,6 +66,7 @@ They include the permissions for these entity types:
 | `easyarmorstands.edit.multiple`  | Allow selecting and editing multiple entities at once             | `easyarmorstands.edit`           |
 | `easyarmorstands.give`           | Allow spawning the tool item                                      | `easyarmorstands.survival`       |
 | `easyarmorstands.give.other`     | Allow spawning the tool item into the inventory of another player |                                  |
+| `easyarmorstands.help`           | Allow using the help command                                      | `easyarmorstands.edit`           |
 | `easyarmorstands.history`        | Allow showing the history                                         | `easyarmorstands.edit`           |
 | `easyarmorstands.info`           | Allow viewing details of the selected entity                      | `easyarmorstands.edit`           |
 | `easyarmorstands.open`           | Allow opening the menu                                            | `easyarmorstands.edit`           |

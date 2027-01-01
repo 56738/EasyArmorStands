@@ -17,7 +17,7 @@ import net.kyori.adventure.text.Component;
 
 import java.util.Optional;
 
-import static me.m56738.easyarmorstands.command.DescribedCommand.described;
+import static me.m56738.easyarmorstands.command.Subcommand.subcommand;
 
 public class NameCommand<S> implements CommandDefinition<S> {
     private final CommandAdapter<S> adapter;
@@ -31,17 +31,19 @@ public class NameCommand<S> implements CommandDefinition<S> {
     @Override
     public LiteralArgumentBuilder<S> create() {
         return adapter.literal("name")
-                .requires(adapter.permission(PropertyPermissions.NAME))
+                .requires(adapter.anyPermission(PropertyPermissions.NAME, PropertyPermissions.NAME_VISIBLE))
                 .executes(this::show)
                 .then(adapter.literal("set")
+                        .requires(adapter.permission(PropertyPermissions.NAME))
                         .then(adapter.greedyStringArgument("value")
-                                .executes(described("easyarmorstands.command.description.name.set", this::set))))
+                                .executes(subcommand("easyarmorstands.command.description.name.set", this::set))))
                 .then(adapter.literal("clear")
-                        .executes(described("easyarmorstands.command.description.name.clear", this::clear)))
+                        .requires(adapter.permission(PropertyPermissions.NAME))
+                        .executes(subcommand("easyarmorstands.command.description.name.clear", this::clear)))
                 .then(adapter.literal("visible")
                         .requires(adapter.permission(PropertyPermissions.NAME_VISIBLE))
                         .then(adapter.booleanArgument("value")
-                                .executes(described("easyarmorstands.command.description.name.visible", this::setVisible))));
+                                .executes(subcommand("easyarmorstands.command.description.name.visible", this::setVisible))));
     }
 
     @Override

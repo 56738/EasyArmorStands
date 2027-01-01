@@ -15,6 +15,7 @@ import me.m56738.easyarmorstands.command.CommandBuilder;
 import me.m56738.easyarmorstands.command.global.ClipboardCommand;
 import me.m56738.easyarmorstands.command.global.DebugCommand;
 import me.m56738.easyarmorstands.command.global.GiveCommand;
+import me.m56738.easyarmorstands.command.global.HelpCommand;
 import me.m56738.easyarmorstands.command.global.HistoryCommand;
 import me.m56738.easyarmorstands.command.global.RedoCommand;
 import me.m56738.easyarmorstands.command.global.RegisterCommand;
@@ -81,6 +82,7 @@ import me.m56738.easyarmorstands.menu.layout.MenuLayout;
 import me.m56738.easyarmorstands.message.Message;
 import me.m56738.easyarmorstands.message.MessageManager;
 import me.m56738.easyarmorstands.message.TranslationManager;
+import me.m56738.easyarmorstands.permission.Permissions;
 import me.m56738.easyarmorstands.platform.Platform;
 import me.m56738.easyarmorstands.platform.api.block.Block;
 import me.m56738.easyarmorstands.platform.api.inventory.ItemStack;
@@ -115,6 +117,8 @@ import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.jspecify.annotations.Nullable;
 
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.BiConsumer;
 
 public abstract class EasyArmorStandsCommon implements EasyArmorStands {
@@ -173,7 +177,10 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
 
     public static <S> CommandBuilder<S> createCommands(CommandRegistrar<S> registrar, CommandAdapter<S> adapter, Holder<EasyArmorStandsCommon> holder,
                                                        BiConsumer<CommandBuilder<S>, SessionCommandHelper<S>> platformCommands) {
-        LiteralArgumentBuilder<S> root = adapter.literal("eas");
+        List<String> permissions = new ArrayList<>();
+        Permissions.registerStatic((name, _, _) -> permissions.add(name));
+        LiteralArgumentBuilder<S> root = adapter.literal("eas")
+                .requires(adapter.anyPermissionUnrestricted(permissions.toArray(String[]::new)));
         CommandBuilder<S> builder = new CommandBuilder<>(root);
         SessionCommandHelper<S> helper = new SessionCommandHelper<>(adapter,
                 holder.map(EasyArmorStandsCommon::getSessionManager),
@@ -186,6 +193,7 @@ public abstract class EasyArmorStandsCommon implements EasyArmorStands {
         builder.register(giveCommand);
         root.executes(giveCommand::giveSelf);
 
+        builder.register(new HelpCommand<>(adapter, builder));
         builder.register(new DebugCommand<>(adapter, holder));
         builder.register(new SpawnCommand<>(adapter, holder));
         builder.register(new VersionCommand<>(adapter, holder));

@@ -220,5 +220,10 @@ public abstract class ModdedPlatform implements Platform {
 
     public abstract boolean hasPermission(CommandSourceStack stack, String permission);
 
-    public abstract Predicate<CommandSourceStack> createPermissionRequirement(String permission);
+    /**
+     * Creates a requirement for at least one of the permissions.
+     *
+     * @param restricted Whether the client asks for confirmation if a click event runs the command.
+     */
+    public abstract Predicate<CommandSourceStack> createPermissionRequirement(Collection<String> permissions, boolean restricted);
 }

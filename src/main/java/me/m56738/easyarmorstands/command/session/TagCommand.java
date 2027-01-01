@@ -31,7 +31,7 @@ import java.util.TreeSet;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Predicate;
 
-import static me.m56738.easyarmorstands.command.DescribedCommand.described;
+import static me.m56738.easyarmorstands.command.Subcommand.subcommand;
 
 public class TagCommand<S> implements CommandDefinition<S> {
     private final CommandAdapter<S> adapter;
@@ -54,20 +54,20 @@ public class TagCommand<S> implements CommandDefinition<S> {
                 .then(adapter.literal("add")
                         .requires(adapter.permission(PropertyPermissions.TAGS))
                         .then(adapter.wordArgument("value")
-                                .executes(described("easyarmorstands.command.description.tag.add", this::add))))
+                                .executes(subcommand("easyarmorstands.command.description.tag.add", this::add))))
                 .then(adapter.literal("remove")
                         .requires(adapter.permission(PropertyPermissions.TAGS))
                         .then(adapter.wordArgument("value")
                                 .suggests(adapter.suggestions(this::suggestSelectionTags))
-                                .executes(described("easyarmorstands.command.description.tag.remove", this::remove))))
+                                .executes(subcommand("easyarmorstands.command.description.tag.remove", this::remove))))
                 .then(adapter.literal("list")
                         .requires(adapter.permission(PropertyPermissions.TAGS))
-                        .executes(described("easyarmorstands.command.description.tag.list", this::list)))
+                        .executes(subcommand("easyarmorstands.command.description.tag.list", this::list)))
                 .then(adapter.literal("select")
                         .requires(adapter.permission(Permissions.SELECT_TAG))
                         .then(adapter.wordArgument("value")
                                 .suggests(adapter.suggestions(this::suggestDiscoverableTags))
-                                .executes(described("easyarmorstands.command.description.tag.select", this::select))));
+                                .executes(subcommand("easyarmorstands.command.description.tag.select", this::select))));
     }
 
     private int add(CommandContext<S> context) throws CommandSyntaxException {
@@ -145,8 +145,8 @@ public class TagCommand<S> implements CommandDefinition<S> {
         return selectionHandler.select(context, entities);
     }
 
-    private CompletableFuture<Suggestions> suggestDiscoverableTags(CommandSource source, CommandContext<?> context, SuggestionsBuilder builder) {
-        PlatformPlayer player = source.executorPlayer();
+    private CompletableFuture<Suggestions> suggestDiscoverableTags(S source, CommandContext<?> context, SuggestionsBuilder builder) {
+        PlatformPlayer player = adapter.mapSource(source).executorPlayer();
         if (player == null || !accessChecker.isValid() || !entityElementResolver.isValid()) {
             return builder.buildFuture();
         }
@@ -170,10 +170,10 @@ public class TagCommand<S> implements CommandDefinition<S> {
         return builder.buildFuture();
     }
 
-    private CompletableFuture<Suggestions> suggestSelectionTags(CommandSource source, CommandContext<?> context, SuggestionsBuilder builder) {
+    private CompletableFuture<Suggestions> suggestSelectionTags(S source, CommandContext<?> context, SuggestionsBuilder builder) {
         ElementSelection selection;
         try {
-            selection = helper.selection(source);
+            selection = helper.selection(adapter.mapSource(source));
         } catch (CommandSyntaxException e) {
             return builder.buildFuture();
         }

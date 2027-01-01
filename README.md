@@ -135,6 +135,7 @@ Permission: `easyarmorstands.traincarts.model`
 This list contains some important commands for features which cannot be accessed using the menu.
 
 * `/eas`: Give yourself the editor tool
+* `/eas help`: Show all commands you are allowed to use
 * `/eas align`: Move the selected entity to the middle of its block
 * `/eas clone`: Duplicate the selected entity
 * `/eas snap angle`: Toggle angle snapping (or specify an increment)

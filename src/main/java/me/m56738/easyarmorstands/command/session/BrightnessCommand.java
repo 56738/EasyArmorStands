@@ -20,7 +20,7 @@ import me.m56738.easyarmorstands.platform.entity.PlatformPlayer;
 
 import java.util.Optional;
 
-import static me.m56738.easyarmorstands.command.DescribedCommand.described;
+import static me.m56738.easyarmorstands.command.Subcommand.subcommand;
 
 public class BrightnessCommand<S> implements CommandDefinition<S> {
     private final CommandAdapter<S> adapter;
@@ -37,14 +37,14 @@ public class BrightnessCommand<S> implements CommandDefinition<S> {
                 .requires(adapter.permission(PropertyPermissions.DISPLAY_BRIGHTNESS))
                 .then(adapter.literal("block")
                         .then(adapter.integerArgument("value", 0, 15)
-                                .executes(described("easyarmorstands.command.description.brightness.block", this::setBlockLight))))
+                                .executes(subcommand("easyarmorstands.command.description.brightness.block", this::setBlockLight))))
                 .then(adapter.literal("sky")
                         .then(adapter.integerArgument("value", 0, 15)
-                                .executes(described("easyarmorstands.command.description.brightness.sky", this::setSkyLight))))
+                                .executes(subcommand("easyarmorstands.command.description.brightness.sky", this::setSkyLight))))
                 .then(adapter.literal("here")
-                        .executes(described("easyarmorstands.command.description.brightness.here", this::setHere)))
+                        .executes(subcommand("easyarmorstands.command.description.brightness.here", this::setHere)))
                 .then(adapter.literal("reset")
-                        .executes(described("easyarmorstands.command.description.brightness.reset", this::reset)));
+                        .executes(subcommand("easyarmorstands.command.description.brightness.reset", this::reset)));
     }
 
     private int setBlockLight(CommandContext<S> context) throws CommandSyntaxException {

@@ -22,7 +22,7 @@ import net.kyori.adventure.text.format.NamedTextColor;
 
 import java.util.Objects;
 
-import static me.m56738.easyarmorstands.command.DescribedCommand.described;
+import static me.m56738.easyarmorstands.command.Subcommand.subcommand;
 
 public class ClipboardCommand<S> implements CommandDefinition<S> {
     private final CommandAdapter<S> adapter;
@@ -41,7 +41,7 @@ public class ClipboardCommand<S> implements CommandDefinition<S> {
                 .requires(adapter.permission(Permissions.CLIPBOARD))
                 .executes(this::show)
                 .then(adapter.literal("clear")
-                        .executes(described("easyarmorstands.command.description.clipboard.clear", this::clear)));
+                        .executes(subcommand("easyarmorstands.command.description.clipboard.clear", this::clear)));
     }
 
     @Override

@@ -50,6 +50,9 @@ public class Permissions {
     @Description("Allow spawning the tool item into the inventory of another player")
     public static final String GIVE_OTHER = "easyarmorstands.give.other";
 
+    @Description("Allow using the help command")
+    public static final String HELP = "easyarmorstands.help";
+
     @Description("Allow showing the history")
     public static final String HISTORY = "easyarmorstands.history";
 
@@ -94,6 +97,7 @@ public class Permissions {
 
     @Description("Allow using the editor")
     @Child(EDIT_MULTIPLE)
+    @Child(HELP)
     @Child(HISTORY)
     @Child(INFO)
     @Child(OPEN)
@@ -173,12 +177,9 @@ public class Permissions {
         Description descriptionAnnotation = field.getDeclaredAnnotation(Description.class);
         String description = descriptionAnnotation != null ? descriptionAnnotation.value() : null;
 
-        Children childrenAnnotation = field.getDeclaredAnnotation(Children.class);
         Set<String> children = new HashSet<>();
-        if (childrenAnnotation != null) {
-            for (Child child : childrenAnnotation.value()) {
-                children.add(child.value());
-            }
+        for (Child child : field.getDeclaredAnnotationsByType(Child.class)) {
+            children.add(child.value());
         }
 
         registrar.registerPermission(name, description, children);

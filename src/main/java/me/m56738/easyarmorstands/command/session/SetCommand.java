@@ -66,10 +66,10 @@ public class SetCommand<S> implements CommandDefinition<S> {
         return Command.SINGLE_SUCCESS;
     }
 
-    private CompletableFuture<Suggestions> suggest(CommandSource source, CommandContext<?> context, SuggestionsBuilder builder) {
+    private CompletableFuture<Suggestions> suggest(S source, CommandContext<?> context, SuggestionsBuilder builder) {
         ValueLayer<?> layer;
         try {
-            layer = valueLayer(source);
+            layer = valueLayer(adapter.mapSource(source));
         } catch (CommandSyntaxException e) {
             return builder.buildFuture();
         }

@@ -20,7 +20,7 @@ import net.kyori.adventure.text.format.TextColor;
 
 import java.util.Optional;
 
-import static me.m56738.easyarmorstands.command.DescribedCommand.described;
+import static me.m56738.easyarmorstands.command.Subcommand.subcommand;
 
 public class TextCommand<S> implements CommandDefinition<S> {
     private final CommandAdapter<S> adapter;
@@ -34,29 +34,33 @@ public class TextCommand<S> implements CommandDefinition<S> {
     @Override
     public LiteralArgumentBuilder<S> create() {
         return adapter.literal("text")
-                .requires(adapter.permission(PropertyPermissions.DISPLAY_TEXT))
+                .requires(adapter.anyPermission(
+                        PropertyPermissions.DISPLAY_TEXT,
+                        PropertyPermissions.DISPLAY_TEXT_BACKGROUND,
+                        PropertyPermissions.DISPLAY_TEXT_LINE_WIDTH))
                 .executes(this::show)
                 .then(adapter.literal("set")
+                        .requires(adapter.permission(PropertyPermissions.DISPLAY_TEXT))
                         .then(adapter.greedyStringArgument("value")
-                                .executes(described("easyarmorstands.command.description.text.set", this::set))))
+                                .executes(subcommand("easyarmorstands.command.description.text.set", this::set))))
                 .then(adapter.literal("width")
                         .requires(adapter.permission(PropertyPermissions.DISPLAY_TEXT_LINE_WIDTH))
                         .then(adapter.integerArgument("value")
-                                .executes(described("easyarmorstands.command.description.text.width", this::setWidth))))
+                                .executes(subcommand("easyarmorstands.command.description.text.width", this::setWidth))))
                 .then(adapter.literal("background")
                         .requires(adapter.permission(PropertyPermissions.DISPLAY_TEXT_BACKGROUND))
                         .then(adapter.literal("reset")
-                                .executes(described("easyarmorstands.command.description.text.background.reset", this::resetBackground)))
+                                .executes(subcommand("easyarmorstands.command.description.text.background.reset", this::resetBackground)))
                         .then(adapter.literal("none")
-                                .executes(described("easyarmorstands.command.description.text.background.none", this::hideBackground)))
+                                .executes(subcommand("easyarmorstands.command.description.text.background.none", this::hideBackground)))
                         .then(adapter.literal("color")
                                 .then(adapter.namedColorArgument("name")
-                                        .executes(described("easyarmorstands.command.description.text.background.color", context -> setBackgroundColor(context, adapter.getNamedColor(context, "name")))))
+                                        .executes(subcommand("easyarmorstands.command.description.text.background.color", context -> setBackgroundColor(context, adapter.getNamedColor(context, "name")))))
                                 .then(adapter.hexColorArgument("hex")
-                                        .executes(described("easyarmorstands.command.description.text.background.color", context -> setBackgroundColor(context, adapter.getHexColor(context, "hex"))))))
+                                        .executes(subcommand("easyarmorstands.command.description.text.background.color", context -> setBackgroundColor(context, adapter.getHexColor(context, "hex"))))))
                         .then(adapter.literal("alpha")
                                 .then(adapter.integerArgument("value", 0, 255)
-                                        .executes(described("easyarmorstands.command.description.text.background.alpha", this::setBackgroundAlpha)))));
+                                        .executes(subcommand("easyarmorstands.command.description.text.background.alpha", this::setBackgroundAlpha)))));
     }
 
     @Override

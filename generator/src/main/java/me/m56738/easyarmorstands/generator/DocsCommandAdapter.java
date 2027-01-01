@@ -16,16 +16,21 @@ import net.kyori.adventure.text.format.TextColor;
 import net.kyori.adventure.text.serializer.ComponentSerializer;
 import org.joml.Vector3dc;
 
+import java.util.Arrays;
 import java.util.Collection;
+import java.util.LinkedHashSet;
 import java.util.function.Predicate;
+import java.util.stream.Collectors;
 
 /**
  * Creates commands which can be inspected without a server, but not executed.
  */
 final class DocsCommandAdapter<S> implements CommandAdapter<S> {
     @Override
-    public Predicate<S> permission(String permission) {
-        return new CommandRequirement<>(MarkdownTable.code(permission));
+    public Predicate<S> anyPermission(String... permissions) {
+        return new CommandRequirement<>(Arrays.stream(permissions)
+                .map(MarkdownTable::code)
+                .collect(Collectors.toCollection(LinkedHashSet::new)));
     }
 
     private RequiredArgumentBuilder<S, ?> argument(String name) {
@@ -48,7 +53,7 @@ final class DocsCommandAdapter<S> implements CommandAdapter<S> {
     }
 
     @Override
-    public SuggestionProvider<S> suggestions(CommandSuggestionProvider provider) {
+    public SuggestionProvider<S> suggestions(CommandSuggestionProvider<S> provider) {
         return (_, builder) -> builder.buildFuture();
     }
 

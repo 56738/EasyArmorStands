@@ -11,6 +11,7 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
+import io.papermc.paper.command.brigadier.Commands;
 import io.papermc.paper.command.brigadier.MessageComponentSerializer;
 import io.papermc.paper.command.brigadier.argument.ArgumentTypes;
 import io.papermc.paper.command.brigadier.argument.resolvers.FinePositionResolver;
@@ -36,6 +37,7 @@ import org.joml.Vector3d;
 import org.joml.Vector3dc;
 
 import java.util.Collection;
+import java.util.function.Predicate;
 
 public record PaperCommandAdapter() implements CommandAdapter<CommandSourceStack> {
     @Override
@@ -55,8 +57,8 @@ public record PaperCommandAdapter() implements CommandAdapter<CommandSourceStack
     }
 
     @Override
-    public SuggestionProvider<CommandSourceStack> suggestions(CommandSuggestionProvider provider) {
-        return (context, builder) -> provider.getSuggestions(getSource(context), context, builder);
+    public SuggestionProvider<CommandSourceStack> suggestions(CommandSuggestionProvider<CommandSourceStack> provider) {
+        return (context, builder) -> provider.getSuggestions(context.getSource(), context, builder);
     }
 
     @Override
@@ -194,5 +196,13 @@ public record PaperCommandAdapter() implements CommandAdapter<CommandSourceStack
     @Override
     public TextColor getHexColor(CommandContext<CommandSourceStack> context, String name) {
         return context.getArgument(name, TextColor.class);
+    }
+
+    @Override
+    public Predicate<CommandSourceStack> anyPermissionUnrestricted(String... permissions) {
+        // Paper 26.4.1 loses the unrestricted marker and tests the predicate using a sender without a name instead.
+        // Only that sender and vanilla's silent command sources have an empty name, and they discard all messages.
+        Predicate<CommandSourceStack> requirement = anyPermission(permissions);
+        return Commands.unrestricted(source -> source.getSender().getName().isEmpty() || requirement.test(source));
     }
 }

@@ -40,6 +40,7 @@ import org.joml.Vector3d;
 import org.joml.Vector3dc;
 
 import java.util.Collection;
+import java.util.List;
 import java.util.function.Predicate;
 
 public record ModdedCommandAdapter(ModdedPlatform platform,
@@ -78,12 +79,12 @@ public record ModdedCommandAdapter(ModdedPlatform platform,
     }
 
     @Override
-    public SuggestionProvider<CommandSourceStack> suggestions(CommandSuggestionProvider provider) {
+    public SuggestionProvider<CommandSourceStack> suggestions(CommandSuggestionProvider<CommandSourceStack> provider) {
         return SuggestionProviders.serverOnly((_, context, builder) -> {
             if (!(context.getSource().entity() instanceof ServerPlayer player)) {
                 return builder.buildFuture();
             }
-            return provider.getSuggestions(mapSource(player.createCommandSourceStack()), context, builder);
+            return provider.getSuggestions(player.createCommandSourceStack(), context, builder);
         });
     }
 
@@ -220,7 +221,12 @@ public record ModdedCommandAdapter(ModdedPlatform platform,
     }
 
     @Override
-    public Predicate<CommandSourceStack> permission(String permission) {
-        return platform.createPermissionRequirement(permission);
+    public Predicate<CommandSourceStack> anyPermission(String... permissions) {
+        return platform.createPermissionRequirement(List.of(permissions), true);
+    }
+
+    @Override
+    public Predicate<CommandSourceStack> anyPermissionUnrestricted(String... permissions) {
+        return platform.createPermissionRequirement(List.of(permissions), false);
     }
 }

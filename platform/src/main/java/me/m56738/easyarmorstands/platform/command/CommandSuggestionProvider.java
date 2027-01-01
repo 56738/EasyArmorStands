@@ -8,6 +8,9 @@ import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 import java.util.concurrent.CompletableFuture;
 
 @FunctionalInterface
-public interface CommandSuggestionProvider {
-    CompletableFuture<Suggestions> getSuggestions(CommandSource source, CommandContext<?> context, SuggestionsBuilder builder) throws CommandSyntaxException;
+public interface CommandSuggestionProvider<S> {
+    /**
+     * @param context The source of the context isn't always of the same type as the source which executes commands.
+     */
+    CompletableFuture<Suggestions> getSuggestions(S source, CommandContext<?> context, SuggestionsBuilder builder) throws CommandSyntaxException;
 }

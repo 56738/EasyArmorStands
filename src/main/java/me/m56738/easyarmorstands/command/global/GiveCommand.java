@@ -17,11 +17,10 @@ import me.m56738.easyarmorstands.platform.reference.Reference;
 import me.m56738.easyarmorstands.session.SessionManagerImpl;
 import me.m56738.easyarmorstands.session.SessionToolProvider;
 import net.kyori.adventure.audience.Audience;
-import net.kyori.adventure.text.Component;
 
 import java.util.HashMap;
 
-import static me.m56738.easyarmorstands.command.DescribedCommand.described;
+import static me.m56738.easyarmorstands.command.Subcommand.subcommand;
 
 public class GiveCommand<S> implements CommandDefinition<S> {
     private final CommandAdapter<S> adapter;
@@ -37,16 +36,11 @@ public class GiveCommand<S> implements CommandDefinition<S> {
     @Override
     public LiteralArgumentBuilder<S> create() {
         return adapter.literal("give")
-                .requires(adapter.permission(Permissions.GIVE))
-                .executes(this::legacyGiveSelf)
+                .requires(adapter.anyPermission(Permissions.GIVE, Permissions.GIVE_OTHER))
+                .executes(subcommand("easyarmorstands.command.description.give", adapter.permission(Permissions.GIVE), this::legacyGiveSelf))
                 .then(adapter.playersArgument("player")
                         .requires(adapter.permission(Permissions.GIVE_OTHER))
-                        .executes(described("easyarmorstands.command.description.give.other", this::giveOther)));
-    }
-
-    @Override
-    public Component description() {
-        return Component.translatable("easyarmorstands.command.description.give");
+                        .executes(subcommand("easyarmorstands.command.description.give.other", this::giveOther)));
     }
 
     public int giveSelf(CommandContext<S> context) throws CommandSyntaxException {

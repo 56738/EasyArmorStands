@@ -10,6 +10,7 @@ import net.kyori.adventure.text.logger.slf4j.ComponentLogger;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.server.level.ServerPlayer;
 
+import java.util.Collection;
 import java.util.function.Predicate;
 
 public class FabricPlatform extends ModdedPlatform {
@@ -52,7 +53,8 @@ public class FabricPlatform extends ModdedPlatform {
     }
 
     @Override
-    public Predicate<CommandSourceStack> createPermissionRequirement(String permission) {
-        return PermissionPredicates.custom(context -> permissionManager.hasPermission(context, permission), false);
+    public Predicate<CommandSourceStack> createPermissionRequirement(Collection<String> permissions, boolean restricted) {
+        return PermissionPredicates.custom(context -> permissions.stream()
+                .anyMatch(permission -> permissionManager.hasPermission(context, permission)), !restricted);
     }
 }

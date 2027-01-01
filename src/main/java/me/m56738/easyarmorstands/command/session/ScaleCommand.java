@@ -25,7 +25,7 @@ import org.joml.Vector3fc;
 
 import java.util.Locale;
 
-import static me.m56738.easyarmorstands.command.DescribedCommand.described;
+import static me.m56738.easyarmorstands.command.Subcommand.subcommand;
 
 public class ScaleCommand<S> implements CommandDefinition<S> {
     private final CommandAdapter<S> adapter;
@@ -45,7 +45,7 @@ public class ScaleCommand<S> implements CommandDefinition<S> {
         for (Axis axis : Axis.values()) {
             builder.then(adapter.literal(axis.getName().toLowerCase(Locale.ROOT))
                     .requires(adapter.permission(PropertyPermissions.DISPLAY_SCALE))
-                    .executes(described("easyarmorstands.command.description.scale.axis", context -> showAxis(context, axis)))
+                    .executes(subcommand("easyarmorstands.command.description.scale.axis", context -> showAxis(context, axis)))
                     .then(adapter.floatArgument("value", 0)
                             .executes(context -> setAxis(context, axis))));
         }
