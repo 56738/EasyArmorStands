@@ -35,7 +35,7 @@ public class EasyArmorStandsNeoForgeClient {
                     editorHud.renderOverlayMessage(graphics, original::render));
             event.registerAbove(VanillaHudLayers.OVERLAY_MESSAGE, EditorHud.LAYER_ID, editorHud::extractRenderState);
         });
-        NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.LoggingOut.class, _ -> editorHud.clear());
+        NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.LoggingIn.class, _ -> editorHud.clear());
 
         modContainer.registerExtensionPoint(IConfigScreenFactory.class,
                 (container, parent) -> new ConfigurationScreen(container, parent,

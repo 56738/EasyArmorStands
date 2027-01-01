@@ -191,7 +191,6 @@ public class NeoForgePlatformListener {
                 invoker(EventType.PLAYER_SWITCH_SELECTED_SLOT).onPlayerSwitchSelectedSlot(ModdedPlayer.fromNative(platform, player));
             }
             if (player.isSwinging() && player.getSwingAnimation(1f) == 0) {
-                // TODO test
                 invoker(EventType.PLAYER_LEFT_CLICK).onPlayerLeftClick(ModdedPlayer.fromNative(platform, player));
             }
         }

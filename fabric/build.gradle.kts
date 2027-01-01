@@ -118,4 +118,8 @@ modrinth {
     changelog = provider { rootProject.file("CHANGELOG.md").readText() }
     gameVersions.add(libs.versions.minecraft.get())
     loaders = listOf("fabric")
+    dependencies {
+        required.project("fabric-api")
+        optional.project("modmenu", "cloth-config")
+    }
 }

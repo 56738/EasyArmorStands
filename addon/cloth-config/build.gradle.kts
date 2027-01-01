@@ -27,6 +27,7 @@ fabricModJson {
     entrypoint("modmenu", "me.m56738.easyarmorstands.addon.clothconfig.ClothConfigModMenuApi")
     depends("easyarmorstands", project.version.toString())
     suggests("cloth-config", "*")
+    suggests("modmenu", "*")
     modMenu {
         library()
         parent("easyarmorstands")

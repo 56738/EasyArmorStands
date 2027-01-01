@@ -22,7 +22,7 @@ fabricModJson {
     accessWidener = "easyarmorstands-platform-fabric.classtweaker"
     mixin("easyarmorstands-platform-fabric.mixins.json")
     depends("adventure-platform-fabric", "*")
-    depends("fabric-api", "*")
+    depends("fabric-api", ">=" + libs.versions.fabric.api.get())
     depends("fabricloader", ">=" + libs.versions.fabric.loader.get())
     depends("java", ">=" + java.toolchain.languageVersion.get().asInt())
     depends("minecraft", "~" + libs.versions.minecraft.get())

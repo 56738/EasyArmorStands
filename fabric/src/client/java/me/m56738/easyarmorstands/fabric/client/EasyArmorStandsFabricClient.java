@@ -18,7 +18,7 @@ public class EasyArmorStandsFabricClient implements ClientModInitializer {
     public void onInitializeClient() {
         ClientPlayNetworking.registerGlobalReceiver(EditorHudPayload.TYPE, (payload, _) ->
                 editorHud.setState(payload));
-        ClientPlayConnectionEvents.DISCONNECT.register((_, _) -> editorHud.clear());
+        ClientPlayConnectionEvents.JOIN.register((_, _, _) -> editorHud.clear());
         HudElementRegistry.replaceElement(VanillaHudElements.OVERLAY_MESSAGE, original -> new HudElement() {
             @Override
             public void update(DeltaTracker deltaTracker) {

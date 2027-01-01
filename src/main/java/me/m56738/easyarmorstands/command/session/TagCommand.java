@@ -51,6 +51,7 @@ public class TagCommand<S> implements CommandDefinition<S> {
     @Override
     public LiteralArgumentBuilder<S> create() {
         return adapter.literal("tag")
+                .requires(adapter.anyPermission(PropertyPermissions.TAGS, Permissions.SELECT_TAG))
                 .then(adapter.literal("add")
                         .requires(adapter.permission(PropertyPermissions.TAGS))
                         .then(adapter.wordArgument("value")

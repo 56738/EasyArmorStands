@@ -39,6 +39,7 @@ public class ScaleCommand<S> implements CommandDefinition<S> {
     @Override
     public LiteralArgumentBuilder<S> create() {
         LiteralArgumentBuilder<S> builder = adapter.literal("scale")
+                .requires(adapter.anyPermission(PropertyPermissions.SCALE, PropertyPermissions.DISPLAY_SCALE))
                 .then(adapter.doubleArgument("value")
                         .requires(adapter.permission(PropertyPermissions.SCALE))
                         .executes(this::run));
