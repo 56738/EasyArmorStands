@@ -112,6 +112,7 @@ modrinth {
     versionName = project.version.toString() + " for NeoForge"
     uploadFile.set(tasks.jar)
     versionType = "release"
+    environment = "server_only_client_optional"
     changelog = provider { rootProject.file("CHANGELOG.md").readText() }
     gameVersions.add(libs.versions.minecraft.get())
     loaders = listOf("neoforge")
